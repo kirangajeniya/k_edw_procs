@@ -1,0 +1,25 @@
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_Claim_Nature]
+AS
+
+SELECT CLM_NTR_CD,CLM_NTR_NAME
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),nature_cd) AS CLM_NTR_CD
+	,CONVERT(VARCHAR(200),ISNULL(NULLIF(LTRIM(RTRIM(nature_text)),''),'Uncoded')) AS CLM_NTR_NAME
+	,ROW_NUMBER()OVER (PARTITION BY nature_cd ORDER BY clm_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_CLM_Master 
+	WHERE  nature_cd IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS CLM_NTR_CD,'Uncoded' AS CLM_NTR_NAME---default values
+
+
+
+

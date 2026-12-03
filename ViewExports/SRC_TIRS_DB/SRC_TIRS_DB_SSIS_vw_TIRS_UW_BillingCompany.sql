@@ -1,0 +1,50 @@
+
+CREATE VIEW [SSIS].[vw_TIRS_UW_BillingCompany]
+AS
+
+SELECT DISTINCT 
+CONVERT(VARCHAR(200),bill_co_br_key) AS BILL_COMPANY_CD,
+ISNULL(NULLIF(LTRIM(RTRIM(addr_1)),''),'Uncoded') AS BILL_ADDR_1,
+ISNULL(NULLIF(LTRIM(RTRIM(addr_2)),''),'Uncoded') AS BILL_ADDR_2,
+ISNULL(NULLIF(LTRIM(RTRIM(addr_3)),''),'Uncoded') AS BILL_ADDR_3,
+ISNULL(NULLIF(LTRIM(RTRIM(city)),''),'Uncoded') AS BILL_CITY,
+ISNULL(NULLIF(LTRIM(RTRIM(full_nm)),''),'Uncoded') AS BILL_COMPANY_NAME,
+ISNULL(NULLIF(LTRIM(RTRIM(naic_no)),''),'-9999') AS BILL_NAIC,
+ISNULL(CONVERT(VARCHAR(200),parent_key),'-9999') AS BILL_PARENT_KEY,
+ISNULL(CONVERT(VARCHAR(200),prod_key),'-9999') AS BILL_PROD_KEY,
+ISNULL(NULLIF(LTRIM(RTRIM(pr.status_flg)),''),'-9999') AS BILL_STATUS_FLG,
+ISNULL(NULLIF(LTRIM(RTRIM(tax_id)),''),'-9999') AS BILL_TAX_ID,
+ISNULL(NULLIF(LTRIM(RTRIM(telephone)),''),'-9999') AS BILL_PHONE,
+ISNULL(NULLIF(LTRIM(RTRIM(zip_cd)),''),'-9999') AS BILL_ZIP,
+ISNULL(NULLIF(LTRIM(RTRIM(prod_no)),''),'-9999') AS BILL_PROD_NBR,
+cty.desc_txt AS BILL_COUNTRY,
+st.state_nm AS BILL_STATE
+FROM SRC_TIRS_DB.dbo.trty_master tm----LKP in Datastage
+LEFT JOIN SRC_TIRS_DB.dbo.vw_producer pr
+ON tm.bill_co_br_key=pr.prod_br_key
+LEFT JOIN SRC_TIRS_DB.dbo.xrf_country cty ON pr.country = cty.country_cd
+LEFT JOIN SRC_TIRS_DB.dbo.xrf_state_cds st ON pr.state = st.state_abbrv
+WHERE tm.bill_co_br_key IS NOT NULL
+
+
+UNION
+
+
+SELECT '-9999' AS BILL_COMPANY_CD, 
+'Uncoded' AS BILL_COMPANY_NAME, 
+'Uncoded' AS BILL_ADDR_1, 
+'Uncoded' AS BILL_ADDR_2, 
+'Uncoded' AS BILL_ADDR_3, 
+'Uncoded' AS BILL_CITY, 
+'-9999' AS BILL_NAIC, 
+'-9999' AS BILL_PARENT_KEY, 
+'-9999' AS BILL_PROD_KEY, 
+'-9999' AS BILL_PROD_NBR, 
+'-9999' AS BILL_STATUS_FLG, 
+'-9999' AS BILL_TAX_ID, 
+'-9999' AS BILL_PHONE, 
+'-9999' AS BILL_ZIP,
+'Uncoded' AS BILL_COUNTRY, 
+'Uncoded' AS BILL_STATE
+
+

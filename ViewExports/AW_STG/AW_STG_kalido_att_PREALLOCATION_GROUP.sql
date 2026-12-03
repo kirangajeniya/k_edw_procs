@@ -1,0 +1,9 @@
+
+CREATE VIEW kalido.att_PREALLOCATION_GROUP
+AS
+
+    SELECT  PREALLOC_GRP_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            PREALLOC_GRP_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    edw_staging.genius.PreAllocationGroup; 
+    
+

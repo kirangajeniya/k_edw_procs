@@ -1,0 +1,26 @@
+CREATE VIEW rt.xrf_prod_branches
+            AS SELECT 
+			prod_br_key ,
+			country_cd ,
+			prod_key ,
+			stop_pymt_cd ,
+			touch_id ,
+			touch_dt ,
+			addr_1 ,
+			addr_2 ,
+			addr_3 ,
+			br_no ,
+			city ,
+			comments ,
+			stop_pymt_flg ,
+			telephone ,
+			telex_no ,
+			sun_vend_no_wire ,
+			zip_cd ,
+			email ,
+			fax_no ,
+			macola_vendor_no ,
+			prod_no ,
+			state ,
+			status_flg  FROM AW_SRC.tirs.xrf_prod_branches
+

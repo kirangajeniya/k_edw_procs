@@ -1,0 +1,30 @@
+
+
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_UW_Layer]
+AS
+
+SELECT LYR_CD,LYR_NAME
+
+
+
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),layer_cd) AS LYR_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(layer_text)),''),'Uncoded') AS LYR_NAME
+	,ROW_NUMBER()OVER (PARTITION BY layer_cd ORDER BY uw_03subjbus_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_UW_03SubjBus
+ 
+	WHERE  layer_cd IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS LYR_CD,'Uncoded' AS LYR_NAME---default values
+
+
+

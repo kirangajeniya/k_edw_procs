@@ -1,0 +1,29 @@
+
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_UW_AttachmentBasis]
+AS
+
+SELECT ATTACH_BASIS_CD,ATTACH_BASIS_NAME
+
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),attachment_cd) AS ATTACH_BASIS_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(attachment_text)),''),'Uncoded') AS ATTACH_BASIS_NAME
+	,ROW_NUMBER()OVER (PARTITION BY attachment_cd ORDER BY uw_03subjbus_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_UW_03SubjBus
+ 
+	WHERE  attachment_cd IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS ATTACH_BASIS_CD,'Uncoded' AS ATTACH_BASIS_NAME---default values
+
+
+
+
+

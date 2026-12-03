@@ -1,0 +1,23 @@
+
+CREATE VIEW [SSIS].[vw_TIRS_UW_VAT]
+AS
+
+SELECT VAT_CD,VAT_NAME
+
+FROM
+(
+	SELECT 
+	LTRIM(RTRIM(vat_cd)) AS VAT_CD
+	--,CASE WHEN LEN(ISNULL(vat_text,''))=0 THEN 'Uncoded' ELSE vat_text END AS VAT_NAME
+	,ISNULL(NULLIF(LTRIM(RTRIM(vat_text)),''),'Uncoded') AS VAT_NAME
+	,ROW_NUMBER()OVER (PARTITION BY vat_cd ORDER BY uw_01general_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_UW_01General
+	WHERE  LEN(ISNULL(vat_cd,'')) <> 0
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS VAT_CD,'Uncoded' AS VAT_NAME---default values
+
+

@@ -1,0 +1,1 @@
+create view [dbo].[syncobj_0x3546354141423134]as select  [ActiveDirectoryGroupID],[KalidoID],[GUID],[Email],[GroupID],[DistName],[Description],[Manager],[SourceID],[EntryDate],[Deleted]  from  [dbo].[ActiveDirectoryGroup]  where HAS_PERMS_BY_NAME('[dbo].[ActiveDirectoryGroup]', 'OBJECT', 'SELECT')= 1  

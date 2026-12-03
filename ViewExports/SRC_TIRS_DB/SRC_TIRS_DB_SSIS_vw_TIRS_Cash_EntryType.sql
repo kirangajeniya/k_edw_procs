@@ -1,0 +1,21 @@
+CREATE VIEW [SSIS].[vw_TIRS_Cash_EntryType]
+AS
+
+SELECT ENTR_TYP_CD,ENTR_TYP_NAME
+
+
+FROM
+(
+	SELECT 
+	LTRIM(RTRIM(rd_flg)) AS ENTR_TYP_CD
+	,LTRIM(RTRIM(rd_flg)) AS ENTR_TYP_NAME----no descriptions
+	,ROW_NUMBER()OVER (PARTITION BY rd_flg ORDER BY cash_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_CASH_MASTER 
+	WHERE  LEN(ISNULL(rd_flg,'')) <> 0
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS ENTR_TYP_CD,'Uncoded' AS ENTR_TYP_NAME---default values
+

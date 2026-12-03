@@ -1,0 +1,81 @@
+--SELECT [Policy Number],[NAIC Company Code] ,COUNT(*) FROM dbo.vw_tira_hudson 
+--GROUP BY [Policy Number] ,[NAIC Company Code] HAVING COUNT(*) >1
+
+CREATE  VIEW dbo.Tridatagrp as
+SELECT  Year,
+        [Policy Number],
+        TRIA_VALID,
+        [Product Department Name],
+       
+        PolicySubProduct,
+     --   TransactionASLOB,
+        COCODE,
+        STABBR,
+        Earning_RiskLocationStateCode,
+        TableCode_Sum,
+        TableCode_Det,
+        Exhibit,
+        LineNumber,
+       -- OutOfScopeFlag,
+        Description,
+        COTYPE,
+        ZIP,
+        POLCAT,
+        COVERAGE,
+        IND_CODE_TYPE,
+        CODE,
+        LIMITSE,
+        LIMITSF,
+        POLTYPE,
+        COVTYPE,
+        SUM(PRWTERR) PRWTERR,
+        SUM(PRWTOT) PRWTOT,
+        SUM(PRETERR) PRETERR,
+        SUM(PRETOT) PRETOT ,
+        SUM(GREINSPREM) GREINSPREM,
+        SUM(TIVTERR) TIVTERR,
+        SUM(TIVTOT) TIVTOT,
+        AVG(OCCLimitUSD) OCCLimitUSD,
+        AVG(AggLimitUSD) AggLimitUSD,
+        StandalonCyberPolicy,
+        AVG(TIVTERR_NEW) TIVTERR_NEW,
+        AVG(TIVTOT_NEW) TIVTOT_NEW,
+        [Effective Date],
+        [Expiration Date], cyber_LOB,
+        AVG(Ded) ded FROM dbo.TRIA_Data_ded   --WHERE [Policy Number] ='6300-0297-03/2619154'
+		GROUP BY
+		Year,
+        [Policy Number],
+        TRIA_VALID,
+        [Product Department Name],
+       
+        PolicySubProduct,
+       -- TransactionASLOB,
+        COCODE,
+        STABBR,
+        Earning_RiskLocationStateCode,
+        TableCode_Sum,
+        TableCode_Det,
+        Exhibit,
+        LineNumber,
+      --  OutOfScopeFlag,
+        Description,
+        COTYPE,
+        ZIP,
+        POLCAT,
+        COVERAGE,
+        IND_CODE_TYPE,
+        CODE,
+        LIMITSE,
+        LIMITSF,
+        POLTYPE,
+        COVTYPE,
+       
+        StandalonCyberPolicy,
+       
+        [Effective Date],
+        [Expiration Date], cyber_LOB
+	 
+
+	   
+	  

@@ -1,0 +1,32 @@
+
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_UW_ContractStatus]
+AS
+
+SELECT CNTRCT_STATUS_CD,CNTRCT_STATUS_NAME
+
+
+
+
+
+FROM
+(
+	SELECT 
+	LTRIM(RTRIM(status_flg)) AS CNTRCT_STATUS_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(status_text)),''),'Uncoded') AS CNTRCT_STATUS_NAME
+	,ROW_NUMBER()OVER (PARTITION BY status_flg ORDER BY uw_01general_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_UW_01General
+	WHERE  LEN(ISNULL(status_flg,'')) <> 0
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS CNTRCT_STATUS_CD,'Uncoded' AS CNTRCT_STATUS_NAME---default values
+
+
+
+
+

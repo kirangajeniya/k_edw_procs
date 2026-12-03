@@ -1,0 +1,31 @@
+
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_UW_ContractPriority]
+AS
+
+SELECT CNTRCT_PRTY_CD,CNTRCT_PRTY_NAME
+
+
+
+
+FROM
+(
+	SELECT 
+	LTRIM(RTRIM(priority_cd)) AS CNTRCT_PRTY_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(priority_text)),''),'Uncoded') AS CNTRCT_PRTY_NAME
+	,ROW_NUMBER()OVER (PARTITION BY priority_cd ORDER BY uw_01general_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_UW_01General
+	WHERE  LEN(ISNULL(priority_cd,'')) <> 0
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS CNTRCT_PRTY_CD,'Uncoded' AS CNTRCT_PRTY_NAME---default values
+
+
+
+
+

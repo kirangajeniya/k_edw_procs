@@ -1,0 +1,34 @@
+--view
+CREATE   VIEW ebao.vw_all_claim_t_clm_reserve_default
+AS
+
+SELECT 
+     [reserve_type_code]
+     ,[subclaim_type_code]
+     ,[coverage_code]
+     ,[product_code]
+     ,[default_amount]
+     ,[currency_code]
+     ,[insert_by]
+     ,[insert_time]
+     ,[update_by]
+     ,[update_time]
+     ,[region_source]
+from [AW_SRC].[ebao].[claim_t_clm_reserve_default]
+union all
+SELECT 
+     [reserve_type_code]
+     ,[subclaim_type_code]
+     ,[coverage_code]
+     ,[product_code]
+     ,[default_amount]
+     ,[currency_code]
+     ,[insert_by]
+     ,[insert_time]
+     ,[update_by]
+     ,[update_time]
+     ,[region_source]
+from [AW_SRC].[ebao_na].[claim_t_clm_reserve_default]
+
+
+

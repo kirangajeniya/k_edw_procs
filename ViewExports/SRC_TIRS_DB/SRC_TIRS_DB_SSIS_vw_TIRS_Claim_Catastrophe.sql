@@ -1,0 +1,21 @@
+
+CREATE VIEW [SSIS].[vw_TIRS_Claim_Catastrophe]
+AS
+
+SELECT CLM_CAT_CD,CLM_CAT_NAME
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),cat_key) AS CLM_CAT_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(cat_nm)),''),'Uncoded')AS CLM_CAT_NAME
+	,ROW_NUMBER()OVER (PARTITION BY cat_key ORDER BY clm_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_CLM_Master 
+	WHERE  cat_key IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS CLM_CAT_CD,'Uncoded' AS CLM_CAT_NAME---default values
+
+

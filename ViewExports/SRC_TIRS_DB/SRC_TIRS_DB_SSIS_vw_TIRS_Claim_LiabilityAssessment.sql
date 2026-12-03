@@ -1,0 +1,25 @@
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_Claim_LiabilityAssessment]
+AS
+
+SELECT LIAB_ASSMNT_CD,LIAB_ASSMNT_NAME
+
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),liab_assess_cd) AS LIAB_ASSMNT_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(liab_assess_text)),''),'Uncoded') AS LIAB_ASSMNT_NAME
+	,ROW_NUMBER()OVER (PARTITION BY liab_assess_cd ORDER BY clm_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_CLM_Master 
+	WHERE  liab_assess_cd IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS LIAB_ASSMNT_CD,'Uncoded' AS LIAB_ASSMNT_NAME---default values
+
+
+

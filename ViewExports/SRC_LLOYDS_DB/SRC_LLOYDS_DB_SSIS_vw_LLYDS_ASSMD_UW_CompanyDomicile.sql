@@ -1,0 +1,31 @@
+
+
+
+
+
+
+CREATE VIEW [SSIS].[vw_LLYDS_ASSMD_UW_CompanyDomicile]
+AS
+
+SELECT CTRY_CD,CTRY_NAME
+
+
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),sCountryCode) AS CTRY_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(sCountry)),''),'Uncoded') AS CTRY_NAME
+	,ROW_NUMBER()OVER (PARTITION BY sCountryCode ORDER BY lcountrykey DESC) as ROW_NUM
+	FROM SRC_LLOYDS_DB.dbo.ZoneCountry
+	WHERE  sCountryCode IS NOT NULL
+)v
+WHERE ROW_NUM=1
+AND NOT EXISTS ( SELECT 1 FROM EDW_Staging.dbo.TIRS_STG_CBE_CompanyDomicile stg
+				WHERE stg.CTRY_CD = v.CTRY_CD
+			)
+
+
+
+
+
+

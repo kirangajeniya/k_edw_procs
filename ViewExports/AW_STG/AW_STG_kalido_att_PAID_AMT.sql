@@ -1,0 +1,12 @@
+
+CREATE VIEW kalido.att_PAID_AMT
+AS
+
+    SELECT '-9999' COLLATE DATABASE_DEFAULT AS be_cd ,  --   PAID_AMT_CD
+           'Not Entered' COLLATE DATABASE_DEFAULT AS be_name  -- PAID_AMT_NAME
+    UNION
+      SELECT '2' COLLATE DATABASE_DEFAULT AS be_cd ,  --   PAID_AMT_CD
+      'Paid Amount Entered' COLLATE DATABASE_DEFAULT AS be_name  -- PAID_AMT_NAME
+
+    
+

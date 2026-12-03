@@ -1,0 +1,36 @@
+
+
+
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_UW_SIR]
+AS
+
+SELECT SIR_CD,SIR_NAME
+
+
+
+
+
+
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),sir_ded_cd) AS SIR_CD
+	--,CASE WHEN LEN(ISNULL(sir_text,''))=0 THEN 'Uncoded' ELSE sir_text END AS SIR_NAME
+	,ISNULL(NULLIF(LTRIM(RTRIM(sir_text)),''),'Uncoded') AS SIR_NAME
+	,ROW_NUMBER()OVER (PARTITION BY sir_ded_cd ORDER BY uw_03subjbus_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_UW_03SubjBus
+ 
+	WHERE  sir_ded_cd IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS SIR_CD,'Uncoded' AS SIR_NAME--default values
+
+
+
+

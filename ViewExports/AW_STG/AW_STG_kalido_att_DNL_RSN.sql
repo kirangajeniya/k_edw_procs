@@ -1,0 +1,19 @@
+
+CREATE VIEW kalido.att_DNL_RSN
+AS
+
+    SELECT  DNL_REASON_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            DNL_REASON_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    edw_staging.genius.ClaimDenialReason
+	UNION ALL
+	
+	SELECT  DNL_REASON_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+			DNL_REASON_NAME COLLATE DATABASE_DEFAULT AS be_name	
+    FROM    edw_staging.eBao.DnlReason
+    
+	UNION ALL
+	
+	SELECT  DNL_REASON_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+			DNL_REASON_NAME COLLATE DATABASE_DEFAULT AS be_name	
+    FROM    edw_staging.ebao_emeac.DnlReason; 
+

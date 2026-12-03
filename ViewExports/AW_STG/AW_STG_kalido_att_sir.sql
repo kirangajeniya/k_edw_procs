@@ -1,0 +1,14 @@
+
+--SELECT * FROM [kalido].[att_sir]
+--SELECT BE_CD, COUNT(*) FROM [kalido].[att_sir] GROUP BY BE_CD HAVING COUNT(*) > 1 ORDER BY BE_CD
+
+CREATE VIEW [kalido].[att_sir]
+AS
+
+--TIRS
+SELECT
+       SIR_CD COLLATE DATABASE_DEFAULT AS BE_CD
+      ,SIR_NAME COLLATE DATABASE_DEFAULT AS BE_NAME
+FROM edw_staging.tirs.sir
+
+

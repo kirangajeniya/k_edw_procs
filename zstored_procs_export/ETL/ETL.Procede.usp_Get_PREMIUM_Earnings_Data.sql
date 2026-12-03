@@ -1,0 +1,280 @@
+-- Database: ETL
+-- Schema: Procede
+-- Procedure: usp_Get_PREMIUM_Earnings_Data
+
+
+
+CREATE Procedure [Procede].usp_Get_PREMIUM_Earnings_Data
+AS 
+/*
+*************************************************************************************************
+* Database Name: ETL
+* Procedure Name: [usp_Get_PREMIUM_Earnings_Data]
+* Description: Gets the UnEarned Premium 
+* Input Parameters:	None
+* Output Parameters: None. Returns a Data Resultset
+
+Execution:
+	Exec Procede.[usp_Get_PREMIUM_Earnings_Data] 
+	
+* Version History:
+* -----------------------------------------------------------------------------------------------------------
+* Date		Name				Version			Comments
+* -----------------------------------------------------------------------------------------------------------
+* 06/04/2020	MAS					1.00			Initial Script
+* 11/17/2020    MAS					2.01			Replace [Max Occurrence Limit (USD)] with PSD.OCC_LIMIT for Inward_Risk_Limit_Amount
+* 06/10/2022   Brent Dej                            Earned Premium Project UPR Disable: All P1 and CD as of June 2022 billing period, deploy as Hotfix
+* 02/03/2023	MAS									SD-224564 Disable specified LOB
+* -----------------------------------------------------------------------------------------------------------
+*/
+	SET NOCOUNT ON
+    SET ANSI_WARNINGS OFF 
+	
+    DECLARE @vs_process_name VARCHAR(100) ,
+        @vn_last_processed_event_id BIGINT ,
+        @vn_max_event_id BIGINT ,
+        @vdt_process_start_datetime DATETIME ,
+        @vdt_process_end_datetime DATETIME ,
+        @vn_rows_processed BIGINT ,
+        @vdt_data_datetime DATETIME ,
+        @vs_user_message VARCHAR(8000) ,
+        @vn_error INT ,
+        @vn_error_severity INT ,
+        @vn_error_state INT ,
+        @vs_object_name VARCHAR(50)
+	--Declare Variables
+	Declare @AsAtDateDt DateTime
+	Declare @PrevDate Int
+	Declare @AsAtDatestr Varchar(8)
+	Declare @Acc_Date_Str Varchar(8)
+	Declare @Acc_Date_Dt DateTime
+	Declare @Acc_Date DateTime
+	Declare @Acc_Date_Filter Varchar(6)
+	Declare @AsAtDate Int
+
+    SET @vn_error = 0
+    SET @vs_process_name = OBJECT_SCHEMA_NAME(@@PROCID)+'.'+OBJECT_NAME(@@PROCID)
+    SET @vn_rows_processed = 0
+    SET @vdt_process_start_datetime = CURRENT_TIMESTAMP
+
+	--use Earning Control Table to get current booking period
+	--same logic used to pick up allocations
+	;
+	With CTE as
+		( SELECT [BookingPeriod],
+			[AccountingPeriodStartDate],
+			[AccountingPeriodEndDate],
+			ROW_NUMBER() OVER (PARTITION BY 1  ORDER BY [AccountingPeriodStartDate] DeSc ) as RowNumb
+		FROM 	ETL.[Procede].[OutwardBridge_EarningsControl]
+		 )
+	SELECT @AsAtDate = Convert([numeric](8, 0),	Convert(Varchar(4),YEAR(DateAdd( dd , 1, [AccountingPeriodEndDate]))) +  Right('0' + Convert(Varchar(2),MONTH(DateAdd( dd , 1, [AccountingPeriodEndDate]))),2)	)	
+	FROM CTE WHERE RowNumb=1
+
+BEGIN TRY
+	BEGIN TRANSACTION
+		--PREMIUM
+		SELECT 
+				Convert( Varchar(30),[TransactionInsurerCode]) Inward_Risk_Corp_ID
+				,Convert(Varchar(24),[Policy Number]) As Inward_Risk_ID
+				,Convert(Numeric(4,0),Year([Inception Date])) Inward_Risk_UW_Year
+				,Convert(Numeric(8,0),Convert(Varchar(15),[Inception Date],112)) Inward_Risk_EffectiveDate				
+				,Convert(Varchar(8),Case -- If the Year is greater than 2099, set the year to 2099 as Procede has a upper limit of 2099
+					When Year([Expiry Date]) > 2099 Then Convert(Numeric(8,0),'2099' + SUBSTRING(Convert(Varchar(15),[Expiry Date],112),5,4))
+					Else Convert(Numeric(8,0),Convert(Varchar(15),[Expiry Date],112))
+				End) Inward_Risk_ExpDate
+				,Convert(Varchar(50),EP.[Product Department Code]) Product_Line_Code 
+				,Convert(Varchar(50),isNull(RTrim(EP.[LOB_CD]),'NOMAP')) Coverage_Line_Code
+				,Convert(Varchar(50),'NOMAP') Coverage_Sub_Line_Code
+				,Convert(varchar(10),[OriginalCurrencyCode]) Currency_Code
+				--,Convert(varchar(50),MPD.RISK_LOC_ST_NAME) Risk_Location_State_Nane
+				,'Not Applicable' Risk_Location_State_Nane
+				,Convert(varchar(50),'-999') Risk_Location_State
+				,Convert(varchar(30),CASE WHEN [RiskLocationStateCode] ='Not classified at this level' THEN '-9999' Else [RiskLocationStateCode] END ) Risk_Location_State_Code
+				,Convert(varchar(50),UPPER([Assured State])) ASSRD_ST	
+				,Convert(Varchar(10), UPPER([PolicySource])) Transaction_Source
+				,sum([Earned Premium (Original)]) Amount
+				,Convert([numeric](8, 0),Replace([AccountingPeriod],'/','')) AccountingPeriod
+				,Convert(Varchar(100),RTRIM(EP.REINSDESIGNATIONCODE1)) EDW_ReInsuranceDesig
+				,Convert(Varchar(100),RTRIM(EP.REINSDESIGNATIONCODE2 )) EDW_ReInsuranceDesig2
+				,Convert(Varchar(30),[TransactionBranchCode]) EDW_Profit_Center_Code
+				,Convert(Varchar(5),Case
+					When EP.AwwFlag = 'Y' Then EP.MasterAffiliateFlag
+					Else
+						--Not AWW Policy, continue to send Assumed/Direct Flag
+					'' 
+					END) as UDF_15_Master_Indicator  
+					,Convert(Varchar(30),
+					Case
+						When ep.AwwFlag = 'Y' Then
+						--AWW Policy
+						Case When ep.MasterAffiliateFlag = 'M' Then [TransactionBranchCode] 
+							When ep.MasterAffiliateFlag = 'A' Then ep.Affiliate_Branch_CD
+							When ep.MasterAffiliateFlag = 'S' Then ep.Affiliate_Branch_CD
+						End			
+					Else
+					--Not AWW Policy, continue to send Assumed/Direct Flag
+						[TransactionBranchCode]
+					END ) as  EDW_Affiliate_Branch,
+					Convert(Varchar(100),NULL) as EDW_Program_Indicator,    -- NA for Premium
+					Convert(Varchar(100),NULL) as EDW_Other_Indicator,        -- NA for Premium
+					Convert(Varchar(10), 'U-'+ RIGHT(PSD.BE_ID,4)) PolicySectionDetail	
+					--, [Max Occurrence Limit (USD)]		Inward_Risk_Limit_Amount	
+					,PSD.OCC_LIMIT Inward_Risk_Limit_Amount						
+					FROM  [EARNINGS].[dbo].[tbl_ep_gp] EP
+						INNER JOIN   EDW_PREPROD.dbo.ATT_PLCY_SECT_DET_EDW PSD 
+						ON PSD.PLCY_SECT_DET_CD = EP.PolicySectionDetailCode Collate Latin1_General_CI_AI
+				--		INNER JOIN EDW_PREPROD.dbo.MAP_POLICY_DIRECT MPD
+				--		ON  PSD.BE_ID = MPD.PLCY_SECT_DET --AND  MPD.mstr_plcy_cd_3 = 'Not classified at this level'
+				--		INNER Join EDW_PREPROD.DBO.ATT_PLCY_EDW ATP -- Get ReInsurance Designation
+				--		ON ATP.MSTR_PLCY_CD = MPD.MSTR_PLCY_CD 
+				
+				----		--AWW Table
+				--			Left Outer Join EDW_PREPROD.dbo.ATT_PLCY_AFFILIATE_EDW APAE
+				--				on APAE.PLCY_NBR = ATP.PLCY_NBR Collate Latin1_General_CI_AI
+				--		--Left Outer Join [DM_DataStandard].[Procede].[BranchMap] BM
+				--		--	ON   BM.BranchCode collate database_default = [TransactionBranchCode]								
+				
+				--Where Replace(AccountingPeriod,'/','') <= @AsAtDate
+				Where Replace(AccountingPeriod,'/','') = @AsAtDate --Only current period 09/30/2020
+					AND isNull([Earned Premium (USD)],0) != 0
+					AND [PolicySource] ='PREMIUM'
+					and [Policy Number] not like 'V%'
+					--[Product_Line]/[Coverage_Line]
+					and (
+					( EP.[Product Department Code] = 'CEAR')
+					OR
+					( 
+					( EP.[Product Department Code] IN ('CP1','PP1','PP2','CP2')  )
+					and ( isNull(RTrim(EP.[LOB_CD]),'NOMAP') IN (
+					--'EBP' ,
+					--'ECLA',
+					--'ECM' ,
+					--'EDM_HK',
+					--'EDS',
+					--'EFCL',
+					--'EFFI',
+					--'EPA',
+					--'ESP_HK',
+					--'FCA',
+					--'FCA1',
+					--'FCA2',
+					--'FCL',
+					--'FECL',
+					--'FFF', 
+					--'FFFR',
+					--'FFFS',
+					--'FFI_HK',
+					--'FHH_HK',
+					--'FHH', 
+					--'FIA', 
+					--'FIAR',
+					--'FIAS',
+					--'FLP' ,
+					--'FLPR',
+					--'FLPS',
+					--'PFF',
+					--'PFH',
+					--'PHCM',
+					--'PHCO',
+					--'PHRM',
+					--'PHRO',
+					--'PRPM',
+					--'PRPO',
+					--02/07/2023 - only the following lines left
+					-- ECA, ECL, ECLR, ECLS, EEA, EMD, EMDHK, EPL, EPLHK
+					'ECL',
+					'ECA', 
+					'ECLR',
+					'ECLS',
+					'EEA' ,
+					'EPL',
+					'EPL_HK',
+					'EMD',
+					'EMD_HK'))
+						)					)
+				Group by
+				Convert( Varchar(30),[TransactionInsurerCode]) 
+				,Convert(Varchar(24),[Policy Number]) 
+				,Convert(Numeric(4,0),Year([Inception Date])) 
+				,Convert(Numeric(8,0),Convert(Varchar(15),[Inception Date],112)) 				
+				,Convert(Varchar(8),Case 
+					When Year([Expiry Date]) > 2099 Then Convert(Numeric(8,0),'2099' + SUBSTRING(Convert(Varchar(15),[Expiry Date],112),5,4))
+					Else Convert(Numeric(8,0),Convert(Varchar(15),[Expiry Date],112))
+				End) 
+				,Convert(Varchar(50),EP.[Product Department Code])  
+				,Convert(Varchar(50),isNull(RTrim(EP.[LOB_CD]),'NOMAP')) 
+				,Convert(varchar(10),[OriginalCurrencyCode]) 
+				--,Convert(varchar(50),MPD.RISK_LOC_ST_NAME) 
+				,Convert(varchar(30),CASE WHEN [RiskLocationStateCode] ='Not classified at this level' THEN '-9999' Else [RiskLocationStateCode] END ) 
+				,Convert(varchar(50),UPPER([Assured State])) 	
+				,Convert([numeric](8, 0),Replace([AccountingPeriod],'/','')) 
+				,Convert(Varchar(100),RTRIM(EP.REINSDESIGNATIONCODE1)) 
+				,Convert(Varchar(100),RTRIM(EP.REINSDESIGNATIONCODE2 )) 
+				,EP.TransactionBranchCode
+				,Convert(Varchar(5),Case
+					When EP.AwwFlag = 'Y' Then EP.MasterAffiliateFlag
+					Else
+						--Not AWW Policy, continue to send Assumed/Direct Flag
+					'' 
+					END) 
+					,Convert(Varchar(30),
+					Case
+					When ep.AwwFlag = 'Y' Then
+					--AWW Policy
+					Case When ep.MasterAffiliateFlag = 'M' Then [TransactionBranchCode] 
+					When ep.MasterAffiliateFlag = 'A' Then ep.Affiliate_Branch_CD
+					When ep.MasterAffiliateFlag = 'S' Then ep.Affiliate_Branch_CD
+					End			
+					Else
+					--Not AWW Policy, continue to send Assumed/Direct Flag
+					[TransactionBranchCode]
+					END)	
+						--	Convert(Varchar(100),UPPER(ATP.PGM_PROGRAM_MANAGER)) ,
+						--	Convert(Varchar(100),UPPER(ATP.DR_SUBPROGRAM)),
+						,Convert(Varchar(10), 'U-'+ RIGHT(PSD.BE_ID,4))
+						--	, [Max Occurrence Limit (USD)]
+						,PSD.OCC_LIMIT 
+						,Convert(Varchar(10), UPPER([PolicySource]))									
+									
+	
+	COMMIT TRANSACTION 
+END TRY
+BEGIN CATCH
+        
+        IF @@TRANCOUNT > 0 
+            BEGIN
+                ROLLBACK TRANSACTION ;
+            END
+
+        SET @vdt_process_end_datetime = CURRENT_TIMESTAMP
+
+        SET @vs_user_message = 'Error: Loading destination_table_name between '
+            + CAST(@vn_last_processed_event_id + 1 AS VARCHAR) + ' and '
+            + CAST(@vn_max_event_id AS VARCHAR) + '.'
+
+		/*Update etl_controller:*/
+
+         EXEC etl.dbo.update_etl_controller @ps_process_name = @vs_process_name,
+            @pn_rows_processed = @vn_rows_processed,
+            @pdt_process_start_datetime = @vdt_process_start_datetime,
+            @pdt_data_datetime = @vdt_data_datetime,
+            @pdt_process_end_datetime = @vdt_process_end_datetime,
+            @pn_error_number = @vn_error, @ps_comment = @vs_user_message,
+            @pn_max_processed_event_id = @vn_max_event_id
+            
+		/*Log error in error_log table */
+
+        EXEC etl.dbo.insert_error_log @process_name = @vs_process_name,
+            @object_name = @vs_object_name, @user_message = @vs_user_message,
+            @status = 0, @remedy = 'Contact EDW team'
+
+		/*Raise error to SQL Agent*/
+
+        SET @vs_user_message = ERROR_MESSAGE() ;
+        SET @vn_error_severity = ERROR_SEVERITY() ;
+        SET @vn_error_state = ERROR_STATE() ;
+
+        RAISERROR ( @vs_user_message, @vn_error_severity, @vn_error_state )
+
+END CATCH
+

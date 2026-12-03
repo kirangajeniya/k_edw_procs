@@ -1,0 +1,19 @@
+
+CREATE VIEW [dbo].[elto_rejectedreport]
+AS
+
+SELECT * FROM EDW_PREPROD.dbo.LKP_ELTO_Genius_RejectedRep
+
+UNION
+
+SELECT * FROM EDW_PREPROD.dbo.LKP_ELTO_OB_RejectedRep
+
+UNION 
+
+SELECT * FROM EDW_PREPROD.dbo.LKP_ELTO_Websure_RejectedRep
+
+
+UNION 
+SELECT * FROM EDW_PREPROD.dbo.LKP_ELTO_VIPR_RejectedRep
+
+

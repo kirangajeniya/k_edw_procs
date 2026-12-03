@@ -1,0 +1,11 @@
+
+
+CREATE VIEW [kalido].[att_cnty]
+AS
+
+SELECT
+       CNTY_CD COLLATE DATABASE_DEFAULT AS BE_CD
+      ,CNTY_NAME COLLATE DATABASE_DEFAULT AS BE_NAME
+FROM edw_staging.tirs.counties
+
+

@@ -1,0 +1,25 @@
+
+CREATE VIEW kalido.att_ECH
+AS
+
+    SELECT  UnderwriterCode COLLATE DATABASE_DEFAULT AS be_cd ,
+            UnderwriterName COLLATE DATABASE_DEFAULT AS be_name,
+			FirstName	COLLATE DATABASE_DEFAULT AS ECH_FIRST_NM,
+			LastName COLLATE DATABASE_DEFAULT AS ECH_LAST_NM
+    FROM    edw_staging.genius.UNDERWRITER
+	UNION ALL
+    SELECT  UnderwriterCode COLLATE DATABASE_DEFAULT AS be_cd ,
+            UnderwriterName COLLATE DATABASE_DEFAULT AS be_name,
+			FirstName COLLATE DATABASE_DEFAULT AS ECH_FIRST_NM,
+			LastName COLLATE DATABASE_DEFAULT AS ECH_LAST_NM
+	FROM    EDW_Staging.Dragon.Underwriter
+
+	UNION ALL
+
+	SELECT	UnderwriterCode COLLATE DATABASE_DEFAULT AS be_cd ,
+			UnderwriterName COLLATE DATABASE_DEFAULT AS be_name,
+			FirstName COLLATE DATABASE_DEFAULT AS ECH_FIRST_NM,
+			LastName COLLATE DATABASE_DEFAULT AS ECH_LAST_NM
+	FROM	edw_staging.openbox.Underwriter
+
+

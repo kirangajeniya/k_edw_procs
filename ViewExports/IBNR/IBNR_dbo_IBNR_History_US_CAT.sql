@@ -1,0 +1,51 @@
+CREATE VIEW dbo.IBNR_History_US_CAT
+	AS
+SELECT 
+	SunPeriod, 
+	PolicySource, 
+	PolicyYear, 
+	ActuarialLOB, 
+	TransactionInsurerCode,
+	TransactionBranchCode, 
+	Sun_T1_Code, 
+	Sun_T2_Code, 
+	AccidentYear,
+	TransactionASLOB, 
+	StateCode, 
+	FinProdGroup, 
+	TransactionICP, 
+	transactionICPFlag, 
+	NULL AS DRG_RESERVEMAPPINGKEY, 
+	AssumedDirectFlag, 
+	NULL AS DRG_POLICY_ACCOUNT_STATE,
+	CatCode, 
+	EarnPremUSD, 
+	EarnCededPremUSD, 
+	NULL AS 	GroupTotal_EarnedPremUSD, 
+	NULL AS GroupTotal_EarnedCededPremUSD, 
+	NULL AS GroupTotal_GrossIBNR, 
+	NULL AS GroupTotal_CededIBNR, 
+	NULL AS GrossRatio, 
+	NULL AS CededRatio, 
+	GrossIBNR, 
+	CededIBNR, 
+	PolicyNumber, 
+	Sol2Key, 
+	ParticipantCode, 
+	CededPolicyNumber, 
+	AwwFlag, 
+	MasterAffiliateFlag,
+	 AFFILIATE_BRANCH_CD, 
+	 AFFILIATE_DEPT_CD, 
+	 AFFILIATE_GL_T1CODE, 
+	 MasterRegion, 
+	 NULL AS AffiliateRegion, 
+	 AssuredCountry, 
+	 RiskLocationCountry, 
+	 ParticipantName, 
+	 TransactionLob
+FROM
+	IBNR.dbo.IBNR_History_Direct_Detail
+WHERE
+	AllocationSource= 'US Cat'
+

@@ -1,0 +1,22 @@
+
+CREATE VIEW [SSIS].[vw_TIRS_Cash_BillingCompany]
+AS
+
+SELECT BILL_COMP_CD,BILL_COMP_NAME
+
+FROM
+(
+	SELECT 
+	LTRIM(RTRIM(bill_co_br_key)) AS BILL_COMP_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(bill_co_text)),''),'Uncoded') AS BILL_COMP_NAME
+	,ROW_NUMBER()OVER (PARTITION BY bill_co_br_key ORDER BY cash_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_CASH_MASTER 
+	WHERE  LEN(ISNULL(bill_co_br_key,'')) <> 0
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS BILL_COMP_CD,'Uncoded' AS BILL_COMP_NAME---default values
+
+

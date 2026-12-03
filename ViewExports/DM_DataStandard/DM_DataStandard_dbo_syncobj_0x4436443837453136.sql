@@ -1,0 +1,1 @@
+create view [dbo].[syncobj_0x4436443837453136]as select  [KeyID],[KalidoID],[GUID],[CodeValue],[EntryDate]  from  [dbo].[CodeCrossRef]  where HAS_PERMS_BY_NAME('[dbo].[CodeCrossRef]', 'OBJECT', 'SELECT')= 1  

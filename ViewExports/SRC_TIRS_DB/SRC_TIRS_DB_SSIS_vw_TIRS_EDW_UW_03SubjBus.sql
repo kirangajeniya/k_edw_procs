@@ -1,0 +1,14 @@
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_EDW_UW_03SubjBus]
+
+AS 
+
+SELECT * FROM SSIS.vw_TIRS_EDW_UW_03SubjBus_Pass1 
+UNION ALL 
+SELECT * FROM SSIS.vw_TIRS_EDW_UW_03SubjBus_Pass2
+
+
+
+

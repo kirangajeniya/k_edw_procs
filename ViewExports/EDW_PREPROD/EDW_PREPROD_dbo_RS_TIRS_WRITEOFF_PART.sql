@@ -1,0 +1,48 @@
+
+CREATE VIEW [dbo].[RS_TIRS_WRITEOFF_PART]
+AS
+
+SELECT [applied_period]
+      ,[anal_t0]
+      ,[rpt_ofc_nm]
+      ,[curr_cd]
+      ,[K1CURRENCY_CODE]
+      ,tw.[contract_NBR]
+      ,CONVERT(NUMERIC(38,6), [writeoff_amt_USD] * ISNULL(tph.CessionPercent/100,1.0)) [writeoff_amt_USD]
+      ,CONVERT(NUMERIC(38,6), [writeoff_amt] * ISNULL(tph.CessionPercent/100,1.0)) [writeoff_amt]
+      ,[xch_rt]
+      ,[Spot_Rate]
+      ,[TIRS_SOURCE]
+      ,[T2_code]
+      ,[T8_CODE]
+      ,[T9_CODE]
+      ,[Source]
+      ,[MATCH_SOURCE_FLAG]
+      ,[AdjustmentType]
+      ,[Unmatched_Fields]
+      ,tw.[ID]
+      ,[business_key]
+      ,[MBU]
+      ,[L01]
+      ,[L02]
+      ,[L03]
+      ,[L04]
+      ,[L05]
+      ,[L06]
+	  ,ISNULL(SUBSTRING(tw.[L07], 1, 3),'ZZZ') + ISNULL(CONVERT(VARCHAR(20), tph.[FairfaxAbbrv]), 'ZZZ') [L07]
+      ,[L08]
+      ,[L09]
+      ,[L10]
+      ,[GD1]
+      ,[RPTCURR1_CD]
+      ,[RPTCURR1]
+      ,[RPTCURR2_CD]
+      ,[RPTCURR2]
+      ,CONVERT(NUMERIC(38,6), [ceded_writeoff_amt_USD] * ISNULL(tph.CessionPercent/100,1.0)) [ceded_writeoff_amt_USD]
+      ,CONVERT(NUMERIC(38,6), [ceded_writeoff_amt] * ISNULL(tph.CessionPercent/100,1.0)) [ceded_writeoff_amt]
+FROM [dbo].[RS_TIRS_WRITEOFF] tw
+ 
+LEFT JOIN [dbo].[TIRS_PARTICIPANT_HISTORY] tph ON tw.[CONTRACT_NBR] = tph.[CONTRACT_NBR] 
+AND tph.RowIsCurrent ='Y'
+
+ 

@@ -1,0 +1,1 @@
+create view [dbo].[syncobj_0x3337444333423134]as select  [ActiveDirectoryCrossRefID],[UserID],[GroupID],[EntryDate],[Deleted]  from  [dbo].[ActiveDirectoryCrossRef]  where HAS_PERMS_BY_NAME('[dbo].[ActiveDirectoryCrossRef]', 'OBJECT', 'SELECT')= 1  

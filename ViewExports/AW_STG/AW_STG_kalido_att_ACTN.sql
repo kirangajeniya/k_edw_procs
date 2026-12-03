@@ -1,0 +1,35 @@
+
+CREATE VIEW kalido.att_ACTN
+AS
+
+SELECT
+  ACTN_CD COLLATE DATABASE_DEFAULT AS be_cd,
+  ACTN_NAME COLLATE DATABASE_DEFAULT AS be_name
+FROM
+  EDW_Staging.genius.ClaimAction
+
+UNION ALL
+SELECT  ACTN_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+        ACTN_NAME COLLATE DATABASE_DEFAULT AS be_name	
+FROM    edw_staging.eBao.Actn 
+
+UNION ALL
+
+-- Vladimir Savchuk - 2022-22-09 - added for Openbox
+SELECT
+  ACTN_CD COLLATE DATABASE_DEFAULT AS be_cd,
+  ACTN_NAME COLLATE DATABASE_DEFAULT AS be_name
+FROM
+  EDW_Staging.openbox.ClaimAction
+
+--Sonal Pathak - 2024-09-03 - added for eBao NA 
+UNION ALL
+SELECT  ACTN_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+        ACTN_NAME COLLATE DATABASE_DEFAULT AS be_name	
+FROM    edw_staging.eBao_na.Actn 
+
+UNION ALL
+SELECT  ACTN_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+        ACTN_NAME COLLATE DATABASE_DEFAULT AS be_name	
+FROM    edw_staging.ebao_emeac.Actn 
+

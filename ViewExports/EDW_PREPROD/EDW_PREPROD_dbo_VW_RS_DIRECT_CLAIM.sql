@@ -1,0 +1,22 @@
+
+CREATE VIEW [dbo].[VW_RS_DIRECT_CLAIM]
+AS
+
+
+SELECT  '$NOOID' AS DAY_NOID ,
+        MAP_POLICY_CEDED.PLCY_SECT_CD,MAP_POLICY_CEDED.MSTR_PLCY_CD,
+        MAP_POLICY_CEDED.PLCY_NBR COLLATE SQL_Latin1_General_CP1_CI_AS [CEDED_PLCY_NBR2] ,
+        MAP_POLICY_CEDED.EXP__1 CededPolicyExPiryDate ,
+        MAP_POLICY_CEDED.INCEPT__1 CededPolicyInceptionDate,
+        MAP_POLICY_DIRECT.INSRD_CD ,
+        MAP_POLICY_DIRECT.BRANCH_CD ,
+        Participant.PART_CD ,Participant.PART_NAME,
+        RS_Direct_Claim.*
+FROM    [EDW_PREPROD].WHSUSR.RS_Direct_Claim RS_Direct_Claim
+        left outer JOIN [EDW_PREPROD].DBO.MAP_POLICY_DIRECT ON MAP_POLICY_DIRECT.BE_ID = RS_Direct_Claim.DIRECT_MSTR_PLCY_OID
+        left outer JOIN [EDW_PREPROD].DBO.MAP_POLICY_RI AS MAP_POLICY_CEDED ON MAP_POLICY_CEDED.BE_ID = RS_Direct_Claim.CEDED_MSTR_PLCY_OID
+        left outer JOIN  [EDW_PREPROD].DBO.MAP_PARTICIPANT_EDW Participant ON PARTICIPANT.BE_ID=RS_Direct_Claim.PART_OID
+            
+            
+            
+            

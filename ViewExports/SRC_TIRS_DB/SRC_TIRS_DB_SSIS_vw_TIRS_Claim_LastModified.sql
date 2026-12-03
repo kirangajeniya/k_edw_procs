@@ -1,0 +1,27 @@
+
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_Claim_LastModified]
+AS
+
+SELECT LAST_MOD_CD,LAST_MOD_NAME
+
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),lastmod_id) AS LAST_MOD_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(lastmod_name)),''),'Uncoded') AS LAST_MOD_NAME
+	,ROW_NUMBER()OVER (PARTITION BY lastmod_id ORDER BY clm_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_CLM_Master 
+	WHERE  lastmod_id IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS LAST_MOD_CD,'Uncoded' AS LAST_MOD_NAME---default values
+
+
+
+
