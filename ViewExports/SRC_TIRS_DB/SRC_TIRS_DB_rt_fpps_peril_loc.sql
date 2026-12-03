@@ -1,0 +1,25 @@
+CREATE VIEW rt.fpps_peril_loc
+            AS SELECT 
+			location_key ,
+			city_cd ,
+			const_class_key ,
+			county_cd ,
+			fpps_property_key ,
+			no_of_stories ,
+			occup_class_key ,
+			state_cd ,
+			touch_id ,
+			transfer_id ,
+			trty_key ,
+			yr_built ,
+			touch_dt ,
+			transfer_dt ,
+			build_val_amt ,
+			bus_inter_amt ,
+			contents_val_amt ,
+			addr ,
+			contact_nm ,
+			phone_no ,
+			status ,
+			zip  FROM AW_SRC.tirs.fpps_peril_loc
+

@@ -1,0 +1,1 @@
+create view [dbo].[syncobj_0x4533353938393036]as select  [SourceID],[GUID],[System],[Source],[Active],[EntryDate],[UpdateDate],[ETLLoadID]  from  [dbo].[Source]  where HAS_PERMS_BY_NAME('[dbo].[Source]', 'OBJECT', 'SELECT')= 1  

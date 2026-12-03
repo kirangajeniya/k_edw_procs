@@ -1,0 +1,65 @@
+
+CREATE VIEW kalido.att_CLM_HNDLR
+AS
+
+    SELECT  CLM_HNDLR_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            CLM_HNDLR_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    edw_staging.genius.ClaimHandler  
+
+
+	/*UNION
+
+	--Santosh - 27/07/2017 - below code is for FGEN
+    SELECT  CLM_HNDLR_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            CLM_HNDLR_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.FGEN.ClaimHandler WITH (NOLOCK)*/
+
+	UNION 
+
+	--websure
+    SELECT  CLM_HNDLR_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            CLM_HNDLR_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.websure.ClaimHandler WITH (NOLOCK)
+
+	UNION 
+
+	--Dragon - 08/05/2018 - Chris M
+    SELECT  CLM_HNDLR_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            CLM_HNDLR_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.Dragon.ClaimHandler WITH (NOLOCK)
+	
+	UNION 
+	SELECT  CLM_HNDLR_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            CLM_HNDLR_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.premium_hk.ClaimHandler WITH (NOLOCK)
+
+	UNION 
+	SELECT  CLM_HNDLR_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            CLM_HNDLR_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    AW_STG.steadfast.ClaimHandler WITH (NOLOCK)
+	
+	UNION 
+	SELECT  CLM_HNDLR_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            CLM_HNDLR_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.premium_sg.ClaimHandler WITH (NOLOCK)
+
+	UNION
+	SELECT  CLM_HNDLR_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            CLM_HNDLR_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.[eBao].[ClaimHandler] WITH (NOLOCK)
+
+	UNION 
+	SELECT  CLM_HNDLR_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            CLM_HNDLR_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.premium_au.ClaimHandler WITH (NOLOCK)	    
+
+	UNION
+	SELECT  CLM_HNDLR_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            CLM_HNDLR_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.[eBao_na].[ClaimHandler] WITH (NOLOCK)
+	
+	UNION
+	SELECT  CLM_HNDLR_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            CLM_HNDLR_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.[ebao_emeac].[ClaimHandler] WITH (NOLOCK)
+

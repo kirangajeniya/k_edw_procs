@@ -1,0 +1,22 @@
+
+--SELECT * FROM [kalido].[att_clm_ntr]
+--SELECT BE_CD, COUNT(*) FROM [kalido].[att_clm_ntr] GROUP BY BE_CD HAVING COUNT(*) > 1 ORDER BY BE_CD
+
+CREATE VIEW [kalido].[att_clm_ntr]
+AS
+
+--openbox
+SELECT CLM_NTR_CD COLLATE DATABASE_DEFAULT AS BE_CD
+      ,CLM_NTR_NAME COLLATE DATABASE_DEFAULT AS BE_NAME
+FROM edw_staging.openbox.ClaimNature
+
+
+UNION 
+--TIRS
+SELECT
+       CLM_NTR_CD COLLATE DATABASE_DEFAULT AS BE_CD
+      ,CLM_NTR_NAME COLLATE DATABASE_DEFAULT AS BE_NAME
+FROM edw_staging.tirs.claimNatureTypes
+
+
+

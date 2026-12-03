@@ -1,0 +1,26 @@
+CREATE VIEW rt.ZUNIDF00_NameInvolvement
+            AS SELECT 
+			NINACD ,
+			NIISSQ ,
+			NIU1CD ,
+			NIU2CD ,
+			NICOCD ,
+			NILECD ,
+			NIACID ,
+			NISBCD ,
+			NIADCD ,
+			NINUCD ,
+			NIMANU ,
+			NIMASE ,
+			NIRKRS ,
+			NINRGU ,
+			NIFANO ,
+			NIFBCD ,
+			NIFDCD ,
+			NIFECD ,
+			NIFCCC ,
+			NINISD ,
+			NINIED ,
+			NINIMS ,
+			NINITP  FROM AW_SRC.genius.ZUNIDF00_NameInvolvement (NOLOCK) WHERE deleted_from_source IS NULL
+

@@ -1,0 +1,46 @@
+
+CREATE VIEW [RS_TIRS_CURRENCY_REVAL_PART]
+AS
+
+SELECT [recon_key]
+      ,[recon_key2]
+      ,tcr.[contract_nbr]
+      ,[rpt_ofc_nm]
+      ,[Insurercode]
+      ,[k1currency_code]
+      ,[applied_period]
+      ,CONVERT(MONEY, [applied_amt] * ISNULL(tph.CessionPercent/100,1.0)) [applied_amt]
+      ,CONVERT(MONEY, [Settled_Curr_Amt] * ISNULL(tph.CessionPercent/100,1.0)) [Settled_Curr_Amt]
+      ,CONVERT(MONEY, [Booked_Curr_Amt] * ISNULL(tph.CessionPercent/100,1.0)) [Booked_Curr_Amt]
+      ,CONVERT(MONEY, [Currency_Reval_Amt_USD] * ISNULL(tph.CessionPercent/100,1.0)) [Currency_Reval_Amt_USD]
+      ,[TIRS_source]
+      ,[YearofAccount]
+      ,[MATCH_SOURCE_FLAG]
+      ,[AdjustmentType]
+      ,[Unmatched_Fields]
+      ,tcr.[ID]
+      ,[MBU]
+      ,[L01]
+      ,[L02]
+      ,[L03]
+      ,[L04]
+      ,[L05]
+      ,[L06]
+	  ,ISNULL(SUBSTRING(tcr.[L07], 1, 3),'ZZZ') + ISNULL(CONVERT(VARCHAR(20), tph.[FairfaxAbbrv]), 'ZZZ') [L07]
+      ,[L08]
+      ,[L09]
+      ,[L10]
+      ,[GD1]
+      ,[RPTCURR1_CD]
+      ,[RPTCURR1]
+      ,[RPTCURR2_CD]
+      ,[RPTCURR2]
+      ,CONVERT(MONEY, [Ceded_Settled_Curr_Amt] * ISNULL(tph.CessionPercent/100,1.0)) [Ceded_Settled_Curr_Amt]
+      ,CONVERT(MONEY, [Ceded_Booked_Curr_Amt] * ISNULL(tph.CessionPercent/100,1.0)) [Ceded_Booked_Curr_Amt]
+      ,CONVERT(MONEY, [Ceded_Currency_Reval_Amt_USD] * ISNULL(tph.CessionPercent/100,1.0)) [Ceded_Currency_Reval_Amt_USD]
+      ,CONVERT(MONEY, [Ceded_applied_amt] * ISNULL(tph.CessionPercent/100,1.0)) [Ceded_applied_amt]
+FROM [dbo].[RS_TIRS_CURRENCY_REVAL] tcr
+ 
+LEFT JOIN [dbo].[TIRS_PARTICIPANT_HISTORY] tph ON tcr.[CONTRACT_NBR] = tph.[CONTRACT_NBR]   AND tph.RowIsCurrent ='Y'
+
+

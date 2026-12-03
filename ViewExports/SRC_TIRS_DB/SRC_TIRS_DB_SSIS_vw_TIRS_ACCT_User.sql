@@ -1,0 +1,65 @@
+
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_ACCT_User]
+AS
+
+SELECT USR_ID,USR_NAME
+
+
+
+FROM
+(
+	SELECT 
+	create_id AS USR_ID
+	,ISNULL(NULLIF(LTRIM(RTRIM(create_user)),''),'Uncoded') AS USR_NAME
+	,ROW_NUMBER()OVER (PARTITION BY create_id ORDER BY accts_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_ACCTS_MasterView 
+	WHERE  create_id IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT USR_ID,USR_NAME
+
+
+
+FROM
+(
+	SELECT 
+	perm_id AS USR_ID
+	,ISNULL(NULLIF(LTRIM(RTRIM(perm_user)),''),'Uncoded') AS USR_NAME
+	,ROW_NUMBER()OVER (PARTITION BY perm_id ORDER BY accts_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_ACCTS_MasterView 
+	WHERE  perm_id IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT USR_ID,USR_NAME
+
+
+
+FROM
+(
+	SELECT 
+	lastmod_id AS USR_ID
+	,ISNULL(NULLIF(LTRIM(RTRIM(lastmod_user)),''),'Uncoded') AS USR_NAME
+	,ROW_NUMBER()OVER (PARTITION BY lastmod_id ORDER BY accts_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_ACCTS_MasterView 
+	WHERE  lastmod_id IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+
+
+UNION
+
+SELECT '-9999' AS DOC_TYP_CD,'Uncoded' AS DOC_TYP_NAME---default values
+
+
+
+

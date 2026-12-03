@@ -1,0 +1,26 @@
+CREATE VIEW rt.ZUDDDF00_Deduction
+            AS SELECT 
+			DDMANU ,
+			DDMASE ,
+			DDDGSQ ,
+			DDDGVS ,
+			DDDDSQ ,
+			DDDENG ,
+			DDDDCD ,
+			DDDECU ,
+			DDCLSQ ,
+			DDDDPC ,
+			DDDDAS ,
+			DDDDMX ,
+			DDDDND ,
+			DDDDM$ ,
+			DDDDN$ ,
+			DDDDNT ,
+			DDKUF1 ,
+			DDGRFG ,
+			DDDDEP ,
+			DDDDF1 ,
+			DDDDF2 ,
+			DDDDF3 ,
+			DDDDF4  FROM AW_SRC.genius.ZUDDDF00_Deduction (NOLOCK) WHERE deleted_from_source IS NULL
+

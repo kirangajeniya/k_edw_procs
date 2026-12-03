@@ -1,0 +1,7 @@
+
+CREATE VIEW dbo.V_POLICY_YEAR_GROSS_PAID_ULAE
+AS
+SELECT AY,PY,MAPPINGKEY,
+       cast((convert(float,INCURRED) / convert(float,(SELECT Sum(Incurred) FROM IBNR.dbo.V_POLICY_YEAR_GROSS_LOSSES)) * convert(float,total_ulae)) as money) as PAIDULAE
+FROM IBNR.dbo.V_POLICY_YEAR_GROSS_LOSSES,IBNR.dbo.DW_TOTAL_ULAE
+

@@ -1,0 +1,42 @@
+
+CREATE VIEW [amlg].[Organisation] --WITH SCHEMABINDING
+AS
+
+SELECT org.[OrganisationKey]
+      ,org.[InsertAuditKey]
+      ,bt.[BusinessType]
+      ,ins.[Insurer]
+      ,ins.[InsurerCode]
+      ,br.[Branch]
+      ,isb.[Branch] [IssuingBranch]
+	  ,org.[JurisdictionKey]
+      ,afb.[Branch] [AffiliateBranch]
+      ,edwlob.[EdwLineOfBusinessCode]
+      ,lob.[LineOfBusinessCode]
+      ,lob.[LineOfBusiness]
+      ,org.[MasterAffiliateFlag]
+	  ,org.[BranchCode]
+	  ,org.[AffiliateBranchCode]
+	  ,org.[ProductGroup]
+	  ,org.[Department]
+	  ,org.[PropertyCasualtyFlag]
+	  ,org.[ActuarialLOB]
+	  ,org.[AwwFlag]
+	  ,org.[AffiliateDepartmentCode]
+	  ,org.[USBusinessTypeFlag]
+	  ,org.[MasterRegion]
+	  ,org.[AffiliateRegion]
+	  ,org.[LloydsClassOfBusinessCode]
+	  ,org.[LloydsClassOfBusiness]
+	  ,org.[PolicyLineOfBusinessCode]
+	  ,org.[PolicyLineOfBusiness]
+FROM [amlg].[dimOrganisation] org
+JOIN [amlg].[dimBusinessType] bt ON bt.[BusinessTypeKey] = org.[BusinessTypeKey]
+JOIN [amlg].[dimInsurer] ins ON ins.[InsurerKey] = org.[InsurerKey]
+JOIN [amlg].[dimBranch] br ON br.[BranchKey] = org.[BranchKey]
+JOIN [amlg].[dimBranch] isb ON isb.[BranchKey] = org.[IssuingBranchKey]
+JOIN [amlg].[dimBranch] afb ON afb.[BranchKey] = org.[AffiliateBranchKey]
+JOIN [amlg].[dimEdwLineOfBusiness] edwlob ON edwlob.[EdwLineOfBusinessKey] = org.[EdwLineOfBusinessKey]
+JOIN [amlg].[dimLineOfBusiness] lob ON lob.[LineOfBusinessKey] = org.[LineOfBusinessKey]
+
+

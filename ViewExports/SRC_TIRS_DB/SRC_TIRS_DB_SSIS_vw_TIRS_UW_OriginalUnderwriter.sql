@@ -1,0 +1,33 @@
+
+
+
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_UW_OriginalUnderwriter]
+AS
+
+SELECT ORIG_UW_CD,ORIG_UW_NAME
+
+
+
+
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),und_id_orig) AS ORIG_UW_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(orig_uw)),''),'Uncoded') AS ORIG_UW_NAME
+	,ROW_NUMBER()OVER (PARTITION BY und_id_orig ORDER BY uw_01general_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_UW_01General
+ 
+	WHERE  und_id_orig IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS ORIG_UW_CD,'Uncoded' AS ORIG_UW_NAME---default values
+
+
+
+

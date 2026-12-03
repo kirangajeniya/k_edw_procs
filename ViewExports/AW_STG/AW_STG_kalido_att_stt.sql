@@ -1,0 +1,11 @@
+
+
+CREATE VIEW [kalido].[att_stt]
+AS
+
+SELECT
+       STT_CD COLLATE DATABASE_DEFAULT AS BE_CD
+      ,STT_NAME COLLATE DATABASE_DEFAULT AS BE_NAME
+FROM edw_staging.tirs.states
+
+

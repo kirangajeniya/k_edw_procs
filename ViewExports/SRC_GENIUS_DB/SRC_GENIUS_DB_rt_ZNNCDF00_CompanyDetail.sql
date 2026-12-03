@@ -1,0 +1,26 @@
+CREATE VIEW rt.ZNNCDF00_CompanyDetail
+            AS SELECT 
+			NCNACD ,
+			NCNQSQ ,
+			NCEDSQ ,
+			NCCSCD ,
+			NCLHNM ,
+			NCLHN2 ,
+			NCADNM ,
+			NCRAAZ ,
+			NCX03 ,
+			NCSTDT ,
+			NCENDT ,
+			NCEDSS ,
+			NCNQF1 ,
+			NCNQF2 ,
+			NCNQF3 ,
+			NCNQF4 ,
+			NCROCD ,
+			NCAC01 ,
+			NCAC02 ,
+			NCAC03 ,
+			NCAC04 ,
+			NCAC05 ,
+			NCAC06  FROM AW_SRC.genius.ZNNCDF00_CompanyDetail (NOLOCK) WHERE deleted_from_source IS NULL
+

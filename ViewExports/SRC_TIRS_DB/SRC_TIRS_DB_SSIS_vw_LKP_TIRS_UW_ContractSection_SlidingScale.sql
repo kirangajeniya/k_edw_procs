@@ -1,0 +1,88 @@
+
+
+
+
+
+
+
+CREATE VIEW [SSIS].[vw_LKP_TIRS_UW_ContractSection_SlidingScale]
+
+AS
+
+SELECT
+trty_no,
+und_yr,
+section_no,
+CRDT_ATTACH_PT,
+DEFCT_ATTACH_PT,
+MAX_COMM,
+MIN_COMM,
+MIN_COMM_AT,
+NBR_SLIDES,
+PREM_BASIS,
+PREM_BASIS_SLDNG_COMM,
+PREM_BASIS_SLDNG_EVERY,
+PROV_COMM
+
+FROM
+
+(
+SELECT
+trty_no,
+und_yr,
+section_no,
+ROW_NUMBER() OVER(PARTITION BY trty_no,und_yr,section_no ORDER BY trty_key DESC,section_key DESC) AS ROW_NUM, ---largest trty_no, lowest section_no---max trty_key
+CONVERT(VARCHAR,sldg_max_lrat) AS CRDT_ATTACH_PT,
+CONVERT(VARCHAR,sldg_min_lrat) AS DEFCT_ATTACH_PT,
+CONVERT(VARCHAR,sldg_max_comm) AS MAX_COMM,
+CONVERT(VARCHAR,sldg_min_comm) AS MIN_COMM,
+CONVERT(VARCHAR,sldg_min_lrat) AS MIN_COMM_AT,
+CONVERT(VARCHAR,sldg_no) AS NBR_SLIDES,
+CONVERT(VARCHAR,sldg_prem_basis_cd) AS PREM_BASIS,
+CONVERT(VARCHAR,sldg_comm1_pct) AS PREM_BASIS_SLDNG_COMM,
+CONVERT(VARCHAR,sldg_lrat1) AS PREM_BASIS_SLDNG_EVERY,
+CONVERT(VARCHAR,sldg_prov_comm) AS PROV_COMM
+
+FROM
+
+SRC_TIRS_DB.dbo.EDW_UW_SlidingScale
+
+)v
+
+WHERE ROW_NUM=1
+
+
+UNION
+
+SELECT 
+-9999 AS trty_no,
+'1900' AS und_yr,
+-9999 AS section_no,
+'0' AS CRDT_ATTACH_PT,
+'0' AS DEFCT_ATTACH_PT,
+'0' AS MAX_COMM,
+'0' AS MIN_COMM,
+'0' AS MIN_COMM_AT,
+'-9999' AS NBR_SLIDES,
+'0' AS PREM_BASIS,
+'0' AS PREM_BASIS_SLDNG_COMM,
+'0' AS PREM_BASIS_SLDNG_EVERY,
+'0' AS PROV_COMM
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,18 @@
+
+CREATE VIEW dbo.GENIUS_security_audit
+AS 
+select * from openquery(GENIUS,'SELECT  DISTINCT as400.UPUPRF as UserID,as400.UPTEXT as UserName, CASE WHEN (SELECT T8T8ID FROM XGAWDTA.ZKT8DF00 WHERE trim(T8T8ID) = trim(as400.UPUPRF)) = trim(as400.UPUPRF) THEN (SELECT T8T8P2 FROM XGAWDTA.ZKT8DF00 WHERE trim(T8T8ID) = trim(as400.UPUPRF)) ELSE '''' END as Location, as400.UPSTAT  as Status , 
+                CASE WHEN class.AJCLNM = ''UW'' THEN ''Y'' ELSE '''' END as Create_Edit_PolicyCUI,
+                CASE WHEN (select count(dtprrm.DVGUCD) from XGAWDTA.ZZDVDF00 dtprrm WHERE trim(as400.UPUPRF) = trim(dtprrm.DVGUCD) AND dtprrm.DVGQCD = ''GUWAUTHUSR'' GROUP BY dtprrm.DVGUCD, dtprrm.DVGQCD) > 0 THEN ''Y'' ELSE '''' END as Book_Premium,
+                CASE WHEN (select class.AJCLNM from XGAWDTA.ZAUCDF00 class where trim(secCls.AJUSER) = trim(class.AJUSER) AND class.AJCLNM = ''CL'') = ''CL'' THEN ''Y'' ELSE '''' END as Create_Edit_ClaimCUI,      
+                CASE
+                WHEN (SELECT T8T8ID FROM XGAWDTA.ZKT5DF00, XGAWDTA.ZKT4DF00, XGAWDTA.ZKT8DF00 WHERE T5T5F1 = ''1'' AND T5T6GC=T4T6GC AND T5T5SQ=T4T5SQ AND T4T6GC=T8T6GC AND T4T9UG=T8T9UG AND T8T8ID = trim(as400.UPUPRF)) = trim(as400.UPUPRF) THEN 
+                (SELECT T5T5AM FROM XGAWDTA.ZKT5DF00, XGAWDTA.ZKT4DF00, XGAWDTA.ZKT8DF00 WHERE T5T5F1 = ''1'' AND T5T6GC=T4T6GC AND T5T5SQ=T4T5SQ AND T4T6GC=T8T6GC AND T4T9UG=T8T9UG AND T8T8ID = trim(as400.UPUPRF)) ELSE 0 END as Reserve_Limit,
+                CASE
+                WHEN (SELECT T8T8ID FROM XGAWDTA.ZKT5DF00, XGAWDTA.ZKT8DF00 WHERE T5T6GC=T8T6GC AND T5T9UG=T8T9UG AND T5T5F1= ''2'' AND T8T8ID = trim(as400.UPUPRF)) = trim(as400.UPUPRF) THEN 
+                (SELECT T5T5AM FROM XGAWDTA.ZKT5DF00, XGAWDTA.ZKT8DF00 WHERE T5T6GC=T8T6GC AND T5T9UG=T8T9UG AND T5T5F1= ''2'' AND T8T8ID = trim(as400.UPUPRF)) ELSE 0 END as Payment_Limit,
+                CASE WHEN (select class.AJCLNM from XGAWDTA.ZAUCDF00 class where secCls.AJUSER = class.AJUSER AND class.AJCLNM = ''AC'') = ''AC'' THEN ''Y'' ELSE '''' END as Access_Finance,
+                CASE WHEN (select class.AJCLNM from XGAWDTA.ZAUCDF00 class where secCls.AJUSER = class.AJUSER AND class.AJCLNM = ''HKP'') = ''HKP'' THEN ''Y'' ELSE '''' END as Access_House_Keeping
+FROM QGPL.USRPRF as400 LEFT JOIN XGAWDTA.ZAUCDF00 secCls ON trim(as400.UPUPRF) = trim(secCls.AJUSER) LEFT JOIN XGAWDTA.ZAUCDF00 class ON trim(secCls.AJUSER) = trim(class.AJUSER) AND class.AJCLNM = ''UW'' WHERE as400.UPSTAT = ''*ENABLED''');
+
+

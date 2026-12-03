@@ -1,0 +1,9 @@
+
+CREATE VIEW kalido.att_GGN_OUTSTANDING_TYPE
+AS
+
+    SELECT  GGN_OUTSNG_TYP_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            GGN_OUTSNG_TYP_NAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    edw_staging.genius.GGNOutstandingType; 
+    
+

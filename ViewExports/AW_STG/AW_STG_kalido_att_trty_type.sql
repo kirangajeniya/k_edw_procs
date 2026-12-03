@@ -1,0 +1,23 @@
+
+--SELECT * FROM [kalido].[att_trty_type]
+--SELECT BE_CD, COUNT(*) FROM [kalido].[att_trty_type] GROUP BY BE_CD HAVING COUNT(*) > 1 ORDER BY BE_CD
+
+CREATE VIEW [kalido].[att_trty_type]
+AS
+
+--Openbox
+SELECT
+       TRTY_TYPE_CD COLLATE DATABASE_DEFAULT AS BE_CD
+      ,TRTY_TYPE_NAME COLLATE DATABASE_DEFAULT AS BE_NAME
+FROM edw_staging.openbox.TreatyType
+
+UNION
+
+--TIRS
+SELECT
+       TRTY_TYPE_CD COLLATE DATABASE_DEFAULT AS BE_CD
+      ,TRTY_TYPE_NAME COLLATE DATABASE_DEFAULT AS BE_NAME
+FROM edw_staging.tirs.treatyTypes
+
+
+

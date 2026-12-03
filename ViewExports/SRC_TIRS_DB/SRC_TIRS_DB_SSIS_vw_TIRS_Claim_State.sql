@@ -1,0 +1,25 @@
+
+
+CREATE VIEW [SSIS].[vw_TIRS_Claim_State]
+AS
+
+SELECT STT_CD,STT_NAME,CTRY_CD
+
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),state_cd) AS STT_CD
+	,CASE WHEN LEN(ISNULL(state_nm,''))=0 THEN 'Uncoded' ELSE state_nm END AS STT_NAME
+	,CONVERT(VARCHAR(200),country_cd) AS CTRY_CD
+	,ROW_NUMBER()OVER (PARTITION BY state_cd ORDER BY clm_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_CLM_Master 
+	WHERE  state_cd IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS STT_CD,'Uncoded' AS STT_NAME,'-9999' AS CTRY_CD---default values
+
+
+

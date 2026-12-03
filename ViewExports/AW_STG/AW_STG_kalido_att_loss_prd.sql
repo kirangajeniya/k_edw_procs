@@ -1,0 +1,24 @@
+
+--SELECT * FROM [kalido].[att_loss_prd]
+--SELECT BE_CD, COUNT(*) FROM [kalido].[att_loss_prd] GROUP BY BE_CD HAVING COUNT(*) > 1 ORDER BY BE_CD
+
+CREATE VIEW [kalido].[att_loss_prd]
+AS
+
+--Openbox
+SELECT
+       LOSS_PRD_CD COLLATE DATABASE_DEFAULT AS BE_CD
+      ,LOSS_PRD_NAME COLLATE DATABASE_DEFAULT AS BE_NAME
+FROM edw_staging.openbox.LossPeriod
+--TIRS_STG_CBE_LossPeriod_LLYDS
+
+UNION
+
+--TIRS
+SELECT
+       LOSS_PRD_CD COLLATE DATABASE_DEFAULT AS BE_CD
+      ,LOSS_PRD_NAME COLLATE DATABASE_DEFAULT AS BE_NAME
+FROM edw_staging.tirs.lossPeriodTypes
+
+
+

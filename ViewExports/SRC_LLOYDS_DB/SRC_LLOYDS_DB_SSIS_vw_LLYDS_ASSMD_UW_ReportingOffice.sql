@@ -1,0 +1,15 @@
+CREATE VIEW SSIS.vw_LLYDS_ASSMD_UW_ReportingOffice
+
+AS
+
+SELECT
+LTRIM(RTRIM(sCode)) AS RPT_OFF_CD,
+CONVERT(VARCHAR(200),COALESCE(NULLIF(LTRIM(RTRIM(sTypeOfOffice)),''),'Uncoded')) AS RPT_OFF_NAME
+FROM
+SRC_LLOYDS_DB.dbo.TypeOfOffice 
+WHERE NULLIF(LTRIM(RTRIM(sCode)),'') IS NOT NULL
+AND ISNUMERIC(sCode)=1---for now until richard puts a filter
+	AND NOT EXISTS (
+						SELECT 1 FROM Edw_Staging.dbo.TIRS_STG_CBE_ReportingOffice stg
+						WHERE stg.RPT_OFF_CD=CONVERT(VARCHAR(200),LTRIM(RTRIM(sCode)))
+					)

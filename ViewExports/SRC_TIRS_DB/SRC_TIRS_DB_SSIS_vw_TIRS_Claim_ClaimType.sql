@@ -1,0 +1,25 @@
+
+
+CREATE VIEW [SSIS].[vw_TIRS_Claim_ClaimType]
+AS
+
+SELECT TIRS_CLM_TYP_CD,TIRS_CLM_TYP_NAME
+
+
+FROM
+(
+	SELECT 
+	LTRIM(RTRIM(claim_type_cd)) AS TIRS_CLM_TYP_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(claim_type_text)),''),'Uncoded') AS TIRS_CLM_TYP_NAME
+	,ROW_NUMBER()OVER (PARTITION BY claim_type_cd ORDER BY clm_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_CLM_Master 
+	WHERE  LEN(ISNULL(claim_type_cd,'')) <> 0
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS TIRS_CLM_TYP_CD,'Uncoded' AS TIRS_CLM_TYP_NAME---default values
+
+
+

@@ -1,0 +1,338 @@
+
+
+
+
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_UW_ContractSection_SubjBus_CDC]
+
+AS
+
+SELECT
+
+
+und_yr,
+trty_no,
+section_no,
+ACCM_LMT,
+ACTL_SGN_LN_PCT,
+ALAE_CD,
+APP_LMT,
+APPLY_LMT,
+ATTACH_BASIS_CD,
+AWAC_LMT_AMT,
+BRKRG_CURR,
+BRKRG_OF,
+BRKRG_PCT,
+CAT_MOD_TYPE,
+CAT_MOD_VER,
+CEDNG_COMM_FLAT_PCT,
+CEDNG_COMM_OVRRD_NOT_EXCD,
+CEDNG_COMM_OVRRD_OF,
+CEDNG_COMM_OVRRD_ORIG_PLS,
+CEDNG_COMM_OVRRD_PCT_OF,
+CEDNG_COMM_PREM_TAX,
+CEDNG_COMM_SURVEY_FEE_PCT,
+CNTRCT_SEC_NAME,
+CNTRCT_SEC_NBR,
+CNTRCT_SEC_TYPE,
+CO_INSR_FCT,
+CNTRCT_NBR,
+EST_LOSS,
+EXPCT_LOSS_RATIO,
+EXPCT_MRGN,
+EXT_RPT_PRD_MONTH_AVG,
+EXT_RPT_PRD_MONTH_MAX,
+FXD_RT_EXCH,
+INIT_BASE_CURR,
+LOSS_BASIS_CD,
+LOSS_PRD_CD,
+LYR_CD,
+MAX_PLCY_LMT_AMT,
+MAX_PLCY_LMT_CLM,
+MAX_PLCY_LMT_OCC,
+NO_CLM_BONUS_PCT,
+PLCY_LEN_AVG,
+PLCY_LEN_MAX,
+PREM_ADJ_FREQ_CD,
+PREM_CLMS_PCT,
+PREM_CURR,
+PREM_OCC_PCT,
+RELCT_FCT,
+RI_COV_CD,
+RT,
+RT_BASIS_CD,
+RTN_AMT,
+SEC_NAME,
+SIR_CD,
+STD_DEV,
+SUBJ_PREM,
+SUNST,
+SUNST_CLSE_CD,
+SUNST_MO,
+TRTY_LMT_AMT,
+TRTY_TYP,
+TRTY_TYPE_CD,
+ADJ_DT_FROM,
+ADJ_DT_TO,
+CMN_PLCY_EXPR_MAX,
+CMN_PLCY_INCEPT_MAX,
+NO_CLM_BONUS_DT,
+PLCY_RETRO_DT_AVG,
+PLCY_RETRO_DT_MAX,
+PREM_ADJ_DT
+
+FROM
+
+
+(
+SELECT
+---Keys
+SubjBus.und_yr,
+SubjBus.trty_no,
+SubjBus.section_no,
+ROW_NUMBER() OVER(PARTITION BY SubjBus.trty_no,SubjBus.und_yr,SubjBus.section_no ORDER BY SubjBus.trty_key DESC,SubjBus.section_key DESC) AS ROW_NUM,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.accum_prem_flg)),''),'0') AS ACCM_LMT,
+--CONVERT(VARCHAR,COALESCE(SubjBus.actual_sign_ln_pct,0)) AS ACTL_SGN_LN_PCT,
+COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.alae_cd)),''),'-9999') AS ALAE_CD,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.co_ins_factor_flg)),''),'Uncoded') AS APP_LMT,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.co_ins_factor_flg)),''),'Uncoded') AS APPLY_LMT,
+COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.attachment_cd)),''),'-9999') AS ATTACH_BASIS_CD,
+--CONVERT(VARCHAR,COALESCE(SubjBus.trc_limit_us,0)) AS AWAC_LMT_AMT,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.brkr_fee_curr)),''),'0') AS BRKRG_CURR,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.brkr_base_text)),''),'0') AS BRKRG_OF,
+CONVERT(VARCHAR,COALESCE(SubjBus.brkr_pct,0)) AS BRKRG_PCT,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.cat_model_type_cd)),''),'Uncoded ') AS CAT_MOD_TYPE,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.cat_model_version)),''),'Uncoded ') AS CAT_MOD_VER,
+--CONVERT(VARCHAR,COALESCE(SubjBus.ced_comm_flat_pct,0)) AS CEDNG_COMM_FLAT_PCT,
+--CONVERT(VARCHAR,COALESCE(SubjBus.ced_comm_xceed_pct,0)) AS CEDNG_COMM_OVRRD_NOT_EXCD,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.over_base_text)),''),'0') AS CEDNG_COMM_OVRRD_OF,
+--CONVERT(VARCHAR,COALESCE(SubjBus.ovr_pct,0)) AS CEDNG_COMM_OVRRD_ORIG_PLS,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.ced_comm_xceed_flg)),''),'0') AS CEDNG_COMM_OVRRD_PCT_OF,
+--CONVERT(VARCHAR,COALESCE(SubjBus.prem_tax_pct,0)) AS CEDNG_COMM_PREM_TAX,
+--CONVERT(VARCHAR,COALESCE(SubjBus.survey_fee_pct,0)) AS CEDNG_COMM_SURVEY_FEE_PCT,
+COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.program_nm)),''),'Uncoded') AS CNTRCT_SEC_NAME,
+COALESCE(CONVERT(VARCHAR,SubjBus.trty_no) + CONVERT(VARCHAR,SubjBus.und_yr) + CONVERT(VARCHAR,SubjBus.section_no),'-9999')AS CNTRCT_SEC_NBR,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.trty_type_text)),''),'Uncoded') AS CNTRCT_SEC_TYPE,
+--CONVERT(VARCHAR,COALESCE(SubjBus.co_ins_factor_pct,0)) AS CO_INSR_FCT,
+COALESCE(CONVERT(VARCHAR,SubjBus.trty_no) + CONVERT(VARCHAR,SubjBus.und_yr),'-9999') AS CNTRCT_NBR,
+--CONVERT(VARCHAR,COALESCE(SubjBus.estimated_loss,0)) AS EST_LOSS,
+--CONVERT(VARCHAR,COALESCE(SubjBus.loss_ratio,0)) AS EXPCT_LOSS_RATIO,
+--CONVERT(VARCHAR,COALESCE(SubjBus.expected_margin,0)) AS EXPCT_MRGN,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.extended_avg_mo)),''),'Uncoded') AS EXT_RPT_PRD_MONTH_AVG,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.extended_max_mo)),''),'Uncoded') AS EXT_RPT_PRD_MONTH_MAX,
+--CONVERT(VARCHAR,COALESCE(SubjBus.xch_rt,0)) AS FXD_RT_EXCH,
+--COALESCE(CONVERT(VARCHAR(200),NULLIF(LTRIM(RTRIM(SubjBus.init_base_curr_text)),'')),'Uncoded ') AS INIT_BASE_CURR,
+COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.loss_basis_cd)),''),'-9999') AS LOSS_BASIS_CD,
+COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.loss_period_cd)),''),'-9999') AS LOSS_PRD_CD,
+COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.layer_cd)),''),'-9999') AS LYR_CD,
+--CONVERT(VARCHAR,COALESCE(SubjBus.max_pol_lmt_amt,0)) AS MAX_PLCY_LMT_AMT,
+--CONVERT(VARCHAR,COALESCE(SubjBus.cm_max_pol_lmt,0)) AS MAX_PLCY_LMT_CLM,
+--CONVERT(VARCHAR,COALESCE(SubjBus.occ_max_pol_lmt,0)) AS MAX_PLCY_LMT_OCC,
+--CONVERT(VARCHAR,COALESCE(SubjBus.no_clm_rebate,0)) AS NO_CLM_BONUS_PCT,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.pol_avg_mo)),''),'0') AS PLCY_LEN_AVG,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.pol_max_mo)),''),'0') AS PLCY_LEN_MAX,
+COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.prem_adj_freq_cd)),''),'-9999') AS PREM_ADJ_FREQ_CD,
+--CONVERT(VARCHAR,COALESCE(SubjBus.cm_prem_pct,0)) AS PREM_CLMS_PCT,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.prem_curr)),''),'Uncoded') AS PREM_CURR,
+--CONVERT(VARCHAR,COALESCE(SubjBus.occ_prem_pct,0)) AS PREM_OCC_PCT,
+--CONVERT(VARCHAR,COALESCE(SubjBus.reluctance_factor,0)) AS RELCT_FCT,
+COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.coverage_cd)),''),'-9999') AS RI_COV_CD,
+--CONVERT(VARCHAR,COALESCE(SubjBus.xol_rt,0)) AS RT,
+COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.prem_rt_basis_cd)),''),'-9999') AS RT_BASIS_CD,
+--CONVERT(VARCHAR,COALESCE(SubjBus.retention_us,0)) AS RTN_AMT,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.program_nm)),''),'Uncoded') AS SEC_NAME,
+COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.sir_ded_cd)),''),'-9999') AS SIR_CD,
+--CONVERT(VARCHAR,COALESCE(SubjBus.standard_deviation,0)) AS STD_DEV,
+--CONVERT(VARCHAR,COALESCE(SubjBus.prem_pct,0)) AS SUBJ_PREM,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.sunset_clause_text)),''),'0') AS SUNST,
+COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.sunset_clause_cd)),''),'-9999') AS SUNST_CLSE_CD,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.sunset_mo)),''),'0') AS SUNST_MO,
+--CONVERT(VARCHAR,COALESCE(SubjBus.lmt_amt_us,0)) AS TRTY_LMT_AMT,
+--COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.trty_type_text)),''),'Uncoded') AS TRTY_TYP,
+COALESCE(NULLIF(LTRIM(RTRIM(SubjBus.trty_type_cd)),''),'-9999') AS TRTY_TYPE_CD,
+CONVERT(VARCHAR,accum_prem_flg) AS ACCM_LMT,
+CONVERT(VARCHAR,actual_sign_ln_pct) AS ACTL_SGN_LN_PCT,
+CONVERT(VARCHAR,co_ins_factor_flg) AS APP_LMT,
+CONVERT(VARCHAR,co_ins_factor_flg) AS APPLY_LMT,
+CONVERT(VARCHAR,trc_limit_us) AS AWAC_LMT_AMT,
+CONVERT(VARCHAR,brkr_fee_curr) AS BRKRG_CURR,
+CONVERT(VARCHAR,brkr_base_text) AS BRKRG_OF,
+CONVERT(VARCHAR,cat_model_type_cd) AS CAT_MOD_TYPE,
+CONVERT(VARCHAR,cat_model_version) AS CAT_MOD_VER,
+CONVERT(VARCHAR,ced_comm_flat_pct) AS CEDNG_COMM_FLAT_PCT,
+CONVERT(VARCHAR,ced_comm_xceed_pct) AS CEDNG_COMM_OVRRD_NOT_EXCD,
+CONVERT(VARCHAR,over_base_text) AS CEDNG_COMM_OVRRD_OF,
+CONVERT(VARCHAR,ovr_pct) AS CEDNG_COMM_OVRRD_ORIG_PLS,
+CONVERT(VARCHAR,ced_comm_xceed_flg) AS CEDNG_COMM_OVRRD_PCT_OF,
+CONVERT(VARCHAR,prem_tax_pct) AS CEDNG_COMM_PREM_TAX,
+CONVERT(VARCHAR,survey_fee_pct) AS CEDNG_COMM_SURVEY_FEE_PCT,
+CONVERT(VARCHAR,trty_type_text) AS CNTRCT_SEC_TYPE,
+CONVERT(VARCHAR,co_ins_factor_pct) AS CO_INSR_FCT,
+CONVERT(VARCHAR,estimated_loss) AS EST_LOSS,
+CONVERT(VARCHAR,loss_ratio) AS EXPCT_LOSS_RATIO,
+CONVERT(VARCHAR,expected_margin) AS EXPCT_MRGN,
+CONVERT(VARCHAR,extended_avg_mo) AS EXT_RPT_PRD_MONTH_AVG,
+CONVERT(VARCHAR,extended_max_mo) AS EXT_RPT_PRD_MONTH_MAX,
+CONVERT(VARCHAR,xch_rt) AS FXD_RT_EXCH,
+CONVERT(VARCHAR,init_base_curr_text) AS INIT_BASE_CURR,
+CONVERT(VARCHAR,max_pol_lmt_amt) AS MAX_PLCY_LMT_AMT,
+CONVERT(VARCHAR,cm_max_pol_lmt) AS MAX_PLCY_LMT_CLM,
+CONVERT(VARCHAR,occ_max_pol_lmt) AS MAX_PLCY_LMT_OCC,
+CONVERT(VARCHAR,no_clm_rebate) AS NO_CLM_BONUS_PCT,
+CONVERT(VARCHAR,pol_avg_mo) AS PLCY_LEN_AVG,
+CONVERT(VARCHAR,pol_max_mo) AS PLCY_LEN_MAX,
+CONVERT(VARCHAR,cm_prem_pct) AS PREM_CLMS_PCT,
+CONVERT(VARCHAR,prem_curr) AS PREM_CURR,
+CONVERT(VARCHAR,occ_prem_pct) AS PREM_OCC_PCT,
+CONVERT(VARCHAR,reluctance_factor) AS RELCT_FCT,
+CONVERT(VARCHAR,xol_rt) AS RT,
+CONVERT(VARCHAR,retention_us) AS RTN_AMT,
+CONVERT(VARCHAR,program_nm) AS SEC_NAME,
+CONVERT(VARCHAR,standard_deviation) AS STD_DEV,
+CONVERT(VARCHAR,prem_pct) AS SUBJ_PREM,
+CONVERT(VARCHAR,sunset_clause_text) AS SUNST,
+CONVERT(VARCHAR,sunset_mo) AS SUNST_MO,
+CONVERT(VARCHAR,lmt_amt_us) AS TRTY_LMT_AMT,
+CONVERT(VARCHAR,trty_type_text) AS TRTY_TYP,
+
+
+
+
+
+
+CASE WHEN prem_adj_dt IS NULL THEN CONVERT(VARCHAR,'01/01/1900') 
+ELSE (substring(CONVERT(varchar,prem_adj_dt,120),6,2) + '/' + substring(CONVERT(varchar,prem_adj_dt,120),9,2) + '/' + 
+left(CONVERT(varchar,prem_adj_dt,120) ,4)) END AS ADJ_DT_FROM,
+
+CASE WHEN prem_adj_dt_final IS NULL THEN CONVERT(VARCHAR,'01/01/1900') 
+ELSE (substring(CONVERT(varchar,prem_adj_dt_final,120),6,2) + '/' + substring(CONVERT(varchar,prem_adj_dt_final,120),9,2) + '/' + 
+left(CONVERT(varchar,prem_adj_dt_final,120) ,4)) END AS ADJ_DT_TO,
+
+CASE WHEN common_expir_dt IS NULL THEN CONVERT(VARCHAR,'01/01/1900') 
+ELSE (substring(CONVERT(varchar,common_expir_dt,120),6,2) + '/' + substring(CONVERT(varchar,common_expir_dt,120),9,2) + '/' + 
+left(CONVERT(varchar,common_expir_dt,120) ,4)) END AS CMN_PLCY_EXPR_MAX,
+
+CASE WHEN common_incept_dt IS NULL THEN CONVERT(VARCHAR,'01/01/1900') 
+ELSE (substring(CONVERT(varchar,common_incept_dt,120),6,2) + '/' + substring(CONVERT(varchar,common_incept_dt,120),9,2) + '/' + 
+left(CONVERT(varchar,common_incept_dt,120) ,4)) END AS CMN_PLCY_INCEPT_MAX,
+
+CASE WHEN no_clm_rebate_dt IS NULL THEN CONVERT(VARCHAR,'01/01/1900') 
+ELSE (substring(CONVERT(varchar,no_clm_rebate_dt,120),6,2) + '/' + substring(CONVERT(varchar,no_clm_rebate_dt,120),9,2) + '/' + 
+left(CONVERT(varchar,no_clm_rebate_dt,120) ,4)) END AS NO_CLM_BONUS_DT,
+
+CASE WHEN pol_avg_retro_dt IS NULL THEN CONVERT(VARCHAR,'01/01/1900') 
+ELSE (substring(CONVERT(varchar,pol_avg_retro_dt,120),6,2) + '/' + substring(CONVERT(varchar,pol_avg_retro_dt,120),9,2) + '/' + 
+left(CONVERT(varchar,pol_avg_retro_dt,120) ,4)) END AS PLCY_RETRO_DT_AVG,
+
+CASE WHEN pol_max_retro_dt IS NULL THEN CONVERT(VARCHAR,'01/01/1900') 
+ELSE (substring(CONVERT(varchar,pol_max_retro_dt,120),6,2) + '/' + substring(CONVERT(varchar,pol_max_retro_dt,120),9,2) + '/' + 
+left(CONVERT(varchar,pol_max_retro_dt,120) ,4)) END AS PLCY_RETRO_DT_MAX,
+
+CASE WHEN prem_adj_dt IS NULL THEN CONVERT(VARCHAR,'01/01/1900') 
+ELSE (substring(CONVERT(varchar,prem_adj_dt,120),6,2) + '/' + substring(CONVERT(varchar,prem_adj_dt,120),9,2) + '/' + 
+left(CONVERT(varchar,prem_adj_dt,120) ,4)) END AS PREM_ADJ_DT
+
+
+FROM SRC_TIRS_DB.dbo.EDW_UW_03SubjBus SubjBus
+JOIN
+EDW_Staging.dbo.MAP_TIRS_UW_CDC MAP
+ON	SubjBus.trty_no=MAP.trty_no
+AND	SubjBus.und_yr=MAP.und_yr
+JOIN
+EDW_UW_01General General 
+ON SubjBus.trty_key = General.trty_key 
+
+)v
+
+WHERE ROW_NUM=1
+
+--UNION
+
+--SELECT
+--'1900' AS und_yr,
+---9999 AS trty_no,
+---9999 AS section_no,
+--'0' AS ACCM_LMT,
+--'0' AS ACTL_SGN_LN_PCT,
+--'-9999' AS ALAE_CD,
+--'Uncoded' AS APP_LMT,
+--'Uncoded' AS APPLY_LMT,
+--'-9999' AS ATTACH_BASIS_CD,
+--'0' AS AWAC_LMT_AMT,
+--'0' AS BRKRG_CURR,
+--'0' AS BRKRG_OF,
+--'0' AS BRKRG_PCT,
+--'Uncoded' AS CAT_MOD_TYPE,
+--'Uncoded' AS CAT_MOD_VER,
+--'0' AS CEDNG_COMM_FLAT_PCT,
+--'0' AS CEDNG_COMM_OVRRD_NOT_EXCD,
+--'0' AS CEDNG_COMM_OVRRD_OF,
+--'0' AS CEDNG_COMM_OVRRD_ORIG_PLS,
+--'0' AS CEDNG_COMM_OVRRD_PCT_OF,
+--'0' AS CEDNG_COMM_PREM_TAX,
+--'0' AS CEDNG_COMM_SURVEY_FEE_PCT,
+--'Uncoded' AS CNTRCT_SEC_NAME,
+--'-9999' AS CNTRCT_SEC_NBR,
+--'Uncoded' AS CNTRCT_SEC_TYPE,
+--'0' AS CO_INSR_FCT,
+--'-9999' AS CONTRACT_NBR,
+--'0' AS EST_LOSS,
+--'Uncoded' AS EXPCT_LOSS_RATIO,
+--'Uncoded' AS EXPCT_MRGN,
+--'Uncoded' AS EXT_RPT_PRD_MONTH_AVG,
+--'Uncoded' AS EXT_RPT_PRD_MONTH_MAX,
+--'0' AS FXD_RT_EXCH,
+--'Uncoded' AS INIT_BASE_CURR,
+--'-9999' AS LOSS_BASIS_CD,
+--'-9999' AS LOSS_PRD_CD,
+--'-9999' AS LYR_CD,
+--'0' AS MAX_PLCY_LMT_AMT,
+--'0' AS MAX_PLCY_LMT_CLM,
+--'0' AS MAX_PLCY_LMT_OCC,
+--'0' AS NO_CLM_BONUS_PCT,
+--'0' AS PLCY_LEN_AVG,
+--'0' AS PLCY_LEN_MAX,
+--'-9999' AS PREM_ADJ_FREQ_CD,
+--'0' AS PREM_CLMS_PCT,
+--'Uncoded' AS PREM_CURR,
+--'0' AS PREM_OCC_PCT,
+--'0' AS RELCT_FCT,
+--'-9999' AS RI_COV_CD,
+--'Uncoded' AS RT,
+--'-9999' AS RT_BASIS_CD,
+--'0' AS RTN_AMT,
+--'Uncoded' AS SEC_NAME,
+--'-9999' AS SIR_CD,
+--'0' AS STD_DEV,
+--'0' AS SUBJ_PREM,
+--'0' AS SUNST,
+--'-9999' AS SUNST_CLSE_CD,
+--'0' AS SUNST_MO,
+--'0' AS TRTY_LMT_AMT,
+--'Uncoded' AS TRTY_TYP,
+--'-9999' AS TRTY_TYPE_CD,
+--'01/01/1900' AS CMN_PLCY_EXPR_MAX,
+--'01/01/1900' AS CMN_PLCY_INCEPT_MAX,
+--'01/01/1900' AS NO_CLM_BONUS_DT,
+--'01/01/1900' AS PLCY_RETRO_DT_AVG,
+--'01/01/1900' AS PLCY_RETRO_DT_AVG,
+--'01/01/1900' AS PREM_ADJ_DT,
+--'01/01/1900' AS ADJ_DT_FROM,
+--'01/01/1900' AS ADJ_DT_TO
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,34 @@
+
+
+
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_UW_ProRataXOL]
+AS
+
+SELECT PRO_RATA_XOL_CD,PRO_RATA_XOL_NAME
+
+
+FROM
+(
+	SELECT 
+	LTRIM(RTRIM(pro_xol_flg)) AS PRO_RATA_XOL_CD
+	,CASE LTRIM(RTRIM(pro_xol_flg)) WHEN 'P' THEN 'Pro Rata' WHEN 'X' THEN 'XOL' Else 'Uncoded' END AS PRO_RATA_XOL_NAME
+	,ROW_NUMBER()OVER (PARTITION BY			 pro_xol_flg ORDER BY uw_01general_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_UW_01General
+	WHERE LEN(ISNULL(pro_xol_flg,'')) <> 0
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS PRO_RATA_XOL_CD,'Uncoded' AS PRO_RATA_XOL_NAME---default values
+
+
+
+
+
+
+
+

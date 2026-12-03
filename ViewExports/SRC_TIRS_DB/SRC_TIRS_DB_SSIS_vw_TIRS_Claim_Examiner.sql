@@ -1,0 +1,23 @@
+
+
+CREATE VIEW [SSIS].[vw_TIRS_Claim_Examiner]
+AS
+
+SELECT EXMNR_CD,EXMNR_NAME
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),examiner) AS EXMNR_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(examiner_name)),''),'Uncoded') AS EXMNR_NAME
+	,ROW_NUMBER()OVER (PARTITION BY examiner ORDER BY clm_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_CLM_Master 
+	WHERE  examiner IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS EXMNR_CD,'Uncoded' AS EXMNR_NAME---default values
+
+
+

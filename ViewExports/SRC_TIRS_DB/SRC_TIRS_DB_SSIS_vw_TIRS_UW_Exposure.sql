@@ -1,0 +1,32 @@
+
+
+
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_UW_Exposure]
+AS
+
+SELECT EXPOS_CD,EXPOS_NAME
+
+
+
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),exposure_cd) AS EXPOS_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(exposure_nm)),''),'Uncoded') AS EXPOS_NAME
+	,ROW_NUMBER()OVER (PARTITION BY exposure_cd ORDER BY uw_01general_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_UW_01General
+ 
+	WHERE  exposure_cd IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS EXPOS_TERR_CD,'Uncoded' AS EXPOS_TERR_NAME---default values
+
+
+
+

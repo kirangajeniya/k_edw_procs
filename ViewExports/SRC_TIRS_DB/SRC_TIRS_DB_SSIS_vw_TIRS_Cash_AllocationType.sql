@@ -1,0 +1,21 @@
+
+CREATE VIEW [SSIS].[vw_TIRS_Cash_AllocationType]
+AS
+
+SELECT ALLOC_TYP_CD,ALLOC_TYP_NAME
+FROM
+(
+	SELECT 
+	LTRIM(RTRIM(recon_type_cd)) AS ALLOC_TYP_CD
+	,ISNULL(NULLIF(LTRIM(RTRIM(recon_type_text)),''),'Uncoded') AS ALLOC_TYP_NAME
+	,ROW_NUMBER()OVER (PARTITION BY recon_type_cd ORDER BY cash_master_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_CASH_MASTER 
+	WHERE  LEN(ISNULL(recon_type_cd,'')) <> 0
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS ALLOC_TYP_CD,'Uncoded' AS ALLOC_TYP_NAME---default values
+
+

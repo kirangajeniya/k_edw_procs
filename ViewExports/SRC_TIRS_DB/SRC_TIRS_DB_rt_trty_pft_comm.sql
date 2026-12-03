@@ -1,0 +1,28 @@
+CREATE VIEW rt.trty_pft_comm
+            AS SELECT 
+			pft_comm_key ,
+			acq_key ,
+			carry_fwd_cr_idx ,
+			carry_fwd_dr_idx ,
+			mgt_xpns1_base_cd ,
+			mgt_xpns2_base_cd ,
+			mgt_xpns3_base_cd ,
+			mgt_xpns4_base_cd ,
+			trty_key ,
+			touch_id ,
+			pft_beg_block_dt ,
+			pft_end_block_dt ,
+			pft_first_adj_dt ,
+			pft_final_adj_dt ,
+			touch_dt ,
+			mgt_xpns1_pct ,
+			mgt_xpns2_pct ,
+			mgt_xpns3_pct ,
+			mgt_xpns4_pct ,
+			pft_comm1_pct ,
+			pft_comm2_pct ,
+			pft_comm3_pct ,
+			pft_comm4_pct ,
+			pft_adj_freq_cd ,
+			pft_comm_type_flg  FROM AW_SRC.tirs.trty_pft_comm
+

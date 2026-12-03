@@ -1,0 +1,10 @@
+
+CREATE VIEW kalido.att_THRD_MVMT_LST_MVD
+AS
+
+    SELECT  MVMT3_TYP1_LST_MVD_CD COLLATE DATABASE_DEFAULT AS be_cd ,
+            MVMT3_TYP1_LST_MVD_NAME COLLATE DATABASE_DEFAULT AS be_name
+			
+    FROM    EDW_Staging.genius.ClaimThirdMovementType; 
+    
+

@@ -1,0 +1,32 @@
+
+
+
+
+
+
+CREATE VIEW [SSIS].[vw_TIRS_UW_TreatyType]
+AS
+
+SELECT TRTY_TYPE_CD,TRTY_TYPE_NAME
+
+
+FROM
+(
+	SELECT 
+	CONVERT(VARCHAR(200),trty_type_cd) AS TRTY_TYPE_CD
+	--,CASE WHEN LEN(ISNULL(trty_type_text,''))=0 THEN 'Uncoded' ELSE trty_type_text END AS TRTY_TYPE_NAME
+	,ISNULL(NULLIF(LTRIM(RTRIM(trty_type_text)),''),'Uncoded') AS TRTY_TYPE_NAME
+	,ROW_NUMBER()OVER (PARTITION BY trty_type_cd ORDER BY uw_03subjbus_id DESC) as ROW_NUM
+	FROM SRC_TIRS_DB.dbo.EDW_UW_03SubjBus
+ 
+	WHERE  trty_type_cd IS NOT NULL
+)v
+WHERE ROW_NUM=1
+
+UNION
+
+SELECT '-9999' AS TRTY_TYPE_CD,'Uncoded' AS TRTY_TYPE_NAME--default values
+
+
+
+

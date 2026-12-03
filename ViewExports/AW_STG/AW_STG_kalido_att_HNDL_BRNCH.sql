@@ -1,0 +1,34 @@
+
+CREATE VIEW kalido.att_HNDL_BRNCH
+AS
+
+    SELECT  BranchCode COLLATE DATABASE_DEFAULT AS be_cd ,
+            BranchName COLLATE DATABASE_DEFAULT AS be_name
+    FROM    edw_staging.genius.BRANCH	
+    WHERE   BranchCode not in ('ATLANTA','BERMUDA','BOSTON','CHICAGO','DALLAS','FARMGTN','LONDON')
+
+	UNION
+
+    SELECT  BRANCHCD COLLATE DATABASE_DEFAULT AS be_cd ,
+            BRANCHNAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.Dragon.HANDLINGBRANCH
+
+	UNION
+
+    SELECT  BRANCHCD COLLATE DATABASE_DEFAULT AS be_cd ,
+            BRANCHNAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.ebao.HandlingBranch
+	    
+	UNION
+
+    SELECT  BRANCHCD COLLATE DATABASE_DEFAULT AS be_cd ,
+            BRANCHNAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.ebao_na.HandlingBranch
+	
+	UNION
+
+    SELECT  BRANCHCD COLLATE DATABASE_DEFAULT AS be_cd ,
+            BRANCHNAME COLLATE DATABASE_DEFAULT AS be_name
+    FROM    EDW_Staging.ebao_emeac.HandlingBranch;
+
+
