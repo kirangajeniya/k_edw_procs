@@ -50,7 +50,7 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
     <article class="panel"><h3>3 · Binder adjustment</h3><p>A binder policy must match staging and have a master policy in <code>MAP_POLICY_DIRECT</code>. The master must be nonempty and not N/A, have inception after 2018-10-30, and department C1, C3 or C2CY.</p><p>The procedure may update <strong>effective date, expiration date, former risk ID and risk type</strong>. It does not recompute the business object ID, underwriting year or times.</p></article>
     <article class="panel"><h3>4–5 · File &amp; feedback</h3><ul>
       <li>Each record has 2,098 characters plus CRLF; code page 1252. The final sort groups header, data and trailer but does not guarantee data order within the group.</li>
-      <li><code>vsProcedeLoadFlag = 1</code> takes the alternate header/trailer-only path. The trailer count comes from the SSIS Row Count variable.</li>
+      <li><code>vsProcedeLoadFlag = 1</code> takes the alternate header/trailer-only path. The trailer uses <code>vsProcedeRecordCount</code>, set by the Row Count after the valid-record split; its value depends on the execution path and loop iterations, not a confirmed file-wide aggregate.</li>
       <li><code>INBERR.DAT</code> feedback is matched back to staging and routed to archive or error tables; those tables are not direct file outputs.</li>
     </ul></article>
   </div>
@@ -70,6 +70,11 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
         <a href="https://github.com/kirangajeniya/k_edw_procs/blob/7b9e5a2815bb135a7a5e1f8abcd773aa3e243f59/edw_ssis/Procede/PKG_ETL_Procede_INWRISK.dtsx">Risk SSIS package</a>
         <a href="https://github.com/kirangajeniya/k_edw_procs/blob/7b9e5a2815bb135a7a5e1f8abcd773aa3e243f59/zstored_procs_export/ETL/ETL.Procede.usp_Get_InwardRisk_Data.sql">Extraction procedure</a>
         <a href="https://github.com/kirangajeniya/k_edw_procs/blob/7b9e5a2815bb135a7a5e1f8abcd773aa3e243f59/zstored_procs_export/ETL/ETL.Procede.usp_Process_Binder_Policies.sql">Binder procedure</a>
+        <a href="https://github.com/kirangajeniya/k_edw_procs/blob/7b9e5a2815bb135a7a5e1f8abcd773aa3e243f59/zstored_procs_export/ETL/ETL.Procede.usp_Get_Run_Sequence.sql">Run sequence procedure</a>
+        <a href="https://github.com/kirangajeniya/k_edw_procs/blob/7b9e5a2815bb135a7a5e1f8abcd773aa3e243f59/zstored_procs_export/ETL/ETL.Procede.usp_Get_InwBr_RunSeqInfo_RS.sql">Run-control rowset procedure</a>
+        <a href="https://github.com/kirangajeniya/k_edw_procs/blob/7b9e5a2815bb135a7a5e1f8abcd773aa3e243f59/zstored_procs_export/ETL/ETL.Procede.usp_Get_InwBr_RunSeqInfo.sql">Run-control single-row procedure</a>
+        <a href="https://github.com/kirangajeniya/k_edw_procs/blob/7b9e5a2815bb135a7a5e1f8abcd773aa3e243f59/metadata/CSV_EDW_PREPROD_ALL_Tables_Views.csv">EDW table and column metadata</a>
+        <a href="https://github.com/kirangajeniya/k_edw_procs/blob/7b9e5a2815bb135a7a5e1f8abcd773aa3e243f59/edw_ssis/Procede/LG_Procede.dtsx">Parent package</a>
         <a href="https://github.com/kirangajeniya/k_edw_procs/blob/7b9e5a2815bb135a7a5e1f8abcd773aa3e243f59/edw_ssis/Procede/PKG_ETL_Procede_ProcessBridge.dtsx">Bridge delivery package</a>
       </div>
       <p class="subtle">The STTM below includes constants and placeholders, not just sourced fields. Positions are 1-based and inclusive, independently for each record type.</p>
@@ -78,7 +83,7 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
 </section>
 <section id="sttm">
   <div class="section-title"><h2>Source-to-target mapping</h2><p>Every header, data and trailer field</p></div>
-  <p class="lead">Search by field, table, column or transformation. Open a row to see its complete hop-by-hop transformation, including the exact output-formatting expression where applicable.</p>
+  <p class="lead">Search by field, table, column or transformation. Open a row for its source-to-file path and exact formatting expression. When the package actually writes a literal or blank, its expression and component are shown; a similarly named source column is not assumed to feed it.</p>
   <div class="toolbar">
     <label class="control search" for="search">Search the mapping<input id="search" type="search" placeholder="e.g. currency, binder or MPD.INCEPT__1"></label>
     <label class="control" for="kind">Record type<select id="kind"><option value="ALL">All records</option><option value="HEADER">Header</option><option value="DATA">Data</option><option value="TRAILER">Trailer</option></select></label>
@@ -93,13 +98,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge header">Header</span></td>
   <td><strong class="field">Business_Object_Type</strong><span class="seq">Field 1</span></td>
   <td class="position">1–8<span class="seq">8 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / filler: DER Create Header Elements.Business_Object_Type</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">Literal INWRISK, right-padded with spaces.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Create Header Elements.Business_Object_Type -&gt; DER Create Header.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No upstream table or column determines this output; the value is constructed directly by the package.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this literal.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">Literal INWRISK, right-padded with spaces.
+Exact SSIS expression (primary file-generation flow): (DT_STR,8,1252)(&quot;INWRISK&quot; + REPLICATE(&quot; &quot;,8 - LEN(&quot;INWRISK&quot;)))</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -109,13 +116,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge header">Header</span></td>
   <td><strong class="field">Header_Record_Literal</strong><span class="seq">Field 2</span></td>
   <td class="position">9–58<span class="seq">50 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / filler: DER Create Header Elements.Header_Record_Literal</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">Literal HEADER, right-padded with spaces.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Create Header Elements.Header_Record_Literal -&gt; DER Create Header.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No upstream table or column determines this output; the value is constructed directly by the package.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this literal.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">Literal HEADER, right-padded with spaces.
+Exact SSIS expression (primary file-generation flow): (DT_STR,50,1252)(&quot;HEADER&quot; + REPLICATE(&quot; &quot;,50 - LEN(&quot;HEADER&quot;)))</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -125,13 +134,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge header">Header</span></td>
   <td><strong class="field">Source</strong><span class="seq">Field 3</span></td>
   <td class="position">59–64<span class="seq">6 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / filler: DER Create Header Elements.Source</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">Literal BRIDGE.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Create Header Elements.Source -&gt; DER Create Header.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No upstream table or column determines this output; the value is constructed directly by the package.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this literal.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">Literal BRIDGE.
+Exact SSIS expression (primary file-generation flow): (DT_STR,6,1252)(&quot;BRIDGE&quot; + REPLICATE(&quot; &quot;,6 - LEN(&quot;BRIDGE&quot;)))</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -141,13 +152,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge header">Header</span></td>
   <td><strong class="field">Filler1</strong><span class="seq">Field 4</span></td>
   <td class="position">65–68<span class="seq">4 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / filler: DER Create Header Elements.Filler1</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">4 spaces.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Create Header Elements.Filler1 -&gt; DER Create Header.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No upstream table or column determines this output; the value is constructed directly by the package.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this literal.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">4 spaces.
+Exact SSIS expression (primary file-generation flow): (DT_STR,4,1252)(REPLICATE(&quot; &quot;,4))</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -157,13 +170,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge header">Header</span></td>
   <td><strong class="field">Run_Number</strong><span class="seq">Field 5</span></td>
   <td class="position">69–76<span class="seq">8 chars</span></td>
-  <td>SSIS package variable / Row Count.</td>
+  <td>ETL.Procede.InwardBridge_Control.RunNumber; parent package run sequence</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">User::vsProcedeRunSeqNumber, zero-left-padded to 8.</dd>
+      <dt>Complete field path</dt><dd>LG_Procede executes ETL.Procede.usp_Get_Run_Sequence, which examines InwardBridge_Control.RunNumber and returns a reused or new RunNumber. Parent User::vnProcedeRunSeqNumber -&gt; child package parameter VsProcedeRunSeqNumber -&gt; User::vsProcedeRunSeqNumber. -&gt; DER Create Header Elements.Run_Number -&gt; DER Create Header.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>LG_Procede executes ETL.Procede.usp_Get_Run_Sequence, which examines InwardBridge_Control.RunNumber and returns a reused or new RunNumber. Parent User::vnProcedeRunSeqNumber -&gt; child package parameter VsProcedeRunSeqNumber -&gt; User::vsProcedeRunSeqNumber.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Control / package variable path; not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this control value.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">User::vsProcedeRunSeqNumber, zero-left-padded to 8.
+Exact SSIS expression (primary file-generation flow): (DT_STR,8,1252)((DT_STR,8,1252)(REPLICATE(&quot;0&quot;,8 - LEN((DT_STR,8,1252)(@[User::vsProcedeRunSeqNumber])))) + ((DT_STR,8,1252)(@[User::vsProcedeRunSeqNumber])))</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -173,13 +188,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge header">Header</span></td>
   <td><strong class="field">Begin_Date_Time</strong><span class="seq">Field 6</span></td>
   <td class="position">77–90<span class="seq">14 chars</span></td>
-  <td>SSIS package variable / Row Count.</td>
+  <td>ETL.Procede.InwardBridge_Control.RunBeginDate</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">User::vsProcedeHeadStDate formatted YYYYMMDD + &#x27;000000&#x27;.</dd>
+      <dt>Complete field path</dt><dd>InwardBridge_Control.RunBeginDate -&gt; RunStartdate returned by usp_Get_InwBr_RunSeqInfo / usp_Get_InwBr_RunSeqInfo_RS -&gt; User::vsProcedeHeadStDate (result binding / foreach mapping). The control row is selected by run number, bridge and environment. -&gt; DER Create Header Elements.Begin_Date_Time -&gt; DER Create Header.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>InwardBridge_Control.RunBeginDate -&gt; RunStartdate returned by usp_Get_InwBr_RunSeqInfo / usp_Get_InwBr_RunSeqInfo_RS -&gt; User::vsProcedeHeadStDate (result binding / foreach mapping). The control row is selected by run number, bridge and environment.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Control / package variable path; not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this control value.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">User::vsProcedeHeadStDate formatted YYYYMMDD + &#x27;000000&#x27;.
+Exact SSIS expression (primary file-generation flow): (DT_STR,14,1252)((DT_STR,14,1252)(REPLICATE(&quot;0&quot;,4 - LEN((DT_STR,4,1252)YEAR(@[User::vsProcedeHeadStDate])))) + (DT_STR,4,1252)YEAR(@[User::vsProcedeHeadStDate]) + (DT_STR,14,1252)(REPLICATE(&quot;0&quot;,2 - LEN((DT_STR,2,1252)MONTH(@[User::vsProcedeHeadStDate])))) + (DT_STR,2,1252)MONTH(@[User::vsProcedeHeadStDate]) + (DT_STR,14,1252)(REPLICATE(&quot;0&quot;,2 - LEN((DT_STR,2,1252)DAY(@[User::vsProcedeHeadStDate])))) + (DT_STR,2,1252)DAY(@[User::vsProcedeHeadStDate]) + &quot;000000&quot;)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -189,13 +206,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge header">Header</span></td>
   <td><strong class="field">End_Date_Time</strong><span class="seq">Field 7</span></td>
   <td class="position">91–104<span class="seq">14 chars</span></td>
-  <td>SSIS package variable / Row Count.</td>
+  <td>ETL.Procede.InwardBridge_Control.RunEndDate</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">User::vsProcedeHeadEndDate formatted YYYYMMDD + &#x27;000000&#x27;.</dd>
+      <dt>Complete field path</dt><dd>InwardBridge_Control.RunEndDate -&gt; RunEndDate returned by usp_Get_InwBr_RunSeqInfo / usp_Get_InwBr_RunSeqInfo_RS -&gt; User::vsProcedeHeadEndDate (result binding / foreach mapping). The control row is selected by run number, bridge and environment. -&gt; DER Create Header Elements.End_Date_Time -&gt; DER Create Header.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>InwardBridge_Control.RunEndDate -&gt; RunEndDate returned by usp_Get_InwBr_RunSeqInfo / usp_Get_InwBr_RunSeqInfo_RS -&gt; User::vsProcedeHeadEndDate (result binding / foreach mapping). The control row is selected by run number, bridge and environment.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Control / package variable path; not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this control value.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">User::vsProcedeHeadEndDate formatted YYYYMMDD + &#x27;000000&#x27;.
+Exact SSIS expression (primary file-generation flow): (DT_STR,14,1252)((DT_STR,14,1252)(REPLICATE(&quot;0&quot;,4 - LEN((DT_STR,4,1252)YEAR(@[User::vsProcedeHeadEndDate])))) + (DT_STR,4,1252)YEAR(@[User::vsProcedeHeadEndDate]) + (DT_STR,14,1252)REPLICATE(&quot;0&quot;,2 - LEN((DT_STR,2,1252)MONTH(@[User::vsProcedeHeadEndDate]))) + (DT_STR,2,1252)MONTH(@[User::vsProcedeHeadEndDate]) + (DT_STR,14,1252)(REPLICATE(&quot;0&quot;,2 - LEN((DT_STR,2,1252)DAY(@[User::vsProcedeHeadEndDate])))) + (DT_STR,2,1252)DAY(@[User::vsProcedeHeadEndDate]) + &quot;000000&quot;)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -205,13 +224,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge header">Header</span></td>
   <td><strong class="field">Filler2</strong><span class="seq">Field 8</span></td>
   <td class="position">105–2097<span class="seq">1993 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / filler: DER Create Header Elements.Filler2</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">1993 spaces.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Create Header Elements.Filler2 -&gt; DER Create Header.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No upstream table or column determines this output; the value is constructed directly by the package.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this literal.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">1993 spaces.
+Exact SSIS expression (primary file-generation flow): (DT_STR,1993,1252)REPLICATE(&quot; &quot;,1993)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -221,13 +242,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge header">Header</span></td>
   <td><strong class="field">End_of_Record_Marker</strong><span class="seq">Field 9</span></td>
   <td class="position">2098–2098<span class="seq">1 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / filler: DER Create Header Elements.End_of_Record_Marker</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">Literal *.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Create Header Elements.End_of_Record_Marker -&gt; DER Create Header.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No upstream table or column determines this output; the value is constructed directly by the package.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this literal.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">Literal *.
+Exact SSIS expression (primary file-generation flow): (DT_STR,1,1252)&quot;*&quot;</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -237,13 +260,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Business_Object_Type</strong><span class="seq">Field 1</span></td>
   <td class="position">1–8<span class="seq">8 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Business_Object_Type</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">Literal &#x27;INWRISK&#x27;, right-padded with spaces to 8.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Business_Object_Type -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Business_Object_Type: (DT_STR,8,1252)(&quot;INWRISK&quot; + REPLICATE(&quot; &quot;,8 - LEN(&quot;INWRISK&quot;)))</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -253,9 +277,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Business_Object_ID</strong><span class="seq">Field 2</span></td>
   <td class="position">9–58<span class="seq">50 chars</span></td>
-  <td>MPD.INSRD_CD; MPD.PLCY_NBR; MPD.INCEPT__1</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INSRD_CD; EDW_PREPROD.dbo.MAP_POLICY_DIRECT.PLCY_NBR; EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INCEPT__1</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INSRD_CD; EDW_PREPROD.dbo.MAP_POLICY_DIRECT.PLCY_NBR; EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INCEPT__1 -&gt; usp_Get_InwardRisk_Data: Business_Object_ID = varchar(50)(INSRD_CD + &#x27;-&#x27; + PLCY_NBR + &#x27;-&#x27; + inception YYYYMMDD). -&gt; Pass through to STG.Business_Object_ID. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Business_Object_ID -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed. Binder overrides do not recompute the ID.</dd>
       <dt>1 · Extract</dt><dd>Business_Object_ID = varchar(50)(INSRD_CD + &#x27;-&#x27; + PLCY_NBR + &#x27;-&#x27; + inception YYYYMMDD).</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Business_Object_ID.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed. Binder overrides do not recompute the ID.</dd>
@@ -269,13 +294,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Record_Type</strong><span class="seq">Field 3</span></td>
   <td class="position">59–98<span class="seq">40 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Record_Type</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">Literal &#x27;INWARDRISK&#x27;, right-padded with spaces to 40.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Record_Type -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Record_Type: (DT_STR,40,1252)(&quot;INWARDRISK&quot; + REPLICATE(&quot; &quot;,40 - LEN(&quot;INWARDRISK&quot;)))</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -285,13 +311,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Action_Code</strong><span class="seq">Field 4</span></td>
   <td class="position">99–99<span class="seq">1 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Action_Code</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">Literal &#x27;A&#x27;, right-padded with spaces to 1.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Action_Code -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Action_Code: (DT_STR,1,1252)&quot;A&quot;</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -301,13 +328,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Inward_Risk Corp_Paper_ID_OLD</strong><span class="seq">Field 5</span></td>
   <td class="position">100–105<span class="seq">6 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Inward_Risk Corp_Paper_ID_OLD</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">6 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Inward_Risk Corp_Paper_ID_OLD -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Inward_Risk Corp_Paper_ID_OLD: (DT_STR,6,1252)REPLICATE(&quot; &quot;,6)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -317,13 +345,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Inward_Risk_Effective_Time-OLD</strong><span class="seq">Field 6</span></td>
   <td class="position">106–111<span class="seq">6 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Inward_Risk_Effective_Time-OLD</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">6 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Inward_Risk_Effective_Time-OLD -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Inward_Risk_Effective_Time-OLD: (DT_STR,6,1252)REPLICATE(&quot; &quot;,6)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -333,13 +362,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Inward_Risk_ID-OLD</strong><span class="seq">Field 7</span></td>
   <td class="position">112–135<span class="seq">24 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Inward_Risk_ID-OLD</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">24 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Inward_Risk_ID-OLD -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Inward_Risk_ID-OLD: (DT_STR,24,1252)REPLICATE(&quot; &quot;,24)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -349,13 +379,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Inward_Risk_UWYear-OLD</strong><span class="seq">Field 8</span></td>
   <td class="position">136–139<span class="seq">4 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Inward_Risk_UWYear-OLD</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">4 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Inward_Risk_UWYear-OLD -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Inward_Risk_UWYear-OLD: (DT_STR,4,1252)REPLICATE(&quot; &quot;,4)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -365,13 +396,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Inward_Risk_Effective_Date-OLD</strong><span class="seq">Field 9</span></td>
   <td class="position">140–147<span class="seq">8 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Inward_Risk_Effective_Date-OLD</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">8 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Inward_Risk_Effective_Date-OLD -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Inward_Risk_Effective_Date-OLD: (DT_STR,8,1252)REPLICATE(&quot; &quot;,8)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -381,9 +413,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Inward_Risk_Corp_Paper</strong><span class="seq">Field 10</span></td>
   <td class="position">148–153<span class="seq">6 chars</span></td>
-  <td>MPD.INSRD_CD</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INSRD_CD</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INSRD_CD -&gt; usp_Get_InwardRisk_Data: Inward_Risk_Corp_Code = varchar(30)(INSRD_CD). -&gt; Required LegalEntityMap: LegalEntityCode = Inward_Risk_Corp_Code; output ProcedeLegalEntityCode -&gt; STG.Inward_Risk_Corp_Paper. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Inward_Risk_Corp_Paper -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>Inward_Risk_Corp_Code = varchar(30)(INSRD_CD).</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Required LegalEntityMap: LegalEntityCode = Inward_Risk_Corp_Code; output ProcedeLegalEntityCode -&gt; STG.Inward_Risk_Corp_Paper.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -397,9 +430,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Inward_Risk_ID</strong><span class="seq">Field 11</span></td>
   <td class="position">154–177<span class="seq">24 chars</span></td>
-  <td>MPD.PLCY_NBR</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.PLCY_NBR</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.PLCY_NBR -&gt; usp_Get_InwardRisk_Data: Inward_Risk_ID = varchar(24)(PLCY_NBR). -&gt; Pass through to STG.Inward_Risk_ID. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Inward_Risk_ID -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed; also used to match binder policy.</dd>
       <dt>1 · Extract</dt><dd>Inward_Risk_ID = varchar(24)(PLCY_NBR).</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Inward_Risk_ID.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed; also used to match binder policy.</dd>
@@ -413,9 +447,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Inward_Risk_UW_Year</strong><span class="seq">Field 12</span></td>
   <td class="position">178–181<span class="seq">4 chars</span></td>
-  <td>MPD.INCEPT__1</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INCEPT__1</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INCEPT__1 -&gt; usp_Get_InwardRisk_Data: Inward_Risk_UW_Year = numeric(4,0)(YEAR(INCEPT__1)). -&gt; Pass through to STG.Inward_Risk_UW_Year. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Inward_Risk_UW_Year -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed, even if binder effective date changes.</dd>
       <dt>1 · Extract</dt><dd>Inward_Risk_UW_Year = numeric(4,0)(YEAR(INCEPT__1)).</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Inward_Risk_UW_Year.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed, even if binder effective date changes.</dd>
@@ -429,9 +464,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Inward_Risk_Effective_Date</strong><span class="seq">Field 13</span></td>
   <td class="position">182–189<span class="seq">8 chars</span></td>
-  <td>MPD.INCEPT__1; binder master MPD.INCEPT__1</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INCEPT__1; binder master EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INCEPT__1</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INCEPT__1; binder master EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INCEPT__1 -&gt; usp_Get_InwardRisk_Data: Inward_Risk_EffectiveDate = numeric(8,0)(inception YYYYMMDD). -&gt; Pass through to STG.Inward_Risk_Effective_Date. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Inward_Risk_Effective_Date -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: On qualifying binder, replace with master policy inception YYYYMMDD.</dd>
       <dt>1 · Extract</dt><dd>Inward_Risk_EffectiveDate = numeric(8,0)(inception YYYYMMDD).</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Inward_Risk_Effective_Date.</dd>
       <dt>3 · Binder adjustment</dt><dd>On qualifying binder, replace with master policy inception YYYYMMDD.</dd>
@@ -445,9 +481,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Inward_Risk_Effective_Time</strong><span class="seq">Field 14</span></td>
   <td class="position">190–195<span class="seq">6 chars</span></td>
-  <td>Procedure constant</td>
+  <td>Procedure output constant 0; MPD.INCEPT__1 is used only in an intermediate, discarded time calculation.</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>Procedure output constant 0; MPD.INCEPT__1 is used only in an intermediate, discarded time calculation. -&gt; usp_Get_InwardRisk_Data: The final SELECT returns Inward_Risk_EffectiveTime = 0; intermediate inception time is not emitted. -&gt; Pass through to STG.Inward_Risk_Effective_Time. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Inward_Risk_Effective_Time -&gt; DER Merge Derived Columns.Data_Row_1 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>The final SELECT returns Inward_Risk_EffectiveTime = 0; intermediate inception time is not emitted.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Inward_Risk_Effective_Time.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -461,13 +498,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Filler1</strong><span class="seq">Field 15</span></td>
   <td class="position">196–205<span class="seq">10 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Filler1</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">10 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Filler1 -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Filler1: (DT_STR,10,1252)REPLICATE(&quot; &quot;,10)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -477,9 +515,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Company_Code_Underwriting_Source</strong><span class="seq">Field 16</span></td>
   <td class="position">206–215<span class="seq">10 chars</span></td>
-  <td>MPD.INSRD_CD</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INSRD_CD</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.INSRD_CD -&gt; usp_Get_InwardRisk_Data: Company_Code_Underwriting_Source_Code = varchar(30)(INSRD_CD). -&gt; Required LegalEntityMap: LegalEntityCode = Company_Code_Underwriting_Source_Code; output ProcedeLegalEntityCode -&gt; STG.Company_Code_Underwriting_Source. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Company_Code_Underwriting_Source -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>Company_Code_Underwriting_Source_Code = varchar(30)(INSRD_CD).</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Required LegalEntityMap: LegalEntityCode = Company_Code_Underwriting_Source_Code; output ProcedeLegalEntityCode -&gt; STG.Company_Code_Underwriting_Source.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -493,9 +532,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Profit_Center_Code</strong><span class="seq">Field 17</span></td>
   <td class="position">216–221<span class="seq">6 chars</span></td>
-  <td>MPD.BRANCH_CD</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.BRANCH_CD</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.BRANCH_CD -&gt; usp_Get_InwardRisk_Data: Profit_Center_Code = BRANCH_CD. -&gt; Required ProfitCenterMap: ProfitCenterCode = BRANCH_CD; ProcedeProfitCenterCode -&gt; STG.Profit_Center_Code. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Profit_Center_Code -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>Profit_Center_Code = BRANCH_CD.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Required ProfitCenterMap: ProfitCenterCode = BRANCH_CD; ProcedeProfitCenterCode -&gt; STG.Profit_Center_Code.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -509,9 +549,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Inward_Risk_Expiration_Date</strong><span class="seq">Field 18</span></td>
   <td class="position">222–229<span class="seq">8 chars</span></td>
-  <td>MPD.EXP__1; MPD.PLCY_NBR; binder master MPD.EXP__1</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.EXP__1; EDW_PREPROD.dbo.MAP_POLICY_DIRECT.PLCY_NBR; binder master EDW_PREPROD.dbo.MAP_POLICY_DIRECT.EXP__1</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.EXP__1; EDW_PREPROD.dbo.MAP_POLICY_DIRECT.PLCY_NBR; binder master EDW_PREPROD.dbo.MAP_POLICY_DIRECT.EXP__1 -&gt; usp_Get_InwardRisk_Data: Inward_Risk_ExpDate = expiration YYYYMMDD; year &gt; 2099 is replaced with 2099, retaining month/day. Non-PREMIUM: U003108710/001 -&gt; 20030809; U007472951/001 -&gt; 20030815. -&gt; Pass through to STG.Inward_Risk_Expiration_Date. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Inward_Risk_Expiration_Date -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: On qualifying binder, replace with master expiration YYYYMMDD, capping year at 2099.</dd>
       <dt>1 · Extract</dt><dd>Inward_Risk_ExpDate = expiration YYYYMMDD; year &gt; 2099 is replaced with 2099, retaining month/day. Non-PREMIUM: U003108710/001 -&gt; 20030809; U007472951/001 -&gt; 20030815.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Inward_Risk_Expiration_Date.</dd>
       <dt>3 · Binder adjustment</dt><dd>On qualifying binder, replace with master expiration YYYYMMDD, capping year at 2099.</dd>
@@ -525,9 +566,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Inward_Risk_Expiration_Time</strong><span class="seq">Field 19</span></td>
   <td class="position">230–235<span class="seq">6 chars</span></td>
-  <td>MPD.EXP__1</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.EXP__1</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.EXP__1 -&gt; usp_Get_InwardRisk_Data: Inward_Risk_ExpTime = expiration HHMMSS (colons removed), varchar(6). -&gt; Pass through to STG.Inward_Risk_Expiration_Time. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Inward_Risk_Expiration_Time -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed, even if binder expiration date changes.</dd>
       <dt>1 · Extract</dt><dd>Inward_Risk_ExpTime = expiration HHMMSS (colons removed), varchar(6).</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Inward_Risk_Expiration_Time.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed, even if binder expiration date changes.</dd>
@@ -541,9 +583,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Inward_Risk_Type</strong><span class="seq">Field 20</span></td>
   <td class="position">236–240<span class="seq">5 chars</span></td>
-  <td>MPD.ASSMD_DIRECT_CD; ATP.AwwFlag; ATP.MasterAffiliateFlag</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.ASSMD_DIRECT_CD; EDW_PREPROD.dbo.ATT_PLCY_EDW.AwwFlag; EDW_PREPROD.dbo.ATT_PLCY_EDW.MasterAffiliateFlag</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.ASSMD_DIRECT_CD; EDW_PREPROD.dbo.ATT_PLCY_EDW.AwwFlag; EDW_PREPROD.dbo.ATT_PLCY_EDW.MasterAffiliateFlag -&gt; usp_Get_InwardRisk_Data: PREMIUM uses ASSMD_DIRECT_CD. Other sources: if AwwFlag=&#x27;Y&#x27;, M -&gt; MAS, A -&gt; AFF, S -&gt; SAA; otherwise ASSMD_DIRECT_CD. An unrecognized AWW flag value can yield NULL. -&gt; Required RiskTypeMap: RiskTypeCode = derived ASSMD_DIRECT_CD; ProcedeRiskTypeCode -&gt; STG.Inward_Risk_Type. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Inward_Risk_Type -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: On qualifying binder set STG.Inward_Risk_Type = &#x27;BDEC&#x27;.</dd>
       <dt>1 · Extract</dt><dd>PREMIUM uses ASSMD_DIRECT_CD. Other sources: if AwwFlag=&#x27;Y&#x27;, M -&gt; MAS, A -&gt; AFF, S -&gt; SAA; otherwise ASSMD_DIRECT_CD. An unrecognized AWW flag value can yield NULL.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Required RiskTypeMap: RiskTypeCode = derived ASSMD_DIRECT_CD; ProcedeRiskTypeCode -&gt; STG.Inward_Risk_Type.</dd>
       <dt>3 · Binder adjustment</dt><dd>On qualifying binder set STG.Inward_Risk_Type = &#x27;BDEC&#x27;.</dd>
@@ -557,9 +600,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Former_InwardRisk_ID</strong><span class="seq">Field 21</span></td>
   <td class="position">241–270<span class="seq">30 chars</span></td>
-  <td>ATP.AwwFlag; ATP.MasterAffiliateFlag; ATP.PLCY_NBR; APAE.MSTR_PLCY_NBR; binder master MPD.PLCY_NBR</td>
+  <td>EDW_PREPROD.dbo.ATT_PLCY_EDW.AwwFlag; EDW_PREPROD.dbo.ATT_PLCY_EDW.MasterAffiliateFlag; EDW_PREPROD.dbo.ATT_PLCY_EDW.PLCY_NBR; EDW_PREPROD.dbo.ATT_PLCY_AFFILIATE_EDW.MSTR_PLCY_NBR; binder master EDW_PREPROD.dbo.MAP_POLICY_DIRECT.PLCY_NBR</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.ATT_PLCY_EDW.AwwFlag; EDW_PREPROD.dbo.ATT_PLCY_EDW.MasterAffiliateFlag; EDW_PREPROD.dbo.ATT_PLCY_EDW.PLCY_NBR; EDW_PREPROD.dbo.ATT_PLCY_AFFILIATE_EDW.MSTR_PLCY_NBR; binder master EDW_PREPROD.dbo.MAP_POLICY_DIRECT.PLCY_NBR -&gt; usp_Get_InwardRisk_Data: If AwwFlag=&#x27;Y&#x27;, M -&gt; ATP.PLCY_NBR; other-source A/S -&gt; APAE.MSTR_PLCY_NBR. PREMIUM only handles M; otherwise NULL. -&gt; Pass through to STG.Former_InwardRisk_ID. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Former_InwardRisk_ID -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: On qualifying binder replace with master policy number.</dd>
       <dt>1 · Extract</dt><dd>If AwwFlag=&#x27;Y&#x27;, M -&gt; ATP.PLCY_NBR; other-source A/S -&gt; APAE.MSTR_PLCY_NBR. PREMIUM only handles M; otherwise NULL.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Former_InwardRisk_ID.</dd>
       <dt>3 · Binder adjustment</dt><dd>On qualifying binder replace with master policy number.</dd>
@@ -573,9 +617,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Insured_Company_Code</strong><span class="seq">Field 22</span></td>
   <td class="position">271–290<span class="seq">20 chars</span></td>
-  <td>MPD.ASSRD_CD</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.ASSRD_CD</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.ASSRD_CD -&gt; usp_Get_InwardRisk_Data: Insured_Company_Code = varchar(20)(ASSRD_CD). -&gt; Pass through to STG.Insured_Company_Code. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Insured_Company_Code -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>Insured_Company_Code = varchar(20)(ASSRD_CD).</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Insured_Company_Code.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -589,9 +634,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Insured_Name</strong><span class="seq">Field 23</span></td>
   <td class="position">291–390<span class="seq">100 chars</span></td>
-  <td>MPD.ASSRD_LEGAL_NM; ASSRD_NAME</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.ASSRD_LEGAL_NM; EDW_PREPROD.dbo.MAP_POLICY_DIRECT.ASSRD_NAME (unqualified in procedure SQL; supported by repository table metadata)</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.ASSRD_LEGAL_NM; EDW_PREPROD.dbo.MAP_POLICY_DIRECT.ASSRD_NAME (unqualified in procedure SQL; supported by repository table metadata) -&gt; usp_Get_InwardRisk_Data: PREMIUM: varchar(100)(ISNULL(ASSRD_LEGAL_NM, ASSRD_NAME)); other sources replace CHAR(10) with &#x27;,&#x27; in each before ISNULL. -&gt; Pass through to STG.Insured_Name. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Insured_Name -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>PREMIUM: varchar(100)(ISNULL(ASSRD_LEGAL_NM, ASSRD_NAME)); other sources replace CHAR(10) with &#x27;,&#x27; in each before ISNULL.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Insured_Name.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -605,9 +651,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Cede_Treaty_Flag</strong><span class="seq">Field 24</span></td>
   <td class="position">391–391<span class="seq">1 chars</span></td>
-  <td>Procedure constant</td>
+  <td>Literal in ETL.Procede.usp_Get_InwardRisk_Data final result; no source column determines this value.</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>Literal in ETL.Procede.usp_Get_InwardRisk_Data final result; no source column determines this value. -&gt; usp_Get_InwardRisk_Data: Cede_Treaty_Flag = &#x27;Y&#x27;. -&gt; Pass through to STG.Cede_Treaty_Flag. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Cede_Treaty_Flag -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>Cede_Treaty_Flag = &#x27;Y&#x27;.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Cede_Treaty_Flag.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -621,9 +668,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Currency_Code</strong><span class="seq">Field 25</span></td>
   <td class="position">392–394<span class="seq">3 chars</span></td>
-  <td>ORGCUR.ORIG_CURR_CD</td>
+  <td>EDW_PREPROD.dbo.MAP_ORIGINAL_CURRENCY.ORIG_CURR_CD</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_ORIGINAL_CURRENCY.ORIG_CURR_CD -&gt; usp_Get_InwardRisk_Data: Currency_Code = ISNULL(ORGCUR.ORIG_CURR_CD, &#x27;USD&#x27;). -&gt; Required CurrencyMap: CurrencyCode = derived Currency_Code; ProcedeCurrencyCode -&gt; STG.Currency_Code. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Currency_Code -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>Currency_Code = ISNULL(ORGCUR.ORIG_CURR_CD, &#x27;USD&#x27;).</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Required CurrencyMap: CurrencyCode = derived Currency_Code; ProcedeCurrencyCode -&gt; STG.Currency_Code.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -637,9 +685,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Source_Code_Branch</strong><span class="seq">Field 26</span></td>
   <td class="position">395–400<span class="seq">6 chars</span></td>
-  <td>MPD.BRANCH_CD</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.BRANCH_CD</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.BRANCH_CD -&gt; usp_Get_InwardRisk_Data: Source_Code_CD_BR = BRANCH_CD. -&gt; Required BranchMap: BranchCode = Source_Code_CD_BR; ProcedeBranchCode -&gt; STG.Source_Code_Branch. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Source_Code_Branch -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>Source_Code_CD_BR = BRANCH_CD.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Required BranchMap: BranchCode = Source_Code_CD_BR; ProcedeBranchCode -&gt; STG.Source_Code_Branch.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -653,9 +702,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Market_Division_Code</strong><span class="seq">Field 27</span></td>
   <td class="position">401–405<span class="seq">5 chars</span></td>
-  <td>Procedure constant</td>
+  <td>Literal in ETL.Procede.usp_Get_InwardRisk_Data final result; no source column determines this value.</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>Literal in ETL.Procede.usp_Get_InwardRisk_Data final result; no source column determines this value. -&gt; usp_Get_InwardRisk_Data: Market_Division = &#x27;NA&#x27;. -&gt; Pass through to STG.Market_Division_Code. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Market_Division_Code -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>Market_Division = &#x27;NA&#x27;.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Market_Division_Code.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -669,9 +719,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Inward_Risk_Form_Code</strong><span class="seq">Field 28</span></td>
   <td class="position">406–410<span class="seq">5 chars</span></td>
-  <td>MPD.PLCY_COV_TYPE_CD</td>
+  <td>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.PLCY_COV_TYPE_CD</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.MAP_POLICY_DIRECT.PLCY_COV_TYPE_CD -&gt; usp_Get_InwardRisk_Data: Inward_Risk_Form_Code = PLCY_COV_TYPE_CD. -&gt; Required CoverageTypeMap: CoverageTypeCode = Inward_Risk_Form_Code; ProcedeCoverageTypeCode -&gt; STG.Inward_Risk_Form_Code. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Inward_Risk_Form_Code -&gt; DER Merge Derived Columns.Data_Row_2 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>Inward_Risk_Form_Code = PLCY_COV_TYPE_CD.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Required CoverageTypeMap: CoverageTypeCode = Inward_Risk_Form_Code; ProcedeCoverageTypeCode -&gt; STG.Inward_Risk_Form_Code.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -685,13 +736,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Underlying_Issuing_Company</strong><span class="seq">Field 29</span></td>
   <td class="position">411–665<span class="seq">255 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Underlying_Issuing_Company</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">255 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Underlying_Issuing_Company -&gt; DER Merge Derived Columns.Data_Row_3 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Underlying_Issuing_Company: (DT_STR,255,1252)REPLICATE(&quot; &quot;,255)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -701,13 +753,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Underlying_Primary_Inward_Risk_Number</strong><span class="seq">Field 30</span></td>
   <td class="position">666–695<span class="seq">30 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Underlying_Primary_Inward_Risk_Number</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">30 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Underlying_Primary_Inward_Risk_Number -&gt; DER Merge Derived Columns.Data_Row_3 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Underlying_Primary_Inward_Risk_Number: (DT_STR,30,1252)REPLICATE(&quot; &quot;,30)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -717,9 +770,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_Underlying_Primary_Limit</strong><span class="seq">Field 31</span></td>
   <td class="position">696–713<span class="seq">18 chars</span></td>
-  <td>PSD.OCC_LIMIT</td>
+  <td>EDW_PREPROD.dbo.ATT_PLCY_SECT_DET_EDW.OCC_LIMIT</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.ATT_PLCY_SECT_DET_EDW.OCC_LIMIT -&gt; usp_Get_InwardRisk_Data: Underlying_Primary_Limit = OCC_LIMIT. -&gt; Pass through to STG.Underlying_Primary_Limit. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Underlying_Primary_Limit -&gt; DER Merge Derived Columns.Data_Row_3 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>Underlying_Primary_Limit = OCC_LIMIT.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Underlying_Primary_Limit.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -733,13 +787,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Description</strong><span class="seq">Field 32</span></td>
   <td class="position">714–968<span class="seq">255 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Description</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">255 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Description -&gt; DER Merge Derived Columns.Data_Row_3 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Description: (DT_STR,255,1252)REPLICATE(&quot; &quot;,255)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -749,13 +804,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Ceding_Identification_Code</strong><span class="seq">Field 33</span></td>
   <td class="position">969–974<span class="seq">6 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Ceding_Identification_Code</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">6 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Ceding_Identification_Code -&gt; DER Merge Derived Columns.Data_Row_3 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Ceding_Identification_Code: (DT_STR,6,1252)REPLICATE(&quot; &quot;,6)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -765,13 +821,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Inward_Risk_Cancellation_Date</strong><span class="seq">Field 34</span></td>
   <td class="position">975–982<span class="seq">8 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Inward_Risk_Cancellation_Date</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">8 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Inward_Risk_Cancellation_Date -&gt; DER Merge Derived Columns.Data_Row_3 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Inward_Risk_Cancellation_Date: (DT_STR,8,1252)REPLICATE(&quot; &quot;,8)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -781,13 +838,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Inward_Risk_Cancellation_Time</strong><span class="seq">Field 35</span></td>
   <td class="position">983–988<span class="seq">6 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Inward_Risk_Cancellation_Time</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">6 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Inward_Risk_Cancellation_Time -&gt; DER Merge Derived Columns.Data_Row_3 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Inward_Risk_Cancellation_Time: (DT_STR,6,1252)REPLICATE(&quot; &quot;,6)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -800,6 +858,7 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td>ETL.Procede.InwardBridgeSource.InwardBridgeSource_Procede</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>ETL.Procede.InwardBridgeSource.InwardBridgeSource_Procede -&gt; usp_Get_InwardRisk_Data: Inward_Risk_Origin_Code = active source mapping&#x27;s InwardBridgeSource_Procede. -&gt; Pass through to STG.Inward_Risk_Origin_Code. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_Inward_Risk_Origin_Code -&gt; DER Merge Derived Columns.Data_Row_4 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>Inward_Risk_Origin_Code = active source mapping&#x27;s InwardBridgeSource_Procede.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.Inward_Risk_Origin_Code.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -813,13 +872,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Inward_Risk_Under_Ins_Name</strong><span class="seq">Field 37</span></td>
   <td class="position">995–1014<span class="seq">20 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Inward_Risk_Under_Ins_Name</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">20 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Inward_Risk_Under_Ins_Name -&gt; DER Merge Derived Columns.Data_Row_4 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Inward_Risk_Under_Ins_Name: (DT_STR,20,1252)REPLICATE(&quot; &quot;,20)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -829,13 +889,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Filler2</strong><span class="seq">Field 38</span></td>
   <td class="position">1015–1015<span class="seq">1 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Filler2</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">1 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Filler2 -&gt; DER Merge Derived Columns.Data_Row_4 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Filler2: (DT_STR,1,1252)&quot; &quot;</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -845,13 +906,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">User_Defined_Field_1</strong><span class="seq">Field 39</span></td>
   <td class="position">1016–1035<span class="seq">20 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.User_Defined_Field_1</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">20 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.User_Defined_Field_1 -&gt; DER Merge Derived Columns.Data_Row_4 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.User_Defined_Field_1: (DT_STR,20,1252)REPLICATE(&quot; &quot;,20)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -861,13 +923,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">User_Defined_Field_2</strong><span class="seq">Field 40</span></td>
   <td class="position">1036–1055<span class="seq">20 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.User_Defined_Field_2</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">20 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.User_Defined_Field_2 -&gt; DER Merge Derived Columns.Data_Row_4 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.User_Defined_Field_2: (DT_STR,20,1252)REPLICATE(&quot; &quot;,20)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -877,13 +940,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">User_Defined_Field_3</strong><span class="seq">Field 41</span></td>
   <td class="position">1056–1075<span class="seq">20 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.User_Defined_Field_3</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">20 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.User_Defined_Field_3 -&gt; DER Merge Derived Columns.Data_Row_4 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.User_Defined_Field_3: (DT_STR,20,1252)REPLICATE(&quot; &quot;,20)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -893,13 +957,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">User_Defined_Field_4</strong><span class="seq">Field 42</span></td>
   <td class="position">1076–1095<span class="seq">20 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.User_Defined_Field_4</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">20 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.User_Defined_Field_4 -&gt; DER Merge Derived Columns.Data_Row_4 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.User_Defined_Field_4: (DT_STR,20,1252)REPLICATE(&quot; &quot;,20)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -909,9 +974,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_UDF_5_TypeOfOrig</strong><span class="seq">Field 43</span></td>
   <td class="position">1096–1115<span class="seq">20 chars</span></td>
-  <td>ATP.DR_TYPEOFORGID; source</td>
+  <td>EDW_PREPROD.dbo.ATT_PLCY_EDW.DR_TYPEOFORGID; source</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.ATT_PLCY_EDW.DR_TYPEOFORGID; source -&gt; usp_Get_InwardRisk_Data: DRAGON -&gt; varchar(5)(ATP.DR_TYPEOFORGID); all other sources -&gt; NULL. -&gt; Pass through to STG.UDF_5_TypeOfOrig. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_UDF_5_TypeOfOrig -&gt; DER Merge Derived Columns.Data_Row_4 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>DRAGON -&gt; varchar(5)(ATP.DR_TYPEOFORGID); all other sources -&gt; NULL.</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Pass through to STG.UDF_5_TypeOfOrig.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -925,9 +991,10 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">F_UDF_6_Treaty_Alloc</strong><span class="seq">Field 44</span></td>
   <td class="position">1116–1135<span class="seq">20 chars</span></td>
-  <td>ATP.SUBTREATYALLOC</td>
+  <td>EDW_PREPROD.dbo.ATT_PLCY_EDW.SUBTREATYALLOC</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
+      <dt>Complete field path</dt><dd>EDW_PREPROD.dbo.ATT_PLCY_EDW.SUBTREATYALLOC -&gt; usp_Get_InwardRisk_Data: EDW_UDF_6_Treaty_Alloc = varchar(255)(ATP.SUBTREATYALLOC). -&gt; Optional TreatyAllocationMatrixMap: EDWTreatyAllocationDescription = EDW_UDF_6_Treaty_Alloc; ProcedeTreatyAllocationCode -&gt; STG.UDF_6_Treaty_Alloc. -&gt; OLE_SRC Get Inward Risk Data From Staging.F_UDF_6_Treaty_Alloc -&gt; DER Merge Derived Columns.Data_Row_4 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT. Binder step: Not changed.</dd>
       <dt>1 · Extract</dt><dd>EDW_UDF_6_Treaty_Alloc = varchar(255)(ATP.SUBTREATYALLOC).</dd>
       <dt>2 · Lookup &amp; staging</dt><dd>Optional TreatyAllocationMatrixMap: EDWTreatyAllocationDescription = EDW_UDF_6_Treaty_Alloc; ProcedeTreatyAllocationCode -&gt; STG.UDF_6_Treaty_Alloc.</dd>
       <dt>3 · Binder adjustment</dt><dd>Not changed.</dd>
@@ -941,13 +1008,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">User_Defined_Field_7</strong><span class="seq">Field 45</span></td>
   <td class="position">1136–1155<span class="seq">20 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.User_Defined_Field_7</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">20 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.User_Defined_Field_7 -&gt; DER Merge Derived Columns.Data_Row_5 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.User_Defined_Field_7: (DT_STR,20,1252)REPLICATE(&quot; &quot;,20)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -957,13 +1025,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">User_Defined_Field_8</strong><span class="seq">Field 46</span></td>
   <td class="position">1156–1175<span class="seq">20 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.User_Defined_Field_8</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">20 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.User_Defined_Field_8 -&gt; DER Merge Derived Columns.Data_Row_5 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.User_Defined_Field_8: (DT_STR,20,1252)REPLICATE(&quot; &quot;,20)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -973,13 +1042,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">User_Defined_Field_9</strong><span class="seq">Field 47</span></td>
   <td class="position">1176–1195<span class="seq">20 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.User_Defined_Field_9</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">20 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.User_Defined_Field_9 -&gt; DER Merge Derived Columns.Data_Row_5 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.User_Defined_Field_9: (DT_STR,20,1252)REPLICATE(&quot; &quot;,20)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -989,13 +1059,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">User_Defined_Field_10</strong><span class="seq">Field 48</span></td>
   <td class="position">1196–1215<span class="seq">20 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.User_Defined_Field_10</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">20 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.User_Defined_Field_10 -&gt; DER Merge Derived Columns.Data_Row_5 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.User_Defined_Field_10: (DT_STR,20,1252)REPLICATE(&quot; &quot;,20)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -1005,13 +1076,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Cancellation_Booking_Period</strong><span class="seq">Field 49</span></td>
   <td class="position">1216–1221<span class="seq">6 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Cancellation_Booking_Period</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">6 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Cancellation_Booking_Period -&gt; DER Merge Derived Columns.Data_Row_5 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Cancellation_Booking_Period: (DT_STR,6,1252)REPLICATE(&quot; &quot;,6)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -1021,13 +1093,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Reinstatement_Booking_Period</strong><span class="seq">Field 50</span></td>
   <td class="position">1222–1227<span class="seq">6 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Reinstatement_Booking_Period</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">6 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Reinstatement_Booking_Period -&gt; DER Merge Derived Columns.Data_Row_5 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Reinstatement_Booking_Period: (DT_STR,6,1252)REPLICATE(&quot; &quot;,6)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -1037,13 +1110,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">Filler</strong><span class="seq">Field 51</span></td>
   <td class="position">1228–2097<span class="seq">870 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.Filler</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">870 space(s); no source value.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.Filler -&gt; DER Merge Derived Columns.Data_Row_5 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.Filler: (DT_STR,870,1252)REPLICATE(&quot; &quot;,870)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -1053,13 +1127,14 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge data">Data</span></td>
   <td><strong class="field">End_of_Record_Marker</strong><span class="seq">Field 52</span></td>
   <td class="position">2098–2098<span class="seq">1 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / placeholder: DER Derive Optional Columns.End_of_Record_Marker</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">Literal &#x27;*&#x27;, right-padded with spaces to 1.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Derive Optional Columns.End_of_Record_Marker -&gt; DER Merge Derived Columns.Data_Row_5 -&gt; DER Create DataRow.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No EDW field feeds this output. The package directly generates the value shown in the exact SSIS expression below.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not read from STG_InwardRiskData for this field; DER Derive Optional Columns creates it directly in the file data flow.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable: binder processing updates staging, while this field is created as a literal in the file data flow.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">DER Derive Optional Columns.End_of_Record_Marker: (DT_STR,1,1252)&quot;*&quot;</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -1069,13 +1144,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge trailer">Trailer</span></td>
   <td><strong class="field">Business_Object_Type</strong><span class="seq">Field 1</span></td>
   <td class="position">1–8<span class="seq">8 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / filler: DER Create  Trailer Elements.Business_Object_Type</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">Literal INWRISK, right-padded with spaces.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Create  Trailer Elements.Business_Object_Type -&gt; DER Create Trailer.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No upstream table or column determines this output; the value is constructed directly by the package.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this literal.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">Literal INWRISK, right-padded with spaces.
+Exact SSIS expression (primary file-generation flow): (DT_STR,8,1252)(&quot;INWRISK&quot; + REPLICATE(&quot; &quot;,8 - LEN(&quot;INWRISK&quot;)))</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -1085,13 +1162,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge trailer">Trailer</span></td>
   <td><strong class="field">Header_Record_Literal</strong><span class="seq">Field 2</span></td>
   <td class="position">9–58<span class="seq">50 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / filler: DER Create  Trailer Elements.Header_Record_Literal</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">Literal TRAILER, right-padded with spaces.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Create  Trailer Elements.Header_Record_Literal -&gt; DER Create Trailer.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No upstream table or column determines this output; the value is constructed directly by the package.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this literal.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">Literal TRAILER, right-padded with spaces.
+Exact SSIS expression (primary file-generation flow): (DT_STR,50,1252)(&quot;TRAILER&quot; + REPLICATE(&quot; &quot;,50 - LEN(&quot;TRAILER&quot;)))</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -1101,13 +1180,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge trailer">Trailer</span></td>
   <td><strong class="field">Record_Count</strong><span class="seq">Field 3</span></td>
   <td class="position">59–73<span class="seq">15 chars</span></td>
-  <td>SSIS package variable / Row Count.</td>
+  <td>SSIS Valid Risk Records output -&gt; CNT Get Row Count -&gt; User::vsProcedeRecordCount</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">User::vsProcedeRecordCount, assigned by SSIS Row Count, zero-left-padded to 15.</dd>
+      <dt>Complete field path</dt><dd>The valid-record conditional split output flows through CNT Get Row Count before the staging destination. That component assigns User::vsProcedeRecordCount; the variable is initialized to zero. Multiple loop iterations or alternate execution paths affect its runtime value, so do not assume a file-wide aggregate. -&gt; DER Create  Trailer Elements.Record_Count -&gt; DER Create Trailer.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>The valid-record conditional split output flows through CNT Get Row Count before the staging destination. That component assigns User::vsProcedeRecordCount; the variable is initialized to zero. Multiple loop iterations or alternate execution paths affect its runtime value, so do not assume a file-wide aggregate.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Control / package variable path; not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this control value.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">User::vsProcedeRecordCount, assigned by SSIS Row Count, zero-left-padded to 15.
+Exact SSIS expression (primary file-generation flow): (DT_STR,15,1252)((DT_STR,15,1252)REPLICATE(&quot;0&quot;,15 - LEN((DT_WSTR,15)@[User::vsProcedeRecordCount])) + ((DT_STR,15,1252)@[User::vsProcedeRecordCount]))</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -1117,13 +1198,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge trailer">Trailer</span></td>
   <td><strong class="field">Filler2</strong><span class="seq">Field 4</span></td>
   <td class="position">74–2097<span class="seq">2024 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / filler: DER Create  Trailer Elements.Filler2</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">2024 spaces.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Create  Trailer Elements.Filler2 -&gt; DER Create Trailer.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No upstream table or column determines this output; the value is constructed directly by the package.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this literal.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">2024 spaces.
+Exact SSIS expression (primary file-generation flow): (DT_STR,2024,1252)REPLICATE(&quot; &quot;,2024)</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
@@ -1133,13 +1216,15 @@ main{padding:30px 24px 64px}section{margin-bottom:38px}.section-title{display:fl
   <td><span class="badge trailer">Trailer</span></td>
   <td><strong class="field">End_of_Record_Marker</strong><span class="seq">Field 5</span></td>
   <td class="position">2098–2098<span class="seq">1 chars</span></td>
-  <td>SSIS derived-column constant; no upstream field.</td>
+  <td>SSIS literal / filler: DER Create  Trailer Elements.End_of_Record_Marker</td>
   <td><details><summary>View transformations</summary>
     <dl class="transforms">
-      <dt>1 · Extract</dt><dd>Not applicable.</dd>
-      <dt>2 · Lookup &amp; staging</dt><dd>Not applicable; constructed in file data flow.</dd>
-      <dt>3 · Binder adjustment</dt><dd>Not applicable.</dd>
-      <dt>4 · File formatting</dt><dd class="expression">Literal *.</dd>
+      <dt>Complete field path</dt><dd>Package literal -&gt; DER Create  Trailer Elements.End_of_Record_Marker -&gt; DER Create Trailer.DataRow -&gt; Inward_Risk.DAT.</dd>
+      <dt>1 · Extract</dt><dd>No upstream table or column determines this output; the value is constructed directly by the package.</dd>
+      <dt>2 · Lookup &amp; staging</dt><dd>Not a staged policy-data field.</dd>
+      <dt>3 · Binder adjustment</dt><dd>Not applicable to this literal.</dd>
+      <dt>4 · File formatting</dt><dd class="expression">Literal *.
+Exact SSIS expression (primary file-generation flow): (DT_STR,1,1252)&quot;*&quot;</dd>
       <dt>5 · Delivery</dt><dd>Procede_ProcessBridge copies Inward_Risk.DAT with claim, loss and premium files into INWARD.DAT; copies to configured BATCH/DATA/INWB path and invokes configured ProcessProcede.BAT. No field-level transformation shown.</dd>
     </dl>
   </details></td>
