@@ -1,0 +1,1929 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="8/29/2023 12:55:14 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWNYPLPTA0552"
+  DTS:CreatorName="AWACGBL\hanawaz"
+  DTS:DTSID="{CEF5CC51-B158-4988-8CDE-09EC6122E05F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3002.113"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="01-01-report-runner-reports-extract"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="118"
+  DTS:VersionGUID="{6EC9E0D3-E74F-440C-8108-B3CA0082E342}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="3"
+      DTS:DTSID="{699D37BD-B881-4379-98CF-12079668D44D}"
+      DTS:ObjectName="ParentAuditKey">
+      <DTS:Property
+        DTS:DataType="3"
+        DTS:Name="ParameterValue">0</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8E5018A7-2584-4D62-833B-23EE7A5129A2}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="AuditKey">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F8A3AAEF-8D71-45BF-AE33-13FFF7146D29}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::ParentAuditKey]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ParentAuditKey">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{02B58D93-7BD4-41F8-BB79-EEC779985157}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCount">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{21316287-CF9D-4C58-90B1-8B1A982AD4D3}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountError">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{51177301-FE6D-441C-8C40-95149CE54B4F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountExtract">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{161B2248-12AB-4580-B9C0-66C8C7E67658}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TableIndex">
+      <DTS:VariableValue
+        DTS:DataType="8">PK_Reports</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{102FE9D4-9821-4F50-97B3-B7654D2B6C1B}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TableName">
+      <DTS:VariableValue
+        DTS:DataType="8">StageRR.Reports</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Disable Stage Indexes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{127349a9-470d-4c73-a3c3-1a0f8db1534b}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Disable Stage Indexes"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"alter index ALL on " + @[User::TableName]  + " disable;"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="alter index ALL on StageRR.Reports disable;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Rebuild ALL Stage Indexes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{93873628-fe93-4cf1-9f62-2c905f5c5cd4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Rebuild ALL Stage Indexes"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"alter index ALL on " +  @[User::TableName]  + " rebuild;"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="alter index ALL on StageRR.Reports rebuild;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Rebuild Stage PKs"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{cd315be9-ab64-476d-abbc-1595f415fbfd}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Rebuild Stage PKs"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"alter index " + @[User::TableIndex]  + " on " + @[User::TableName]  + " rebuild;"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="alter index PK_Reports on StageRR.Reports rebuild;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit Begin"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{E671C3E5-9E8D-42E2-A918-CA71ADC63C15}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit Begin"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="INSERT INTO [etl].[DimAudit]&#xA;           (ParentAuditKey&#xA;           ,[TableName]&#xA;           ,[PkgName]&#xA;           ,[PkgGUID]&#xA;           ,[PkgVersionGUID]&#xA;           ,[PkgVersionMajor]&#xA;           ,[PkgVersionMinor]&#xA;           ,[ExecStartDT]&#xA;           ,[ExecStopDT]&#xA;           ,[ExecutionInstanceGUID]&#xA;           ,[ExtractRowCnt]&#xA;           ,[InsertRowCnt]&#xA;           ,[UpdateRowCnt]&#xA;           ,[ErrorRowCnt]&#xA;           ,[TableInitialRowCnt]&#xA;           ,[TableFinalRowCnt]&#xA;           ,[TableMaxDateTime]&#xA;           ,[SuccessfulProcessingInd])&#xA;     VALUES&#xA;           (?&#xA;           ,? &#xA;           ,? &#xA;           ,? &#xA;           ,? &#xA;           ,? &#xA;           ,? &#xA;           ,?&#xA;           ,NULL&#xA;           , ?&#xA;           ,NULL&#xA;           ,0&#xA;           ,0&#xA;           ,NULL&#xA;           ,? &#xA;           ,NULL&#xA;           ,NULL&#xA;           ,'N')&#xA;SELECT AuditKey from [etl].[DimAudit] where TableName = ? and ExecStartDT = ?"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::AuditKey" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::ParentAuditKey"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::TableName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="System::PackageID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="System::VersionGUID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="System::VersionMajor"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="2"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="6"
+            SQLTask:DtsVariableName="System::VersionMinor"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="2"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="7"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="8"
+            SQLTask:DtsVariableName="System::ExecutionInstanceGUID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="9"
+            SQLTask:DtsVariableName="User::RowCount"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="10"
+            SQLTask:DtsVariableName="User::TableName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="11"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit End"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{6CC6E889-AF38-4345-9355-04480D758793}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit End"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="UPDATE [etl].[DimAudit]&#xA;SET ExecStopDT = SYSDATETIME()&#xA;&#x9;, ExtractRowCnt = ?&#xA;&#x9;,TableFinalRowCnt = ?&#xA;&#x9;,ErrorRowCnt = ?&#xA;&#x9;,SuccessfulProcessingInd='Y'&#xA;WHERE AuditKey = ?&#xA;;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::RowCountExtract"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::RowCount"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::RowCountError"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::AuditKey"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Row Count"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{98FC5868-B787-4BB2-A659-3DA636D10DEA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Row Count"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"select count(*) from " +  @[User::TableName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="select count(*) from StageRR.Reports"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::RowCount" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SRC to Stage"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{37660F63-65B0-4F40-BADD-02A8A2829407}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SRC to Stage"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          autoAdjustBufferSize="true"
+          version="1">
+          <components>
+            <component
+              refId="Package\SRC to Stage\Error RR Reports"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Error RR Reports"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">"error"."Reports"</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SRC to Stage\Error RR Reports.Connections[OleDbConnection]"
+                  connectionManagerID="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CognosAudit]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[CognosReportPath]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="CognosReportPath"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[CognosReportPath]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[CognosReportPath]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[ReportID]"
+                      cachedDataType="i4"
+                      cachedName="ReportID"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportID]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportID]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[ReportName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="ReportName"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportName]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportName]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[ReportOutputPath]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="ReportOutputPath"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportOutputPath]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportOutputPath]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[ReportFormat]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ReportFormat"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportFormat]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportFormat]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[MonthEndReport]"
+                      cachedDataType="ui1"
+                      cachedName="MonthEndReport"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[MonthEndReport]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[MonthEndReport]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[Active]"
+                      cachedDataType="ui1"
+                      cachedName="Active"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Active]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Active]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[Thread]"
+                      cachedDataType="i4"
+                      cachedName="Thread"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Thread]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Thread]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[ReportOrder]"
+                      cachedDataType="i4"
+                      cachedName="ReportOrder"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportOrder]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportOrder]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[Region]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Region"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Region]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[ProcessDay]"
+                      cachedDataType="i4"
+                      cachedName="ProcessDay"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ProcessDay]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ProcessDay]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[ReportSubFolder]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="ReportSubFolder"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportSubFolder]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportSubFolder]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[Email]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="400"
+                      cachedName="Email"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Email]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[comments]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="comments"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[comments]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[comments]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[ErrorCode]"
+                      cachedDataType="i4"
+                      cachedName="ErrorCode"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
+                      lineageId="Package\SRC to Stage\STG RR Reports.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].Columns[ErrorColumn]"
+                      cachedDataType="i4"
+                      cachedName="ErrorColumn"
+                      externalMetadataColumnId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ErrorColumn]"
+                      lineageId="Package\SRC to Stage\STG RR Reports.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[CognosReportPath]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="CognosReportPath" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportID]"
+                      dataType="i4"
+                      name="ReportID" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="ReportName" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportOutputPath]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="ReportOutputPath" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportFormat]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ReportFormat" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[MonthEndReport]"
+                      dataType="ui1"
+                      name="MonthEndReport" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Active]"
+                      dataType="ui1"
+                      name="Active" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Thread]"
+                      dataType="i4"
+                      name="Thread" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportOrder]"
+                      dataType="i4"
+                      name="ReportOrder" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Region" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ProcessDay]"
+                      dataType="i4"
+                      name="ProcessDay" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportSubFolder]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="ReportSubFolder" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="400"
+                      name="Email" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[comments]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="comments" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
+                      dataType="i4"
+                      name="ErrorCode" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ErrorColumn]"
+                      dataType="i4"
+                      name="ErrorColumn" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SRC to Stage\Error RR Reports.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\Error RR Reports.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\Error RR Reports.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\Error RR Reports.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SRC to Stage\RC Error"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="RC Error">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountError</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\SRC to Stage\RC Error.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SRC to Stage\RC Error.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\SRC to Stage\RC Error.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SRC to Stage\RC Extract"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="RC Extract">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountExtract</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\SRC to Stage\RC Extract.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SRC to Stage\RC Extract.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\SRC to Stage\RC Extract.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SRC to Stage\SRC RR Reports"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC RR Reports"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">"dbo"."Reports"</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">/*
+Title: SSIS Embedded 4110.sql
+
+Description:  
+
+Parameters:
+Return Value:
+
+Modification History
+
+Ver     When        Who             What
+v1.53   2024-01-8  Haq Nawaz      Update package with audit design pattern
+v1.52   2023-12-14  John Carter     Renamed from RRreports.Data Flow Task.StageRR Reports
+v1.00   2023-12-01  Haq Nawaz     Initial Data Pull from RR reports
+
+See comments containing !!! for important modifications that should be made in the future.
+
+Notes:
+
+*/
+
+
+select distinct 
+    CognosReportPath
+    ,replace(replace(replace(replace(replace(replace(replace(CognosReportPath,'/content/',''),'folder[@name=',''), 'report[@name=',''),']',''),'package[@name=',''),'content/',''),'''', '') Report_Path
+from StageRR.Reports
+;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SRC to Stage\SRC RR Reports.Connections[OleDbConnection]"
+                  connectionManagerID="{019BB936-6A74-4D80-9CA7-33F27D26B8C9}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ReportRunner]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[CognosReportPath]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[CognosReportPath]"
+                      length="500"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[CognosReportPath]"
+                      name="CognosReportPath"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ReportID]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportID]"
+                      name="ReportID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportName]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ReportName]"
+                      length="500"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportName]"
+                      name="ReportName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportOutputPath]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ReportOutputPath]"
+                      length="500"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportOutputPath]"
+                      name="ReportOutputPath"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportFormat]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ReportFormat]"
+                      length="50"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportFormat]"
+                      name="ReportFormat"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[MonthEndReport]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[MonthEndReport]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[MonthEndReport]"
+                      name="MonthEndReport"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Active]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[Active]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Active]"
+                      name="Active"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Thread]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[Thread]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Thread]"
+                      name="Thread"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportOrder]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ReportOrder]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportOrder]"
+                      name="ReportOrder"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Region]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[Region]"
+                      length="50"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Region]"
+                      name="Region"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ProcessDay]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ProcessDay]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ProcessDay]"
+                      name="ProcessDay"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportSubFolder]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ReportSubFolder]"
+                      length="255"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportSubFolder]"
+                      name="ReportSubFolder"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[Email]"
+                      length="400"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Email]"
+                      name="Email"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[comments]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[comments]"
+                      length="100"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[comments]"
+                      name="comments"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[CognosReportPath]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="CognosReportPath" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ReportID]"
+                      dataType="i4"
+                      name="ReportID" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ReportName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="ReportName" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ReportOutputPath]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="ReportOutputPath" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ReportFormat]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ReportFormat" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[MonthEndReport]"
+                      dataType="ui1"
+                      name="MonthEndReport" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[Active]"
+                      dataType="ui1"
+                      name="Active" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[Thread]"
+                      dataType="i4"
+                      name="Thread" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ReportOrder]"
+                      dataType="i4"
+                      name="ReportOrder" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[Region]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Region" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ProcessDay]"
+                      dataType="i4"
+                      name="ProcessDay" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[ReportSubFolder]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="ReportSubFolder" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="400"
+                      name="Email" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].ExternalColumns[comments]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="comments" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ReportID]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ReportID]"
+                      name="ReportID" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ReportName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ReportName]"
+                      name="ReportName" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[CognosReportPath]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[CognosReportPath]"
+                      name="CognosReportPath" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ReportOutputPath]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ReportOutputPath]"
+                      name="ReportOutputPath" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ReportFormat]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ReportFormat]"
+                      name="ReportFormat" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[MonthEndReport]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[MonthEndReport]"
+                      name="MonthEndReport" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[Active]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[Active]"
+                      name="Active" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[Thread]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[Thread]"
+                      name="Thread" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ReportOrder]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ReportOrder]"
+                      name="ReportOrder" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[Region]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[Region]"
+                      name="Region" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ProcessDay]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ProcessDay]"
+                      name="ProcessDay" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ReportSubFolder]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ReportSubFolder]"
+                      name="ReportSubFolder" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="400"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[Email]"
+                      name="Email" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[comments]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[comments]"
+                      name="comments" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SRC to Stage\STG RR Reports"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="STG RR Reports"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">"StageRR"."Reports"</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SRC to Stage\STG RR Reports.Connections[OleDbConnection]"
+                  connectionManagerID="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CognosAudit]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="RedirectRow"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[CognosReportPath]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="CognosReportPath"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[CognosReportPath]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[CognosReportPath]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[ReportID]"
+                      cachedDataType="i4"
+                      cachedName="ReportID"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportID]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportID]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[ReportName]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="ReportName"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportName]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportName]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[ReportOutputPath]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="ReportOutputPath"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportOutputPath]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportOutputPath]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[ReportFormat]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ReportFormat"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportFormat]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportFormat]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[MonthEndReport]"
+                      cachedDataType="ui1"
+                      cachedName="MonthEndReport"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[MonthEndReport]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[MonthEndReport]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[Active]"
+                      cachedDataType="ui1"
+                      cachedName="Active"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Active]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Active]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[Thread]"
+                      cachedDataType="i4"
+                      cachedName="Thread"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Thread]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Thread]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[ReportOrder]"
+                      cachedDataType="i4"
+                      cachedName="ReportOrder"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportOrder]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportOrder]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[Region]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Region"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Region]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[ProcessDay]"
+                      cachedDataType="i4"
+                      cachedName="ProcessDay"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ProcessDay]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ProcessDay]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[ReportSubFolder]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="255"
+                      cachedName="ReportSubFolder"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportSubFolder]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[ReportSubFolder]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[Email]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="400"
+                      cachedName="Email"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[Email]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].Columns[comments]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="comments"
+                      externalMetadataColumnId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[comments]"
+                      lineageId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output].Columns[comments]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[CognosReportPath]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="CognosReportPath" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportID]"
+                      dataType="i4"
+                      name="ReportID" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportName]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="ReportName" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportOutputPath]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="ReportOutputPath" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportFormat]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ReportFormat" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[MonthEndReport]"
+                      dataType="ui1"
+                      name="MonthEndReport" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Active]"
+                      dataType="ui1"
+                      name="Active" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Thread]"
+                      dataType="i4"
+                      name="Thread" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportOrder]"
+                      dataType="i4"
+                      name="ReportOrder" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Region" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ProcessDay]"
+                      dataType="i4"
+                      name="ProcessDay" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[ReportSubFolder]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="ReportSubFolder" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      codePage="1252"
+                      dataType="str"
+                      length="400"
+                      name="Email" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input].ExternalColumns[comments]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="comments" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SRC to Stage\STG RR Reports.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\STG RR Reports.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\STG RR Reports.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\STG RR Reports.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\SRC to Stage.Paths[OLE DB Destination Error Output]"
+              endId="Package\SRC to Stage\RC Error.Inputs[Row Count Input 1]"
+              name="OLE DB Destination Error Output"
+              startId="Package\SRC to Stage\STG RR Reports.Outputs[OLE DB Destination Error Output]" />
+            <path
+              refId="Package\SRC to Stage.Paths[OLE DB Source Output]"
+              endId="Package\SRC to Stage\RC Extract.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\SRC to Stage\SRC RR Reports.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\SRC to Stage.Paths[Row Count Output 1]"
+              endId="Package\SRC to Stage\STG RR Reports.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\SRC to Stage\RC Extract.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\SRC to Stage.Paths[Row Count Output 11]"
+              endId="Package\SRC to Stage\Error RR Reports.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\SRC to Stage\RC Error.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Base Tables"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F90ADDEE-C33A-4F28-9F31-0ED26699F447}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Base Tables"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"truncate table " +  @[User::TableName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="truncate table StageRR.Reports" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{D6691CD2-F5E4-4BA0-AE31-C29C478CEC19}"
+      DTS:From="Package\Truncate Base Tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL Audit Begin" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{BC2DF155-91F8-4F4C-8FC4-92A736D57A44}"
+      DTS:From="Package\SQL Audit Begin"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Rebuild Stage PKs" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{CD09A7DE-A746-45C1-A9C8-97ABA1968F46}"
+      DTS:From="Package\SRC to Stage"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Rebuild ALL Stage Indexes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{462A7394-F388-4643-821F-A3EF7FD62E75}"
+      DTS:From="Package\Rebuild ALL Stage Indexes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\SQL Row Count" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{36258600-92EC-4434-9E50-9804770B110B}"
+      DTS:From="Package\Disable Stage Indexes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Truncate Base Tables" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{51577331-140F-432D-A27A-59B6C83D37C8}"
+      DTS:From="Package\SQL Row Count"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\SQL Audit End" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{3DEE693A-5218-4BEB-9B65-BB6AD56748B8}"
+      DTS:From="Package\Rebuild Stage PKs"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\SRC to Stage" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{394F15CA-A733-49A6-B830-ED53E6D8CB80}"
+      DTS:EventID="16384"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{DF124DC7-7496-44CB-902E-0E3A9AD364A2}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Audit On Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{3981161a-da02-453a-8e54-1071f8eb2d5a}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Audit On Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+              SQLTask:SqlStatementSource="UPDATE [etl].[DimAudit]&#xA;SET &#xA;                ExecStopDT = SYSDATETIME()&#xA;                ,SuccessfulProcessingInd='N'&#xA;                ,message =?&#xA;                ,FailureTask = ?&#xA;WHERE AuditKey = ?&#xA;;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::AuditKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql12">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="220,42"
+          Id="Package\Disable Stage Indexes"
+          TopLeft="395,78" />
+        <NodeLayout
+          Size="245.333333333334,42.6666666666667"
+          Id="Package\Rebuild ALL Stage Indexes"
+          TopLeft="389,495" />
+        <NodeLayout
+          Size="210,42"
+          Id="Package\Rebuild Stage PKs"
+          TopLeft="401,328" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\SQL Audit Begin"
+          TopLeft="426,247" />
+        <NodeLayout
+          Size="152,42"
+          Id="Package\SQL Audit End"
+          TopLeft="438.5,653" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\SQL Row Count"
+          TopLeft="432,573" />
+        <NodeLayout
+          Size="204,42"
+          Id="Package\SRC to Stage"
+          TopLeft="407.5,412.642857142857" />
+        <NodeLayout
+          Size="198,42"
+          Id="Package\Truncate Base Tables"
+          TopLeft="405.928571428571,167.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="507.964285714286,209.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.5"
+              Start="0,0"
+              End="0,30">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="508.5,289">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,39"
+              Start="0,0"
+              End="0,31.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="510.5,454.642857142857">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,40.357142857143"
+              Start="0,0"
+              End="0,32.857142857143">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.857142857143" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="511.25,538">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,35"
+              Start="0,0"
+              End="0,27.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="504.964285714286,120">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,47.5"
+              Start="0,0"
+              End="0,40">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="512.75,615">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="507.75,370">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,42.642857142857"
+              Start="0,0"
+              End="0,35.142857142857">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.142857142857" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package.EventHandlers[OnError]\SQL Audit On Error"
+          TopLeft="314.500002644956,168.38596291181" />
+        <AnnotationLayout
+          Text="SQL Audit on Error:&#xA;Updates PackageExecutionLog on Error."
+          ParentId="Package.EventHandlers[OnError]"
+          Size="253.333333333334,51.3333333333334"
+          Id="b107826a-6d1c-4b57-81ab-95076225f578"
+          TopLeft="312.238097916756,84.1704248386325">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\SRC to Stage">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="162,42"
+          Id="Package\SRC to Stage\STG RR Reports"
+          TopLeft="542.22222218175,296.754387905283" />
+        <NodeLayout
+          Size="162,42"
+          Id="Package\SRC to Stage\SRC RR Reports"
+          TopLeft="534.333332850425,97.439394562965" />
+        <NodeLayout
+          Size="173,42"
+          Id="Package\SRC to Stage\RC Extract"
+          TopLeft="531,195" />
+        <NodeLayout
+          Size="164,42"
+          Id="Package\SRC to Stage\Error RR Reports"
+          TopLeft="540,490.754387905283" />
+        <NodeLayout
+          Size="122,42"
+          Id="Package\SRC to Stage\RC Error"
+          TopLeft="557,406.754387905283" />
+        <EdgeLayout
+          Id="Package\SRC to Stage.Paths[Row Count Output 11]"
+          TopLeft="620,448.754387905283">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,42"
+              Start="0,0"
+              End="0,34.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SRC to Stage.Paths[Row Count Output 1]"
+          TopLeft="620.361111090875,237">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,59.754387905283"
+              Start="0,0"
+              End="0,52.254387905283">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.254387905283" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SRC to Stage.Paths[OLE DB Source Output]"
+          TopLeft="616.416666425213,139.439394562965">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,55.560605437035"
+              Start="0,0"
+              End="0,48.060605437035">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,48.060605437035" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SRC to Stage.Paths[OLE DB Destination Error Output]"
+          TopLeft="620.611111090875,338.754387905283">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,68"
+              Start="0,0"
+              End="0,60.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,60.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-73.20890625,24.533203125,146.4178125,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SRC to Stage\STG RR Reports">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\SRC to Stage\SRC RR Reports">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\SRC to Stage\Error RR Reports">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

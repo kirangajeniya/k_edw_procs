@@ -1,0 +1,1511 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="3/28/2024 8:03:49 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="CPC-Manik-I7RNP"
+  DTS:CreatorName="AWACGBL\mas"
+  DTS:DTSID="{F7E566C7-4373-4D0C-A242-F1CCF84E8ED4}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5397.1"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="PrepareClaimTriangleStep2"
+  DTS:PackageType="5"
+  DTS:VersionBuild="57"
+  DTS:VersionGUID="{F2D05FC3-DAB4-41CD-B29B-35185EB3E780}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Actuarial]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+      DTS:ObjectName="Actuarial">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::Actuarial_ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=sharedservices-db-uat;Initial Catalog=Actuarial;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-PrepareClaimTriangleStep2-{714ECF2C-7464-4190-94E2-40D14981AE82}sharedservices-db-uat.Actuarial;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{309BE075-8F23-4410-90F4-B46D8A7D54D4}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RunId">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Fetching Execution RunID"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{ddc5af22-0244-43f5-9b1d-630562234309}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fetching Execution RunID"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+          SQLTask:SqlStatementSource="Select MAX(RunID) ExecutionRun from RR_ProcessRunStats WHERE ProcessDescription = 'Initiate Reinsurance Renewal Process' and RunStatus = 1"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::RunId" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Generate GroundUp Triangles Output"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{BE537E05-C056-46EB-A1D0-8DF51655628B}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Generate GroundUp Triangles Output"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:EventHandlers>
+        <DTS:EventHandler
+          DTS:refId="Package\Generate GroundUp Triangles Output.EventHandlers[OnError]"
+          DTS:CreationName="OnError"
+          DTS:DTSID="{AD9CF921-46E3-4CED-A7D4-4BF6350C567B}"
+          DTS:EventID="3"
+          DTS:EventName="OnError"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{05A7E127-9693-47FF-BD83-BE7E04CC58EE}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Generate GroundUp Triangles Output.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{d8ad8b2c-cbd3-4a6c-aabb-9001f8d88d64}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Error"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ", '" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Error', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Failure', '" + REPLACE( (DT_WSTR,20)@[System::ErrorCode] + " :: " + @[System::ErrorDescription], "'", "''" ) + "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0, '2024-04-23 13:20:48', 'Error', 'PrepareClaimTriangleStep2', '', 'Failure', '0 :: ')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\Generate GroundUp Triangles Output.EventHandlers[OnError]\Update ProcessRun Status"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{324b02db-36f3-43af-9ea3-dde6258ac78e}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Update ProcessRun Status"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"UPDATE RR_ProcessRunStats
+SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution'
+WHERE RunID = " +  (DT_WSTR,20) @[User::RunId]</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="UPDATE RR_ProcessRunStats&#xA;SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution'&#xA;WHERE RunID = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:PrecedenceConstraints>
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\Generate GroundUp Triangles Output.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+              DTS:CreationName=""
+              DTS:DTSID="{fd36ec14-0225-45e6-aa50-d03489ba20b4}"
+              DTS:From="Package\Generate GroundUp Triangles Output.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint"
+              DTS:To="Package\Generate GroundUp Triangles Output.EventHandlers[OnError]\Update ProcessRun Status" />
+          </DTS:PrecedenceConstraints>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\Generate GroundUp Triangles Output.EventHandlers[OnPostExecute]"
+          DTS:CreationName="OnPostExecute"
+          DTS:DTSID="{80B446EE-5DA8-469C-8010-93189B53935D}"
+          DTS:EventID="0"
+          DTS:EventName="OnPostExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{D1CFABA2-3E96-40E2-96A9-75EE9A3FAE0F}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Generate GroundUp Triangles Output.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{c4175eab-4d46-4f76-8bda-a01406d91f0e}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Completed"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ", '" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Success', '" + @[System::SourceName] + " - TaskExecution Completed."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0, '2024-04-23 13:20:48', 'Information', 'PrepareClaimTriangleStep2', '', 'Success', ' - TaskExecution Completed.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\Generate GroundUp Triangles Output.EventHandlers[OnPreExecute]"
+          DTS:CreationName="OnPreExecute"
+          DTS:DTSID="{9BA24722-48DF-40B1-BCF0-8EC9FAC0D819}"
+          DTS:EventID="0"
+          DTS:EventName="OnPreExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{CD439E0C-1B7D-4570-AB0F-2906687F11F4}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Generate GroundUp Triangles Output.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{58cecbc5-5e32-4ccf-8e76-6ee36c27590c}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Initiation"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId]  + ", '" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Initiation', '" + @[System::SourceName] + " - TaskExecution Started."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0, '2024-04-23 13:20:48', 'Information', 'PrepareClaimTriangleStep2', '', 'Initiation', ' - TaskExecution Started.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+      </DTS:EventHandlers>
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>OutputGroundupTriangles.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Output Claim List"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{16B8DCF3-DC9C-4450-A87F-7B1CEE01EA66}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Output Claim List">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Output Claim List\usp_qry10a_Fill_In_Master_Claim_No"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{FFA80010-E1C0-41C8-B93B-C30463F451C4}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_qry10a_Fill_In_Master_Claim_No"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+              SQLTask:BypassPrepare="False"
+              SQLTask:SqlStatementSource="UPDATE RR_tbl_Data_Adjusted_Claims &#xA;SET RR_tbl_Data_Adjusted_Claims.[Master Claim No] = [claimmasterreference]&#xA;WHERE RR_tbl_Data_Adjusted_Claims.[Master Claim Indicator] = 'Y'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Output Claim List\usp_qry10b_Large_Loss_List"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{2293B07D-C77E-439F-A2A2-AAD1F9B2B886}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_qry10b_Large_Loss_List"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"EXEC [dbo].[usp_qry10b_Large_Loss_List]  '" + @[System::PackageName] + "' , " + (DT_WSTR,10)@[User::RunId]</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+              SQLTask:BypassPrepare="False"
+              SQLTask:SqlStatementSource="EXEC [dbo].[usp_qry10b_Large_Loss_List]  'PrepareClaimTriangleStep2' , 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Output Claim List\usp_qry10c_Update_Part_of_Large_Loss_Indicator"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{C13E760C-46A9-4B1A-8760-D98BCA69E6D1}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_qry10c_Update_Part_of_Large_Loss_Indicator"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+              SQLTask:BypassPrepare="False"
+              SQLTask:SqlStatementSource="UPDATE RR_tbl_Data_Adjusted_Claims&#xA; SET RR_tbl_Data_Adjusted_Claims.[Part of Large Loss Indicator] = 'Y'&#xA;FROM RR_tbl_Data_Adjusted_Claims &#xA; INNER JOIN RR_tbl_Mapping_Large_Losses &#xA;  ON RR_tbl_Data_Adjusted_Claims.[Master Claim No] = RR_tbl_Mapping_Large_Losses.[ClaimMasterReference] &#xA;WHERE RR_tbl_Mapping_Large_Losses.[Large Loss Indicator] Is Not Null" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Output Claim List\usp_qry11_Create_Output_Claim List_Ex_Runoff with PAID"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{D78D25CF-1B99-4889-BCD6-D17B3AD7ACA9}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_qry11_Create_Output_Claim List_Ex_Runoff with PAID"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">" EXEC [dbo].[usp_qry11_Create_Output_Claim List_Ex_Runoff with PAID]  '" + @[System::PackageName] + "' , " + (DT_WSTR,10)@[User::RunId]</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+              SQLTask:BypassPrepare="False"
+              SQLTask:SqlStatementSource=" EXEC [dbo].[usp_qry11_Create_Output_Claim List_Ex_Runoff with PAID]  'PrepareClaimTriangleStep2' , 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Output Claim List.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{E70F0E15-9361-47E8-95E1-2B0658DA6223}"
+          DTS:From="Package\Output Claim List\usp_qry10a_Fill_In_Master_Claim_No"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\Output Claim List\usp_qry10b_Large_Loss_List" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Output Claim List.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{10DB7012-AD88-477E-98D0-D76FAAE0EE2E}"
+          DTS:From="Package\Output Claim List\usp_qry10b_Large_Loss_List"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\Output Claim List\usp_qry10c_Update_Part_of_Large_Loss_Indicator" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Output Claim List.PrecedenceConstraints[Constraint 4]"
+          DTS:CreationName=""
+          DTS:DTSID="{FBA588F5-5B10-4ED4-98B1-D4F4225C7F4B}"
+          DTS:From="Package\Output Claim List\usp_qry10c_Update_Part_of_Large_Loss_Indicator"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 4"
+          DTS:To="Package\Output Claim List\usp_qry11_Create_Output_Claim List_Ex_Runoff with PAID" />
+      </DTS:PrecedenceConstraints>
+      <DTS:EventHandlers>
+        <DTS:EventHandler
+          DTS:refId="Package\Output Claim List.EventHandlers[OnError]"
+          DTS:CreationName="OnError"
+          DTS:DTSID="{31BC2F45-FAFA-49F2-A0A1-DCAAC9109DF1}"
+          DTS:EventID="0"
+          DTS:EventName="OnError"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{591C3966-2A4E-4530-BF8F-B0D2894C93AF}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Output Claim List.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{276f6474-cae7-4e07-a42f-e74639703f3a}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Error"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ", '" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Error', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Failure', '" + REPLACE( (DT_WSTR,20)@[System::ErrorCode] + " :: " + @[System::ErrorDescription], "'", "''" ) + "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0, '2024-04-23 13:20:48', 'Error', 'PrepareClaimTriangleStep2', '', 'Failure', '0 :: ')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\Output Claim List.EventHandlers[OnError]\Update ProcessRun Status"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{207a9561-c163-495d-a492-ef4f709bd7d4}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Update ProcessRun Status"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"UPDATE RR_ProcessRunStats
+SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution'
+WHERE RunID = " +  (DT_WSTR,20) @[User::RunId]</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="UPDATE RR_ProcessRunStats&#xA;SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution'&#xA;WHERE RunID = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:PrecedenceConstraints>
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\Output Claim List.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+              DTS:CreationName=""
+              DTS:DTSID="{c487aff1-bbb8-4dc1-b5e0-9f588f4b9829}"
+              DTS:From="Package\Output Claim List.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint"
+              DTS:To="Package\Output Claim List.EventHandlers[OnError]\Update ProcessRun Status" />
+          </DTS:PrecedenceConstraints>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\Output Claim List.EventHandlers[OnPostExecute]"
+          DTS:CreationName="OnPostExecute"
+          DTS:DTSID="{B2665759-3DAC-4C60-9FD1-D6C362EF6706}"
+          DTS:EventID="0"
+          DTS:EventName="OnPostExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{365C3634-1135-43C6-9FAE-8700C06EB9E6}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Output Claim List.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{6036ebdc-c082-432a-8c14-567f1097c4cd}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Completed"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ", '" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Success', '" + @[System::SourceName] + " - TaskExecution Completed."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0, '2024-04-23 13:20:48', 'Information', 'PrepareClaimTriangleStep2', '', 'Success', ' - TaskExecution Completed.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\Output Claim List.EventHandlers[OnPreExecute]"
+          DTS:CreationName="OnPreExecute"
+          DTS:DTSID="{BB79B6D5-EAD4-48D6-8217-91E1D805513A}"
+          DTS:EventID="0"
+          DTS:EventName="OnPreExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{A71B8B18-B8BF-49D7-A364-EF84A011B960}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Output Claim List.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{f87460c9-07dd-4164-a789-a98221d7ae26}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Initiation"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId]  + ", '" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Initiation', '" + @[System::SourceName] + " - TaskExecution Started."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0, '2024-04-23 13:20:48', 'Information', 'PrepareClaimTriangleStep2', '', 'Initiation', ' - TaskExecution Started.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+      </DTS:EventHandlers>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{F1EF8262-F101-4CFB-BFE2-861C38D766AE}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="RR_tbl_Data_Unadjusted_Claims">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims\usp_qry01b_create_data_unadjusted_claimlist_v2"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{12D77205-DB7A-4339-8123-454B8CD54C1E}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_qry01b_create_data_unadjusted_claimlist_v2"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">" EXEC [dbo].[usp_qry01b_create_data_unadjusted_claimlist_v2]  '" + @[System::PackageName] + "' , " + (DT_WSTR,10)@[User::RunId]</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+              SQLTask:BypassPrepare="False"
+              SQLTask:SqlStatementSource=" EXEC [dbo].[usp_qry01b_create_data_unadjusted_claimlist_v2]  'PrepareClaimTriangleStep2' , 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims\usp_qry03_Create_Data_Summarized_Transactional"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{34C929D2-7EAA-4F4F-9D87-6BF9E50045A5}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_qry03_Create_Data_Summarized_Transactional"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"EXEC [dbo].[usp_qry03_Create_Data_Summarized_Transactional]  '" + @[System::PackageName] + "' , " + (DT_WSTR,10)@[User::RunId]</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+              SQLTask:BypassPrepare="False"
+              SQLTask:SqlStatementSource="EXEC [dbo].[usp_qry03_Create_Data_Summarized_Transactional]  'PrepareClaimTriangleStep2' , 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims\usp_qry04_Create_Data_Unadjusted_Claims"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{9D008841-9604-4E65-9F9F-FB70EF42E567}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="usp_qry04_Create_Data_Unadjusted_Claims"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"EXEC [dbo].[usp_qry04_Create_Data_Unadjusted_Claims]  '" + @[System::PackageName] + "' , " + (DT_WSTR,10)@[User::RunId]</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+              SQLTask:BypassPrepare="False"
+              SQLTask:SqlStatementSource="EXEC [dbo].[usp_qry04_Create_Data_Unadjusted_Claims]  'PrepareClaimTriangleStep2' , 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims.PrecedenceConstraints[Constraint 7]"
+          DTS:CreationName=""
+          DTS:DTSID="{1DF400D5-CB04-436E-8E5B-242E0F8A02E0}"
+          DTS:From="Package\RR_tbl_Data_Unadjusted_Claims\usp_qry03_Create_Data_Summarized_Transactional"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 7"
+          DTS:To="Package\RR_tbl_Data_Unadjusted_Claims\usp_qry04_Create_Data_Unadjusted_Claims" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims.PrecedenceConstraints[Constraint 8]"
+          DTS:CreationName=""
+          DTS:DTSID="{0CB9179E-ADB3-40D3-9326-376474BC6F93}"
+          DTS:From="Package\RR_tbl_Data_Unadjusted_Claims\usp_qry01b_create_data_unadjusted_claimlist_v2"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 8"
+          DTS:To="Package\RR_tbl_Data_Unadjusted_Claims\usp_qry04_Create_Data_Unadjusted_Claims" />
+      </DTS:PrecedenceConstraints>
+      <DTS:EventHandlers>
+        <DTS:EventHandler
+          DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnError]"
+          DTS:CreationName="OnError"
+          DTS:DTSID="{E1A80976-070A-459D-ADC0-6AEDCE033C00}"
+          DTS:EventID="0"
+          DTS:EventName="OnError"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{0843BBCB-EDD4-455F-8EE2-F5D3D5ADB83C}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{8ab338f3-d470-40b4-b2b5-b9f601db0553}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Error"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ", '" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Error', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Failure', '" + REPLACE( (DT_WSTR,20)@[System::ErrorCode] + " :: " + @[System::ErrorDescription], "'", "''" ) + "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0, '2024-04-23 13:20:48', 'Error', 'PrepareClaimTriangleStep2', '', 'Failure', '0 :: ')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnError]\Update ProcessRun Status"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{45c9631c-7810-463b-9610-317e4e8d3ffa}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Update ProcessRun Status"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"UPDATE RR_ProcessRunStats
+SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution'
+WHERE RunID = " +  (DT_WSTR,20) @[User::RunId]</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="UPDATE RR_ProcessRunStats&#xA;SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution'&#xA;WHERE RunID = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:PrecedenceConstraints>
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+              DTS:CreationName=""
+              DTS:DTSID="{a4ec7f28-a6f4-4c87-b304-bd6ebc1fa3ab}"
+              DTS:From="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint"
+              DTS:To="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnError]\Update ProcessRun Status" />
+          </DTS:PrecedenceConstraints>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnPostExecute]"
+          DTS:CreationName="OnPostExecute"
+          DTS:DTSID="{9B74D095-AA85-4F94-9193-972D20402AC6}"
+          DTS:EventID="0"
+          DTS:EventName="OnPostExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{4FA57E5A-94E5-455F-A593-A15EFB5DB2F9}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{862afd2e-7ea8-4ab0-b8d0-b13b5c138ba9}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Completed"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ", '" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Success', '" + @[System::SourceName] + " - TaskExecution Completed."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0, '2024-04-23 13:20:48', 'Information', 'PrepareClaimTriangleStep2', '', 'Success', ' - TaskExecution Completed.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnPreExecute]"
+          DTS:CreationName="OnPreExecute"
+          DTS:DTSID="{257DC3AD-0791-42B3-9E67-0E6763FCBBC4}"
+          DTS:EventID="0"
+          DTS:EventName="OnPreExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{CED93E48-4849-4A58-A4B3-DE67D816201B}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{084bc83b-62ad-4acb-a89f-847ddedc2148}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Initiation"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId]  + ", '" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Initiation', '" + @[System::SourceName] + " - TaskExecution Started."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0, '2024-04-23 13:20:48', 'Information', 'PrepareClaimTriangleStep2', '', 'Initiation', ' - TaskExecution Started.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+      </DTS:EventHandlers>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\usp_qry10_Create_Data_Adjusted_Claims"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{49E7DCB3-4852-4B45-B4F8-C866DFF999A1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="usp_qry10_Create_Data_Adjusted_Claims"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">" EXEC dbo.usp_qry10_Create_Data_Adjusted_Claims  '" + @[System::PackageName] + "' , " + (DT_WSTR,10)@[User::RunId]</DTS:PropertyExpression>
+      <DTS:EventHandlers>
+        <DTS:EventHandler
+          DTS:refId="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnError]"
+          DTS:CreationName="OnError"
+          DTS:DTSID="{3E03AA04-0EE8-4379-993C-E2FC3DD1B9EB}"
+          DTS:EventID="0"
+          DTS:EventName="OnError"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{FB45D5E4-B4FD-4337-AFFD-C1D968C336C3}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{9f939e3e-ccc5-40d1-81ba-15412dc74558}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Error"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ", '" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Error', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Failure', '" + REPLACE( (DT_WSTR,20)@[System::ErrorCode] + " :: " + @[System::ErrorDescription], "'", "''" ) + "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0, '2024-04-23 13:20:48', 'Error', 'PrepareClaimTriangleStep2', '', 'Failure', '0 :: ')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnError]\Update ProcessRun Status"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{28c531bc-7ea9-477d-827a-a3c9d757bc2a}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Update ProcessRun Status"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"UPDATE RR_ProcessRunStats
+SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution'
+WHERE RunID = " +  (DT_WSTR,20) @[User::RunId]</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="UPDATE RR_ProcessRunStats&#xA;SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution'&#xA;WHERE RunID = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:PrecedenceConstraints>
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+              DTS:CreationName=""
+              DTS:DTSID="{6d1b94da-ec43-457b-b6ce-893511e6cb05}"
+              DTS:From="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint"
+              DTS:To="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnError]\Update ProcessRun Status" />
+          </DTS:PrecedenceConstraints>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnPostExecute]"
+          DTS:CreationName="OnPostExecute"
+          DTS:DTSID="{6B110282-B207-4F25-A475-938A4E5C93FC}"
+          DTS:EventID="0"
+          DTS:EventName="OnPostExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{90E15889-63A9-4B11-AA04-70F667846C3B}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{8d0f0338-835e-4e4b-83c0-4ce2146eef0a}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Completed"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ", '" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Success', '" + @[System::SourceName] + " - TaskExecution Completed."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0, '2024-04-23 13:20:48', 'Information', 'PrepareClaimTriangleStep2', '', 'Success', ' - TaskExecution Completed.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnPreExecute]"
+          DTS:CreationName="OnPreExecute"
+          DTS:DTSID="{40090504-6852-4CBA-BD4A-37A6F407F4A8}"
+          DTS:EventID="0"
+          DTS:EventName="OnPreExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{AEA81EB0-8FBF-4E02-AEBE-0619D1F465DC}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{9b45853b-27ed-42e3-98b2-98bfd7ddfbcc}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Initiation"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId]  + ", '" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Initiation', '" + @[System::SourceName] + " - TaskExecution Started."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0, '2024-04-23 13:20:48', 'Information', 'PrepareClaimTriangleStep2', '', 'Initiation', ' - TaskExecution Started.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+      </DTS:EventHandlers>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{714ECF2C-7464-4190-94E2-40D14981AE82}"
+          SQLTask:SqlStatementSource=" EXEC dbo.usp_qry10_Create_Data_Adjusted_Claims  'PrepareClaimTriangleStep2' , 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{7848FD7F-A15F-426C-8148-3CE91E9A62F2}"
+      DTS:From="Package\RR_tbl_Data_Unadjusted_Claims"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\usp_qry10_Create_Data_Adjusted_Claims" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{976BCE9D-C581-41D5-8CFE-B8A7590E7965}"
+      DTS:From="Package\usp_qry10_Create_Data_Adjusted_Claims"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Output Claim List" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{2D1D6299-CCD3-4C4C-BD43-4F6C13E434AB}"
+      DTS:From="Package\Fetching Execution RunID"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\RR_tbl_Data_Unadjusted_Claims" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{2C14DB42-F41F-4BAC-BB6F-E441567E1C6B}"
+      DTS:From="Package\Output Claim List"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Generate GroundUp Triangles Output" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="207,42"
+          Id="Package\Fetching Execution RunID"
+          TopLeft="269,5.5" />
+        <NodeLayout
+          Size="263,42"
+          Id="Package\Generate GroundUp Triangles Output"
+          TopLeft="241,1028.5" />
+        <NodeLayout
+          Size="266,42"
+          Id="Package\Output Claim List\usp_qry10a_Fill_In_Master_Claim_No"
+          TopLeft="58,5.5" />
+        <NodeLayout
+          Size="257,42"
+          Id="Package\Output Claim List\usp_qry10b_Large_Loss_List"
+          TopLeft="62.5,107.5" />
+        <NodeLayout
+          Size="331,42"
+          Id="Package\Output Claim List\usp_qry10c_Update_Part_of_Large_Loss_Indicator"
+          TopLeft="25.5,209.5" />
+        <NodeLayout
+          Size="371,42"
+          Id="Package\Output Claim List\usp_qry11_Create_Output_Claim List_Ex_Runoff with PAID"
+          TopLeft="5.50000000000006,311.5" />
+        <EdgeLayout
+          Id="Package\Output Claim List.PrecedenceConstraints[Constraint 2]"
+          TopLeft="191,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Output Claim List.PrecedenceConstraints[Constraint 3]"
+          TopLeft="191,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Output Claim List.PrecedenceConstraints[Constraint 4]"
+          TopLeft="191,251.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="382,408"
+          Size="382,452"
+          Id="Package\Output Claim List"
+          TopLeft="181.5,516.5" />
+        <NodeLayout
+          Size="324,42"
+          Id="Package\RR_tbl_Data_Unadjusted_Claims\usp_qry01b_create_data_unadjusted_claimlist_v2"
+          TopLeft="5.50000000000006,5.49999999999989" />
+        <NodeLayout
+          Size="339,42"
+          Id="Package\RR_tbl_Data_Unadjusted_Claims\usp_qry03_Create_Data_Summarized_Transactional"
+          TopLeft="390,5.49999999999989" />
+        <NodeLayout
+          Size="300,42"
+          Id="Package\RR_tbl_Data_Unadjusted_Claims\usp_qry04_Create_Data_Unadjusted_Claims"
+          TopLeft="409.5,107.5" />
+        <EdgeLayout
+          Id="Package\RR_tbl_Data_Unadjusted_Claims.PrecedenceConstraints[Constraint 7]"
+          TopLeft="559.5,47.4999999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="48.6666666666666,60"
+              Start="0,0"
+              End="48.6666666666666,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.8090185676392" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.8090185676392"
+                    Point2="0,35.8090185676392"
+                    Point3="4,35.8090185676392" />
+                  <mssgle:LineSegment
+                    End="44.6666666666666,35.8090185676392" />
+                  <mssgle:CubicBezierSegment
+                    Point1="44.6666666666666,35.8090185676392"
+                    Point2="48.6666666666666,35.8090185676392"
+                    Point3="48.6666666666666,39.8090185676392" />
+                  <mssgle:LineSegment
+                    End="48.6666666666666,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\RR_tbl_Data_Unadjusted_Claims.PrecedenceConstraints[Constraint 8]"
+          TopLeft="167.5,47.4999999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="343.333333333333,60"
+              Start="0,0"
+              End="343.333333333333,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.8090185676393" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.8090185676393"
+                    Point2="0,35.8090185676393"
+                    Point3="4,35.8090185676393" />
+                  <mssgle:LineSegment
+                    End="339.333333333333,35.8090185676393" />
+                  <mssgle:CubicBezierSegment
+                    Point1="339.333333333333,35.8090185676393"
+                    Point2="343.333333333333,35.8090185676393"
+                    Point3="343.333333333333,39.8090185676393" />
+                  <mssgle:LineSegment
+                    End="343.333333333333,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="734,204"
+          Size="734,247"
+          Id="Package\RR_tbl_Data_Unadjusted_Claims"
+          TopLeft="5.5,107.5" />
+        <NodeLayout
+          Size="354,42"
+          Id="Package\usp_qry10_Create_Data_Adjusted_Claims"
+          TopLeft="195.5,414.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="372.5,354.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="372.5,456.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="372.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="372.5,968.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package\Generate GroundUp Triangles Output.EventHandlers[OnPreExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="249,42"
+          Id="Package\Generate GroundUp Triangles Output.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\Generate GroundUp Triangles Output.EventHandlers[OnPostExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="261,42"
+          Id="Package\Generate GroundUp Triangles Output.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\Generate GroundUp Triangles Output.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="206,42"
+          Id="Package\Generate GroundUp Triangles Output.EventHandlers[OnError]\Populate Audit Log - Error"
+          TopLeft="60,60" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Generate GroundUp Triangles Output.EventHandlers[OnError]\Update ProcessRun Status"
+          TopLeft="350,62" />
+        <EdgeLayout
+          Id="Package\Generate GroundUp Triangles Output.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+          TopLeft="266,82">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84,0"
+              Start="0,0"
+              End="76.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="76.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\Output Claim List.EventHandlers[OnPreExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="249,42"
+          Id="Package\Output Claim List.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\Output Claim List.EventHandlers[OnPostExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="261,42"
+          Id="Package\Output Claim List.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\Output Claim List.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="206,42"
+          Id="Package\Output Claim List.EventHandlers[OnError]\Populate Audit Log - Error"
+          TopLeft="60,60" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Output Claim List.EventHandlers[OnError]\Update ProcessRun Status"
+          TopLeft="350,62" />
+        <EdgeLayout
+          Id="Package\Output Claim List.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+          TopLeft="266,82">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84,0"
+              Start="0,0"
+              End="76.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="76.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnPreExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="249,42"
+          Id="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnPostExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="261,42"
+          Id="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="206,42"
+          Id="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnError]\Populate Audit Log - Error"
+          TopLeft="60,60" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnError]\Update ProcessRun Status"
+          TopLeft="350,62" />
+        <EdgeLayout
+          Id="Package\RR_tbl_Data_Unadjusted_Claims.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+          TopLeft="266,82">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84,0"
+              Start="0,0"
+              End="76.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="76.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnPreExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="249,42"
+          Id="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnPostExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="261,42"
+          Id="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="206,42"
+          Id="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnError]\Populate Audit Log - Error"
+          TopLeft="60,60" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnError]\Update ProcessRun Status"
+          TopLeft="350,62" />
+        <EdgeLayout
+          Id="Package\usp_qry10_Create_Data_Adjusted_Claims.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+          TopLeft="266,82">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84,0"
+              Start="0,0"
+              End="76.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="76.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

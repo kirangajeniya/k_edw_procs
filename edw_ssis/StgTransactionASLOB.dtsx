@@ -1,0 +1,950 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/20/2012 4:45:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SHAID"
+  DTS:CreatorName="STREEBO\shahid.khan"
+  DTS:DTSID="{3567FE17-4108-4F68-9528-115418596020}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.68"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="StgTransactionASLOB"
+  DTS:PackageType="5"
+  DTS:VersionBuild="69"
+  DTS:VersionGUID="{805A0FD6-514E-4826-9469-4D807C8A02BD}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{221932EE-9B3B-44F5-9545-D20C5FFD5E4B}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=ETL;Provider=SQLNCLI10.1;Integrated Security=SSPI;Application Name=SSIS-MPKG_EDW-{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}ETL;anslate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Genius]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6707DED2-71DC-46C3-AC87-C58388FACD85}"
+      DTS:ObjectName="Genius">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=SRC_GENIUS_DB;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{38496AC2-8BE4-4E15-B316-4A108F170D81}"
+      DTS:ObjectName="Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=EDW_Staging;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsConfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{738A33F8-EA81-469C-B1D7-6DE97EC52B2F}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;GeniusConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{CD767EA3-2B8A-404C-B5F3-93DA6966692C}"
+      DTS:ObjectName="GeniusConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;StagingConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{B4FF3757-A8A8-4CDC-978A-057FFD7F4602}"
+      DTS:ObjectName="StagingConn" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D9D2FB0F-8010-478D-A143-95D73E6FDB49}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CURRENT_DATETIME">
+      <DTS:VariableValue
+        DTS:DataType="7">3/10/2020 6:27:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E4DFA0CC-D8BD-4E9C-BAE3-9A317268367D}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RETURN_VALUE">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{ABB92899-A8CB-4CD4-ADDB-56BB8BCE9EAA}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ROW_COUNT">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SeqcStgTransactionASLOB"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{b126b7e4-205d-4686-b849-a42bcd3c57a8}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SeqcStgTransactionASLOB">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{6d2e0e0f-5890-4ffa-9320-b90fdc699e3b}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DftStgTransactionASLOB"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\CntSourceRowCounts"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts the rows in a dataset."
+                  name="CntSourceRowCounts">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::ROW_COUNT</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\CntSourceRowCounts.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\CntSourceRowCounts.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\CntSourceRowCounts.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="DcnvSourceDataConversion"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[TransactionASLOBCode]"
+                          cachedDataType="numeric"
+                          cachedName="TransactionASLOBCode"
+                          cachedPrecision="9"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Output].Columns[TransactionASLOBCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[TransactionASLOBName]"
+                          cachedDataType="numeric"
+                          cachedName="TransactionASLOBName"
+                          cachedPrecision="9"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Output].Columns[TransactionASLOBName]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvTransactionASLOBCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvTransactionASLOBCode]"
+                          name="DcnvTransactionASLOBCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Output].Columns[TransactionASLOBCode]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvTransactionASLOBName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvTransactionASLOBName]"
+                          name="DcnvTransactionASLOBName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Output].Columns[TransactionASLOBName]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Updates column values using expressions"
+                  name="DerXfm"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Inputs[Derived Column Input].Columns[TransactionASLOBCode]"
+                          cachedDataType="numeric"
+                          cachedName="TransactionASLOBCode"
+                          cachedPrecision="9"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output].Columns[TransactionASLOBCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Inputs[Derived Column Input].Columns[TransactionASLOBName]"
+                          cachedDataType="numeric"
+                          cachedName="TransactionASLOBName"
+                          cachedPrecision="9"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output].Columns[TransactionASLOBName]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Output].Columns[TransactionASLOBCode]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Output].Columns[TransactionASLOBCode]"
+                          name="TransactionASLOBCode"
+                          precision="9"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">#{Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output].Columns[TransactionASLOBCode]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">TransactionASLOBCode</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Output].Columns[TransactionASLOBName]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Output].Columns[TransactionASLOBName]"
+                          name="TransactionASLOBName"
+                          precision="9"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">#{Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output].Columns[TransactionASLOBName]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">TransactionASLOBName</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE_dstSTG_CBE_TRANSACTIONASLOB"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[STG_CBE_TransactionASLOB]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Staging]"
+                      connectionManagerRefId="Package.ConnectionManagers[Staging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Inputs[OLE DB Destination Input].Columns[DcnvTransactionASLOBCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvTransactionASLOBCode"
+                          externalMetadataColumnId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Inputs[OLE DB Destination Input].ExternalColumns[TransactionASLOBCode]"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvTransactionASLOBCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Inputs[OLE DB Destination Input].Columns[DcnvTransactionASLOBName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvTransactionASLOBName"
+                          externalMetadataColumnId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Inputs[OLE DB Destination Input].ExternalColumns[TransactionASLOBName]"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvTransactionASLOBName]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Inputs[OLE DB Destination Input].ExternalColumns[TransactionASLOBCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="TransactionASLOBCode" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Inputs[OLE DB Destination Input].ExternalColumns[TransactionASLOBName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="TransactionASLOBName" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE_srcZSE2"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+	DISTINCT 
+	E2CVN3 as TransactionASLOBCode,
+	E2CVN3 as TransactionASLOBName 
+FROM 
+	SRC_GENIUS_DB.dbo.ZSE2DF00_StatisticsSection</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Genius]"
+                      connectionManagerRefId="Package.ConnectionManagers[Genius]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output].Columns[TransactionASLOBCode]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output].ExternalColumns[TransactionASLOBCode]"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output].Columns[TransactionASLOBCode]"
+                          name="TransactionASLOBCode"
+                          precision="9"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output].Columns[TransactionASLOBName]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output].ExternalColumns[TransactionASLOBName]"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output].Columns[TransactionASLOBName]"
+                          name="TransactionASLOBName"
+                          precision="9"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output].ExternalColumns[TransactionASLOBCode]"
+                          dataType="numeric"
+                          name="TransactionASLOBCode"
+                          precision="9" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output].ExternalColumns[TransactionASLOBName]"
+                          dataType="numeric"
+                          name="TransactionASLOBName"
+                          precision="9" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Error Output].Columns[TransactionASLOBCode]"
+                          dataType="numeric"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Error Output].Columns[TransactionASLOBCode]"
+                          name="TransactionASLOBCode"
+                          precision="9" />
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Error Output].Columns[TransactionASLOBName]"
+                          dataType="numeric"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Error Output].Columns[TransactionASLOBName]"
+                          name="TransactionASLOBName"
+                          precision="9" />
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB.Paths[Data Conversion Output]"
+                  endId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_dstSTG_CBE_TRANSACTIONASLOB.Inputs[OLE DB Destination Input]"
+                  name="Data Conversion Output"
+                  startId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB.Paths[Derived Column Output]"
+                  endId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DcnvSourceDataConversion.Inputs[Data Conversion Input]"
+                  name="Derived Column Output"
+                  startId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB.Paths[OLE DB Source Output]"
+                  endId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\CntSourceRowCounts.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\OLE_srcZSE2.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB.Paths[Row Count Output 1]"
+                  endId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\DerXfm.Inputs[Derived Column Input]"
+                  name="Row Count Output 1"
+                  startId="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB\CntSourceRowCounts.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SqlUpdateETLControllerLog"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{41fef265-8b8b-4c9f-a52e-2f061579bacb}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SqlUpdateETLControllerLog"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{221932EE-9B3B-44F5-9545-D20C5FFD5E4B}"
+          SQLTask:SqlStatementSource="DECLARE&#x9;@return_value int&#xA;&#xA;EXEC&#x9;@return_value = [dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = ?,&#xA;&#x9;&#x9;@pn_error_number = NULL,&#xA;&#x9;&#x9;@ps_comment = NULL,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#x9;&#x9;&#xA;SELECT&#x9;? = @return_value&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::ROW_COUNT"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::RETURN_VALUE"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{917ba302-7e2c-4c14-8aeb-403240467669}"
+      DTS:From="Package\SeqcStgTransactionASLOB"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SqlUpdateETLControllerLog" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{36870177-ED03-4A27-B0A4-C744E70DDE5D}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{838C2350-30EE-4E18-B252-126D8E834DFF}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="SUBSTRING( @[System::ErrorDescription], 1, 255 ) "
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="ERROR_DESCRIPTION">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{92602B1C-33E9-4479-916D-2BE67867AB5F}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{05B8DF4F-90E7-434B-9144-102C79FF8C3F}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SqlInsertErrorLog"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{221932EE-9B3B-44F5-9545-D20C5FFD5E4B}"
+              SQLTask:SqlStatementSource="EXEC&#x9;[dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = NULL,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = 0,&#xA;&#x9;&#x9;@pn_error_number = ?,&#xA;&#x9;&#x9;@ps_comment = ?,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#xA;EXEC&#x9;[dbo].[insert_error_log]&#xA;&#x9;&#x9;@called_from_catch_block = 0,&#xA;&#x9;&#x9;@process_name = ?,&#xA;&#x9;&#x9;@object_name =  ?,&#xA;&#x9;&#x9;@user_message = ?,&#xA;&#x9;&#x9;@SQLErrorNumber = ?,&#xA;&#x9;&#x9;@SQLErrorProcedure = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::StartTime"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ERROR_DESCRIPTION"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="247,44"
+          Id="Package\SeqcStgTransactionASLOB\DftStgTransactionASLOB"
+          TopLeft="24.7547169811321,38.6603773584906" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="298,142"
+          Size="298,186"
+          Id="Package\SeqcStgTransactionASLOB"
+          TopLeft="350.481132075472,5.5" />
+        <NodeLayout
+          Size="236,44"
+          Id="Package\SqlUpdateETLControllerLog"
+          TopLeft="381.915094339623,291.877358490566" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="499.537735849057,191.72641509434">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.150943396226413,100.150943396226"
+              Start="0,0"
+              End="0.150943396226413,92.6509433962264">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.0754716981132" />
+                  <mssgle:LineSegment
+                    End="0.150943396226413,50.0754716981132" />
+                  <mssgle:LineSegment
+                    End="0.150943396226413,92.6509433962264" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Job: CBE Load for ASLOB&#xD;&#xA;Created: 05/03/2012&#xD;&#xA;Created by: M. Shahid Khan / Streebo Inc."
+          ParentId="Package"
+          Size="226,78"
+          Id="9bbe3510-5d2e-48c6-9954-0dcdbda624ea"
+          TopLeft="7.5,12.8584905660377">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Modification:&#xD;&#xA;&#x9;Description:&#x9;Configuration Standarization&#xD;&#xA;&#x9;Modified on:&#x9;11-02-2012&#xD;&#xA;&#x9;Modified By:&#x9;Muhammad Shoaib / Streebo Inc."
+          ParentId="Package"
+          Size="305,92"
+          Id="c96ae9ac-7108-4b92-aa84-ca1a28646b42"
+          TopLeft="5.5,72.8207547169811">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="228.603773584906,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,2162 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CheckpointFileName="c:\CHK_PKG_MDS_LoadMasterDataServices.xml"
+  DTS:CreationDate="12/14/2012"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWLNPWKS113"
+  DTS:CreatorName="AWACGBL\admin-mahill"
+  DTS:DTSID="{CCB7CCBD-9FB8-4DE0-8AD1-D15B67B1BDD1}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3002.113"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="PKG_MDS_LoadMasterDataServices"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="1541"
+  DTS:VersionGUID="{D140A54E-FD19-4CA4-969F-8BFB01454234}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AWAC_SMTP]"
+      DTS:CreationName="SMTP"
+      DTS:Description="SMTP Server"
+      DTS:DTSID="{8e4ae3ad-01c2-4364-8c0d-180b1a2f4e9a}"
+      DTS:ObjectName="AWAC_SMTP">
+      <DTS:ObjectData>
+        <SmtpConnectionManager
+          ConnectionString="SmtpServer=ussmtp.awacgbl.com;UseWindowsAuthentication=True;EnableSsl=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AW_SRC]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{AF037D11-1B57-458A-B625-ADF3C93A0B99}"
+      DTS:ObjectName="AW_SRC">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=AW_SRC;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=ETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Lloyds]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{4B9C3526-1CCE-4DDB-B471-18E41884B40E}"
+      DTS:ObjectName="Lloyds">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=SRC_LLOYDS_DB;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[MDS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{88BE1D5B-D83F-4D8F-B7C9-7C0052CB13C1}"
+      DTS:ObjectName="MDS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=MDS;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_LoadDataDictionary.dtsx]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{FE5A0791-5500-47FD-AC68-0D53996248FC}"
+      DTS:ObjectName="PKG_LoadDataDictionary.dtsx">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_LoadDataDictionary.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Assured]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{3ccad3fe-c5d1-4efa-948a-8db63f9bb4cc}"
+      DTS:ObjectName="PKG_MDS_Assured">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Assured.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Assured.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Broker]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{9d7a11bb-954e-4383-817d-8a71659b787e}"
+      DTS:ObjectName="PKG_MDS_Broker">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Broker.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Broker.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Ceding_Company]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{53a8fa39-5e08-4dea-9e5d-c8e5c501815a}"
+      DTS:ObjectName="PKG_MDS_Ceding_Company">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Ceding_Company.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Ceding_Company.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Claim_Handler]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{52f02165-98b7-4b7a-a3ef-a01da3d61e89}"
+      DTS:ObjectName="PKG_MDS_Claim_Handler">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Claim_Handler.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Claim_Handler.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Class_Of_Business]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{e7b0b531-67ae-4fe3-9b1b-38c13cb2bdb7}"
+      DTS:ObjectName="PKG_MDS_Class_Of_Business">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Class_Of_Business.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Class_Of_Business.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Currency]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{67eec23d-d8c2-4c59-846a-6886fe43dba6}"
+      DTS:ObjectName="PKG_MDS_Currency">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Currency.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Currency.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_DataDescription.dtsx]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{BCDC4925-FC5E-4B2D-841E-BB5F484250AF}"
+      DTS:ObjectName="PKG_MDS_DataDescription.dtsx">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_DataDescription.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Department]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{0f41cd45-cfd3-4feb-8627-734311e30a71}"
+      DTS:ObjectName="PKG_MDS_Department">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Department.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Department.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Distribution_Channel]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{9b1f2c38-283b-44ac-a52d-322a695816ea}"
+      DTS:ObjectName="PKG_MDS_Distribution_Channel">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Distribution_Channel.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Distribution_Channel.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Line_Of_Business]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{d581080e-d69f-41ef-9bd1-7536ba4cf303}"
+      DTS:ObjectName="PKG_MDS_Line_Of_Business">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Line_Of_Business.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Line_Of_Business.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Lloyds_Master_Policy]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{9A17A22E-9256-40D9-8502-766DDC9C63DD}"
+      DTS:ObjectName="PKG_MDS_Lloyds_Master_Policy">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Lloyds_Master_Policy.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Lloyds_Master_Policy.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Location]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{1ec52ad6-7ac9-4fe4-a7f7-4d646fa7a51f}"
+      DTS:ObjectName="PKG_MDS_Location">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Location.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Location.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Participant]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{8b28313d-9620-4361-a3f9-82402914a467}"
+      DTS:ObjectName="PKG_MDS_Participant">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Participant.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Participant.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Sun_Ledger_Code]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{e4dc9117-aca6-40f4-add9-3fe132629a35}"
+      DTS:ObjectName="PKG_MDS_Sun_Ledger_Code">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Sun_Ledger_Code.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Sun_Ledger_Code.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_T2_Line_Of_Business]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{293ead58-6553-4bcf-92eb-7ce8e444d4bc}"
+      DTS:ObjectName="PKG_MDS_T2_Line_Of_Business">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_T2_Line_Of_Business.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_T2_Line_Of_Business.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_T9_Property_Casualty_Split]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{c50abd26-d687-4457-a960-65fa7eaf534a}"
+      DTS:ObjectName="PKG_MDS_T9_Property_Casualty_Split">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_T9_Property_Casualty_Split.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_T9_Property_Casualty_Split.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_MDS_Year_Of_Account]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{cc134647-ec3d-4564-b701-b453c0db6fd8}"
+      DTS:ObjectName="PKG_MDS_Year_Of_Account">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsMDSPackageFileLocation] + "PKG_MDS_Year_Of_Account.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\PKG_MDS_Year_Of_Account.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Preprod]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{83065701-D3FD-4FE7-BDBB-AF3F8F8C0CDD}"
+      DTS:ObjectName="Preprod">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=EDW_PREPROD;Provider=SQLNCLI11;Integrated Security=SSPI;Application Name=SSIS-DRW_MAP_POLICY_DRW_DIRECT-{09742FB3-EEEF-4F0A-B998-16F84D61DFC7}AWBMTDW01.EDW_PREPROD;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsconfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{424FEDE8-69CC-4E1D-B78B-5A3C39477DFE}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vnLogID"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnParentLogID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{8DE6921F-7736-46C5-A820-AE1E1B0CBC5A}"
+      DTS:ObjectName="vnParentLogID" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vdtLogicalDate"
+      DTS:ConfigurationVariable="\Package.Variables[User::vdtLogicalDate].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{EF198741-7477-449B-8B1D-344F63F9D93C}"
+      DTS:ObjectName="vdtLogicalDate" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vnETLLoadID"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnETLLoadID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{C6F1AEE9-DB03-4519-A6AE-4AC0B159AF62}"
+      DTS:ObjectName="vnETLLoadID" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vnProcessPeriod"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnProcessPeriod].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{3B17FA5F-7049-4863-8EEE-60EDAA29E346}"
+      DTS:ObjectName="vnProcessPeriod" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;ProcessWorkingDirectory&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{9013982E-3A22-430D-AE9E-7EF5223B90EC}"
+      DTS:ObjectName="ProcessWorkingDirectory" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;AWAC_SMTP&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{E40AB15D-5546-45FB-A566-5283932F5DA8}"
+      DTS:ObjectName="AWAC_SMTP" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;DM_Datastan_EDWAlertEmails&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{3EBB7311-B14A-4416-BF41-4264C9887AD1}"
+      DTS:ObjectName="EDWAlertsTo" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;DM_Datastan_FromEmail&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{90C61D8E-0F83-4BA3-8D86-546FCDCE0002}"
+      DTS:ObjectName="AlertEmailsFrom" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;PreprodConn_KAL&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{6E4A7FCA-CA06-488B-A0B5-6E0495B79AA0}"
+      DTS:ObjectName="PreprodConn_KAL" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;LloydsConn_KAL&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{B5BBB118-4EAB-48CD-92E7-485A603FE6D6}"
+      DTS:ObjectName="LloydsConn_KAL" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;AwSrcConn_KAL&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{3FD1BFC0-041D-4F6B-A021-C3350D60F972}"
+      DTS:ObjectName="AwSrcConn_KAL" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;MdsConn_KAL&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{1116698D-573D-453F-AEA5-339513D9757C}"
+      DTS:ObjectName="MdsConn_KAL" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;MasterDataServicesModelVersionFlag&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{CBAA8DCB-B286-464C-BE79-B88CB83052EA}"
+      DTS:ObjectName="vsMasterDataServicesModelVersion" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;PackageFileLocation&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{EE5A09E0-F588-417A-9A23-55D8057DB54E}"
+      DTS:ObjectName="vsPackageFileLocation" />
+  </DTS:Configurations>
+  <DTS:LogProviders>
+    <DTS:LogProvider
+      DTS:ConfigString="ETL"
+      DTS:CreationName="Microsoft.LogProviderSQLServer"
+      DTS:Description="Writes log entries for events to a SQL Server database"
+      DTS:DTSID="{D089F423-A9E7-4615-BEC9-67B37FFAD4B5}"
+      DTS:ObjectName="SSIS log provider for SQL Server">
+      <DTS:ObjectData>
+        <InnerObject />
+      </DTS:ObjectData>
+    </DTS:LogProvider>
+  </DTS:LogProviders>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D233F14A-5416-486F-BA8B-566765B8DF7D}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="rsModelVersions">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CA5CD270-5239-4B00-9EAE-CCA6B5BA8F34}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vdtLogicalDate">
+      <DTS:VariableValue
+        DTS:DataType="7">9/30/2012</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{583C369F-5797-4DB9-86E4-A12F41AE8306}"
+      DTS:EvaluateAsExpression="True"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vdtProcessPeriodFirstDay">
+      <DTS:VariableValue
+        DTS:DataType="7">12/18/2012 11:14:44 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DC8F7268-1C62-4ADC-9FB8-F066E7741064}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnETLLoadID">
+      <DTS:VariableValue
+        DTS:DataType="3">5</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D2D39E45-B152-455A-90BA-B58FCA18F2F1}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnExecutionStatus">
+      <DTS:VariableValue
+        DTS:DataType="2">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{08CD3DE5-FE3F-427F-B508-D103880F6968}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnFLCCounter">
+      <DTS:VariableValue
+        DTS:DataType="3">1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{99B2E137-3FCE-4C6F-914A-55A62D2C19A9}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">1230</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{48E5C127-07A7-4A43-823C-704E6CC5070E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnModelId">
+      <DTS:VariableValue
+        DTS:DataType="3">2</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{339B0961-44CC-4A76-8EE4-D417B2CBAC50}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnPackageProcessID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A923860D-CF8D-41EE-ABC7-3A188F4A1372}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnParentLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">2</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1E81DACD-9205-4BEA-AD75-632ED9187138}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnProcessErrorCode">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5A46DE33-EDDC-4273-AC3F-1626C6DC34B4}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnProcessingGroup">
+      <DTS:VariableValue
+        DTS:DataType="2">1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5161582E-1911-44D6-98B8-D53116C3910E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnProcessPeriod">
+      <DTS:VariableValue
+        DTS:DataType="16">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B17B9510-6877-4065-B646-85AD282F2EDE}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnProcessPeriodKey">
+      <DTS:VariableValue
+        DTS:DataType="3">9</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3C0FBB75-8ABC-44A6-A4DA-EE6A912641A4}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="(DT_I4) (SUBSTRING((DT_WSTR,6) @[User::vnProcessPeriod], 1, 4) + &quot;0&quot; + RIGHT((DT_WSTR,6) @[User::vnProcessPeriod], 2))"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnProcessPeriodSunFormat">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D2F4A6E2-DB83-4987-ACB7-9FF6079FBA56}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vobjProcess">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5C08B335-87C1-4F2E-89C8-C98AA9D354C7}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAlertEmailMessage">
+      <DTS:VariableValue
+        DTS:DataType="8">test</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{ED286076-3342-4F73-8CC2-4AADAE311E6E}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAlertEmailSubject">
+      <DTS:VariableValue
+        DTS:DataType="8">test</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{360EA8B2-7E2A-493D-BB1C-4929B1FD4BB8}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAlertMessageEmailFrom">
+      <DTS:VariableValue
+        DTS:DataType="8">AWACGBL_EDW@awac.com</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{68BDA780-1C2F-4897-9315-D70B8B49A663}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAlertMessageEmailTo">
+      <DTS:VariableValue
+        DTS:DataType="8">Masha.Shtaveman@awacservices.com,Sekhar.Mandava@awacservices.com,Max.Gluzman@awacservices.com</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{53A10B73-B5D6-47D0-87C4-35C114307DEA}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsCheckpointFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">c:</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6E570182-4A38-4944-B09C-FA366483E835}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[System::PackageName] + &quot; &quot; +  (DT_STR, 6, 1252)  @[User::vnProcessPeriod]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsExecutionDescription">
+      <DTS:VariableValue
+        DTS:DataType="8">PKG_MDS_LoadMasterDataServices 0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8A178A6C-091C-41C4-B50D-1CAE100FFE06}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsMasterDataServicesModelName">
+      <DTS:VariableValue
+        DTS:DataType="8">Disconnected Data Entry</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A1F2AA50-52D3-4033-99A3-8150B20C269E}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsMasterDataServicesModelVersion">
+      <DTS:VariableValue
+        DTS:DataType="8">VERSION_1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5FFFCD8E-67C6-47BF-8948-433FB3880590}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsMasterDataServicesModelVersionFlag">
+      <DTS:VariableValue
+        DTS:DataType="8">Current</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FA2EDEED-B9A7-4C5C-99AC-AA0DB669A2AA}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::vsPackageFileLocation]  + &quot;\\TechnicalProvisionsSSIS\\ETL-SSIS\\&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsMDSPackageFileLocation">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\ETL\Packages\TechnicalProvisionsSSIS\ETL-SSIS\</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CE6FC897-A2E0-4B17-AC2E-FA0D028E9E08}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsPackageFileLocation">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\ETL\Packages</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D6C87F02-E60C-4E52-97B1-4ACDB10039A1}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsProcessArguments">
+      <DTS:VariableValue
+        DTS:DataType="8">/C c:\ETL\ETL_Data_Cleanup\__DeleteResultCheckerFiles.cmd</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A6B0E196-6812-41AB-BF26-F0B5F3EEE47A}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsProcessExecutable">
+      <DTS:VariableValue
+        DTS:DataType="8">c:\windows\system32\cmd.exe</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{244FCC27-DE06-46CD-AC74-DDF7EADF6E28}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsProcessWorkingDirectory">
+      <DTS:VariableValue
+        DTS:DataType="8">D:</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{90391893-4786-4B9F-B017-419AE0F60733}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsRunDate">
+      <DTS:VariableValue
+        DTS:DataType="7">8/4/2023 1:08:52 PM</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:LoggingOptions
+    DTS:FilterKind="0"
+    DTS:LoggingMode="1">
+    <DTS:Property
+      DTS:DataType="8"
+      DTS:Name="EventFilter">5,7,OnError,13,OnInformation,13,OnPostExecute,12,OnPreExecute,9,OnWarning</DTS:Property>
+    <DTS:Property
+      DTS:EventName="Diagnostic"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnError"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnExecStatusChanged"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnInformation"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePostEndOfRowset"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePostPrimeOutput"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePreEndOfRowset"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePrePrimeOutput"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelineRowsSent"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPostExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPostValidate"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPreExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPreValidate"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnProgress"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnQueryCancel"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnTaskFailed"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnVariableValueChanged"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnWarning"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:SelectedLogProviders>
+      <DTS:SelectedLogProvider
+        DTS:InstanceID="{D089F423-A9E7-4615-BEC9-67B37FFAD4B5}" />
+    </DTS:SelectedLogProviders>
+  </DTS:LoggingOptions>
+  <DTS:PropertyExpression
+    DTS:Name="CheckpointFileName">@[User::vsCheckpointFilePath] + "\\CHK_" +  @[System::PackageName] + ".xml"</DTS:PropertyExpression>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\FOREACH Model"
+      DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:Description="Foreach Loop Container"
+      DTS:DTSID="{D8AC07FE-E5D1-4C0D-8A03-3108548B87BC}"
+      DTS:ExecutableType="STOCK:FOREACHLOOP"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="FOREACH Model">
+      <DTS:ForEachEnumerator
+        DTS:CreationName="Microsoft.ForEachADOEnumerator"
+        DTS:DTSID="{64913F70-1E65-4A83-8D88-5CB1D611257F}"
+        DTS:ObjectName="{64913F70-1E65-4A83-8D88-5CB1D611257F}">
+        <DTS:ObjectData>
+          <FEEADO
+            EnumType="EnumerateRowsInFirstTable"
+            VarName="User::rsModelVersions" />
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables"
+          DTS:CreationName="STOCK:SEQUENCE"
+          DTS:Description="Sequence Container"
+          DTS:DTSID="{86C806BA-9DEC-4C31-B1F2-FC899FC4A7DC}"
+          DTS:ExecutableType="STOCK:SEQUENCE"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SEQ Allied World Process Reference Tables">
+          <DTS:Variables />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Assured"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{1d0596ea-0328-48ca-946f-848eb3f17ecc}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Assured"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{3ccad3fe-c5d1-4efa-948a-8db63f9bb4cc}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Broker"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{3fa7dc8d-4a34-4b79-bb5b-6730d06d497e}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Broker"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{9d7a11bb-954e-4383-817d-8a71659b787e}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Ceding Company"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{04DA7D2C-A8B7-4076-8740-936D9D7766DC}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Ceding Company"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{53a8fa39-5e08-4dea-9e5d-c8e5c501815a}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Claim_Handler"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{2386B107-7DB3-4D73-A302-4310135C3CB5}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Claim_Handler"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{52f02165-98b7-4b7a-a3ef-a01da3d61e89}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Class_Of_Business"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{8CF8A166-A75A-4D55-9481-F1DDDC28FF6E}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Class_Of_Business"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{e7b0b531-67ae-4fe3-9b1b-38c13cb2bdb7}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Currency"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{0C3D3AC6-9C54-462E-9507-5897018EF7DD}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Currency"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{67eec23d-d8c2-4c59-846a-6886fe43dba6}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Department"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{A4C13B90-B6D3-4F87-8C71-B1F4CB097CD4}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Department"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{0f41cd45-cfd3-4feb-8627-734311e30a71}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Distribution_Channel"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{D8A6EBD3-33F7-4DD2-8F02-9262D322EE53}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Distribution_Channel"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{9b1f2c38-283b-44ac-a52d-322a695816ea}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Line Of Business"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{56775f0e-854a-4609-a6f5-c8b018f6c789}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Line Of Business"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{d581080e-d69f-41ef-9bd1-7536ba4cf303}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Lloyds_Master_Policy"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{9E0FAF7D-46D1-4132-8300-7BEE7A0F634B}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Lloyds_Master_Policy"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{9A17A22E-9256-40D9-8502-766DDC9C63DD}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Location"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{0C27D5E2-6E79-4735-85D1-E56223092211}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Location"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{1ec52ad6-7ac9-4fe4-a7f7-4d646fa7a51f}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Participant"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{59FCA62B-7A3F-4D6F-A7B6-B02340CB8F2F}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Participant"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{8b28313d-9620-4361-a3f9-82402914a467}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Sun_Ledger_Code"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{23C52F7D-07B3-4402-97FF-259837EF4CE6}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Sun_Ledger_Code"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{e4dc9117-aca6-40f4-add9-3fe132629a35}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE T2_Line_Of_Business"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{E8FA874D-4C38-40C5-A021-74C8FE97F07B}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE T2_Line_Of_Business"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{293ead58-6553-4bcf-92eb-7ce8e444d4bc}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Year_Of_Account"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{7484AF62-78E8-4AFE-86D5-7127301683E7}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE Year_Of_Account"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{cc134647-ec3d-4564-b701-b453c0db6fd8}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\FOREACH Model\SEQ Disconnected Data Entry"
+          DTS:CreationName="STOCK:SEQUENCE"
+          DTS:Description="Sequence Container"
+          DTS:Disabled="True"
+          DTS:DTSID="{3CD2AD34-886E-4BF3-B00F-5D1F456D1BED}"
+          DTS:ExecutableType="STOCK:SEQUENCE"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SEQ Disconnected Data Entry">
+          <DTS:Variables />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Disconnected Data Entry\EXE DataDictionary"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="EXE DataDictionary"
+              DTS:DTSID="{5CE1AE36-9939-4BB8-9BAA-54CECB21AB15}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE DataDictionary"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{FE5A0791-5500-47FD-AC68-0D53996248FC}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FOREACH Model\SEQ Disconnected Data Entry\EXE MDS DataDescription"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{8C020B6E-7D35-4B48-8612-BA8BC4855FCC}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EXE MDS DataDescription"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <Connection>{BCDC4925-FC5E-4B2D-841E-BB5F484250AF}</Connection>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:PrecedenceConstraints>
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\FOREACH Model\SEQ Disconnected Data Entry.PrecedenceConstraints[Constraint 1]"
+              DTS:CreationName=""
+              DTS:DTSID="{7EB009F3-E8AB-4AA9-9A27-9D26FFD908A7}"
+              DTS:From="Package\FOREACH Model\SEQ Disconnected Data Entry\EXE DataDictionary"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint 1"
+              DTS:To="Package\FOREACH Model\SEQ Disconnected Data Entry\EXE MDS DataDescription" />
+          </DTS:PrecedenceConstraints>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\FOREACH Model\SQL clear old batches from staging"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{b7d19cbf-ba12-49fa-8509-8afbab3dff65}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL clear old batches from staging"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{88BE1D5B-D83F-4D8F-B7C9-7C0052CB13C1}"
+              SQLTask:SqlStatementSource="DECLARE @Today DATE = DATEADD(Day, -7, GETDATE())&#xA;EXEC mdm.udpEntityStagingBatchTableCleanup 2, @Today" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnModelId"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\FOREACH Model\SQL Validate Model"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{23F10267-1F95-41D3-9CC9-6394B98AB6B1}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Validate Model"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{88BE1D5B-D83F-4D8F-B7C9-7C0052CB13C1}"
+              SQLTask:SqlStatementSource="DECLARE @User_ID  INT,&#xA;&#x9;@Model_ID INT,&#xA;&#x9;@Version_ID INT&#xA;&#xA;SET @User_ID = 1 --Use the Admin account&#xA;&#xA;SELECT @Model_ID =  ID&#xA;FROM mdm.tblModel&#xA;WHERE Name = ?&#xA;&#xA;SELECT @Version_ID =  mv.ID&#xA;FROM mdm.tblModelVersion mv&#xA;JOIN mdm.tblModelVersionFlag mvf ON mv.VersionFlag_ID = mvf.ID AND mv.Model_ID = mvf.Model_ID&#xA;WHERE mv.Model_ID = @Model_ID &#xA;AND mvf.Name = ?&#xA;&#xA;EXECUTE mdm.udpValidateModel @User_ID, @Model_ID, @Version_ID, 1 &#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vsMasterDataServicesModelName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="250" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsMasterDataServicesModelVersionFlag"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="250" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\FOREACH Model.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{828D29EE-4242-45B3-9708-5602C364E66D}"
+          DTS:From="Package\FOREACH Model\SEQ Allied World Process Reference Tables"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\FOREACH Model\SQL Validate Model" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\FOREACH Model.PrecedenceConstraints[Constraint 4]"
+          DTS:CreationName=""
+          DTS:DTSID="{FC091B63-780A-4166-80CF-BA20E2369616}"
+          DTS:EvalOp="3"
+          DTS:Expression="@[User::vsMasterDataServicesModelName] == &quot;Allied World&quot;"
+          DTS:From="Package\FOREACH Model\SQL clear old batches from staging"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 4"
+          DTS:To="Package\FOREACH Model\SEQ Allied World Process Reference Tables" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\FOREACH Model.PrecedenceConstraints[Constraint 5]"
+          DTS:CreationName=""
+          DTS:DTSID="{AA7EE39D-6C0F-46D2-BB2D-2516EA48C186}"
+          DTS:From="Package\FOREACH Model\SEQ Disconnected Data Entry"
+          DTS:ObjectName="Constraint 5"
+          DTS:To="Package\FOREACH Model\SQL Validate Model" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\FOREACH Model.PrecedenceConstraints[Constraint 6]"
+          DTS:CreationName=""
+          DTS:DTSID="{09589FFC-DAFE-40A2-B90E-BFBB333B4C30}"
+          DTS:EvalOp="3"
+          DTS:Expression="@[User::vsMasterDataServicesModelName] == &quot;Disconnected Data Entry&quot;"
+          DTS:From="Package\FOREACH Model\SQL clear old batches from staging"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 6"
+          DTS:To="Package\FOREACH Model\SEQ Disconnected Data Entry" />
+      </DTS:PrecedenceConstraints>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{12D597D2-5365-4189-AC9A-9CB279F7193A}"
+          DTS:ObjectName="{12D597D2-5365-4189-AC9A-9CB279F7193A}"
+          DTS:ValueIndex="0"
+          DTS:VariableName="User::vsMasterDataServicesModelName" />
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{7C192D91-DE09-4AA4-B818-7FF1D8DD1248}"
+          DTS:ObjectName="{7C192D91-DE09-4AA4-B818-7FF1D8DD1248}"
+          DTS:ValueIndex="1"
+          DTS:VariableName="User::vsMasterDataServicesModelVersion" />
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{C6484960-5AF1-474C-854D-48F4B306A368}"
+          DTS:ObjectName="{C6484960-5AF1-474C-854D-48F4B306A368}"
+          DTS:ValueIndex="2"
+          DTS:VariableName="User::vnModelId" />
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PostExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2d61b0a7-511d-47e1-a596-a68bd928f314}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PostExecute"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnEnd @logID = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="@LogID"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PreExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Creates the initial log entry in the primary execution log table"
+      DTS:DTSID="{c84f8d34-692c-4aa8-b573-ccc3e87a813c}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PreExecute"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnBegin ?, ?, ?, ?, ?, ?, ?, ?, ?, ? output" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vnParentLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::vsExecutionDescription"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="System::PackageID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="System::MachineName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="System::ExecutionInstanceGUID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="6"
+            SQLTask:DtsVariableName="User::vdtLogicalDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="7"
+            SQLTask:DtsVariableName="System::UserName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="8"
+            SQLTask:DtsVariableName="User::vnETLLoadID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="9"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Get Model and Version Names"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="SQL Get Model and Version Names"
+      DTS:DTSID="{34768904-A4DE-41F9-9D86-6EE96F231AEB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Get Model and Version Names"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{88BE1D5B-D83F-4D8F-B7C9-7C0052CB13C1}"
+          SQLTask:SqlStatementSource="SELECT&#x9;m.Name, mv.Name, m.ID&#xA;FROM&#x9;mdm.tblModelVersionFlag mvf&#xA;JOIN&#x9;mdm.tblModelVersion mv ON mv.VersionFlag_ID = mvf.ID&#xA;JOIN&#x9;mdm.tblModel m ON m.ID = mvf.Model_ID&#xA;WHERE&#x9;mvf.Name = ?&#x9;&#xA;AND NOT m.Name = 'Metadata'"
+          SQLTask:ResultType="ResultSetType_Rowset" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::rsModelVersions" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vsMasterDataServicesModelVersionFlag"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="250" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{78DE3DBC-10AC-458B-A5F0-F589CF5EE4EB}"
+      DTS:From="Package\SQL Audit on PreExecute"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL Get Model and Version Names" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{711DD0E2-CA09-404A-8DDA-13D472A1A31B}"
+      DTS:From="Package\FOREACH Model"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL Audit on PostExecute" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{2FDE4937-D2B8-43D7-941C-35FCC462EB29}"
+      DTS:From="Package\SQL Get Model and Version Names"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\FOREACH Model" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{2115CF11-F8E4-4BBA-9D12-14EA1F73CA63}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{604DCB6E-F4F5-4B13-B19C-1BD6C5F704A0}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Audit on Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Logs the error that has occured"
+          DTS:DTSID="{60df4136-15d5-423f-b1cb-de14017881d6}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Audit on Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+              SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnError @logID = ?, @message = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@LogID"
+                SQLTask:DtsVariableName="User::vnLogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@message"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnPostExecute]"
+      DTS:CreationName="OnPostExecute"
+      DTS:DTSID="{366D87B2-EB69-4169-A04F-859FA0BE4791}"
+      DTS:EventID="0"
+      DTS:EventName="OnPostExecute"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{D266F992-4CF8-4688-BB4D-D7AF8AE38215}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables />
+    </DTS:EventHandler>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnPreExecute]"
+      DTS:CreationName="OnPreExecute"
+      DTS:DTSID="{BDF936B3-46C5-445B-9B15-BB25608448F3}"
+      DTS:EventID="0"
+      DTS:EventName="OnPreExecute"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{818E2BD7-470F-43D5-A5EF-A2C01C50B189}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables />
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Broker"
+          TopLeft="18.603773584905,144.924528301887" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Ceding Company"
+          TopLeft="19.6603773584902,79.3773584905661" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Claim_Handler"
+          TopLeft="182.528301886792,7.83018867924523" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Class_Of_Business"
+          TopLeft="345.396226415094,79.3773584905661" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Currency"
+          TopLeft="508.264150943396,79.3773584905661" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Department"
+          TopLeft="345.396226415094,150.962264150943" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Distribution_Channel"
+          TopLeft="508.264150943396,7.83018867924523" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Line Of Business"
+          TopLeft="345.396226415094,217.528301886792" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Lloyds_Master_Policy"
+          TopLeft="182.528301886792,150.962264150943" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Location"
+          TopLeft="19.6603773584902,7.83018867924523" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Participant"
+          TopLeft="182.528301886792,217.528301886792" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Sun_Ledger_Code"
+          TopLeft="182.528301886792,79.3773584905661" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE T2_Line_Of_Business"
+          TopLeft="508.264150943396,150.962264150943" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Year_Of_Account"
+          TopLeft="19.6603773584902,217.528301886792" />
+        <NodeLayout
+          Size="138,42"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables\EXE Assured"
+          TopLeft="504.603773584905,219.528301886792" />
+        <ContainerLayout
+          HeaderHeight="43.283018867924525"
+          IsExpanded="True"
+          PanelSize="706,281"
+          Size="706,324"
+          Id="Package\FOREACH Model\SEQ Allied World Process Reference Tables"
+          TopLeft="16.2641509433961,93.2264150943396" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Disconnected Data Entry\EXE DataDictionary"
+          TopLeft="46.3773584905657,18.0188679245283" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SEQ Disconnected Data Entry\EXE MDS DataDescription"
+          TopLeft="42.0754716981137,84.5849056603773" />
+        <EdgeLayout
+          Id="Package\FOREACH Model\SEQ Disconnected Data Entry.PrecedenceConstraints[Constraint 1]"
+          TopLeft="114.037735849057,61.9056603773585">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-4.30188679245293,22.6792452830189"
+              Start="0,0"
+              End="-4.30188679245293,15.1792452830189">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.3584905660377" />
+                  <mssgle:LineSegment
+                    End="-4.30188679245293,11.3584905660377" />
+                  <mssgle:LineSegment
+                    End="-4.30188679245293,15.1792452830189" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43.283018867924525"
+          IsExpanded="True"
+          PanelSize="322,177"
+          Size="322,220"
+          Id="Package\FOREACH Model\SEQ Disconnected Data Entry"
+          TopLeft="747.471698113207,99.8679245283018" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SQL clear old batches from staging"
+          TopLeft="367.547169811321,8.09433962264143" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\FOREACH Model\SQL Validate Model"
+          TopLeft="660.415094339623,465.490566037736" />
+        <EdgeLayout
+          Id="Package\FOREACH Model.PrecedenceConstraints[Constraint 1]"
+          TopLeft="369.264150943396,417.22641509434">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="337.48427672956,48.2641509433964"
+              Start="0,0"
+              End="337.48427672956,40.7641509433964">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.6192988756597" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.6192988756597"
+                    Point2="0,28.6192988756597"
+                    Point3="4,28.6192988756597" />
+                  <mssgle:LineSegment
+                    End="333.48427672956,28.6192988756597" />
+                  <mssgle:CubicBezierSegment
+                    Point1="333.48427672956,28.6192988756597"
+                    Point2="337.48427672956,28.6192988756597"
+                    Point3="337.48427672956,32.6192988756597" />
+                  <mssgle:LineSegment
+                    End="337.48427672956,40.7641509433964" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FOREACH Model.PrecedenceConstraints[Constraint 4]"
+          TopLeft="413.880503144654,52.0943396226414">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-44.6163522012582,41.1320754716982"
+              Start="0,0"
+              End="-44.6163522012582,33.6320754716982">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.7418989474848" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.7418989474848"
+                    Point2="0,16.7418989474848"
+                    Point3="-4,16.7418989474848" />
+                  <mssgle:LineSegment
+                    End="-40.6163522012582,16.7418989474848" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-40.6163522012582,16.7418989474848"
+                    Point2="-44.6163522012582,16.7418989474848"
+                    Point3="-44.6163522012582,20.7418989474848" />
+                  <mssgle:LineSegment
+                    End="-44.6163522012582,33.6320754716982" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-30.3081761006291,21.7418989474848,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FOREACH Model.PrecedenceConstraints[Constraint 5]"
+          TopLeft="908.603773584905,319.528301886792">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-180.528301886792,145.962264150943"
+              Start="0,0"
+              End="-180.528301886792,138.462264150943">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.9811320754717" />
+                  <mssgle:LineSegment
+                    End="-180.528301886792,72.9811320754717" />
+                  <mssgle:LineSegment
+                    End="-180.528301886792,138.462264150943" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FOREACH Model.PrecedenceConstraints[Constraint 6]"
+          TopLeft="414.452830188678,51.9811320754717">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="494.150943396226,47.8867924528302"
+              Start="0,0"
+              End="494.150943396226,40.3867924528302">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.9245283018868" />
+                  <mssgle:LineSegment
+                    End="494.150943396226,35.9245283018868" />
+                  <mssgle:LineSegment
+                    End="494.150943396226,40.3867924528302" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="239.075471698113,40.9245283018868,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43.283018867924525"
+          IsExpanded="True"
+          PanelSize="1086,612"
+          Size="1086,655"
+          Id="Package\FOREACH Model"
+          TopLeft="5.5,191.462264150943" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\SQL Audit on PostExecute"
+          TopLeft="795.61320754717,878.820754716981" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\SQL Audit on PreExecute"
+          TopLeft="473.877358490566,14.7830188679245" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SQL Get Model and Version Names"
+          TopLeft="474.103773584905,94.8584905660376" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="541.764150943396,58.7075471698113">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,36.1509433962264"
+              Start="0,0"
+              End="0,28.6509433962264">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.6509433962264" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="548.5,846.462264150943">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="315.11320754717,32.358490566038"
+              Start="0,0"
+              End="315.11320754717,24.858490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.179245283019" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.179245283019"
+                    Point2="0,16.179245283019"
+                    Point3="4,16.179245283019" />
+                  <mssgle:LineSegment
+                    End="311.11320754717,16.179245283019" />
+                  <mssgle:CubicBezierSegment
+                    Point1="311.11320754717,16.179245283019"
+                    Point2="315.11320754717,16.179245283019"
+                    Point3="315.11320754717,20.179245283019" />
+                  <mssgle:LineSegment
+                    End="315.11320754717,24.858490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="545.051886792452,138.858490566038">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,52.6037735849054"
+              Start="0,0"
+              End="0,45.1037735849054">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.1037735849054" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="SQL Audit on PreExecute:&#xA;Inserts Audit row in PackageExecutionLog before&#xA;Execution"
+          ParentId="Package"
+          Size="335,65"
+          Id="dedca3a1-2681-4c34-b1bf-40f148a9b8d9"
+          TopLeft="633.537735849056,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="SQL Audit on PostExecute:&#xA;Updates Audit row in PackageExecutionLog after&#xA;Successful Execution"
+          ParentId="Package"
+          Size="323,65"
+          Id="1140a5d3-5d86-48a3-9dfe-76e8ff2dce79"
+          TopLeft="947.650943396226,873.16037735849">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="167.698113207548,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SQL Audit on Error"
+          TopLeft="5.5,7.5" />
+        <AnnotationLayout
+          Text="SQL Audit on Error:&#xA;Updates PackageExecutionLog on Error"
+          ParentId="Package.EventHandlers[OnError]"
+          Size="226.415094339623,NaN"
+          Id="65db7cb4-c920-4447-b8f5-5e4a950a2d05"
+          TopLeft="189.688679245283,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

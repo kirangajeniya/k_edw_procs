@@ -1,0 +1,31 @@
+name: SSIS Deploy branch push to UAT
+on:
+  push:
+    branches:
+      - 'hotfix/*'
+      - 'feature/*'
+jobs:
+  deploy:
+    name: Deploy branch push to UAT
+    runs-on: [self-hosted, Windows, X64, organization]
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run script
+        run: ./.ci/actions_scripts/ssis_deploy.ps1 D:\github\edw_ssis_2017\ssis_builds uat feature
+
+  post_deploy_clean:
+    if: ${{ success() }}
+    name: Post deploy cleanup
+    runs-on: [self-hosted, Windows, X64, organization]
+    needs: deploy
+
+    steps:
+      - name: Echo current directory
+        run: pwd
+      - name: Remove directories
+        run: gci . -directory -recurse | Where {$_.FullName -notlike "*\.*\*" -and $_.FullName -notlike "*\.*"} | % {Remove-Item -Recurse -Force $_.Fullname}
+      - name: Remove DTSX files
+        run: Remove-Item *.dtsx

@@ -1,0 +1,960 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="6/10/2013 7:36:29 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWNYDDWSIS01"
+  DTS:CreatorName="AWACGBL\admin-nreilly"
+  DTS:DelayValidation="True"
+  DTS:Description="SSIS Package Description"
+  DTS:DTSID="{FE1B6CC7-B54F-4674-8D0A-B91581996525}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.68"
+  DTS:LocaleID="1033"
+  DTS:MaxErrorCount="0"
+  DTS:ObjectName="Insight_OB_Extract_vMasterEPINet"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="202"
+  DTS:VersionGUID="{03E80E79-2E42-44E8-AC36-851C97351CA9}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[config_table]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{4918d2d6-9142-4612-a9c6-ce73e913497b}"
+      DTS:ObjectName="config_table">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=ETL;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=false;Application Name=SSIS-insight OB load-{2ACD9C5E-265D-43C2-8F0F-867B084007FE}DestinationConnectionOLEDB;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[dw]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{2ACD9C5E-265D-43C2-8F0F-867B084007FE}"
+      DTS:ObjectName="dw">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=AW_SRC;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=false;Application Name=SSIS-insight OB load-{2ACD9C5E-265D-43C2-8F0F-867B084007FE}DestinationConnectionOLEDB;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[source]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{2A0C93DA-7933-4E68-998A-7F35ACE4609E}"
+      DTS:ObjectName="source">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWPOB;User ID=OpenBox;Initial Catalog=AWAC_PROD;Provider=SQLNCLI11;Auto Translate=false;Application Name=SSIS-insight OB load-{2A0C93DA-7933-4E68-998A-7F35ACE4609E}SourceConnectionOLEDB;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SRC_LLOYDS_DB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{7266E287-1DEE-4E65-87D6-45FAD015F902}"
+      DTS:ObjectName="SRC_LLOYDS_DB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=SRC_LLOYDS_DB;Provider=SQLNCLI11;Integrated Security=SSPI;Application Name=SSIS-insight OB load-{7266E287-1DEE-4E65-87D6-45FAD015F902}dw-dev.SRC_LLOYDS_DB;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="dw_server"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[dw].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{713116F8-CA6F-4586-87E8-4E456EE497AC}"
+      DTS:ObjectName="dw_server" />
+    <DTS:Configuration
+      DTS:ConfigurationString="dw_server"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[config_table].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{0890446C-7CC0-4FD1-BEF6-AB22CE47EF99}"
+      DTS:ObjectName="config_table" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;dw&quot;;&quot;etl.admin.etlssisconfiguration&quot;;&quot;insight_openbox&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{F2A5FD67-5B71-4BDF-B93D-FE4907549D4F}"
+      DTS:ObjectName="source_servername" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;config_table&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;insight_openbox_source&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{E9B03517-48BE-4468-BB5A-46F727327C12}"
+      DTS:ObjectName="insight_openbox_source" />
+    <DTS:Configuration
+      DTS:ConfigurationString="dw_server"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[SRC_LLOYDS_DB].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{39E06E3D-80E6-4C08-9A63-282A34111B9B}"
+      DTS:ObjectName="src_lloyds_db_ServerName" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{05F1736B-B61C-4F4D-857D-0AF29F5A1CA6}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="run_now">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DF95EA07-A598-48D0-9E51-2F2003962B4E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="TodayDateKey">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Truncate AW_SRC"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{4CDD3C90-742C-432A-B62C-93CB59B3DFBE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate AW_SRC"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{2ACD9C5E-265D-43C2-8F0F-867B084007FE}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE AW_SRC.openbox_insight.vMasterEPINet" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate SRC_LLOYDS_DB"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{70EAA2EB-AFC2-471D-BBF5-E151860DB20A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate SRC_LLOYDS_DB"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7266E287-1DEE-4E65-87D6-45FAD015F902}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE SRC_LLOYDS_DB.dbo.vMasterEPINet" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\vMasterEPINet_AR1911"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{1dd9b22a-44c7-4af7-826e-974175ec53fb}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="vMasterEPINet_AR1911"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          BLOBTempStoragePath=""
+          bufferTempStoragePath=""
+          version="1">
+          <components>
+            <component
+              refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              localeId="1033"
+              name="DW_vMasterEPINet"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[openbox_insight].[vMasterEPINet]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[dw]"
+                  connectionManagerRefId="Package.ConnectionManagers[dw]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[lKey]"
+                      cachedDataType="i4"
+                      cachedName="lKey"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[lKey]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[lKey]"
+                      name="lKey" />
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[LPOLICYSECTIONKEY]"
+                      cachedDataType="i4"
+                      cachedName="LPOLICYSECTIONKEY"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[LPOLICYSECTIONKEY]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[LPOLICYSECTIONKEY]"
+                      name="LPOLICYSECTIONKEY" />
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[dMasterEPI]"
+                      cachedDataType="numeric"
+                      cachedName="dMasterEPI"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dMasterEPI]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dMasterEPI]"
+                      name="dMasterEPI" />
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[dDeductionsPC]"
+                      cachedDataType="numeric"
+                      cachedName="dDeductionsPC"
+                      cachedPrecision="18"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dDeductionsPC]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dDeductionsPC]"
+                      name="dDeductionsPC" />
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[dAdditionsTotalPC]"
+                      cachedDataType="numeric"
+                      cachedName="dAdditionsTotalPC"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dAdditionsTotalPC]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dAdditionsTotalPC]"
+                      name="dAdditionsTotalPC" />
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[dFixedDeduction]"
+                      cachedDataType="numeric"
+                      cachedName="dFixedDeduction"
+                      cachedPrecision="38"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dFixedDeduction]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dFixedDeduction]"
+                      name="dFixedDeduction" />
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[dMasterEPINet]"
+                      cachedDataType="numeric"
+                      cachedName="dMasterEPINet"
+                      cachedPrecision="38"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dMasterEPINet]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dMasterEPINet]"
+                      name="dMasterEPINet" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[lKey]"
+                      dataType="i4"
+                      name="lKey" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[LPOLICYSECTIONKEY]"
+                      dataType="i4"
+                      name="LPOLICYSECTIONKEY" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dMasterEPI]"
+                      dataType="numeric"
+                      name="dMasterEPI"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dDeductionsPC]"
+                      dataType="numeric"
+                      name="dDeductionsPC"
+                      precision="18"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dAdditionsTotalPC]"
+                      dataType="numeric"
+                      name="dAdditionsTotalPC"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dFixedDeduction]"
+                      dataType="numeric"
+                      name="dFixedDeduction"
+                      precision="38"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dMasterEPINet]"
+                      dataType="numeric"
+                      name="dMasterEPINet"
+                      precision="38"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\vMasterEPINet_AR1911\Multicast"
+              componentClassID="Microsoft.Multicast"
+              contactInfo="Multicast;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates copies of a dataset."
+              name="Multicast">
+              <inputs>
+                <input
+                  refId="Package\vMasterEPINet_AR1911\Multicast.Inputs[Multicast Input 1]"
+                  name="Multicast Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\vMasterEPINet_AR1911\Multicast.Outputs[Multicast Output 1]"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 1"
+                  synchronousInputId="Package\vMasterEPINet_AR1911\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\vMasterEPINet_AR1911\Multicast.Outputs[Multicast Output 2]"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 2"
+                  synchronousInputId="Package\vMasterEPINet_AR1911\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\vMasterEPINet_AR1911\Multicast.Outputs[Multicast Output 3]"
+                  dangling="true"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 3"
+                  synchronousInputId="Package\vMasterEPINet_AR1911\Multicast.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              localeId="1033"
+              name="SRC_LLOYDS_DB_vMasterEPINet"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[vMasterEPINet]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SRC_LLOYDS_DB]"
+                  connectionManagerRefId="Package.ConnectionManagers[SRC_LLOYDS_DB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[lKey]"
+                      cachedDataType="i4"
+                      cachedName="lKey"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[lKey]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[lKey]" />
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[LPOLICYSECTIONKEY]"
+                      cachedDataType="i4"
+                      cachedName="LPOLICYSECTIONKEY"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[LPOLICYSECTIONKEY]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[LPOLICYSECTIONKEY]" />
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[dMasterEPI]"
+                      cachedDataType="numeric"
+                      cachedName="dMasterEPI"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dMasterEPI]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dMasterEPI]" />
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[dDeductionsPC]"
+                      cachedDataType="numeric"
+                      cachedName="dDeductionsPC"
+                      cachedPrecision="18"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dDeductionsPC]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dDeductionsPC]" />
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[dAdditionsTotalPC]"
+                      cachedDataType="numeric"
+                      cachedName="dAdditionsTotalPC"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dAdditionsTotalPC]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dAdditionsTotalPC]" />
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[dFixedDeduction]"
+                      cachedDataType="numeric"
+                      cachedName="dFixedDeduction"
+                      cachedPrecision="38"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dFixedDeduction]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dFixedDeduction]" />
+                    <inputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].Columns[dMasterEPINet]"
+                      cachedDataType="numeric"
+                      cachedName="dMasterEPINet"
+                      cachedPrecision="38"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dMasterEPINet]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dMasterEPINet]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[lKey]"
+                      dataType="i4"
+                      name="lKey" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[LPOLICYSECTIONKEY]"
+                      dataType="i4"
+                      name="LPOLICYSECTIONKEY" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dMasterEPI]"
+                      dataType="numeric"
+                      name="dMasterEPI"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dDeductionsPC]"
+                      dataType="numeric"
+                      name="dDeductionsPC"
+                      precision="18"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dAdditionsTotalPC]"
+                      dataType="numeric"
+                      name="dAdditionsTotalPC"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dFixedDeduction]"
+                      dataType="numeric"
+                      name="dFixedDeduction"
+                      precision="38"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input].ExternalColumns[dMasterEPINet]"
+                      dataType="numeric"
+                      name="dMasterEPINet"
+                      precision="38"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              localeId="1033"
+              name="SRC_vMasterEPINet"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[vMasterEPINet]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[source]"
+                  connectionManagerRefId="Package.ConnectionManagers[source]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[lKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[lKey]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[lKey]"
+                      name="lKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[LPOLICYSECTIONKEY]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[LPOLICYSECTIONKEY]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[LPOLICYSECTIONKEY]"
+                      name="LPOLICYSECTIONKEY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dMasterEPI]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[dMasterEPI]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dMasterEPI]"
+                      name="dMasterEPI"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dDeductionsPC]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[dDeductionsPC]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dDeductionsPC]"
+                      name="dDeductionsPC"
+                      precision="18"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dAdditionsTotalPC]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[dAdditionsTotalPC]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dAdditionsTotalPC]"
+                      name="dAdditionsTotalPC"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dFixedDeduction]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[dFixedDeduction]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dFixedDeduction]"
+                      name="dFixedDeduction"
+                      precision="38"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dMasterEPINet]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[dMasterEPINet]"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].Columns[dMasterEPINet]"
+                      name="dMasterEPINet"
+                      precision="38"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[lKey]"
+                      dataType="i4"
+                      name="lKey" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[LPOLICYSECTIONKEY]"
+                      dataType="i4"
+                      name="LPOLICYSECTIONKEY" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[dMasterEPI]"
+                      dataType="numeric"
+                      name="dMasterEPI"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[dDeductionsPC]"
+                      dataType="numeric"
+                      name="dDeductionsPC"
+                      precision="18"
+                      scale="7" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[dAdditionsTotalPC]"
+                      dataType="numeric"
+                      name="dAdditionsTotalPC"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[dFixedDeduction]"
+                      dataType="numeric"
+                      name="dFixedDeduction"
+                      precision="38"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output].ExternalColumns[dMasterEPINet]"
+                      dataType="numeric"
+                      name="dMasterEPINet"
+                      precision="38"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[lKey]"
+                      dataType="i4"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[lKey]"
+                      name="lKey" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[LPOLICYSECTIONKEY]"
+                      dataType="i4"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[LPOLICYSECTIONKEY]"
+                      name="LPOLICYSECTIONKEY" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[dMasterEPI]"
+                      dataType="numeric"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[dMasterEPI]"
+                      name="dMasterEPI"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[dDeductionsPC]"
+                      dataType="numeric"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[dDeductionsPC]"
+                      name="dDeductionsPC"
+                      precision="18"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[dAdditionsTotalPC]"
+                      dataType="numeric"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[dAdditionsTotalPC]"
+                      name="dAdditionsTotalPC"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[dFixedDeduction]"
+                      dataType="numeric"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[dFixedDeduction]"
+                      name="dFixedDeduction"
+                      precision="38"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[dMasterEPINet]"
+                      dataType="numeric"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[dMasterEPINet]"
+                      name="dMasterEPINet"
+                      precision="38"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\vMasterEPINet_AR1911.Paths[Multicast Output 1]"
+              endId="Package\vMasterEPINet_AR1911\SRC_LLOYDS_DB_vMasterEPINet.Inputs[OLE DB Destination Input]"
+              name="Multicast Output 1"
+              startId="Package\vMasterEPINet_AR1911\Multicast.Outputs[Multicast Output 1]" />
+            <path
+              refId="Package\vMasterEPINet_AR1911.Paths[Multicast Output 2]"
+              endId="Package\vMasterEPINet_AR1911\DW_vMasterEPINet.Inputs[OLE DB Destination Input]"
+              name="Multicast Output 2"
+              startId="Package\vMasterEPINet_AR1911\Multicast.Outputs[Multicast Output 2]" />
+            <path
+              refId="Package\vMasterEPINet_AR1911.Paths[OLE DB Source Output]"
+              endId="Package\vMasterEPINet_AR1911\Multicast.Inputs[Multicast Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\vMasterEPINet_AR1911\SRC_vMasterEPINet.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{CBB97D01-6272-48FA-A946-3B5D90BBF5EB}"
+      DTS:From="Package\Truncate SRC_LLOYDS_DB"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Truncate AW_SRC" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{4D6112F6-FA8E-4AA1-B1A1-2E7FBDD1A280}"
+      DTS:From="Package\Truncate AW_SRC"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\vMasterEPINet_AR1911" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Truncate AW_SRC"
+          TopLeft="27.4622641509434,87.1603773584906" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Truncate SRC_LLOYDS_DB"
+          TopLeft="27.4622641509434,5.5" />
+        <NodeLayout
+          Size="180,44"
+          Id="Package\vMasterEPINet_AR1911"
+          TopLeft="5.5,168.820754716981" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="95.3490566037736,49.4245283018868">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="95.3490566037736,131.084905660377">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

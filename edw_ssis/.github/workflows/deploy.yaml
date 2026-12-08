@@ -1,0 +1,41 @@
+name: Deploy to uat|prd from latest tags
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_environment:
+        description: 'Deploy environment [ uat | prd ]'
+        required: true
+        default: 'uat'
+        type: choice
+        options:
+        - uat
+        - prd
+    branches:
+      - main
+jobs:
+  build:
+    name: release_from_tag
+    runs-on: [self-hosted, Windows, X64, organization]
+    steps:
+      - name: Echo worlflow name
+        run: echo "Deploy to uat|prd from latest tags"
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run script to release based on tags
+        run: ./.ci/actions_scripts/deploy.ps1 D:\github\edw_ssis_2017\builds ${{ github.event.inputs.deploy_environment }} main tags
+
+  post_deploy_clean:
+    if: ${{ success() }}
+    name: Post build cleanup
+    runs-on: [self-hosted, Windows, X64, organization]
+    needs: build
+
+    steps:
+      - name: Echo current directory
+        run: pwd
+      - name: Remove directories
+        run: gci . -directory -recurse | Where {$_.FullName -notlike "*\.*\*" -and $_.FullName -notlike "*\.*"} | % {Remove-Item -Recurse -Force $_.Fullname}
+      - name: Remove DTSX files
+        run: Remove-Item *.dtsx

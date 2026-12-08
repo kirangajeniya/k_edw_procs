@@ -1,0 +1,2031 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/20/2012 4:45:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SHAID"
+  DTS:CreatorName="STREEBO\shahid.khan"
+  DTS:DTSID="{20750D6F-5740-4088-848F-F7EF9E8CDC77}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3257.3"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="StgUnderLyingLimits"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="68"
+  DTS:VersionGUID="{6C5830C0-13D2-467F-859A-E4113830EA33}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{32F5B8E9-7723-4BD1-8E53-C66E94FA4966}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=ETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Genius]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{EC7B0DB4-355D-4457-AC45-71C9C0F81E21}"
+      DTS:ObjectName="Genius">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-UAT;Initial Catalog=SRC_GENIUS_DB;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F16F4475-4565-4DE2-8BE2-CD75B65574EE}"
+      DTS:ObjectName="Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=EDW_Staging;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsConfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{97FAF218-F475-4ED1-A5E7-0BAE3E2AC977}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;GeniusConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{61B7C947-18D1-4067-A5E3-3525AFD5D991}"
+      DTS:ObjectName="GeniusConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;StagingConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{64AE15AB-F27B-4E51-87BB-9FD17145CE7C}"
+      DTS:ObjectName="StagingConn" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E45F6F34-8DF8-4504-9ABE-E6F79506ACA3}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CURRENT_DATETIME">
+      <DTS:VariableValue
+        DTS:DataType="7">4/8/2020 1:34:06 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{68346B15-1DCA-4C36-BD73-F01EF2E80896}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RETURN_VALUE">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{216E18F7-935B-494D-85C6-58E5E496E74F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ROW_COUNT">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SeqcStgUnderLyingLimits"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{1A4D6AE4-0478-48E0-9B8C-FF9691EC95CE}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SeqcStgUnderLyingLimits">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{A9AB74B5-276A-4F31-98FC-09336E672F64}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DftStgUnderLyingLimits"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\CntSourceRowCounts"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts the rows in a dataset."
+                  localeId="1033"
+                  name="CntSourceRowCounts">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::ROW_COUNT</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\CntSourceRowCounts.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\CntSourceRowCounts.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\CntSourceRowCounts.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  localeId="1033"
+                  name="DcnvSourceDataConversion"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[UL_PLCY_ATTACH_CURR]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="8000"
+                          cachedName="UL_PLCY_ATTACH_CURR"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_ATTACH_CURR]"
+                          name="UL_PLCY_ATTACH_CURR" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[UL_PLCY_PREM_CURR]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="8000"
+                          cachedName="UL_PLCY_PREM_CURR"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_PREM_CURR]"
+                          name="UL_PLCY_PREM_CURR" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[UL_LIMIT_PER_LOC_VAL]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="8000"
+                          cachedName="UL_LIMIT_PER_LOC_VAL"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_LIMIT_PER_LOC_VAL]"
+                          name="UL_LIMIT_PER_LOC_VAL" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[UL_DEF_IO_VAL]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="8000"
+                          cachedName="UL_DEF_IO_VAL"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_DEF_IO_VAL]"
+                          name="UL_DEF_IO_VAL" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[UL_GN_VAL]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="8000"
+                          cachedName="UL_GN_VAL"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_GN_VAL]"
+                          name="UL_GN_VAL" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[UL_RT_PER_MLLN_CURR]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="8000"
+                          cachedName="UL_RT_PER_MLLN_CURR"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_RT_PER_MLLN_CURR]"
+                          name="UL_RT_PER_MLLN_CURR" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[UL_PLCY_LIMIT_CURR]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="8000"
+                          cachedName="UL_PLCY_LIMIT_CURR"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_LIMIT_CURR]"
+                          name="UL_PLCY_LIMIT_CURR" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[UL_PLCY_NBR]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="8000"
+                          cachedName="UL_PLCY_NBR"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_NBR]"
+                          name="UL_PLCY_NBR" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[UL_GN]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="8000"
+                          cachedName="UL_GN"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_GN]"
+                          name="UL_GN" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_PLCY_ATTACH_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_PLCY_ATTACH_CURR]"
+                          name="DcnvUL_PLCY_ATTACH_CURR"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_ATTACH_CURR]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_PLCY_PREM_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_PLCY_PREM_CURR]"
+                          name="DcnvUL_PLCY_PREM_CURR"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_PREM_CURR]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_LIMIT_PER_LOC_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_LIMIT_PER_LOC_VAL]"
+                          name="DcnvUL_LIMIT_PER_LOC_VAL"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_LIMIT_PER_LOC_VAL]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_DEF_IO_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_DEF_IO_VAL]"
+                          name="DcnvUL_DEF_IO_VAL"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_DEF_IO_VAL]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_GN_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_GN_VAL]"
+                          name="DcnvUL_GN_VAL"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_GN_VAL]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_RT_PER_MLLN_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_RT_PER_MLLN_CURR]"
+                          name="DcnvUL_RT_PER_MLLN_CURR"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_RT_PER_MLLN_CURR]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_PLCY_LIMIT_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_PLCY_LIMIT_CURR]"
+                          name="DcnvUL_PLCY_LIMIT_CURR"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_LIMIT_CURR]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_PLCY_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_PLCY_NBR]"
+                          name="DcnvUL_PLCY_NBR"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_NBR]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_GN]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_GN]"
+                          name="DcnvUL_GN"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_GN]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  localeId="1033"
+                  name="OLE_dstSTG_CBE_UNDERLYING_LAYERS"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[genius].[UNDERLYING_LAYERS]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Staging]"
+                      connectionManagerRefId="Package.ConnectionManagers[Staging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_SECT_DETL_CD]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="14"
+                          cachedName="UL_SECT_DETL_CD"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_SECT_DETL_CD]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_SECT_DETL_CD]"
+                          name="UL_SECT_DETL_CD" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_VERS_NBR]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="3"
+                          cachedName="UL_VERS_NBR"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_VERS_NBR]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_VERS_NBR]"
+                          name="UL_VERS_NBR" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_START_DT]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="UL_START_DT"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_START_DT]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_START_DT]"
+                          name="UL_START_DT" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_END_DT]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="UL_END_DT"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_END_DT]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_END_DT]"
+                          name="UL_END_DT" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_DESC]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="3"
+                          cachedName="UL_DESC"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_DESC]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_DESC]"
+                          name="UL_DESC" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_CARRIER]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="8"
+                          cachedName="UL_CARRIER"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_CARRIER]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_CARRIER]"
+                          name="UL_CARRIER" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_LIMIT]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="41"
+                          cachedName="UL_LIMIT"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_LIMIT]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_LIMIT]"
+                          name="UL_LIMIT" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_ATTACH]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="41"
+                          cachedName="UL_ATTACH"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_ATTACH]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_ATTACH]"
+                          name="UL_ATTACH" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_PREM]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="41"
+                          cachedName="UL_PREM"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_PREM]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PREM]"
+                          name="UL_PREM" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_EFF_DT]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="UL_EFF_DT"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_EFF_DT]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_EFF_DT]"
+                          name="UL_EFF_DT" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_EXP_DT]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="UL_EXP_DT"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_EXP_DT]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_EXP_DT]"
+                          name="UL_EXP_DT" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_LIMIT_PER_LOC]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="2"
+                          cachedName="UL_LIMIT_PER_LOC"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_LIMIT_PER_LOC]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_LIMIT_PER_LOC]"
+                          name="UL_LIMIT_PER_LOC" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_DEF_IO]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="2"
+                          cachedName="UL_DEF_IO"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_DEF_IO]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_DEF_IO]"
+                          name="UL_DEF_IO" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_RT_PER_MLLN]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="41"
+                          cachedName="UL_RT_PER_MLLN"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_RT_PER_MLLN]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_RT_PER_MLLN]"
+                          name="UL_RT_PER_MLLN" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_TRANS_DT]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="UL_TRANS_DT"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_TRANS_DT]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_TRANS_DT]"
+                          name="UL_TRANS_DT" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_CD]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="UL_CD"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_CD]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_CD]"
+                          name="UL_CD" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[UL_FF]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="UL_FF"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_FF]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_FF]"
+                          name="UL_FF" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[MASTER_PLCY_NBR]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="15"
+                          cachedName="MASTER_PLCY_NBR"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[MASTER_PLCY_NBR]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[MASTER_PLCY_NBR]"
+                          name="MASTER_PLCY_NBR" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[DcnvUL_PLCY_ATTACH_CURR]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvUL_PLCY_ATTACH_CURR"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_PLCY_ATTACH_CURR]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_PLCY_ATTACH_CURR]"
+                          name="DcnvUL_PLCY_ATTACH_CURR" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[DcnvUL_PLCY_PREM_CURR]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvUL_PLCY_PREM_CURR"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_PLCY_PREM_CURR]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_PLCY_PREM_CURR]"
+                          name="DcnvUL_PLCY_PREM_CURR" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[DcnvUL_LIMIT_PER_LOC_VAL]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvUL_LIMIT_PER_LOC_VAL"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_LIMIT_PER_LOC_VAL]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_LIMIT_PER_LOC_VAL]"
+                          name="DcnvUL_LIMIT_PER_LOC_VAL" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[DcnvUL_DEF_IO_VAL]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvUL_DEF_IO_VAL"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_DEF_IO_VAL]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_DEF_IO_VAL]"
+                          name="DcnvUL_DEF_IO_VAL" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[DcnvUL_GN_VAL]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvUL_GN_VAL"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_GN_VAL]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_GN_VAL]"
+                          name="DcnvUL_GN_VAL" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[DcnvUL_RT_PER_MLLN_CURR]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvUL_RT_PER_MLLN_CURR"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_RT_PER_MLLN_CURR]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_RT_PER_MLLN_CURR]"
+                          name="DcnvUL_RT_PER_MLLN_CURR" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[DcnvUL_PLCY_LIMIT_CURR]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvUL_PLCY_LIMIT_CURR"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_PLCY_LIMIT_CURR]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_PLCY_LIMIT_CURR]"
+                          name="DcnvUL_PLCY_LIMIT_CURR" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[DcnvUL_PLCY_NBR]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvUL_PLCY_NBR"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_PLCY_NBR]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_PLCY_NBR]"
+                          name="DcnvUL_PLCY_NBR" />
+                        <inputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].Columns[DcnvUL_GN]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvUL_GN"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_GN]"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvUL_GN]"
+                          name="DcnvUL_GN" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_CD" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_SECT_DETL_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_SECT_DETL_CD" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_VERS_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_VERS_NBR" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_START_DT]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_START_DT" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_END_DT]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_END_DT" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_DESC]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_DESC" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_CARRIER]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_CARRIER" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_PLCY_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_PLCY_NBR" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_LIMIT]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_LIMIT" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_PLCY_LIMIT_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_PLCY_LIMIT_CURR" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_ATTACH]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_ATTACH" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_PLCY_ATTACH_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_PLCY_ATTACH_CURR" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_PREM]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_PREM" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_PLCY_PREM_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_PLCY_PREM_CURR" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_EFF_DT]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_EFF_DT" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_EXP_DT]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_EXP_DT" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_LIMIT_PER_LOC]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_LIMIT_PER_LOC" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_LIMIT_PER_LOC_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_LIMIT_PER_LOC_VAL" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_DEF_IO]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_DEF_IO" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_DEF_IO_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_DEF_IO_VAL" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_GN]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_GN" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_GN_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_GN_VAL" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_RT_PER_MLLN]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_RT_PER_MLLN" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_RT_PER_MLLN_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_RT_PER_MLLN_CURR" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_TRANS_DT]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="UL_TRANS_DT" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[UL_FF]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="UL_FF" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input].ExternalColumns[MASTER_PLCY_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="MASTER_PLCY_NBR" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  localeId="1033"
+                  name="OLE_srcCAELD_CAELV"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT   RTRIM(LTRIM(CAELD.LDMANU)) + RTRIM(LTRIM(CAELD.LDMASE)) + RTRIM(LTRIM(CAELD.LDRKRS)) +  RTRIM(LTRIM(CAELD.LDSDSQ)) AS UL_SECT_DETL_CD, RTRIM(LTRIM(CAELV.LVVERS)) AS UL_VERS_NBR, EDW_Staging.dbo.udfOconv(CAELV.LVLYSD) AS UL_START_DT, EDW_Staging.dbo.udfOconv(CAELV.LVLYED) AS UL_END_DT, RTRIM(LTRIM(CAELD.LDRECD)) AS UL_DESC, RTRIM(LTRIM(CAELD.LDDCMP)) AS UL_CARRIER, CASE WHEN (CAELD.LDGPRE IS NULL OR RTRIM(LTRIM(CAELD.LDGPRE)) = '') THEN '-9999' ELSE REPLACE(REPLACE(RTRIM(LTRIM(CAELD.LDGPRE)), '   ', '  '), '  ', ' ') END AS UL_PLCY_NBR, RTRIM(LTRIM(CAELD.LDLYLT)) AS UL_LIMIT
+					, CASE WHEN (CAELD.LDLLCY IS NULL OR RTRIM(LTRIM(CAELD.LDLLCY)) = '') THEN 'Uncoded' ELSE REPLACE(REPLACE(RTRIM(LTRIM(CAELD.LDLLCY)), '   ', '  '), '  ', ' ') END AS UL_PLCY_LIMIT_CURR, RTRIM(LTRIM(CAELD.LDATLT)) AS UL_ATTACH, CASE  WHEN (CAELD.LDALCY IS NULL OR RTRIM(LTRIM(CAELD.LDALCY)) = '')  THEN 'Uncoded' ELSE REPLACE(REPLACE(RTRIM(LTRIM(CAELD.LDALCY)), '   ', '  '), '  ', ' ') END AS UL_PLCY_ATTACH_CURR, CASE WHEN LEFT(RTRIM(LTRIM(CAELD.LDDPRM)), 2) = '0.' THEN SUBSTRING(RTRIM(LTRIM(CAELD.LDDPRM)), 2, LEN(RTRIM(LTRIM(CAELD.LDDPRM)))) ELSE RTRIM(LTRIM(CAELD.LDDPRM)) END AS UL_PREM
+, CASE WHEN (CAELD.LDPMCY IS NULL OR RTRIM(LTRIM(CAELD.LDPMCY)) = '') THEN 'Uncoded' ELSE REPLACE(REPLACE(RTRIM(LTRIM(CAELD.LDPMCY)), '   ', '  '), '  ', ' ') END AS UL_PLCY_PREM_CURR  
+					, EDW_Staging.dbo.udfOconv(CAELD.LDFMDT) AS UL_EFF_DT, EDW_Staging.dbo.udfOconv(CAELD.LDTODT) AS UL_EXP_DT, RTRIM(LTRIM(CAELD.LDDV1L)) AS UL_LIMIT_PER_LOC, CASE WHEN (CAELD.LDDV1V IS NULL OR RTRIM(LTRIM(CAELD.LDDV1V)) = '') THEN 'Uncoded' ELSE REPLACE(REPLACE(RTRIM(LTRIM(CAELD.LDDV1V)), '   ', '  '), '  ', ' ')  END AS UL_LIMIT_PER_LOC_VAL, RTRIM(LTRIM(CAELD.LDDV2L)) AS UL_DEF_IO, CASE WHEN (CAELD.LDDV2V IS NULL OR RTRIM(LTRIM(CAELD.LDDV2V)) = '') THEN 'Uncoded' ELSE REPLACE(REPLACE(RTRIM(LTRIM(CAELD.LDDV2V)), '   ', '  '), '  ', ' ')  END AS UL_DEF_IO_VAL, CASE WHEN (CAELD.LDDV3L IS NULL OR RTRIM(LTRIM(CAELD.LDDV3L)) = '') THEN 'Uncoded' ELSE REPLACE(REPLACE(RTRIM(LTRIM(CAELD.LDDV3L)), '   ', '  '), '  ', ' ') END AS UL_GN
+					, CASE WHEN (CAELD.LDDV3V IS NULL OR RTRIM(LTRIM(CAELD.LDDV3V)) = '') THEN 'Uncoded' ELSE REPLACE(REPLACE(RTRIM(LTRIM(CAELD.LDDV3V)), '   ', '  '), '  ', ' ') END AS UL_GN_VAL, CASE WHEN LEFT(RTRIM(LTRIM(CAELD.LDRTML)), 2) = '0.' THEN SUBSTRING(RTRIM(LTRIM(CAELD.LDRTML)), 2, LEN(RTRIM(LTRIM(CAELD.LDRTML)))) ELSE RTRIM(LTRIM(CAELD.LDRTML)) END AS UL_RT_PER_MLLN, CASE WHEN (CAELD.LDCROL IS NULL OR RTRIM(LTRIM(CAELD.LDCROL)) = '') THEN 'Uncoded' ELSE REPLACE(RTRIM(LTRIM(CAELD.LDCROL)), '  ', ' ') END AS UL_RT_PER_MLLN_CURR, EDW_Staging.dbo.udfOconv(CAELV.LVLYSD) AS UL_TRANS_DT, RTRIM(LTRIM(CAELD.LDMANU)) + RTRIM(LTRIM(CAELD.LDMASE)) +  RTRIM(LTRIM(CAELD.LDRKRS)) + RTRIM(LTRIM(CAELD.LDSDSQ)) + RTRIM(LTRIM(CAELD.LDCVSQ)) + RTRIM(LTRIM(CAELD.LDDSQN)) AS UL_CD, RTRIM(LTRIM(CAELD.LDUSC1)) AS UL_FF, RTRIM(LTRIM(ZUMA.MAPORF)) AS MASTER_PLCY_NBR            
+					FROM         CAELDF00 CAELD INNER JOIN
+                      CAELVF00 CAELV ON CAELD.LDMANU = CAELV.LVMANU AND CAELD.LDMASE = CAELV.LVMASE AND CAELD.LDRKRS = CAELV.LVRKRS AND 
+                      CAELD.LDSDSQ = CAELV.LVSDSQ
+inner join src_genius_db.dbo.zumadf00_master zuma
+on zuma.mamanu = caeld.ldmanu and zuma.mamase=caeld.ldmase
+order by 1,2,3,4,5,6</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Genius]"
+                      connectionManagerRefId="Package.ConnectionManagers[Genius]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_SECT_DETL_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_SECT_DETL_CD]"
+                          length="14"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_SECT_DETL_CD]"
+                          name="UL_SECT_DETL_CD"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_VERS_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_VERS_NBR]"
+                          length="3"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_VERS_NBR]"
+                          name="UL_VERS_NBR"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_START_DT]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_START_DT]"
+                          length="20"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_START_DT]"
+                          name="UL_START_DT"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_END_DT]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_END_DT]"
+                          length="20"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_END_DT]"
+                          name="UL_END_DT"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_DESC]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_DESC]"
+                          length="3"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_DESC]"
+                          name="UL_DESC"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_CARRIER]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_CARRIER]"
+                          length="8"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_CARRIER]"
+                          name="UL_CARRIER"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_PLCY_NBR]"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_NBR]"
+                          name="UL_PLCY_NBR"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_LIMIT]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_LIMIT]"
+                          length="41"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_LIMIT]"
+                          name="UL_LIMIT"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_LIMIT_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_PLCY_LIMIT_CURR]"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_LIMIT_CURR]"
+                          name="UL_PLCY_LIMIT_CURR"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_ATTACH]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_ATTACH]"
+                          length="41"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_ATTACH]"
+                          name="UL_ATTACH"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_ATTACH_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_PLCY_ATTACH_CURR]"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_ATTACH_CURR]"
+                          name="UL_PLCY_ATTACH_CURR"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PREM]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_PREM]"
+                          length="41"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PREM]"
+                          name="UL_PREM"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_PREM_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_PLCY_PREM_CURR]"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_PLCY_PREM_CURR]"
+                          name="UL_PLCY_PREM_CURR"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_EFF_DT]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_EFF_DT]"
+                          length="20"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_EFF_DT]"
+                          name="UL_EFF_DT"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_EXP_DT]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_EXP_DT]"
+                          length="20"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_EXP_DT]"
+                          name="UL_EXP_DT"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_LIMIT_PER_LOC]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_LIMIT_PER_LOC]"
+                          length="2"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_LIMIT_PER_LOC]"
+                          name="UL_LIMIT_PER_LOC"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_LIMIT_PER_LOC_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_LIMIT_PER_LOC_VAL]"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_LIMIT_PER_LOC_VAL]"
+                          name="UL_LIMIT_PER_LOC_VAL"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_DEF_IO]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_DEF_IO]"
+                          length="2"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_DEF_IO]"
+                          name="UL_DEF_IO"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_DEF_IO_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_DEF_IO_VAL]"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_DEF_IO_VAL]"
+                          name="UL_DEF_IO_VAL"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_GN]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_GN]"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_GN]"
+                          name="UL_GN"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_GN_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_GN_VAL]"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_GN_VAL]"
+                          name="UL_GN_VAL"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_RT_PER_MLLN]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_RT_PER_MLLN]"
+                          length="41"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_RT_PER_MLLN]"
+                          name="UL_RT_PER_MLLN"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_RT_PER_MLLN_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_RT_PER_MLLN_CURR]"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_RT_PER_MLLN_CURR]"
+                          name="UL_RT_PER_MLLN_CURR"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_TRANS_DT]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_TRANS_DT]"
+                          length="20"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_TRANS_DT]"
+                          name="UL_TRANS_DT"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_CD]"
+                          length="20"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_CD]"
+                          name="UL_CD"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_FF]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_FF]"
+                          length="10"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[UL_FF]"
+                          name="UL_FF"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[MASTER_PLCY_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[MASTER_PLCY_NBR]"
+                          length="15"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].Columns[MASTER_PLCY_NBR]"
+                          name="MASTER_PLCY_NBR"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_SECT_DETL_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="14"
+                          name="UL_SECT_DETL_CD" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_VERS_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          name="UL_VERS_NBR" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_START_DT]"
+                          codePage="1252"
+                          dataType="text"
+                          name="UL_START_DT" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_END_DT]"
+                          codePage="1252"
+                          dataType="text"
+                          name="UL_END_DT" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_DESC]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          name="UL_DESC" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_CARRIER]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8"
+                          name="UL_CARRIER" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_PLCY_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          name="UL_PLCY_NBR" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_LIMIT]"
+                          codePage="1252"
+                          dataType="str"
+                          length="41"
+                          name="UL_LIMIT" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_PLCY_LIMIT_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          name="UL_PLCY_LIMIT_CURR" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_ATTACH]"
+                          codePage="1252"
+                          dataType="str"
+                          length="41"
+                          name="UL_ATTACH" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_PLCY_ATTACH_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          name="UL_PLCY_ATTACH_CURR" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_PREM]"
+                          codePage="1252"
+                          dataType="str"
+                          length="41"
+                          name="UL_PREM" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_PLCY_PREM_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          name="UL_PLCY_PREM_CURR" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_EFF_DT]"
+                          codePage="1252"
+                          dataType="text"
+                          name="UL_EFF_DT" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_EXP_DT]"
+                          codePage="1252"
+                          dataType="text"
+                          name="UL_EXP_DT" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_LIMIT_PER_LOC]"
+                          codePage="1252"
+                          dataType="str"
+                          length="2"
+                          name="UL_LIMIT_PER_LOC" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_LIMIT_PER_LOC_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          name="UL_LIMIT_PER_LOC_VAL" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_DEF_IO]"
+                          codePage="1252"
+                          dataType="str"
+                          length="2"
+                          name="UL_DEF_IO" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_DEF_IO_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          name="UL_DEF_IO_VAL" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_GN]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          name="UL_GN" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_GN_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          name="UL_GN_VAL" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_RT_PER_MLLN]"
+                          codePage="1252"
+                          dataType="str"
+                          length="41"
+                          name="UL_RT_PER_MLLN" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_RT_PER_MLLN_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          name="UL_RT_PER_MLLN_CURR" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_TRANS_DT]"
+                          codePage="1252"
+                          dataType="text"
+                          name="UL_TRANS_DT" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          name="UL_CD" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[UL_FF]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="UL_FF" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output].ExternalColumns[MASTER_PLCY_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="15"
+                          name="MASTER_PLCY_NBR" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_SECT_DETL_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="14"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_SECT_DETL_CD]"
+                          name="UL_SECT_DETL_CD" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_VERS_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_VERS_NBR]"
+                          name="UL_VERS_NBR" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_START_DT]"
+                          codePage="1252"
+                          dataType="text"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_START_DT]"
+                          name="UL_START_DT" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_END_DT]"
+                          codePage="1252"
+                          dataType="text"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_END_DT]"
+                          name="UL_END_DT" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_DESC]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_DESC]"
+                          name="UL_DESC" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_CARRIER]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_CARRIER]"
+                          name="UL_CARRIER" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_PLCY_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_PLCY_NBR]"
+                          name="UL_PLCY_NBR" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_LIMIT]"
+                          codePage="1252"
+                          dataType="str"
+                          length="41"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_LIMIT]"
+                          name="UL_LIMIT" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_PLCY_LIMIT_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_PLCY_LIMIT_CURR]"
+                          name="UL_PLCY_LIMIT_CURR" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_ATTACH]"
+                          codePage="1252"
+                          dataType="str"
+                          length="41"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_ATTACH]"
+                          name="UL_ATTACH" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_PLCY_ATTACH_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_PLCY_ATTACH_CURR]"
+                          name="UL_PLCY_ATTACH_CURR" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_PREM]"
+                          codePage="1252"
+                          dataType="str"
+                          length="41"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_PREM]"
+                          name="UL_PREM" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_PLCY_PREM_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_PLCY_PREM_CURR]"
+                          name="UL_PLCY_PREM_CURR" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_EFF_DT]"
+                          codePage="1252"
+                          dataType="text"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_EFF_DT]"
+                          name="UL_EFF_DT" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_EXP_DT]"
+                          codePage="1252"
+                          dataType="text"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_EXP_DT]"
+                          name="UL_EXP_DT" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_LIMIT_PER_LOC]"
+                          codePage="1252"
+                          dataType="str"
+                          length="2"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_LIMIT_PER_LOC]"
+                          name="UL_LIMIT_PER_LOC" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_LIMIT_PER_LOC_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_LIMIT_PER_LOC_VAL]"
+                          name="UL_LIMIT_PER_LOC_VAL" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_DEF_IO]"
+                          codePage="1252"
+                          dataType="str"
+                          length="2"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_DEF_IO]"
+                          name="UL_DEF_IO" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_DEF_IO_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_DEF_IO_VAL]"
+                          name="UL_DEF_IO_VAL" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_GN]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_GN]"
+                          name="UL_GN" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_GN_VAL]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_GN_VAL]"
+                          name="UL_GN_VAL" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_RT_PER_MLLN]"
+                          codePage="1252"
+                          dataType="str"
+                          length="41"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_RT_PER_MLLN]"
+                          name="UL_RT_PER_MLLN" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_RT_PER_MLLN_CURR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8000"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_RT_PER_MLLN_CURR]"
+                          name="UL_RT_PER_MLLN_CURR" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_TRANS_DT]"
+                          codePage="1252"
+                          dataType="text"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_TRANS_DT]"
+                          name="UL_TRANS_DT" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_CD]"
+                          name="UL_CD" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_FF]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[UL_FF]"
+                          name="UL_FF" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[MASTER_PLCY_NBR]"
+                          codePage="1252"
+                          dataType="str"
+                          length="15"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[MASTER_PLCY_NBR]"
+                          name="MASTER_PLCY_NBR" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits.Paths[Data Conversion Output]"
+                  endId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_dstSTG_CBE_UNDERLYING_LAYERS.Inputs[OLE DB Destination Input]"
+                  name="Data Conversion Output"
+                  startId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits.Paths[OLE DB Source Output]"
+                  endId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\CntSourceRowCounts.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\OLE_srcCAELD_CAELV.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits.Paths[Row Count Output 1]"
+                  endId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\DcnvSourceDataConversion.Inputs[Data Conversion Input]"
+                  name="Row Count Output 1"
+                  startId="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits\CntSourceRowCounts.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SqlUpdateETLControllerLog"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{3A7CFE33-5C01-417F-ADF8-289A2191F014}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SqlUpdateETLControllerLog"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{32F5B8E9-7723-4BD1-8E53-C66E94FA4966}"
+          SQLTask:SqlStatementSource="DECLARE&#x9;@return_value int&#xA;&#xA;EXEC&#x9;@return_value = [dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = ?,&#xA;&#x9;&#x9;@pn_error_number = NULL,&#xA;&#x9;&#x9;@ps_comment = NULL,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#x9;&#x9;&#xA;SELECT&#x9;? = @return_value&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::ROW_COUNT"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::RETURN_VALUE"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{386F3E2D-4F58-4F32-A698-64F8D1ED090E}"
+      DTS:From="Package\SeqcStgUnderLyingLimits"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SqlUpdateETLControllerLog" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{BF8728F3-FD4D-46CD-B1ED-0BC1A94EA567}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{383288E6-1F55-472C-8B76-143E07C4FBD4}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="SUBSTRING( @[System::ErrorDescription], 1, 255 ) "
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="ERROR_DESCRIPTION">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{2BAA7DF5-A6D9-4F7E-B8CE-3ACF35380C94}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{EEE0E767-9419-4C67-BCEB-B887A40A5202}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SqlInsertErrorLog"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{32F5B8E9-7723-4BD1-8E53-C66E94FA4966}"
+              SQLTask:SqlStatementSource="EXEC&#x9;[dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = NULL,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = 0,&#xA;&#x9;&#x9;@pn_error_number = ?,&#xA;&#x9;&#x9;@ps_comment = ?,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#xA;EXEC&#x9;[dbo].[insert_error_log]&#xA;&#x9;&#x9;@called_from_catch_block = 0,&#xA;&#x9;&#x9;@process_name = ?,&#xA;&#x9;&#x9;@object_name =  ?,&#xA;&#x9;&#x9;@user_message = ?,&#xA;&#x9;&#x9;@SQLErrorNumber = ?,&#xA;&#x9;&#x9;@SQLErrorProcedure = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::StartTime"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ERROR_DESCRIPTION"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="193,44"
+          Id="Package\SeqcStgUnderLyingLimits\DftStgUnderLyingLimits"
+          TopLeft="47.7358490566038,41.6415094339623" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="298,142"
+          Size="298,186"
+          Id="Package\SeqcStgUnderLyingLimits"
+          TopLeft="345.72641509434,5.5" />
+        <NodeLayout
+          Size="236,44"
+          Id="Package\SqlUpdateETLControllerLog"
+          TopLeft="377.160377358491,291.877358490566" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="494.783018867925,191.72641509434">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.15094339622641,100.150943396226"
+              Start="0,0"
+              End="0.15094339622641,92.6509433962264">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.0754716981132" />
+                  <mssgle:LineSegment
+                    End="0.15094339622641,50.0754716981132" />
+                  <mssgle:LineSegment
+                    End="0.15094339622641,92.6509433962264" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Job: CBE Load for UnderLyingLimits&#xD;&#xA;Created: 05/09/2012&#xD;&#xA;Created by: M. Shahid Khan / Streebo Inc."
+          ParentId="Package"
+          Size="226,78"
+          Id="0c279e7c-df40-494e-9abe-06d042f322e2"
+          TopLeft="5.5,13.688679245283">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Modification:&#xD;&#xA;&#x9;Description:&#x9;Configuration Standarization&#xD;&#xA;&#x9;Modified on:&#x9;10-31-2012&#xD;&#xA;&#x9;Modified By:&#x9;M. Shahid Khan / Streebo Inc."
+          ParentId="Package"
+          Size="311,92"
+          Id="5b3a6929-654d-4671-9e02-381db6ac1844"
+          TopLeft="7.68867924528303,77.5754716981132">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="228.603773584906,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

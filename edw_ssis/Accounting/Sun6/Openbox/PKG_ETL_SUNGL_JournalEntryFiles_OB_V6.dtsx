@@ -1,0 +1,3174 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CheckpointFileName="D:\ETL\Checkpoint\CHK_PKG_ETL_SUNGL_JournalEntryFiles_OB_V6.xml"
+  DTS:CheckpointUsage="1"
+  DTS:CreationDate="12/8/2009 2:17:13 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWFMPLPT117"
+  DTS:CreatorName="AWACGBL\cajewett"
+  DTS:DelayValidation="True"
+  DTS:DTSID="{C0B71B2F-841D-4D95-8D41-7D12C81F0DC7}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:ISOLevel="4096"
+  DTS:LastModifiedProductVersion="14.0.3002.107"
+  DTS:LocaleID="1033"
+  DTS:MaxConcurrentExecutables="10"
+  DTS:ObjectName="PKG_ETL_SUNGL_JournalEntryFiles_OB_V6"
+  DTS:PackagePriorityClass="1"
+  DTS:SaveCheckpoints="True"
+  DTS:VersionBuild="690"
+  DTS:VersionGUID="{9CA7B1D0-7118-4D5F-A119-4C8A76F2C435}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Accounting]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{AA8B62BF-BDF9-47E7-8852-FE13BDB61FC2}"
+      DTS:ObjectName="Accounting">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[User::vsAT_servername]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-UAT;Initial Catalog=Accounting;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-PKG_ETL_SUNGL_PremiumBookings_NEW-{AA8B62BF-BDF9-47E7-8852-FE13BDB61FC2}AWBMTDW01.Accounting;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{CC225A60-F54A-489E-9936-0C65F5372029}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-UAT;Initial Catalog=ETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[JournalEntries_SunGL.txt]"
+      DTS:CreationName="FLATFILE"
+      DTS:Description="SUNGL_JournalEntries Text File - Comma Delimited"
+      DTS:DTSID="{655CC5DD-D111-481C-A007-E5EDF5FC30E7}"
+      DTS:ObjectName="JournalEntries_SunGL.txt">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsTextFileFullName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\EDW\2009\PREMIUM\AT\_O.txt">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="544"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Column 0"
+              DTS:DTSID="{00B76FB6-63BD-4C6C-B06E-C6D770DCAD74}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="vnLogID"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnLogID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{DB9E23AF-1992-4772-8434-2C62EF9AE3EE}"
+      DTS:ObjectName="vnLogID" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vdtLogicalDate"
+      DTS:ConfigurationVariable="\Package.Variables[User::vdtLogicalDate].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{00A0FD4D-DD54-412D-BC7E-0C464392BB1A}"
+      DTS:ObjectName="vdtLogicalDate" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vnETLLoadID"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnETLLoadID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{485713DB-F398-4681-924A-ADAB14C709F6}"
+      DTS:ObjectName="vnETLLoadID" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vnParentLogID"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnParentLogID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{A0BD1A12-455B-43FF-8BF9-2404D9A9E21F}"
+      DTS:ObjectName="vnParentLogID" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;CheckpointFileLocation&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{2690EA89-2267-42D3-8423-2B28548884DD}"
+      DTS:ObjectName="CheckpointFileLocation" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vsSubjectArea"
+      DTS:ConfigurationVariable="\Package.Variables[User::vsSubjectArea].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{8882BB8A-05F2-49DC-B97C-23C73631BDEB}"
+      DTS:ObjectName="vsSubjectArea" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vsBusinessType"
+      DTS:ConfigurationVariable="\Package.Variables[User::vsBusinessType].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{03A3947F-F8A1-4525-9865-994F6A88E389}"
+      DTS:ObjectName="vsBusinessType" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vsPeriod"
+      DTS:ConfigurationVariable="\Package.Variables[User::vsPeriod].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{57D79089-B786-4D74-AE77-37EAE0D5A916}"
+      DTS:ObjectName="vsPeriod" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vsFrequency"
+      DTS:ConfigurationVariable="\Package.Variables[User::vsFrequency].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{6CED7FFF-B1C0-4400-BC3F-D18DEB0BD1AA}"
+      DTS:ObjectName="vsFrequency" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;AT_servername&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{7B762090-648B-4CC1-9BFA-3163E69027FC}"
+      DTS:ObjectName="AT_servername" />
+    <DTS:Configuration
+      DTS:ConfigurationString="ETL_Connection"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[ETL].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{86AA7122-4CED-4946-8F3A-3ABCD7CA79D7}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;SunGLTextRootDirectory&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{6A63E496-738A-40B0-900A-C69AF5813945}"
+      DTS:ObjectName="SunGLTextRootDirectory" />
+  </DTS:Configurations>
+  <DTS:LogProviders>
+    <DTS:LogProvider
+      DTS:ConfigString="ETL"
+      DTS:CreationName="Microsoft.LogProviderSQLServer"
+      DTS:Description="Writes log entries for events to a SQL Server database"
+      DTS:DTSID="{B457C79F-6749-4584-A501-FA2D39C76889}"
+      DTS:ObjectName="SSIS log provider for SQL Server">
+      <DTS:ObjectData>
+        <InnerObject />
+      </DTS:ObjectData>
+    </DTS:LogProvider>
+  </DTS:LogProviders>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9F59369F-0A1E-4627-AB0E-F26BFAF08FB7}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vdtLogicalDate">
+      <DTS:VariableValue
+        DTS:DataType="7">12/15/2013</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B854BF5F-7B50-4D0B-B7BC-F0B82B8889A3}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnETLLoadID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7698E7CB-CC37-42B7-91FE-BF07893D976C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A9C7B61C-EA3A-4B01-B5E8-59723C2F9ECF}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnParentLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3730AD92-5290-4186-845A-CE174C05D561}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vobjFileSuffix">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BDE999F0-1E1B-41A7-9733-893B2D7F4106}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vobjLegalEntity">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1BB1E5F4-3C53-4180-B508-11D09DCDC681}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAT_servername">
+      <DTS:VariableValue
+        DTS:DataType="8">DW-UAT</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{031238B3-901A-4AD6-8BD1-81E51E534F5F}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsBusinessType">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{96298D86-570F-4580-B2E2-E54A9959C75B}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsCheckpointFileLocation">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\ETL\Checkpoint</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CBC3232A-F52D-4C7E-B1B5-80AECBC02A53}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vscountZSTTA">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{882CC443-045E-4CA5-886B-8446FCEDAB53}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsFileSuffix">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4B021A86-549E-4A40-AF9C-7D63CEA4D603}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsFrequency">
+      <DTS:VariableValue
+        DTS:DataType="3">2</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{38D2345F-D851-42AA-A994-158CF6BCD849}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsLegalEntity">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{157EA69A-605A-450C-A35A-7F0076910D92}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsMonthDay">
+      <DTS:VariableValue
+        DTS:DataType="8">042011</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B55DAAFF-055D-47EB-AE4F-382E6651ADD4}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsPeriod">
+      <DTS:VariableValue
+        DTS:DataType="8">2014011</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{113B4E91-6238-498F-BE31-F17A24692A12}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsSubjectArea">
+      <DTS:VariableValue
+        DTS:DataType="8">ICP</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E012A1D8-596E-4CCA-AF9B-C5B58E7742EF}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::vsTextFilePathName]  +  &quot;AT\\&quot;+@[User::vsLegalEntity]  + &quot;_&quot; +  @[User::vsFileSuffix]  +  &quot;O&quot;+ ( @[User::vsFrequency]==2 ? &quot;&quot;: @[User::vsFrequency]==3?&quot;2&quot;: &quot;Q&quot; )+ @[User::vsTextFileNameSuffix]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsTextFileFullName">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\EDW\2009\PREMIUM\AT\_O.txt</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6D98086F-B69F-463A-A72F-C5AC399ED23E}"
+      DTS:EvaluateAsExpression="True"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsTextFileNamePrefix">
+      <DTS:VariableValue
+        DTS:DataType="8">JournalEntries_</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F660F317-9FE2-4A88-A3F6-B0FA50EA6BFF}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsTextFileNameSuffix">
+      <DTS:VariableValue
+        DTS:DataType="8">.txt</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{15EFA5A3-B7FA-4A8D-8243-FC6088B4911D}"
+      DTS:EvaluateAsExpression="True"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsTextFilePathName">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\EDW\2009\PREMIUM\</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{29D1BA1C-7916-4787-9A5F-23C9B21EA97B}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsTextRootDirectory">
+      <DTS:VariableValue
+        DTS:DataType="8">\\awacgbl.com\awac\NewJersey\SUNGL\Sun6\Imports\UAT</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D9E198BD-DFC3-471E-903C-E4EE52AA19A8}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsYear">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:LoggingOptions
+    DTS:FilterKind="0"
+    DTS:LoggingMode="1">
+    <DTS:Property
+      DTS:DataType="8"
+      DTS:Name="EventFilter">1,7,OnError</DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnError"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnInformation"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPostExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPreExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnWarning"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:SelectedLogProviders>
+      <DTS:SelectedLogProvider
+        DTS:InstanceID="{B457C79F-6749-4584-A501-FA2D39C76889}" />
+    </DTS:SelectedLogProviders>
+  </DTS:LoggingOptions>
+  <DTS:PropertyExpression
+    DTS:Name="CheckpointFileName">@[User::vsCheckpointFileLocation] + "\\CHK_" +  @[System::PackageName] + ".xml"</DTS:PropertyExpression>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\FELC_LoopThrough_FileSuffix"
+      DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:Description="Foreach Loop Container"
+      DTS:DTSID="{B983B602-9FD3-46A1-A5A5-A94DB70EF872}"
+      DTS:ExecutableType="STOCK:FOREACHLOOP"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="FELC_LoopThrough_FileSuffix">
+      <DTS:ForEachEnumerator
+        DTS:CreationName="Microsoft.ForEachADOEnumerator"
+        DTS:DTSID="{789DC956-7CEE-4125-B210-A432A4CF5773}"
+        DTS:ObjectName="{789DC956-7CEE-4125-B210-A432A4CF5773}">
+        <DTS:ObjectData>
+          <FEEADO
+            EnumType="EnumerateRowsInFirstTable"
+            VarName="User::vobjFileSuffix" />
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity"
+          DTS:CreationName="STOCK:FOREACHLOOP"
+          DTS:Description="Foreach Loop Container"
+          DTS:DTSID="{6D063C50-E96E-4816-8CFA-1F7823AC8FEC}"
+          DTS:ExecutableType="STOCK:FOREACHLOOP"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="FELC_Loop_Though_LegalEntity">
+          <DTS:ForEachEnumerator
+            DTS:CreationName="Microsoft.ForEachADOEnumerator"
+            DTS:DTSID="{2D676634-9FB1-4C5E-9846-92366B9327AE}"
+            DTS:ObjectName="{2D676634-9FB1-4C5E-9846-92366B9327AE}">
+            <DTS:ObjectData>
+              <FEEADO
+                EnumType="EnumerateRowsInFirstTable"
+                VarName="User::vobjLegalEntity" />
+            </DTS:ObjectData>
+          </DTS:ForEachEnumerator>
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU"
+              DTS:CreationName="Microsoft.Pipeline"
+              DTS:Description="DFT Create Text Files by LegalEntity"
+              DTS:DTSID="{6C737D4C-F472-4522-B183-060E293D35CC}"
+              DTS:ExecutableType="Microsoft.Pipeline"
+              DTS:FailPackageOnFailure="True"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="DFT Create Text Files - One file for each MBU"
+              DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <pipeline
+                  BLOBTempStoragePath=""
+                  bufferTempStoragePath=""
+                  version="1">
+                  <components>
+                    <component
+                      refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion"
+                      componentClassID="Microsoft.DataConvert"
+                      contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                      description="Data Conversion"
+                      name="Data Conversion"
+                      usesDispositions="true">
+                      <inputs>
+                        <input
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Inputs[Data Conversion Input]"
+                          name="Data Conversion Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Inputs[Data Conversion Input].Columns[Extract_File_name]"
+                              cachedDataType="wstr"
+                              cachedLength="100"
+                              cachedName="Extract_File_name"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output].Columns[Extract_File_name]" />
+                            <inputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Inputs[Data Conversion Input].Columns[Journal_Type]"
+                              cachedDataType="wstr"
+                              cachedLength="7"
+                              cachedName="Journal_Type"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output].Columns[Journal_Type]" />
+                            <inputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Inputs[Data Conversion Input].Columns[Extract_Period]"
+                              cachedDataType="wstr"
+                              cachedLength="7"
+                              cachedName="Extract_Period"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output].Columns[Extract_Period]" />
+                          </inputColumns>
+                          <externalMetadataColumns />
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Output]"
+                          exclusionGroup="1"
+                          name="Data Conversion Output"
+                          synchronousInputId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Inputs[Data Conversion Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Output].Columns[Der_Extract_File_name]"
+                              codePage="1252"
+                              dataType="str"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              length="100"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Output].Columns[Der_Extract_File_name]"
+                              name="Der_Extract_File_name"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.Int32"
+                                  description="Specifies the input column used as the source of data for the conversion."
+                                  name="SourceInputColumnLineageID">#{Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output].Columns[Extract_File_name]}</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Output].Columns[Der_Journal_Type]"
+                              codePage="1252"
+                              dataType="str"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              length="7"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Output].Columns[Der_Journal_Type]"
+                              name="Der_Journal_Type"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.Int32"
+                                  description="Specifies the input column used as the source of data for the conversion."
+                                  name="SourceInputColumnLineageID">#{Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output].Columns[Journal_Type]}</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Output].Columns[Der_Extract_Period]"
+                              codePage="1252"
+                              dataType="str"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              length="7"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Output].Columns[Der_Extract_Period]"
+                              name="Der_Extract_Period"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.Int32"
+                                  description="Specifies the input column used as the source of data for the conversion."
+                                  name="SourceInputColumnLineageID">#{Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output].Columns[Extract_Period]}</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                              </properties>
+                            </outputColumn>
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                        <output
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Error Output]"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="Data Conversion Error Output"
+                          synchronousInputId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Inputs[Data Conversion Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column"
+                      componentClassID="Microsoft.DerivedColumn"
+                      contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                      description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                      name="Derived Column"
+                      usesDispositions="true">
+                      <inputs>
+                        <input
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Inputs[Derived Column Input]"
+                          description="Input to the Derived Column Transformation"
+                          name="Derived Column Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Inputs[Derived Column Input].Columns[OutRec]"
+                              cachedCodepage="1252"
+                              cachedDataType="str"
+                              cachedLength="544"
+                              cachedName="OutRec"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Output].Columns[OutRec]" />
+                          </inputColumns>
+                          <externalMetadataColumns />
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output]"
+                          description="Default Output of the Derived Column Transformation"
+                          exclusionGroup="1"
+                          name="Derived Column Output"
+                          synchronousInputId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Inputs[Derived Column Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output].Columns[Extract_File_name]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              length="100"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output].Columns[Extract_File_name]"
+                              name="Extract_File_name"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">@[User::vsLegalEntity] + "_" + @[User::vsFileSuffix] + "O" + (@[User::vsFrequency] == 2 ? "" : @[User::vsFrequency] == 3 ? "2" : "Q") + @[User::vsTextFileNameSuffix]</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">@[User::vsLegalEntity] + "_" + @[User::vsFileSuffix] + "O" + (@[User::vsFrequency] == 2 ? "" : @[User::vsFrequency] == 3 ? "2" : "Q") + @[User::vsTextFileNameSuffix]</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output].Columns[Journal_Type]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              length="7"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output].Columns[Journal_Type]"
+                              name="Journal_Type"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">[SUBSTRING](#{Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Output].Columns[OutRec]},68,5)</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">SUBSTRING(OutRec,68,5)</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output].Columns[Extract_Period]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              length="7"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output].Columns[Extract_Period]"
+                              name="Extract_Period"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">[SUBSTRING](#{Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Output].Columns[OutRec]},16,7)</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">SUBSTRING(OutRec,16,7)</property>
+                              </properties>
+                            </outputColumn>
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                        <output
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Error Output]"
+                          description="Error Output of the Derived Column Transformation"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="Derived Column Error Output"
+                          synchronousInputId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Inputs[Derived Column Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\FF_DST"
+                      componentClassID="Microsoft.FlatFileDestination"
+                      contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                      description="Flat File Destination"
+                      localeId="1033"
+                      name="FF_DST">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Specifies whether the data will overwrite or append to the destination file."
+                          name="Overwrite">true</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the text to write to the destination file before any data is written."
+                          expressionType="Notify"
+                          name="Header">VERSION 6</property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\FF_DST.Connections[FlatFileConnection]"
+                          connectionManagerID="Package.ConnectionManagers[JournalEntries_SunGL.txt]"
+                          connectionManagerRefId="Package.ConnectionManagers[JournalEntries_SunGL.txt]"
+                          name="FlatFileConnection" />
+                      </connections>
+                      <inputs>
+                        <input
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\FF_DST.Inputs[Flat File Destination Input]"
+                          hasSideEffects="true"
+                          name="Flat File Destination Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\FF_DST.Inputs[Flat File Destination Input].Columns[OutRec]"
+                              cachedCodepage="1252"
+                              cachedDataType="str"
+                              cachedLength="544"
+                              cachedName="OutRec"
+                              externalMetadataColumnId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\FF_DST.Inputs[Flat File Destination Input].ExternalColumns[Column 0]"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Output].Columns[OutRec]" />
+                          </inputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\FF_DST.Inputs[Flat File Destination Input].ExternalColumns[Column 0]"
+                              codePage="1252"
+                              dataType="str"
+                              length="544"
+                              name="Column 0" />
+                          </externalMetadataColumns>
+                        </input>
+                      </inputs>
+                    </component>
+                    <component
+                      refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Multicast"
+                      componentClassID="Microsoft.Multicast"
+                      contactInfo="Multicast;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                      description="Distributes every input row to every row in one or more outputs. For example, branch your data flow to make a copy of data so that some values can be masked before sharing with external partners."
+                      name="Multicast">
+                      <inputs>
+                        <input
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Multicast.Inputs[Multicast Input 1]"
+                          name="Multicast Input 1">
+                          <externalMetadataColumns />
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Multicast.Outputs[Multicast Output 2]"
+                          deleteOutputOnPathDetached="true"
+                          name="Multicast Output 2"
+                          synchronousInputId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Multicast.Inputs[Multicast Input 1]">
+                          <externalMetadataColumns />
+                        </output>
+                        <output
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Multicast.Outputs[Multicast Output 3]"
+                          deleteOutputOnPathDetached="true"
+                          name="Multicast Output 3"
+                          synchronousInputId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Multicast.Inputs[Multicast Input 1]">
+                          <externalMetadataColumns />
+                        </output>
+                        <output
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Multicast.Outputs[Multicast Output 4]"
+                          dangling="true"
+                          deleteOutputOnPathDetached="true"
+                          name="Multicast Output 4"
+                          synchronousInputId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Multicast.Inputs[Multicast Input 1]">
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination"
+                      componentClassID="Microsoft.OLEDBDestination"
+                      contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                      description="OLE DB Destination"
+                      name="OLE DB Destination"
+                      usesDispositions="true"
+                      version="4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                          name="CommandTimeout">0</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the name of the database object used to open a rowset."
+                          name="OpenRowset">[admin].[AccountingExtractFiles_v6]</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the variable that contains the name of the database object used to open a rowset."
+                          name="OpenRowsetVariable"></property>
+                        <property
+                          dataType="System.String"
+                          description="The SQL command to be executed."
+                          name="SqlCommand"
+                          UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column code page to use when code page information is unavailable from the data source."
+                          name="DefaultCodePage">1252</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Forces the use of the DefaultCodePage property value when describing character data."
+                          name="AlwaysUseDefaultCodePage">false</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the mode used to access the database."
+                          name="AccessMode"
+                          typeConverter="AccessMode">3</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                          name="FastLoadKeepIdentity">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                          name="FastLoadKeepNulls">false</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                          name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                          name="FastLoadMaxInsertCommitSize">2147483647</property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Connections[OleDbConnection]"
+                          connectionManagerID="Package.ConnectionManagers[Accounting]"
+                          connectionManagerRefId="Package.ConnectionManagers[Accounting]"
+                          description="The OLE DB runtime connection used to access the database."
+                          name="OleDbConnection" />
+                      </connections>
+                      <inputs>
+                        <input
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                          errorOrTruncationOperation="Insert"
+                          errorRowDisposition="FailComponent"
+                          hasSideEffects="true"
+                          name="OLE DB Destination Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[OutRec]"
+                              cachedCodepage="1252"
+                              cachedDataType="str"
+                              cachedLength="544"
+                              cachedName="OutRec"
+                              externalMetadataColumnId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Extract_File_text]"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Output].Columns[OutRec]" />
+                            <inputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Der_Extract_File_name]"
+                              cachedCodepage="1252"
+                              cachedDataType="str"
+                              cachedLength="100"
+                              cachedName="Der_Extract_File_name"
+                              externalMetadataColumnId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Extract_File_Name]"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Output].Columns[Der_Extract_File_name]" />
+                            <inputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Der_Journal_Type]"
+                              cachedCodepage="1252"
+                              cachedDataType="str"
+                              cachedLength="7"
+                              cachedName="Der_Journal_Type"
+                              externalMetadataColumnId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Journal_Type]"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Output].Columns[Der_Journal_Type]" />
+                            <inputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Der_Extract_Period]"
+                              cachedCodepage="1252"
+                              cachedDataType="str"
+                              cachedLength="7"
+                              cachedName="Der_Extract_Period"
+                              externalMetadataColumnId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Extract_Period]"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Output].Columns[Der_Extract_Period]" />
+                          </inputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Extract_File_Name]"
+                              codePage="1252"
+                              dataType="str"
+                              length="100"
+                              name="Extract_File_Name" />
+                            <externalMetadataColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Extract_Period]"
+                              codePage="1252"
+                              dataType="str"
+                              length="7"
+                              name="Extract_Period" />
+                            <externalMetadataColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Journal_Type]"
+                              codePage="1252"
+                              dataType="str"
+                              length="7"
+                              name="Journal_Type" />
+                            <externalMetadataColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Extract_File_text]"
+                              codePage="1252"
+                              dataType="text"
+                              name="Extract_File_text" />
+                          </externalMetadataColumns>
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="OLE DB Destination Error Output"
+                          synchronousInputId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries"
+                      componentClassID="Microsoft.OLEDBSource"
+                      contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                      description="OLE DB Source"
+                      name="OLE_SRC Journal Entries"
+                      usesDispositions="true"
+                      version="7">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                          name="CommandTimeout">0</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the name of the database object used to open a rowset."
+                          name="OpenRowset"></property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the variable that contains the name of the database object used to open a rowset."
+                          name="OpenRowsetVariable"></property>
+                        <property
+                          dataType="System.String"
+                          description="The SQL command to be executed."
+                          name="SqlCommand"
+                          UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [Account Code] 
+      + [Filler1] 
+     + (substring([Account Period],5,3)+ substring([Account Period],1,4))
+      + (substring([Transaction Date],7,2)+ substring([Transaction Date],5,2)+substring([Transaction Date],1,4))
+      + [Filler2]
+      + [Record Type]  
+      + [Source] 
+      + [Journal #] 
+      + [Line] 
+      + [Filler3] 
+      + [Amount]    
+      + [DR\CR] 
+      + [Alloc Mark] 
+      + [Journal Type] 
+      + [Journal Source]  
+      + [Trans Ref] 
+      + [Filler4] 
+      + Cast([Description] AS CHAR(50))  
+      + [Filler_Entry_Date] 
+      + [Filler_Entry_Period] 
+      + [Filler_Due_Date] 
+      + [Payment] 
+      + [Alloc ref] 
+      + [P\A date] 
+      + [P\A Period] 
+      + [Filler7]
+      + [GD9] 
+      + [Filler5] 
+      + [Conversion Code] 
+      + [Conversion Rate]  
+      + [Filler8] 
+      + [Other Amount] 
+      + [Filler10]
+      + [Dec Places]
+      + [Operator ID] 
+      + [Nxt Pd Rev] 
+      + [text linked] 
+      + [Rough] 
+      + [In Use] 
+      + [Analysis Code 0] 
+      + [Analysis Code 1] 
+      + [Analysis Code 2] 
+      + [Analysis Code 3] 
+      + [Analysis Code 4] 
+      + [Analysis Code 5] 
+      + [Analysis Code 6] 
+      + [Analysis Code 7]  
+      + [Analysis Code 8] 
+      + [Analysis Code 9] 
+      + [Filler_Post_Date] 
+        +[CURR_3]
+      +[CURR_4]
+      + UPPER([GD1]) +CAST(' ' AS CHAR(20))+ CAST(' ' AS CHAR(20))
+        as OutRec
+   FROM [dbo].[vw_SunGL_JournalEntries_OB_v6]
+Where SubjectArea LIKE '%'+  ? + '%'
+ and  Period =  ? 
+ and LegalEntity = ?
+ and FileSuffix = ? 
+ and amount_decimal &lt;&gt; 0.000
+and Frequency =?
+ORDER BY
+[Journal Type] ,
+      [Analysis Code 0]
+      ,[Analysis Code 1]
+      ,[Analysis Code 2]
+      ,[Analysis Code 3]
+      ,[Analysis Code 4]
+      ,[Analysis Code 5]
+      ,[Analysis Code 6]
+      ,[Analysis Code 7]
+      ,[Analysis Code 8]
+      ,[Analysis Code 9]
+      ,[DR\CR]</property>
+                        <property
+                          dataType="System.String"
+                          description="The variable that contains the SQL command to be executed."
+                          name="SqlCommandVariable"></property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column code page to use when code page information is unavailable from the data source."
+                          name="DefaultCodePage">1252</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Forces the use of the DefaultCodePage property value when describing character data."
+                          name="AlwaysUseDefaultCodePage">false</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the mode used to access the database."
+                          name="AccessMode"
+                          typeConverter="AccessMode">2</property>
+                        <property
+                          dataType="System.String"
+                          description="The mappings between the parameters in the SQL command and variables."
+                          name="ParameterMapping">"Parameter0:Input",{113B4E91-6238-498F-BE31-F17A24692A12};"Parameter1:Input",{B55DAAFF-055D-47EB-AE4F-382E6651ADD4};"Parameter2:Input",{38D2345F-D851-42AA-A994-158CF6BCD849};"Parameter3:Input",{882CC443-045E-4CA5-886B-8446FCEDAB53};"Parameter4:Input",{4B021A86-549E-4A40-AF9C-7D63CEA4D603};</property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Connections[OleDbConnection]"
+                          connectionManagerID="Package.ConnectionManagers[Accounting]"
+                          connectionManagerRefId="Package.ConnectionManagers[Accounting]"
+                          description="The OLE DB runtime connection used to access the database."
+                          name="OleDbConnection" />
+                      </connections>
+                      <outputs>
+                        <output
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Output]"
+                          name="OLE DB Source Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Output].Columns[OutRec]"
+                              codePage="1252"
+                              dataType="str"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Output].ExternalColumns[OutRec]"
+                              length="544"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Output].Columns[OutRec]"
+                              name="OutRec"
+                              truncationRowDisposition="FailComponent" />
+                          </outputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Output].ExternalColumns[OutRec]"
+                              codePage="1252"
+                              dataType="str"
+                              length="544"
+                              name="OutRec" />
+                          </externalMetadataColumns>
+                        </output>
+                        <output
+                          refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Error Output]"
+                          isErrorOut="true"
+                          name="OLE DB Source Error Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Error Output].Columns[OutRec]"
+                              codePage="1252"
+                              dataType="str"
+                              length="544"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Error Output].Columns[OutRec]"
+                              name="OutRec" />
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                  </components>
+                  <paths>
+                    <path
+                      refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU.Paths[Data Conversion Output]"
+                      endId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      name="Data Conversion Output"
+                      startId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Outputs[Data Conversion Output]" />
+                    <path
+                      refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU.Paths[Derived Column Output]"
+                      endId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion.Inputs[Data Conversion Input]"
+                      name="Derived Column Output"
+                      startId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Outputs[Derived Column Output]" />
+                    <path
+                      refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU.Paths[Multicast Output 2]"
+                      endId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column.Inputs[Derived Column Input]"
+                      name="Multicast Output 2"
+                      startId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Multicast.Outputs[Multicast Output 2]" />
+                    <path
+                      refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU.Paths[Multicast Output 3]"
+                      endId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\FF_DST.Inputs[Flat File Destination Input]"
+                      name="Multicast Output 3"
+                      startId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Multicast.Outputs[Multicast Output 3]" />
+                    <path
+                      refId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU.Paths[OLE DB Source Output]"
+                      endId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Multicast.Inputs[Multicast Input 1]"
+                      name="OLE DB Source Output"
+                      startId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries.Outputs[OLE DB Source Output]" />
+                  </paths>
+                </pipeline>
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:ForEachVariableMappings>
+            <DTS:ForEachVariableMapping
+              DTS:CreationName=""
+              DTS:DTSID="{2CA4C715-F956-4C74-921E-10CFC05273EB}"
+              DTS:ObjectName="{2CA4C715-F956-4C74-921E-10CFC05273EB}"
+              DTS:ValueIndex="0"
+              DTS:VariableName="User::vsLegalEntity" />
+          </DTS:ForEachVariableMappings>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\FELC_LoopThrough_FileSuffix\SQLGet Legal Entity Result Set"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{1C5F930A-0D31-4F23-AAF5-57F3F03137AF}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQLGet Legal Entity Result Set"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{AA8B62BF-BDF9-47E7-8852-FE13BDB61FC2}"
+              SQLTask:SqlStatementSource="EXEC [dbo].[usp_GetLegalEntity_ByFileSuffix_OB_V6]  ?, ?, ?"
+              SQLTask:ResultType="ResultSetType_Rowset" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="0"
+                SQLTask:DtsVariableName="User::vobjLegalEntity" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vsFileSuffix"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsSubjectArea"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::vsPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\FELC_LoopThrough_FileSuffix.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{9AD0CDDD-248E-4CAD-B380-2EC03550787D}"
+          DTS:From="Package\FELC_LoopThrough_FileSuffix\SQLGet Legal Entity Result Set"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity" />
+      </DTS:PrecedenceConstraints>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{A6772596-C4F5-4E97-9A19-5754B5374F66}"
+          DTS:ObjectName="{A6772596-C4F5-4E97-9A19-5754B5374F66}"
+          DTS:ValueIndex="0"
+          DTS:VariableName="User::vsFileSuffix" />
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\FST_CreateDirectory"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="File System Task"
+      DTS:DTSID="{55165B63-9AF7-41E1-A032-6D0FB3A9D474}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="FST_CreateDirectory"
+      DTS:TaskContact="File System Task;Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOperationType="CreateDirectory"
+          TaskOverwriteDestFile="True"
+          TaskSourcePath="User::vsTextFilePathName"
+          TaskIsSourceVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SCP_SetFileDirectory"
+      DTS:CreationName="Microsoft.ScriptTask"
+      DTS:Description="Script Task"
+      DTS:DTSID="{B7E0CF09-D017-41F3-B658-B69F851E51A0}"
+      DTS:ExecutableType="Microsoft.ScriptTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SCP_SetFileDirectory"
+      DTS:ThreadHint="0">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{9AF3F4DF-3D17-43E0-9CC8-ED7F6DDC6234}"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="Variable">
+          <DTS:VariableValue
+            DTS:DataType="8">D:\SSIS_New\SUNGL\PREMIUM\</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <ScriptProject
+          Name="ST_197d4cbabefc41d0a4dc28a11cd64481"
+          VSTAMajorVersion="15"
+          VSTAMinorVersion="0"
+          Language="VisualBasic"
+          ReadOnlyVariables="User::vsBusinessType,User::vsFrequency,User::vsPeriod,User::vsSubjectArea,User::vsTextRootDirectory,User::vsYear"
+          ReadWriteVariables="User::vsTextFilePathName">
+          <ProjectItem
+            Name="My Project\AssemblyInfo.vb"
+            Encoding="UTF8"><![CDATA[Imports System
+Imports System.Reflection
+Imports System.Runtime.InteropServices
+
+' General Information about an assembly is controlled through the following 
+' set of attributes. Change these attribute values to modify the information
+' associated with an assembly.
+
+' Review the values of the assembly attributes
+
+<Assembly: AssemblyTitle("ST_197d4cbabefc41d0a4dc28a11cd64481.vbproj")> 
+<Assembly: AssemblyDescription("")> 
+<Assembly: AssemblyCompany("Allied World Assurance Company Ltd")> 
+<Assembly: AssemblyProduct("ST_197d4cbabefc41d0a4dc28a11cd64481.vbproj")> 
+<Assembly: AssemblyCopyright("Copyright @ Allied World Assurance Company Ltd 2010")> 
+<Assembly: AssemblyTrademark("")> 
+<Assembly: CLSCompliant(True)> 
+
+<Assembly: ComVisible(False)> 
+
+'The following GUID is for the ID of the typelib if this project is exposed to COM
+<Assembly: Guid("e3aa86ca-fd8f-4631-ace3-bfcc03b75d49")> 
+
+' Version information for an assembly consists of the following four values:
+'
+'      Major Version
+'      Minor Version 
+'      Build Number
+'      Revision
+'
+' You can specify all the values or you can default the Build and Revision Numbers 
+' by using the '*' as shown below:
+' <Assembly: AssemblyVersion("1.0.*")>
+
+<Assembly: AssemblyVersion("1.0.0.0")> 
+<Assembly: AssemblyFileVersion("1.0.0.0")> ]]></ProjectItem>
+          <ProjectItem
+            Name="st_197d4cbabefc41d0a4dc28a11cd64481.vbproj"
+            Encoding="UTF16LE"><![CDATA[<?xml version="1.0" encoding="utf-16"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- This section defines project-level properties.
+
+       Configuration - Specifies whether the default configuration is Release or Debug.
+       Platform - Specifies what CPU the output of this project can run on.
+       OutputType - Must be "Library" for VSTA.
+       NoStandardLibraries - Set to "false" for VSTA.
+       RootNamespace - In C#, this specifies the namespace given to new files.
+                       In Visual Basic, all objects are wrapped in this namespace at runtime.
+       AssemblyName - Name of the output assembly.
+  -->
+  <PropertyGroup>
+    <ProjectTypeGuids>{30D016F9-3734-4E33-A861-5E7D899E18F3};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ST_197d4cbabefc41d0a4dc28a11cd64481.vbproj</RootNamespace>
+    <AssemblyName>ST_197d4cbabefc41d0a4dc28a11cd64481.vbproj</AssemblyName>
+    <StartupObject></StartupObject>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <ProjectGuid>{E6DF2A85-409C-4AFC-8740-F6296644F885}</ProjectGuid>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+  </PropertyGroup>
+  <!-- This section defines properties that are set when the "Debug" configuration is
+       selected.
+
+       DebugSymbols - If true, create symbols (.pdb). If false, do not create symbols.
+       Optimize - If true, optimize the build output. If false, do not optimize.
+       OutputPath - Output path of the project relative to the project file.
+       EnableUnmanagedDebugging - If true, starting the debugger will attach both managed and unmanaged debuggers.
+       DefineConstants - Constants defined for the preprocessor.
+       Warning Level - Warning level for the compiler.
+  -->
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DefineConstants></DefineConstants>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <DebugSymbols>true</DebugSymbols>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <NoWarn>42016,42017,42018,42019,42032,42353,42354,42355,42353,42354,42355,42353,42354,42355,42353,42354,42355</NoWarn>
+  </PropertyGroup>
+  <!-- This section defines properties that are set when the "Release" configuration is
+       selected.
+
+       DebugSymbols - If true, create symbols (.pdb). If false, do not create symbols.
+       Optimize - If true, optimize the build output. If false, do not optimize.
+       OutputPath - Output path of the project relative to the project file.
+       EnableUnmanagedDebugging - If true, starting the debugger will attach both managed and unmanaged debuggers.
+       DefineConstants - Constants defined for the preprocessor.
+       Warning Level - Warning level for the compiler.
+  -->
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DefineConstants></DefineConstants>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <NoWarn>42016,42017,42018,42019,42032,42353,42354,42355,42353,42354,42355,42353,42354,42355,42353,42354,42355</NoWarn>
+  </PropertyGroup>
+  <!-- This section enables pre- and post-build steps. However,
+       it is recommended that MSBuild tasks be used instead of these properties.
+  -->
+  <PropertyGroup>
+    <PreBuildEvent></PreBuildEvent>
+    <PostBuildEvent></PostBuildEvent>
+  </PropertyGroup>
+  <!-- This sections specifies references for the project. -->
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.SqlServer.ManagedDTS, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Microsoft Visual Studio\2017\SQL\Common7\IDE\PublicAssemblies\SSIS\140\Microsoft.SqlServer.ManagedDTS.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.ScriptTask, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Microsoft Visual Studio\2017\SQL\Common7\IDE\PublicAssemblies\SSIS\140\Microsoft.SqlServer.ScriptTask.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <!-- Visual Basic supports Importing namespaces (equivalent to using statements in C#).-->
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Data" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+  </ItemGroup>
+  <!-- This section defines the user source files that are part of the
+       project.
+
+       Compile - Specifies a source file to compile.
+       EmbeddedResource - Specifies a .resx file for embedded resources.
+       None - Specifies a file that is not to be passed to the compiler (for instance,
+              a text file or XML file).
+       AppDesigner - Specifies the directory where the application properties files can
+                     be found.
+  -->
+  <ItemGroup>
+    <AppDesigner Include="My Project\" />
+    <Compile Include="My Project\AssemblyInfo.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+    </EmbeddedResource>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ScriptMain.vb">
+      <SubType>Code</SubType>
+    </Compile>
+    <!-- Include the default configuration information and metadata files for the add-in.
+         These files are copied to the build output directory when the project is
+         built, and the path to the configuration file is passed to add-in on the command
+         line when debugging.
+    -->
+  </ItemGroup>
+  <!-- Include the build rules for a VB project.-->
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <!-- This section defines VSTA properties that describe the host-changable project properties. -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{30D016F9-3734-4E33-A861-5E7D899E18F3}">
+        <ProjectProperties HostName="VSTAHostName" HostPackage="{B3A685AA-7EAF-4BC6-9940-57959FA5AC07}" ApplicationType="usd" Language="vb" TemplatesPath="" DebugInfoExeName="" />
+        <Host Name="SSIS_ScriptTask" />
+        <ProjectClient>
+          <HostIdentifier>SSIS_ST150</HostIdentifier>
+        </ProjectClient>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <PropertyGroup>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
+  </PropertyGroup>
+</Project>]]></ProjectItem>
+          <ProjectItem
+            Name="My Project\Settings.settings"
+            Encoding="UTF8"><![CDATA[<?xml version='1.0' encoding='iso-8859-1'?>
+<SettingsFile xmlns="uri:settings" CurrentProfile="(Default)" GeneratedClassNamespace="$safeprojectname" GeneratedClassName="MySettings">
+  <Profiles>
+    <Profile Name="(Default)" />
+  </Profiles>
+  <Settings />
+</SettingsFile>]]></ProjectItem>
+          <ProjectItem
+            Name="My Project\Settings.Designer.vb"
+            Encoding="UTF8"><![CDATA['------------------------------------------------------------------------------
+' <autogenerated>
+'     This code was generated by a tool.
+'
+'     Changes to this file may cause incorrect behavior and will be lost if
+'     the code is regenerated.
+' </autogenerated>
+'------------------------------------------------------------------------------
+
+Option Strict Off
+Option Explicit On
+
+
+
+Partial Friend NotInheritable Class MySettings
+    Inherits System.Configuration.ApplicationSettingsBase
+
+    Private Shared m_Value As MySettings
+
+    Private Shared m_SyncObject As Object = New Object
+
+    <System.Diagnostics.DebuggerNonUserCode()> _
+    Public Shared ReadOnly Property Value() As MySettings
+        Get
+            If (MySettings.m_Value Is Nothing) Then
+                System.Threading.Monitor.Enter(MySettings.m_SyncObject)
+                If (MySettings.m_Value Is Nothing) Then
+                    Try
+                        MySettings.m_Value = New MySettings
+                    Finally
+                        System.Threading.Monitor.Exit(MySettings.m_SyncObject)
+                    End Try
+                End If
+            End If
+            Return MySettings.m_Value
+        End Get
+    End Property
+End Class]]></ProjectItem>
+          <ProjectItem
+            Name="Project"
+            Encoding="UTF16LE"><![CDATA[<?xml version="1.0" encoding="UTF-16" standalone="yes"?>
+<c:Project xmlns:c="http://schemas.microsoft.com/codeprojectml/2010/08/main" xmlns:msb="http://schemas.microsoft.com/developer/msbuild/2003" runtimeVersion="4.0" schemaVersion="1.0">
+  <msb:PropertyGroup>
+    <msb:CodeName>st_197d4cbabefc41d0a4dc28a11cd64481</msb:CodeName>
+    <msb:Language>msBuild</msb:Language>
+    <msb:DisplayName>st_197d4cbabefc41d0a4dc28a11cd64481</msb:DisplayName>
+    <msb:ProjectId>{657CB672-C21C-4D82-8F8E-E461039984D0}</msb:ProjectId>
+  </msb:PropertyGroup>
+  <msb:ItemGroup>
+    <msb:Project Include="st_197d4cbabefc41d0a4dc28a11cd64481.vbproj" />
+    <msb:File Include="My Project\AssemblyInfo.vb" />
+    <msb:File Include="ScriptMain.vb" />
+    <msb:File Include="My Project\Resources.resx" />
+    <msb:File Include="My Project\Resources.Designer.vb" />
+    <msb:File Include="My Project\Settings.settings" />
+    <msb:File Include="My Project\Settings.Designer.vb" />
+  </msb:ItemGroup>
+</c:Project>]]></ProjectItem>
+          <ProjectItem
+            Name="ScriptMain.vb"
+            Encoding="UTF8"><![CDATA[' Microsoft SQL Server Integration Services Script Task
+' Write scripts using Microsoft Visual Basic 2008.
+' The ScriptMain is the entry point class of the script.
+
+Imports System
+Imports System.Data
+Imports System.Math
+Imports Microsoft.SqlServer.Dts.Runtime
+
+<Microsoft.SqlServer.Dts.Tasks.ScriptTask.SSISScriptTaskEntryPointAttribute> _
+<System.CLSCompliantAttribute(False)> _
+Partial Public Class ScriptMain
+	Inherits Microsoft.SqlServer.Dts.Tasks.ScriptTask.VSTARTScriptObjectModelBase
+
+	Enum ScriptResults
+		Success = Microsoft.SqlServer.Dts.Runtime.DTSExecResult.Success
+		Failure = Microsoft.SqlServer.Dts.Runtime.DTSExecResult.Failure
+	End Enum
+	
+
+	' The execution engine calls this method when the task executes.
+	' To access the object model, use the Dts property. Connections, variables, events,
+	' and logging features are available as members of the Dts property as shown in the following examples.
+	'
+	' To reference a variable, call Dts.Variables("MyCaseSensitiveVariableName").Value
+	' To post a log entry, call Dts.Log("This is my log text", 999, Nothing)
+	' To fire an event, call Dts.Events.FireInformation(99, "test", "hit the help message", "", 0, True)
+	'
+	' To use the connections collection use something like the following:
+	' ConnectionManager cm = Dts.Connections.Add("OLEDB")
+	' cm.ConnectionString = "Data Source=localhost;Initial Catalog=AdventureWorks;Provider=SQLNCLI10;Integrated Security=SSPI;Auto Translate=False;"
+	'
+	' Before returning from this method, set the value of Dts.TaskResult to indicate success or failure.
+	' 
+	' To open Help, press F1.
+
+	Public Sub Main()
+		'
+		' Add your code here
+        '
+        ' If Dts.Variables("vsFrequency").Value = 2 Then
+
+        'Dts.Variables("vsTextFilePathName").Value = CStr(Dts.Variables("vsTextRootDirectory").Value) + "\OPENBOX\" + CStr(Left(CStr(Dts.Variables("vsPeriod").Value), 4)) + "\" _
+        '                                                   + CStr(Left(CStr(Dts.Variables("vsPeriod").Value), 4)) + CStr(Right(CStr(RTrim(Dts.Variables("vsPeriod").Value)), 2)) + "\" _
+        '                                                  + CStr(Dts.Variables("vsSubjectArea").Value) + "\" + "MonthEnd" + "\"
+        'Else
+        'Dts.Variables("vsTextFilePathName").Value = CStr(Dts.Variables("vsTextRootDirectory").Value) + "\OPENBOX\" + CStr(Left(CStr(Dts.Variables("vsPeriod").Value), 4)) + "\" _
+        '                                                   + CStr(Left(CStr(Dts.Variables("vsPeriod").Value), 4)) + CStr(Right(CStr(RTrim(Dts.Variables("vsPeriod").Value)), 2)) + "\" _
+        '                                                  + CStr(Dts.Variables("vsSubjectArea").Value) + "\" + "Quarterly" + "\"
+
+        ' End If
+
+
+        ' If Dts.Variables("vsFrequency").Value = 2 Then
+
+        ' Dts.Variables("vsTextFilePathName").Value = CStr(Dts.Variables("vsTextRootDirectory").Value) + "\OPENBOX\" + "MonthEnd" + "\"
+
+        'ElseIf Dts.Variables("vsFrequency").Value = 3 Then
+
+        'Dts.Variables("vsTextFilePathName").Value = CStr(Dts.Variables("vsTextRootDirectory").Value) + "\OPENBOX\" + "Day2" + "\"
+
+        'Else
+
+        '        Dts.Variables("vsTextFilePathName").Value = CStr(Dts.Variables("vsTextRootDirectory").Value) + "\OPENBOX\" + "Quarterly" + "\"
+
+        'End If
+
+
+        ' MsgBox(Dts.Variables("vsTextFilePathName").Value)
+
+        Dts.Variables("vsTextFilePathName").Value = CStr(Dts.Variables("vsTextRootDirectory").Value) + "\"
+
+        Dts.TaskResult = ScriptResults.Success
+    End Sub
+
+End Class]]></ProjectItem>
+          <ProjectItem
+            Name="My Project\Resources.resx"
+            Encoding="UTF8"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+</root>]]></ProjectItem>
+          <ProjectItem
+            Name="My Project\Resources.Designer.vb"
+            Encoding="UTF8"><![CDATA['------------------------------------------------------------------------------
+' <autogenerated>
+'     This code was generated by a tool.
+'
+'     Changes to this file may cause incorrect behavior and will be lost if
+'     the code is regenerated.
+' </autogenerated>
+'------------------------------------------------------------------------------
+
+Option Strict Off
+Option Explicit On
+
+
+Namespace My.Resources
+    
+    '''<summary>
+    '''   A strongly-typed resource class, for looking up localized strings, etc.
+    '''</summary>
+    'This class was auto-generated by the Strongly Typed Resource Builder
+    'class via a tool like ResGen or Visual Studio.NET.
+    'To add or remove a member, edit your .ResX file then rerun ResGen
+    'with the /str option, or rebuild your VS project.
+    Class MyResources
+        
+        Private Shared _resMgr As System.Resources.ResourceManager
+        
+        Private Shared _resCulture As System.Globalization.CultureInfo
+        
+        Friend Sub New()
+            MyBase.New
+        End Sub
+        
+        '''<summary>
+        '''   Returns the cached ResourceManager instance used by this class.
+        '''</summary>
+        <System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)>  _
+        Public Shared ReadOnly Property ResourceManager() As System.Resources.ResourceManager
+            Get
+                If (_resMgr Is Nothing) Then
+                    Dim temp As System.Resources.ResourceManager = New System.Resources.ResourceManager("My.Resources.MyResources", GetType(MyResources).Assembly)
+                    _resMgr = temp
+                End If
+                Return _resMgr
+            End Get
+        End Property
+        
+        '''<summary>
+        '''   Overrides the current thread's CurrentUICulture property for all
+        '''   resource lookups using this strongly typed resource class.
+        '''</summary>
+        <System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)>  _
+        Public Shared Property Culture() As System.Globalization.CultureInfo
+            Get
+                Return _resCulture
+            End Get
+            Set
+                _resCulture = value
+            End Set
+        End Property
+    End Class
+End Namespace]]></ProjectItem>
+          <BinaryItem
+            Name="ST_197d4cbabefc41d0a4dc28a11cd64481.vbproj.dll">TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAgAAAAA4fug4AtAnNIbgBTM0hVGhpcyBwcm9ncmFtIGNhbm5vdCBiZSBydW4gaW4gRE9TIG1v
+ZGUuDQ0KJAAAAAAAAABQRQAATAEDAN+wmF4AAAAAAAAAAOAAIiALAVAAABoAAAAIAAAAAAAAKjkA
+AAAgAAAAQAAAAAAAEAAgAAAAAgAABAAAAAAAAAAGAAAAAAAAAACAAAAAAgAAAAAAAAMAYIUAABAA
+ABAAAAAAEAAAEAAAAAAAABAAAAAAAAAAAAAAANg4AABPAAAAAEAAABAFAAAAAAAAAAAAAAAAAAAA
+AAAAAGAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAIAAACAAAAAAAAAAAAAAACCAAAEgAAAAAAAAAAAAAAC50ZXh0AAAAMBkAAAAgAAAAGgAAAAIA
+AAAAAAAAAAAAAAAAACAAAGAucnNyYwAAABAFAAAAQAAAAAYAAAAcAAAAAAAAAAAAAAAAAABAAABA
+LnJlbG9jAAAMAAAAAGAAAAACAAAAIgAAAAAAAAAAAAAAAAAAQAAAQgAAAAAAAAAAAAAAAAAAAAAM
+OQAAAAAAAEgAAAACAAUAeCIAAKgVAAABAAAAAAAAACA4AAC4AAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4CKBgAAAoqHgIoGQAACiqmcxoAAAqAAQAABHMbAAAKgAIA
+AARzHAAACoADAAAEcx0AAAqABAAABCoufgEAAARvHgAACioufgIAAARvHwAACioufgMAAARvIAAA
+CioufgQAAARvIQAACioeAigiAAAKKq5+BQAABC0ecgEAAHDQBQAAAigjAAAKbyQAAApzJQAACoAF
+AAAEfgUAAAQqGn4GAAAEKh4CgAYAAAQqQnMiAAAKKCYAAAqACAAABCoeAignAAAKKgAAGzABAD8A
+AAAAAAAAfgcAAAQtMn4IAAAEKCYAAAooKAAACn4HAAAELRxzDQAABoAHAAAE3hB+CAAABCgmAAAK
+KCkAAArcfgcAAAQqAAEQAAACAB0ADCkAEAAAAAAeAigqAAAKKhMwAwBQAAAAAAAAAAIoKwAACm8s
+AAAKcjMAAHBvLQAACgIoKwAACm8sAAAKclkAAHBvLQAACm8uAAAKKC8AAApygQAAcCgwAAAKbzEA
+AAoCKCsAAAoWbzIAAAoqNgIDKCYAAAooMwAACioeAig0AAAKKi7QCAAAAigjAAAKKh4CKDUAAAoq
+AAATMAEAFAAAAAEAABECjAUAABstCCgBAAArCisCAgoGKiID/hUFAAAbKgAAABMwAgAoAAAAAgAA
+EQJ7NwAACm84AAAKCgaMCAAAGy0SKAIAACsKAns3AAAKBm85AAAKBipKAigiAAAKAnM6AAAKfTcA
+AAoqAEJTSkIBAAEAAAAAAAwAAAB2NC4wLjMwMzE5AAAAAAUAbAAAAMgHAAAjfgAANAgAABwJAAAj
+U3RyaW5ncwAAAABQEQAAiAAAACNVUwDYEQAAEAAAACNHVUlEAAAA6BEAAMADAAAjQmxvYgAAAAAA
+AAACAAABVx2iCQkPAAAA+gEzABYAAAEAAAAvAAAACgAAAAwAAAAZAAAABAAAADoAAAACAAAANwAA
+AAIAAAAEAAAACAAAAAkAAAAIAAAAAQAAAAUAAAABAAAAAwAAAAMAAAACAAAAAAAdBQEAAAAAAAYA
+MQOIBwYA1gOIBwYACALJBg8APAgAAAYASQLRBQYAFAPRBQYAvQPRBQYAUQPRBQYAagPRBQYAkALR
+BQYAhQNVBQYANQJCBwYAsQFCBwYA3ALRBQYAqwIwBAoA1AFjBgoAnAEHBQoAHAIHBQ4AdAEYBw4A
+mQbcBgYAxALJBg4AYAJhBw4AeAKNAAYAsQhVBQ4AfwYYBw4A+QKNAAYAJwFVBQ4AAQDLBAoAvwFh
+BQYAUwaoBwYA4wW8BQoAhAGnBQYA6wHJBhIAmwOiBBIAWAGiBAYAUwRVBQYAXAVVBQYA4ABVBQYA
+EgnRBQYAdwiIBwYAwQYfBBIA9QSiBBYATwgEARYA1wAEAQ4AawhhBwYATARVBQYAqgZVBQAAAAAr
+AAAAAAABAAEAAAAAAJkF4AhNAAEAAQAAAAAAlwbgCFEAAQACAAABEAC4COAIYQABAAMAAAAAAPEH
+uQdhAAUACAAAARAAWQhYBIEABwAMAAEAAAB+BVgEjQAJAA8ABQEAAAoHAABhAAkAEQAFAQAAEAAA
+AGEACQAYAAIBAACWCAAAlQAKABoAMQAYBgQBMQDvBQwBMQADBhQBMQAxBhwBEQCiBiQBEQBMASgB
+EQD0AywBEQCrCDABIQDWCMIABgZ8ADMBVoCGCDYBVoAsATYBUCAAAAAABhi0BgYAAQBYIAAAAAAG
+GLQGBgABAGAgAAAAABEYugY6AQEAiiAAAAAAEwiKBj4BAQCWIAAAAAATCIkFQwEBAKIgAAAAABMI
+ewZIAQEAriAAAAAAEwj6Bk0BAQC6IAAAAAADGLQGBgABAMIgAAAAABYITwZSAQEA7iAAAAAAFgg0
+AVcBAQD1IAAAAAAWCEABXAEBAP0gAAAAABEYugY6AQIADiEAAAAABhi0BgYAAgAYIQAAAAAWCPwD
+YgECAHQhAAAAAAYYtAYGAAIAfCEAAAAABgCEBQYAAgDYIQAAAADGAmQIlgACAOYhAAAAAMYCywCb
+AAMA7iEAAAAAgwAkAWcBAwD6IQAAAADGAkoEnwADAAQiAAAAABEAaQBsAQMAJCIAAAAAAQBVAHQB
+BAC6IAAAAAAGGLQGBgAFADAiAAAAAAMIsgBKAAUAZCIAAAAABhi0BgYABQAAAAEAGQQAAAEA7QUA
+AAEAwgAAAAEAwgAJALQGAQARALQGBgAZALQGCgApALQGEAAxALQGEAA5ALQGEABBALQGEABJALQG
+EABRALQGEABZALQGFQBhALQGFQBpALQGEABxALQGEAB5ALQGEACBALQGGgCRALQGIACpALQGBgCx
+ALQGBgC5ALQGBgDRALQGJgDpALQGEAAJAbQGBgARAbQGBgCZALQGBgChALQGBgAMALQGBgAUALQG
+BgAcALQGBgAkALQGBgAMALIASgAUALIASgAcALIASgAkALIASgDBALQGBgDZAPIATwDZAA4JVwDx
+ALQGXQBBARAEZQABAbQGBgBJAYQGagBJAcIIagAZAbQGBgAZAY4IbwBRAUsIdQBZAUwFewBhAfwD
+ggBpAUoEhgBxAaQIiwBhAQYEkQBRAccIAQDBAGQIlgDBAMsAmwDBAEoEnwB5AaMAqwA0ANYIwgA8
+APwDSgA8AAYE2QA8ALQGBgAIACwA+gAIADAA/wApAKsAdwMuAAsApAEuABMArQEuABsAzAEuACMA
+1QEuACsABQIuADMACwIuADsA1QEuAEMAMwIuAEsABQIuAFMAbAIuAFsABQIuAGMAcgIuAGsAnAIu
+AHMAqQJAAIsA/wBAAIMA8wJDAHsA/AJDAIMA8wJJAKsAiANjAHsA/AJjAIMA8wJpAKsAnAOAAIsA
+/wCDAJMA/wCDAJsA/wCDAHsA/AKJAKsAqQOgAIsA/wCpAIMAzAHAAIsA/wDJAIMAzAHgAIsA/wDj
+ALsA/wDjAFMABQLpALMA/wADAYMA8wIDAaMAFQMjAYMA8wIjAVsABQIgAoMA8wIgAosA/wBAAoMA
+8wJAAosA/wBgAoMA8wJgAosA/wCAAoMA8wKAAosA/wCgAosA/wDAAosA/wDgAosA/wDgAoMA8wIA
+A4sA/wAgA4sA/wAgA4MA8wKjALYABAABAAUABQAGAAcACQAIAAAAmQZ8AQAAmwWBAQAAfwaGAQAA
+DAeLAQAAUwaQAQAAUAGVAQAAGQSaAQAAtgCfAQIABAADAAIABQAFAAIABgAHAAIABwAJAAIACQAL
+AAIACgANAAEACwANAAIADgAPAAIAGAARAC4ANQA8AEMAqAC7AMoA0QAEgAAAAQAAAAAAAAAAAAAA
+AABYBAAABAAAAAAAAAAAAAAA3wCEAAAAAAAEAAAAAAAAAAAAAADfAFUFAAAAAAoAAAAAAAAAAAAA
+AOgAjQAAAAAADgAAAAAAAAAAAAAA8QCDBAAAAAAOAAAAAAAAAAAAAADxADQAAAAAAAAAAAABAAAA
+/QcAAAgABAAJAAQACgAHAAAAEAASAFMAAAAQACsAUwAAAAAALQBTAG0AsQBtANQAAAAAAABDb250
+ZXh0VmFsdWVgMQBUaHJlYWRTYWZlT2JqZWN0UHJvdmlkZXJgMQA8TW9kdWxlPgBNaWNyb3NvZnQu
+U3FsU2VydmVyLk1hbmFnZWREVFMAVABEaXNwb3NlX19JbnN0YW5jZV9fAENyZWF0ZV9fSW5zdGFu
+Y2VfXwB2YWx1ZV9fAG1zY29ybGliAE1pY3Jvc29mdC5WaXN1YWxCYXNpYwBDcmVhdGVJbnN0YW5j
+ZQBnZXRfR2V0SW5zdGFuY2UAaW5zdGFuY2UAR2V0SGFzaENvZGUAVmFyaWFibGUAUnVudGltZVR5
+cGVIYW5kbGUAR2V0VHlwZUZyb21IYW5kbGUATWljcm9zb2Z0LlNxbFNlcnZlci5EdHMuUnVudGlt
+ZQBHZXRUeXBlAEZhaWx1cmUAZ2V0X0N1bHR1cmUAc2V0X0N1bHR1cmUAX3Jlc0N1bHR1cmUAVlNU
+QVJUU2NyaXB0T2JqZWN0TW9kZWxCYXNlAEFwcGxpY2F0aW9uQmFzZQBBcHBsaWNhdGlvblNldHRp
+bmdzQmFzZQBFZGl0b3JCcm93c2FibGVTdGF0ZQBHdWlkQXR0cmlidXRlAEhlbHBLZXl3b3JkQXR0
+cmlidXRlAEdlbmVyYXRlZENvZGVBdHRyaWJ1dGUARGVidWdnZXJOb25Vc2VyQ29kZUF0dHJpYnV0
+ZQBEZWJ1Z2dhYmxlQXR0cmlidXRlAEVkaXRvckJyb3dzYWJsZUF0dHJpYnV0ZQBDb21WaXNpYmxl
+QXR0cmlidXRlAEFzc2VtYmx5VGl0bGVBdHRyaWJ1dGUAU3RhbmRhcmRNb2R1bGVBdHRyaWJ1dGUA
+SGlkZU1vZHVsZU5hbWVBdHRyaWJ1dGUAQXNzZW1ibHlUcmFkZW1hcmtBdHRyaWJ1dGUAVGFyZ2V0
+RnJhbWV3b3JrQXR0cmlidXRlAERlYnVnZ2VySGlkZGVuQXR0cmlidXRlAEFzc2VtYmx5RmlsZVZl
+cnNpb25BdHRyaWJ1dGUATXlHcm91cENvbGxlY3Rpb25BdHRyaWJ1dGUAQXNzZW1ibHlEZXNjcmlw
+dGlvbkF0dHJpYnV0ZQBDb21waWxhdGlvblJlbGF4YXRpb25zQXR0cmlidXRlAEFzc2VtYmx5UHJv
+ZHVjdEF0dHJpYnV0ZQBBc3NlbWJseUNvcHlyaWdodEF0dHJpYnV0ZQBDTFNDb21wbGlhbnRBdHRy
+aWJ1dGUAU1NJU1NjcmlwdFRhc2tFbnRyeVBvaW50QXR0cmlidXRlAEFzc2VtYmx5Q29tcGFueUF0
+dHJpYnV0ZQBSdW50aW1lQ29tcGF0aWJpbGl0eUF0dHJpYnV0ZQBtX1ZhbHVlAGdldF9WYWx1ZQBz
+ZXRfVmFsdWUAR2V0T2JqZWN0VmFsdWUAU3lzdGVtLlRocmVhZGluZwBTeXN0ZW0uUnVudGltZS5W
+ZXJzaW9uaW5nAFRvU3RyaW5nAE1hdGgAU1RfMTk3ZDRjYmFiZWZjNDFkMGE0ZGMyOGExMWNkNjQ0
+ODEudmJwcm9qAE1pY3Jvc29mdC5TcWxTZXJ2ZXIuU2NyaXB0VGFzawBNaWNyb3NvZnQuU3FsU2Vy
+dmVyLkR0cy5UYXNrcy5TY3JpcHRUYXNrAE1pY3Jvc29mdC5WaXN1YWxCYXNpYy5NeVNlcnZpY2Vz
+LkludGVybmFsAFNjcmlwdE9iamVjdE1vZGVsAFN5c3RlbS5Db21wb25lbnRNb2RlbABTVF8xOTdk
+NGNiYWJlZmM0MWQwYTRkYzI4YTExY2Q2NDQ4MS52YnByb2ouZGxsAGdldF9JdGVtAFN5c3RlbQBF
+bnVtAFN5c3RlbS5Db21wb25lbnRNb2RlbC5EZXNpZ24AU2NyaXB0TWFpbgBnZXRfQXBwbGljYXRp
+b24ATXlBcHBsaWNhdGlvbgBTeXN0ZW0uQ29uZmlndXJhdGlvbgBTeXN0ZW0uR2xvYmFsaXphdGlv
+bgBTeXN0ZW0uUmVmbGVjdGlvbgBDdWx0dXJlSW5mbwBtX0FwcE9iamVjdFByb3ZpZGVyAG1fVXNl
+ck9iamVjdFByb3ZpZGVyAG1fQ29tcHV0ZXJPYmplY3RQcm92aWRlcgBtX015V2ViU2VydmljZXNP
+YmplY3RQcm92aWRlcgBnZXRfUmVzb3VyY2VNYW5hZ2VyAFN5c3RlbS5Db2RlRG9tLkNvbXBpbGVy
+AGdldF9Vc2VyAEVudGVyAGdldF9Db21wdXRlcgBNeUNvbXB1dGVyAF9yZXNNZ3IAQWN0aXZhdG9y
+AC5jdG9yAC5jY3RvcgBNb25pdG9yAFN5c3RlbS5EaWFnbm9zdGljcwBNaWNyb3NvZnQuVmlzdWFs
+QmFzaWMuRGV2aWNlcwBnZXRfV2ViU2VydmljZXMATXlXZWJTZXJ2aWNlcwBNaWNyb3NvZnQuVmlz
+dWFsQmFzaWMuQXBwbGljYXRpb25TZXJ2aWNlcwBTeXN0ZW0uUnVudGltZS5JbnRlcm9wU2Vydmlj
+ZXMATWljcm9zb2Z0LlZpc3VhbEJhc2ljLkNvbXBpbGVyU2VydmljZXMAU3lzdGVtLlJ1bnRpbWUu
+Q29tcGlsZXJTZXJ2aWNlcwBTeXN0ZW0uUmVzb3VyY2VzAFNUXzE5N2Q0Y2JhYmVmYzQxZDBhNGRj
+MjhhMTFjZDY0NDgxLnZicHJvai5NeS5SZXNvdXJjZXMATXlSZXNvdXJjZXMAU1RfMTk3ZDRjYmFi
+ZWZjNDFkMGE0ZGMyOGExMWNkNjQ0ODEudmJwcm9qLlJlc291cmNlcy5yZXNvdXJjZXMARGVidWdn
+aW5nTW9kZXMAZ2V0X1ZhcmlhYmxlcwBNeVNldHRpbmdzAEVxdWFscwBDb252ZXJzaW9ucwBSdW50
+aW1lSGVscGVycwBTdWNjZXNzAGdldF9EdHMAU2NyaXB0UmVzdWx0cwBDb25jYXQAbV9TeW5jT2Jq
+ZWN0AE15UHJvamVjdABFeGl0AHNldF9UYXNrUmVzdWx0AG1fQ29udGV4dABTVF8xOTdkNGNiYWJl
+ZmM0MWQwYTRkYzI4YTExY2Q2NDQ4MS52YnByb2ouTXkAZ2V0X0Fzc2VtYmx5AAAAMU0AeQAuAFIA
+ZQBzAG8AdQByAGMAZQBzAC4ATQB5AFIAZQBzAG8AdQByAGMAZQBzAAAldgBzAFQAZQB4AHQARgBp
+AGwAZQBQAGEAdABoAE4AYQBtAGUAACd2AHMAVABlAHgAdABSAG8AbwB0AEQAaQByAGUAYwB0AG8A
+cgB5AAADXAAAAAAA3u7qDUaGzEm1EL9nRVHyPgAEIAEBCAMgAAEFIAEBEREEIAEBDgQgAQECBSAC
+AQ4OBSABARFFByAEAQ4ODg4GFRIkARIMBhUSJAESCAYVEiQBEmUGFRIkARIgBCAAEwAHAAESbRGA
+mQUgABKAnQcgAgEOEoCdBAABHBwEAAEBHAUgABKAqQUgABKArQYgARKAsRwDIAAcBAABDhwFAAIO
+Dg4EIAEBHAQgAQIcAyAACAMgAA4EBwEeAAIeAAUQAQAeAAQKAR4ABAcBEwAGFRIkARMABwYVEnEB
+EwAGFRJxARMAAhMABAoBEwAFIAEBEwAIt3pcVhk04IkIsD9ffxHVCjoIiYRdzYCAzJEEAAAAAAQB
+AAAABwYVEiQBEgwHBhUSJAESCAcGFRIkARJlBwYVEiQBEiADBhJ5AwYSfQMGEhgCBhwCBggDBhEo
+AwAAAQQAABIMBAAAEggEAAASZQQAABIgBAAAEnkEAAASfQUAAQESfQQAABIYBCAAEm0HEAEBHgAe
+AAcwAQEBEB4ABAgAEgwECAASCAQIABJlBAgAEiAECAASeQQIABJ9BAgAEhgEKAATAAgBAAgAAAAA
+AB4BAAEAVAIWV3JhcE5vbkV4Y2VwdGlvblRocm93cwEIAQACAAAAAAAvAQAqU1RfMTk3ZDRjYmFi
+ZWZjNDFkMGE0ZGMyOGExMWNkNjQ0ODEudmJwcm9qAAAFAQAAAAAnAQAiQWxsaWVkIFdvcmxkIEFz
+c3VyYW5jZSBDb21wYW55IEx0ZAAAOAEAM0NvcHlyaWdodCBAIEFsbGllZCBXb3JsZCBBc3N1cmFu
+Y2UgQ29tcGFueSBMdGQgMjAxMAAABQEAAQAAKQEAJGUzYWE4NmNhLWZkOGYtNDYzMS1hY2UzLWJm
+Y2MwM2I3NWQ0OQAADAEABzEuMC4wLjAAAEkBABouTkVURnJhbWV3b3JrLFZlcnNpb249djQuNQEA
+VA4URnJhbWV3b3JrRGlzcGxheU5hbWUSLk5FVCBGcmFtZXdvcmsgNC41CAEAAQAAAAAAGAEACk15
+VGVtcGxhdGUIMTEuMC4wLjAAAGEBADRTeXN0ZW0uV2ViLlNlcnZpY2VzLlByb3RvY29scy5Tb2Fw
+SHR0cENsaWVudFByb3RvY29sEkNyZWF0ZV9fSW5zdGFuY2VfXxNEaXNwb3NlX19JbnN0YW5jZV9f
+AAAAEAEAC015LkNvbXB1dGVyAAATAQAOTXkuQXBwbGljYXRpb24AAAwBAAdNeS5Vc2VyAAATAQAO
+TXkuV2ViU2VydmljZXMAAAAAALQAAADOyu++AQAAAJEAAABsU3lzdGVtLlJlc291cmNlcy5SZXNv
+dXJjZVJlYWRlciwgbXNjb3JsaWIsIFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1uZXV0cmFsLCBQ
+dWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5I1N5c3RlbS5SZXNvdXJjZXMuUnVudGltZVJl
+c291cmNlU2V0AgAAAAAAAAAAAAAAUEFEUEFEULQAAAAAOQAAAAAAAAAAAAAaOQAAACAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAADDkAAAAAAAAAAAAAAABfQ29yRGxsTWFpbgBtc2NvcmVlLmRsbAAAAAAA
+/yUAIAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AQAQAAAAGAAAgAAAAAAAAAAAAAAAAAAAAQABAAAAMAAAgAAAAAAAAAAAAAAAAAAAAQAAAAAASAAA
+AFhAAAC0BAAAAAAAAAAAAAC0BDQAAABWAFMAXwBWAEUAUgBTAEkATwBOAF8ASQBOAEYATwAAAAAA
+vQTv/gAAAQAAAAEAAAAAAAAAAQAAAAAAPwAAAAAAAAAEAAAAAgAAAAAAAAAAAAAAAAAAAEQAAAAB
+AFYAYQByAEYAaQBsAGUASQBuAGYAbwAAAAAAJAAEAAAAVAByAGEAbgBzAGwAYQB0AGkAbwBuAAAA
+AAAAALAEFAQAAAEAUwB0AHIAaQBuAGcARgBpAGwAZQBJAG4AZgBvAAAA8AMAAAEAMAAwADAAMAAw
+ADQAYgAwAAAAGgABAAEAQwBvAG0AbQBlAG4AdABzAAAAAAAAAGYAIwABAEMAbwBtAHAAYQBuAHkA
+TgBhAG0AZQAAAAAAQQBsAGwAaQBlAGQAIABXAG8AcgBsAGQAIABBAHMAcwB1AHIAYQBuAGMAZQAg
+AEMAbwBtAHAAYQBuAHkAIABMAHQAZAAAAAAAfgArAAEARgBpAGwAZQBEAGUAcwBjAHIAaQBwAHQA
+aQBvAG4AAAAAAFMAVABfADEAOQA3AGQANABjAGIAYQBiAGUAZgBjADQAMQBkADAAYQA0AGQAYwAy
+ADgAYQAxADEAYwBkADYANAA0ADgAMQAuAHYAYgBwAHIAbwBqAAAAAAAwAAgAAQBGAGkAbABlAFYA
+ZQByAHMAaQBvAG4AAAAAADEALgAwAC4AMAAuADAAAAB+AC8AAQBJAG4AdABlAHIAbgBhAGwATgBh
+AG0AZQAAAFMAVABfADEAOQA3AGQANABjAGIAYQBiAGUAZgBjADQAMQBkADAAYQA0AGQAYwAyADgA
+YQAxADEAYwBkADYANAA0ADgAMQAuAHYAYgBwAHIAbwBqAC4AZABsAGwAAAAAAIwANAABAEwAZQBn
+AGEAbABDAG8AcAB5AHIAaQBnAGgAdAAAAEMAbwBwAHkAcgBpAGcAaAB0ACAAQAAgAEEAbABsAGkA
+ZQBkACAAVwBvAHIAbABkACAAQQBzAHMAdQByAGEAbgBjAGUAIABDAG8AbQBwAGEAbgB5ACAATAB0
+AGQAIAAyADAAMQAwAAAAKgABAAEATABlAGcAYQBsAFQAcgBhAGQAZQBtAGEAcgBrAHMAAAAAAAAA
+AACGAC8AAQBPAHIAaQBnAGkAbgBhAGwARgBpAGwAZQBuAGEAbQBlAAAAUwBUAF8AMQA5ADcAZAA0
+AGMAYgBhAGIAZQBmAGMANAAxAGQAMABhADQAZABjADIAOABhADEAMQBjAGQANgA0ADQAOAAxAC4A
+dgBiAHAAcgBvAGoALgBkAGwAbAAAAAAAdgArAAEAUAByAG8AZAB1AGMAdABOAGEAbQBlAAAAAABT
+AFQAXwAxADkANwBkADQAYwBiAGEAYgBlAGYAYwA0ADEAZAAwAGEANABkAGMAMgA4AGEAMQAxAGMA
+ZAA2ADQANAA4ADEALgB2AGIAcAByAG8AagAAAAAANAAIAAEAUAByAG8AZAB1AGMAdABWAGUAcgBz
+AGkAbwBuAAAAMQAuADAALgAwAC4AMAAAADgACAABAEEAcwBzAGUAbQBiAGwAeQAgAFYAZQByAHMA
+aQBvAG4AAAAxAC4AMAAuADAALgAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAMAAAALDkAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</BinaryItem>
+        </ScriptProject>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PostExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{AA7CC61C-4CE7-4918-8496-9CE290B1CB4E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PostExecute"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0"
+        DTS:LoggingMode="1" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CC225A60-F54A-489E-9936-0C65F5372029}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnEnd @logID = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="@LogID"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PreExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Creates the initial log entry in the primary execution log table"
+      DTS:DTSID="{BE0FE25A-2B87-4A10-A697-67EE4D3B8411}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PreExecute"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CC225A60-F54A-489E-9936-0C65F5372029}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnBegin ?, null, ?, ?, ?, ?, ?, ?, ?,? output" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vnParentLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::PackageID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="System::MachineName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="System::ExecutionInstanceGUID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::vdtLogicalDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="6"
+            SQLTask:DtsVariableName="System::UserName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="8"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="7"
+            SQLTask:DtsVariableName="User::vnETLLoadID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Get Current Month_Day_Year"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{FDCF52F3-CEF1-445C-8219-DD9972B02A59}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Get Current Month_Day_Year"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{AA8B62BF-BDF9-47E7-8852-FE13BDB61FC2}"
+          SQLTask:SqlStatementSource="Select    Right(REPLICATE('0', 02) + CAST(DATEPART(mm,cast(etlData as datetime)) as VARCHAR(02)),02)&#xA;+ Right(REPLICATE('0', 02) + CAST(DATEPART(dd,cast(etlData as datetime)) as VARCHAR(02)),02)&#xA;+ Substring(Cast(datepart(year,cast(etlData as datetime)) as Char(04)),3,2) as MonthYear&#xA;from [EDW_Staging].[dbo].[_ETLControl]&#xA;Where etlKey = 'Build_Date'"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::vsMonthDay" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Get Current Month_Day_Year diff M and Q"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:Disabled="True"
+      DTS:DTSID="{0F026DF1-E0F1-4794-A6C1-A4B5A28DE527}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Get Current Month_Day_Year diff M and Q"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{AA8B62BF-BDF9-47E7-8852-FE13BDB61FC2}"
+          SQLTask:SqlStatementSource="&#xA;declare @frequency int&#xA;&#xA;set @frequency = ?&#xA;&#xA;Select  &#xA;   &#xA;case when @frequency = 3 then &#xA; Right(REPLICATE('0', 02) + CAST(DATEPART(mm,cast(etlData as datetime)) as VARCHAR(02)),02)&#xA;+ Right(REPLICATE('0', 02) + CAST(DATEPART(dd,DATEadd(dd,1,cast(etlData as datetime))) as VARCHAR(02)),02)&#xA;+ Substring(Cast(datepart(year,cast(etlData as datetime)) as Char(04)),3,2) &#xA;when @frequency = 7 then &#xA; Right(REPLICATE('0', 02) + CAST(DATEPART(mm,cast(etlData as datetime)) as VARCHAR(02)),02)&#xA;+ Right(REPLICATE('0', 02) + CAST(DATEPART(dd,DATEadd(dd,2,cast(etlData as datetime))) as VARCHAR(02)),02)&#xA;+ Substring(Cast(datepart(year,cast(etlData as datetime)) as Char(04)),3,2)  &#xA;Else &#xA; Right(REPLICATE('0', 02) + CAST(DATEPART(mm,cast(etlData as datetime)) as VARCHAR(02)),02)&#xA;+ Right(REPLICATE('0', 02) + CAST(DATEPART(dd,cast(etlData as datetime)) as VARCHAR(02)),02)&#xA;+ Substring(Cast(datepart(year,cast(etlData as datetime)) as Char(04)),3,2)  &#xA;End as MonthYear&#xA;from [EDW_Staging].[dbo].[_ETLControl]&#xA;Where etlKey = 'Build_Date'&#xA;&#xA;/*&#xA;Select    Right(REPLICATE('0', 02) + CAST(DATEPART(mm,cast(etlData as datetime)) as VARCHAR(02)),02)&#xA;+ Right(REPLICATE('0', 02) + CAST(DATEPART(dd,cast(etlData as datetime)) as VARCHAR(02)),02)&#xA;+ Substring(Cast(datepart(year,cast(etlData as datetime)) as Char(04)),3,2) as MonthYear&#xA;from [EDW_Staging].[dbo].[_ETLControl]&#xA;Where etlKey = 'Build_Date'&#xA;&#xA;*/"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::vsMonthDay" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vsFrequency"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Get File Suffix(s) per Subject Area"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{36B81A51-D18B-4322-A747-A3C5DD25B0CA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Get File Suffix(s) per Subject Area"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{AA8B62BF-BDF9-47E7-8852-FE13BDB61FC2}"
+          SQLTask:SqlStatementSource="EXECUTE [dbo].[usp_GetFileSuffix_BySubjectArea_OB_v6] &#xA;   ?"
+          SQLTask:ResultType="ResultSetType_Rowset" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::vobjFileSuffix" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vsSubjectArea"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{825F9342-0174-4091-8C19-96A3A59FE6E3}"
+      DTS:From="Package\FST_CreateDirectory"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL Get File Suffix(s) per Subject Area" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{31FDB9AB-80E7-434E-84C4-871B2EB93F58}"
+      DTS:From="Package\FELC_LoopThrough_FileSuffix"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL Audit on PostExecute" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{85638012-500C-494A-9959-A41D74D29B48}"
+      DTS:From="Package\SQL Get File Suffix(s) per Subject Area"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\FELC_LoopThrough_FileSuffix" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{57E7529A-844A-4C41-9ED6-446938467491}"
+      DTS:From="Package\SQL Audit on PreExecute"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\SQL Get Current Month_Day_Year" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{3CA2A553-254A-4ED8-BA44-06D9AAC9974B}"
+      DTS:From="Package\SCP_SetFileDirectory"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\FST_CreateDirectory" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{1AFDF961-C73E-4C90-8ED9-3FACAC1FA7E5}"
+      DTS:From="Package\SQL Get Current Month_Day_Year"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\SQL Get Current Month_Day_Year diff M and Q" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{9CA87F19-E3CD-4ECC-B9CA-979D56B6196A}"
+      DTS:From="Package\SQL Get Current Month_Day_Year diff M and Q"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\SCP_SetFileDirectory" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{82D823C4-1BDB-4897-8AD1-D430F47F29FF}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{4AA67DA0-5A04-4954-9E38-C99D3D9D12D4}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Audit on Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Logs the error that has occured"
+          DTS:DTSID="{FC84EFB0-5277-4E39-9513-45330CE36FCA}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Audit on Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{CC225A60-F54A-489E-9936-0C65F5372029}"
+              SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnError @logID = ?, @message = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@LogID"
+                SQLTask:DtsVariableName="User::vnLogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@message"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="295,42"
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU"
+          TopLeft="91.5,53.867924528302" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="700,278"
+          Size="700,322"
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity"
+          TopLeft="61.7924528301887,78.0377358490566" />
+        <NodeLayout
+          Size="183,44"
+          Id="Package\FELC_LoopThrough_FileSuffix\SQLGet Legal Entity Result Set"
+          TopLeft="81.7735849056605,10.811320754717" />
+        <EdgeLayout
+          Id="Package\FELC_LoopThrough_FileSuffix.PrecedenceConstraints[Constraint]"
+          TopLeft="173.27358490566,54.811320754717">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="238.518867924528,23.2264150943396"
+              Start="0,0"
+              End="238.518867924528,15.7264150943396">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,7.61320754716981" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,7.61320754716981"
+                    Point2="0,11.6132075471698"
+                    Point3="4,11.6132075471698" />
+                  <mssgle:LineSegment
+                    End="234.518867924528,11.6132075471698" />
+                  <mssgle:CubicBezierSegment
+                    Point1="234.518867924528,11.6132075471698"
+                    Point2="238.518867924528,11.6132075471698"
+                    Point3="238.518867924528,15.6132075471698" />
+                  <mssgle:LineSegment
+                    End="238.518867924528,15.7264150943396" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="767,498"
+          Size="767,542"
+          Id="Package\FELC_LoopThrough_FileSuffix"
+          TopLeft="5.5,505.349056603774" />
+        <NodeLayout
+          Size="189,44"
+          Id="Package\FST_CreateDirectory"
+          TopLeft="76.7830188679245,290.707547169811" />
+        <NodeLayout
+          Size="189,44"
+          Id="Package\SCP_SetFileDirectory"
+          TopLeft="79.7641509433963,220.858490566038" />
+        <NodeLayout
+          Size="189,44"
+          Id="Package\SQL Audit on PostExecute"
+          TopLeft="74.7830188679245,1063.08490566038" />
+        <NodeLayout
+          Size="189,44"
+          Id="Package\SQL Audit on PreExecute"
+          TopLeft="80.7830188679245,5.5" />
+        <NodeLayout
+          Size="189,44"
+          Id="Package\SQL Get Current Month_Day_Year"
+          TopLeft="81.7641509433963,68.066037735849" />
+        <NodeLayout
+          Size="222,52"
+          Id="Package\SQL Get Current Month_Day_Year diff M and Q"
+          TopLeft="75.3490566037738,147.990566037736" />
+        <NodeLayout
+          Size="262,42"
+          Id="Package\SQL Get File Suffix(s) per Subject Area"
+          TopLeft="85.7830188679245,367.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="171.283018867925,334.707547169811">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="45.5,32.792452830189"
+              Start="0,0"
+              End="45.5,25.292452830189">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.3962264150945" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.3962264150945"
+                    Point2="0,16.3962264150945"
+                    Point3="4,16.3962264150945" />
+                  <mssgle:LineSegment
+                    End="41.5,16.3962264150945" />
+                  <mssgle:CubicBezierSegment
+                    Point1="41.5,16.3962264150945"
+                    Point2="45.5,16.3962264150945"
+                    Point3="45.5,20.3962264150945" />
+                  <mssgle:LineSegment
+                    End="45.5,25.292452830189" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="389,1047.34905660377">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-125.216981132075,37.735849056606"
+              Start="0,0"
+              End="-117.716981132075,37.735849056606">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.735849056606" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.735849056606"
+                    Point2="0,37.735849056606"
+                    Point3="-4,37.735849056606" />
+                  <mssgle:LineSegment
+                    End="-117.716981132075,37.735849056606" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="216.783018867925,409.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="172.216981132075,95.849056603774"
+              Start="0,0"
+              End="172.216981132075,88.349056603774">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.924528301887" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,43.924528301887"
+                    Point2="0,47.924528301887"
+                    Point3="4,47.924528301887" />
+                  <mssgle:LineSegment
+                    End="168.216981132075,47.924528301887" />
+                  <mssgle:CubicBezierSegment
+                    Point1="168.216981132075,47.924528301887"
+                    Point2="172.216981132075,47.924528301887"
+                    Point3="172.216981132075,51.924528301887" />
+                  <mssgle:LineSegment
+                    End="172.216981132075,88.349056603774" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="175.5,49.4245283018868">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.981132075471805,18.6415094339623"
+              Start="0,0"
+              End="0.981132075471805,11.1415094339623">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.32075471698113" />
+                  <mssgle:LineSegment
+                    End="0.981132075471805,9.32075471698113" />
+                  <mssgle:LineSegment
+                    End="0.981132075471805,11.1415094339623" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="174.481132075472,264.783018867925">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-2.98113207547181,25.9245283018868"
+              Start="0,0"
+              End="-2.98113207547181,18.4245283018868">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.9811320754717" />
+                  <mssgle:LineSegment
+                    End="-2.98113207547181,12.9811320754717" />
+                  <mssgle:LineSegment
+                    End="-2.98113207547181,18.4245283018868" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="176.264150943396,112.066037735849">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="10.0849056603775,35.924528301887"
+              Start="0,0"
+              End="10.0849056603775,28.424528301887">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.9622641509435" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.9622641509435"
+                    Point2="0,17.9622641509435"
+                    Point3="4,17.9622641509435" />
+                  <mssgle:LineSegment
+                    End="6.0849056603775,17.9622641509435" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.0849056603775,17.9622641509435"
+                    Point2="10.0849056603775,17.9622641509435"
+                    Point3="10.0849056603775,21.9622641509435" />
+                  <mssgle:LineSegment
+                    End="10.0849056603775,28.424528301887" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="186.349056603774,199.990566037736">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="82.4150943396225,42.867924528302"
+              Start="0,0"
+              End="74.9150943396225,42.867924528302">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.867924528302" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,38.867924528302"
+                    Point2="0,42.867924528302"
+                    Point3="4,42.867924528302" />
+                  <mssgle:LineSegment
+                    End="74.9150943396225,42.867924528302" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Sets the file path name"
+          ParentId="Package"
+          Size="226,38"
+          Id="12086137-50d9-4ec5-9307-2c9efd6b25f9"
+          TopLeft="349.764150943396,133.915094339623">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Creates Folder based on file path name if the&#xA;folder doesn't already exist."
+          ParentId="Package"
+          Size="226,65"
+          Id="c6089dba-dd8c-45ef-ab31-d2463b7022b7"
+          TopLeft="349.764150943396,228.820754716981">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Selects the List of Legal Enties to be used in &#xA;the For Each Loop Container  "
+          ParentId="Package"
+          Size="357,51"
+          Id="f1950eb5-4b15-44a5-9053-39bc385ec6f1"
+          TopLeft="871.764150943396,441.254716981132">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="For Each Legal Entity returned in the query above, create a Journal Entires Text File  "
+          ParentId="Package"
+          Size="454,38"
+          Id="a53f0905-a8a4-406e-bd70-d5d6a96dd372"
+          TopLeft="816.764150943396,621.028301886792">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Assign the variable vnLegalEntity with the current value being worked on from vnLegalEntityResult "
+          ParentId="Package"
+          Size="554,38"
+          Id="4bbd1ffe-e9d6-4b80-b5e5-f26e7f5faf70"
+          TopLeft="836.764150943396,699.103773584906">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="SQL Audit on PostExecute:&#xA;Inserts Audit row in PackageExecutionLog after&#xA;Successful Execution"
+          ParentId="Package"
+          Size="292,79"
+          Id="2777d426-e099-4681-91bf-f249f49b3c43"
+          TopLeft="1126.7641509434,964.537735849057">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="SQL Audit on PreExecute:&#xA;Inserts Audit row in PackageExecutionLog before&#xA;Execution.                                                 "
+          ParentId="Package"
+          Size="362,65"
+          Id="a8e75ef5-39e4-42d1-839b-ab3c810dd0d3"
+          TopLeft="356.745283018868,47.688679245283">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Creates the Text file for each of the Legal Entities returned from the SQL Command above"
+          ParentId="Package"
+          Size="500,38"
+          Id="366c61c4-c949-4623-93e1-75a690db68f4"
+          TopLeft="836.764150943396,760.084905660377">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="For Each File Suffix being returned execute a loop that &#xA;will process all of the legal entities for that file suffix"
+          ParentId="Package"
+          Size="275,78"
+          Id="20f79907-645a-416e-b996-92f378629e2c"
+          TopLeft="884.764150943396,534.292452830189">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Selects the File Suffix for a given Subject Area to be &#xA;used in the flat file name "
+          ParentId="Package"
+          Size="373,51"
+          Id="42037f15-1bec-45e2-8e92-66a34c900432"
+          TopLeft="332.764150943396,368.575471698113">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="DFT Creates the Header Record for each file"
+          ParentId="Package"
+          Size="226,51"
+          Id="b7904b11-5860-4242-a011-8729154f759b"
+          TopLeft="783.764150943396,827.72641509434">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="135.773584905661,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SQL Audit on Error"
+          TopLeft="5.5,6.51886792452831" />
+        <AnnotationLayout
+          Text="SQL Audit on Error &#xA;Updates PackageExecutionLog on Error "
+          ParentId="Package.EventHandlers[OnError]"
+          Size="226.415094339623,NaN"
+          Id="7bca9535-a7b1-4f35-87da-3c86a20b887d"
+          TopLeft="180.216981132075,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="170,42"
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination"
+          TopLeft="622,544" />
+        <NodeLayout
+          Size="155,42"
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Data Conversion"
+          TopLeft="636,386" />
+        <NodeLayout
+          Size="165,42"
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Multicast"
+          TopLeft="406,144" />
+        <NodeLayout
+          Size="213,42"
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries"
+          TopLeft="362.5,33.4811320754717" />
+        <NodeLayout
+          Size="153,42"
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\Derived Column"
+          TopLeft="633,288" />
+        <EdgeLayout
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU.Paths[OLE DB Source Output]"
+          TopLeft="469,75.4811320754717">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="19.5,68.5188679245283"
+              Start="0,0"
+              End="19.5,61.0188679245283">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2594339622642" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.2594339622642"
+                    Point2="0,34.2594339622642"
+                    Point3="4,34.2594339622642" />
+                  <mssgle:LineSegment
+                    End="15.5,34.2594339622642" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15.5,34.2594339622642"
+                    Point2="19.5,34.2594339622642"
+                    Point3="19.5,38.2594339622642" />
+                  <mssgle:LineSegment
+                    End="19.5,61.0188679245283" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU.Paths[Multicast Output 2]"
+          TopLeft="514.666666666667,186">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="194.833333333333,102"
+              Start="0,0"
+              End="194.833333333333,94.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.3877551020408" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,37.3877551020408"
+                    Point2="0,41.3877551020408"
+                    Point3="4,41.3877551020408" />
+                  <mssgle:LineSegment
+                    End="190.833333333333,41.3877551020408" />
+                  <mssgle:CubicBezierSegment
+                    Point1="190.833333333333,41.3877551020408"
+                    Point2="194.833333333333,41.3877551020408"
+                    Point3="194.833333333333,45.3877551020408" />
+                  <mssgle:LineSegment
+                    End="194.833333333333,94.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU.Paths[Derived Column Output]"
+          TopLeft="711.5,330">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,56"
+              Start="0,0"
+              End="0,48.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,48.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU.Paths[Data Conversion Output]"
+          TopLeft="710.25,428">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,116"
+              Start="0,0"
+              End="0,108.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,108.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Extract from the Journal Entries View Accounting DB"
+          ParentId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU"
+          Size="390,39"
+          Id="1874f145-9a72-46c0-a868-a5424e90d002"
+          TopLeft="594.103773584906,30.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="12.75"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Transform and Load Data to the text file "
+          ParentId="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU"
+          Size="338,39"
+          Id="b3aa508d-9bc2-4ebc-a7fc-dd613afae6c5"
+          TopLeft="13.084905660377,414.330188679245">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="12.75"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <NodeLayout
+          Size="115,42"
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\FF_DST"
+          TopLeft="183,270" />
+        <EdgeLayout
+          Id="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU.Paths[Multicast Output 3]"
+          TopLeft="462.333333333333,186">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-221.833333333333,84"
+              Start="0,0"
+              End="-221.833333333333,76.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.0840336134454" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.0840336134454"
+                    Point2="0,34.0840336134454"
+                    Point3="-4,34.0840336134454" />
+                  <mssgle:LineSegment
+                    End="-217.833333333333,34.0840336134454" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-217.833333333333,34.0840336134454"
+                    Point2="-221.833333333333,34.0840336134454"
+                    Point3="-221.833333333333,38.0840336134454" />
+                  <mssgle:LineSegment
+                    End="-221.833333333333,76.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\FELC_LoopThrough_FileSuffix\FELC_Loop_Though_LegalEntity\DFT Create Text Files - One file for each MBU\OLE_SRC Journal Entries">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

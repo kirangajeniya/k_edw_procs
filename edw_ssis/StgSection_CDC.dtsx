@@ -1,0 +1,1413 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/20/2012 4:45:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SHAID"
+  DTS:CreatorName="STREEBO\shahid.khan"
+  DTS:DTSID="{6738DD1D-9CA1-4AB3-A73A-0E1DA6EB20D6}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.68"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="StgSection_CDC"
+  DTS:PackageType="5"
+  DTS:VersionBuild="70"
+  DTS:VersionGUID="{84295794-A315-4802-AF0F-704BFD06FB95}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{221932EE-9B3B-44F5-9545-D20C5FFD5E4B}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=ETL;Provider=SQLNCLI10.1;Integrated Security=SSPI;Application Name=SSIS-MPKG_EDW-{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}ETL;anslate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Genius]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6707DED2-71DC-46C3-AC87-C58388FACD85}"
+      DTS:ObjectName="Genius">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=SRC_GENIUS_DB;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{38496AC2-8BE4-4E15-B316-4A108F170D81}"
+      DTS:ObjectName="Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=EDW_Staging;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsConfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{28B0FE4A-6BD7-4B3F-BDD9-ACA53B74A2ED}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;GeniusConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{5C20CF76-497B-4C24-A3C4-37C9FF44E951}"
+      DTS:ObjectName="GeniusConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;StagingConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{C6C0DD8C-4836-4388-BE21-40C1362008EE}"
+      DTS:ObjectName="StagingConn" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D9D2FB0F-8010-478D-A143-95D73E6FDB49}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CURRENT_DATETIME">
+      <DTS:VariableValue
+        DTS:DataType="7">3/10/2020 6:25:50 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E4DFA0CC-D8BD-4E9C-BAE3-9A317268367D}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RETURN_VALUE">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{ABB92899-A8CB-4CD4-ADDB-56BB8BCE9EAA}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ROW_COUNT">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SeqcStgSection_CDC"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{b126b7e4-205d-4686-b849-a42bcd3c57a8}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SeqcStgSection_CDC">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SeqcStgSection_CDC\DftStgSection_CDC"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{74ccf750-7a51-4c37-a35f-8a0230d16ae2}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DftStgSection_CDC"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\CntZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts the rows in a dataset."
+                  name="CntZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::ROW_COUNT</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\CntZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\CntZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\SeqcStgSection_CDC\DftStgSection_CDC\CntZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="DcnvTransformer_1"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Inputs[Data Conversion Input].Columns[TempPolicyCode]"
+                          cachedDataType="wstr"
+                          cachedLength="9"
+                          cachedName="TempPolicyCode"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output].Columns[TempPolicyCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Inputs[Data Conversion Input].Columns[SectionCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="14"
+                          cachedName="SectionCode"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SectionCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Inputs[Data Conversion Input].Columns[SectionName]"
+                          cachedCodepage="1252"
+                          cachedDataType="text"
+                          cachedName="SectionName"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SectionName]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Inputs[Data Conversion Input].Columns[SectionStatus]"
+                          cachedCodepage="1252"
+                          cachedDataType="text"
+                          cachedName="SectionStatus"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SectionStatus]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Inputs[Data Conversion Input].Columns[TempSectionType]"
+                          cachedDataType="wstr"
+                          cachedLength="30"
+                          cachedName="TempSectionType"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output].Columns[TempSectionType]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Inputs[Data Conversion Input].Columns[TempSectionStartDate]"
+                          cachedDataType="wstr"
+                          cachedLength="200"
+                          cachedName="TempSectionStartDate"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output].Columns[TempSectionStartDate]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[PolicyCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[PolicyCode]"
+                          name="PolicyCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output].Columns[TempPolicyCode]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionCode]"
+                          name="SectionCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SectionCode]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionName]"
+                          name="SectionName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SectionName]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionStatus]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionStatus]"
+                          name="SectionStatus"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SectionStatus]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionType]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionType]"
+                          name="SectionType"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output].Columns[TempSectionType]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionStartDate]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionStartDate]"
+                          name="SectionStartDate"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output].Columns[TempSectionStartDate]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Updates column values using expressions"
+                  name="DerTransformer_1"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Inputs[Derived Column Input].Columns[SKMANU]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="6"
+                          cachedName="SKMANU"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKMANU]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Inputs[Derived Column Input].Columns[SKMASE]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="3"
+                          cachedName="SKMASE"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKMASE]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Inputs[Derived Column Input].Columns[REREDS]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="30"
+                          cachedName="REREDS"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[REREDS]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Inputs[Derived Column Input].Columns[Kalido_TransactionDateTime]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="Kalido_TransactionDateTime"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[Kalido_TransactionDateTime]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output].Columns[TempPolicyCode]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="9"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output].Columns[TempPolicyCode]"
+                          name="TempPolicyCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[TRIM](#{Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKMANU]}) + [TRIM](#{Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKMASE]})</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">TRIM(SKMANU) + TRIM(SKMASE)</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output].Columns[TempSectionType]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="30"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output].Columns[TempSectionType]"
+                          name="TempSectionType"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[TRIM](#{Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[REREDS]})</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">TRIM(REREDS)</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output].Columns[TempSectionStartDate]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output].Columns[TempSectionStartDate]"
+                          name="TempSectionStartDate"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[TRIM](#{Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[Kalido_TransactionDateTime]})</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">TRIM(Kalido_TransactionDateTime)</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE_dstSTG_CBE_Section"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[STG_CBE_Section]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Staging]"
+                      connectionManagerRefId="Package.ConnectionManagers[Staging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].Columns[SectionCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="SectionCode"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].ExternalColumns[SectionCode]"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].Columns[SectionName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="SectionName"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].ExternalColumns[SectionName]"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionName]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].Columns[SectionStatus]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="SectionStatus"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].ExternalColumns[SectionStatus]"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionStatus]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].Columns[PolicyCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="PolicyCode"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].ExternalColumns[PolicyCode]"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[PolicyCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].Columns[SectionType]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="SectionType"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].ExternalColumns[SectionType]"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionType]" />
+                        <inputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].Columns[SectionStartDate]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="SectionStartDate"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].ExternalColumns[SectionStartDate]"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output].Columns[SectionStartDate]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].ExternalColumns[PolicyCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="PolicyCode" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].ExternalColumns[SectionCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="SectionCode" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].ExternalColumns[SectionName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="SectionName" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].ExternalColumns[SectionStatus]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="SectionStatus" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].ExternalColumns[SectionType]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="SectionType" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input].ExternalColumns[SectionStartDate]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="SectionStartDate" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT  distinct 
+T1.SectionCode,
+T2.REREDS,
+T3.Kalido_TransactionDateTime,
+SKMANU, 
+SKMASE, 
+SKRKRS, 
+LAYER_CD,
+SKRECD, 
+EDW_Staging.dbo.udfReplaceNullsSpacesAndTrim(SKSKTL,'Uncoded') as SectionName,
+EDW_Staging.dbo.udfStringDecode(SKSKMS, '|0=Previous|1=Current|2=Cancelled|') as SectionStatus,
+SKSKDS 
+from
+(
+SELECT 
+rtrim(case when ZUSK.SKSXCD &lt;&gt; '*BK' then ZUSK.SKMANU+ZUSK.SKMASE+ZUSK.SKRKRS+ZUSK.SKSXCD else ZUSK.SKMANU+ZUSK.SKMASE+ZUSK.SKRKRS end) as SectionCode,
+ZUSK.SKMANU, 
+ZUSK.SKMASE, 
+ZUSK.SKRKRS, 
+case when ZUSK.SKSXCD &lt;&gt; '*BK' then ZUSK.SKSXCD else '' end as LAYER_CD,
+ZUSK.SKRECD, 
+ZUSK.SKSKTL, 
+ZUSK.SKSKMS, 
+ZUSK.SKSKDS 
+FROM         ZUSKDF00_Section ZUSK 
+WHERE     SKMANU+SKMASE in (select MEMANU+MEMASE from edw_staging.dbo.MAP_POLICY_CDC)
+
+UNION ALL
+
+SELECT 
+rtrim(case when ZUSK.SKSXCD &lt;&gt; '*BK' then ZUSK.SKMANU+ZUSK.SKMASE+ZUSK.SKRKRS+ZUSK.SKSXCD else ZUSK.SKMANU+ZUSK.SKMASE+ZUSK.SKRKRS end) as SectionCode,
+ZUSK.SKMANU, 
+ZUSK.SKMASE, 
+ZUSK.SKRKRS, 
+case when ZUSK.SKSXCD &lt;&gt; '*BK' then ZUSK.SKSXCD else '' end as LAYER_CD,
+ZUSK.SKRECD, 
+ZUSK.SKSKTL, 
+ZUSK.SKSKMS, 
+ZUSK.SKSKDS 
+FROM         ZUSKDF00_Section ZUSK 
+where 
+rtrim(case when ZUSK.SKSXCD &lt;&gt; '*BK' then ZUSK.SKMANU+ZUSK.SKMASE+ZUSK.SKRKRS+ZUSK.SKSXCD else ZUSK.SKMANU+ZUSK.SKMASE+ZUSK.SKRKRS end)
+COLLATE SQL_Latin1_General_CP1_CI_AS not in (
+select distinct plcy_sect_cd  from edw_preprod.dbo.att_plcy_sect
+)
+) T1
+left outer join dbo.ZHREDF00_SectionType T2 on T1.SKRECD=T2.RERECD
+Left outer  join EDW_Staging.dbo.STG_CBE_Policy T3 on T1.SKMANU+T1.SKMASE= T3.PolicyCode</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Genius]"
+                      connectionManagerRefId="Package.ConnectionManagers[Genius]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SectionCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SectionCode]"
+                          length="14"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SectionCode]"
+                          name="SectionCode"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[REREDS]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[REREDS]"
+                          length="30"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[REREDS]"
+                          name="REREDS"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[Kalido_TransactionDateTime]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[Kalido_TransactionDateTime]"
+                          length="200"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[Kalido_TransactionDateTime]"
+                          name="Kalido_TransactionDateTime"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKMANU]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SKMANU]"
+                          length="6"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKMANU]"
+                          name="SKMANU"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKMASE]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SKMASE]"
+                          length="3"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKMASE]"
+                          name="SKMASE"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKRKRS]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SKRKRS]"
+                          length="2"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKRKRS]"
+                          name="SKRKRS"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[LAYER_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[LAYER_CD]"
+                          length="3"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[LAYER_CD]"
+                          name="LAYER_CD"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKRECD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SKRECD]"
+                          length="3"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKRECD]"
+                          name="SKRECD"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SectionName]"
+                          codePage="1252"
+                          dataType="text"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SectionName]"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SectionName]"
+                          name="SectionName"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SectionStatus]"
+                          codePage="1252"
+                          dataType="text"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SectionStatus]"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SectionStatus]"
+                          name="SectionStatus"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKSKDS]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SKSKDS]"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].Columns[SKSKDS]"
+                          name="SKSKDS"
+                          precision="7"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SectionCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="14"
+                          name="SectionCode" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[REREDS]"
+                          codePage="1252"
+                          dataType="str"
+                          length="30"
+                          name="REREDS" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[Kalido_TransactionDateTime]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="Kalido_TransactionDateTime" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SKMANU]"
+                          codePage="1252"
+                          dataType="str"
+                          length="6"
+                          name="SKMANU" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SKMASE]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          name="SKMASE" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SKRKRS]"
+                          codePage="1252"
+                          dataType="str"
+                          length="2"
+                          name="SKRKRS" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[LAYER_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          name="LAYER_CD" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SKRECD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          name="SKRECD" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SectionName]"
+                          codePage="1252"
+                          dataType="text"
+                          name="SectionName" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SectionStatus]"
+                          codePage="1252"
+                          dataType="text"
+                          name="SectionStatus" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output].ExternalColumns[SKSKDS]"
+                          dataType="numeric"
+                          name="SKSKDS"
+                          precision="7" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SectionCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="14"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SectionCode]"
+                          name="SectionCode" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[REREDS]"
+                          codePage="1252"
+                          dataType="str"
+                          length="30"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[REREDS]"
+                          name="REREDS" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[Kalido_TransactionDateTime]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[Kalido_TransactionDateTime]"
+                          name="Kalido_TransactionDateTime" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SKMANU]"
+                          codePage="1252"
+                          dataType="str"
+                          length="6"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SKMANU]"
+                          name="SKMANU" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SKMASE]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SKMASE]"
+                          name="SKMASE" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SKRKRS]"
+                          codePage="1252"
+                          dataType="str"
+                          length="2"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SKRKRS]"
+                          name="SKRKRS" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[LAYER_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[LAYER_CD]"
+                          name="LAYER_CD" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SKRECD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SKRECD]"
+                          name="SKRECD" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SectionName]"
+                          codePage="1252"
+                          dataType="text"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SectionName]"
+                          name="SectionName" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SectionStatus]"
+                          codePage="1252"
+                          dataType="text"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SectionStatus]"
+                          name="SectionStatus" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SKSKDS]"
+                          dataType="numeric"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[SKSKDS]"
+                          name="SKSKDS"
+                          precision="7" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\SeqcStgSection_CDC\DftStgSection_CDC.Paths[Data Conversion Output]"
+                  endId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_dstSTG_CBE_Section.Inputs[OLE DB Destination Input]"
+                  name="Data Conversion Output"
+                  startId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\SeqcStgSection_CDC\DftStgSection_CDC.Paths[Derived Column Output]"
+                  endId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DcnvTransformer_1.Inputs[Data Conversion Input]"
+                  name="Derived Column Output"
+                  startId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\SeqcStgSection_CDC\DftStgSection_CDC.Paths[OLE DB Source Output]"
+                  endId="Package\SeqcStgSection_CDC\DftStgSection_CDC\CntZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\SeqcStgSection_CDC\DftStgSection_CDC\OLE_srcZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\SeqcStgSection_CDC\DftStgSection_CDC.Paths[Row Count Output 1]"
+                  endId="Package\SeqcStgSection_CDC\DftStgSection_CDC\DerTransformer_1.Inputs[Derived Column Input]"
+                  name="Row Count Output 1"
+                  startId="Package\SeqcStgSection_CDC\DftStgSection_CDC\CntZUSK_SectionAndSTG_CBE_PolicyAndZHRE_SectionType.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SqlUpdateETLControllerLog"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{41fef265-8b8b-4c9f-a52e-2f061579bacb}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SqlUpdateETLControllerLog"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{221932EE-9B3B-44F5-9545-D20C5FFD5E4B}"
+          SQLTask:SqlStatementSource="DECLARE&#x9;@return_value int&#xA;&#xA;EXEC&#x9;@return_value = [dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = ?,&#xA;&#x9;&#x9;@pn_error_number = NULL,&#xA;&#x9;&#x9;@ps_comment = NULL,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#x9;&#x9;&#xA;SELECT&#x9;? = @return_value&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::ROW_COUNT"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::RETURN_VALUE"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{917ba302-7e2c-4c14-8aeb-403240467669}"
+      DTS:From="Package\SeqcStgSection_CDC"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SqlUpdateETLControllerLog" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{36870177-ED03-4A27-B0A4-C744E70DDE5D}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{838C2350-30EE-4E18-B252-126D8E834DFF}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="SUBSTRING( @[System::ErrorDescription], 1, 255 ) "
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="ERROR_DESCRIPTION">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{92602B1C-33E9-4479-916D-2BE67867AB5F}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{05B8DF4F-90E7-434B-9144-102C79FF8C3F}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SqlInsertErrorLog"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{221932EE-9B3B-44F5-9545-D20C5FFD5E4B}"
+              SQLTask:SqlStatementSource="EXEC&#x9;[dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = NULL,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = 0,&#xA;&#x9;&#x9;@pn_error_number = ?,&#xA;&#x9;&#x9;@ps_comment = ?,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#xA;EXEC&#x9;[dbo].[insert_error_log]&#xA;&#x9;&#x9;@called_from_catch_block = 0,&#xA;&#x9;&#x9;@process_name = ?,&#xA;&#x9;&#x9;@object_name =  ?,&#xA;&#x9;&#x9;@user_message = ?,&#xA;&#x9;&#x9;@SQLErrorNumber = ?,&#xA;&#x9;&#x9;@SQLErrorProcedure = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::StartTime"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ERROR_DESCRIPTION"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="237,44"
+          Id="Package\SeqcStgSection_CDC\DftStgSection_CDC"
+          TopLeft="37.7735849056604,40.8490566037736" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="310,143"
+          Size="310,187"
+          Id="Package\SeqcStgSection_CDC"
+          TopLeft="354.405660377359,33.0849056603773" />
+        <NodeLayout
+          Size="236,44"
+          Id="Package\SqlUpdateETLControllerLog"
+          TopLeft="391.915094339623,264.745283018868" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="509.235849056604,219.877358490566">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.452830188679243,44.8679245283019"
+              Start="0,0"
+              End="0.452830188679243,37.3679245283019">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.4528301886792" />
+                  <mssgle:LineSegment
+                    End="0.452830188679243,22.4528301886792" />
+                  <mssgle:LineSegment
+                    End="0.452830188679243,37.3679245283019" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Job: CBE Load for Section CDC&#xD;&#xA;Comments: Section falls under Policy&#xD;&#xA;Created: 05/11/2012&#xD;&#xA;Created by: Muhammad Shoaib / Streebo Inc."
+          ParentId="Package"
+          Size="226,92"
+          Id="411d6b5b-6332-4764-8bae-f0d6cb117a7d"
+          TopLeft="6.29245283018872,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Modification:&#xD;&#xA;&#x9;Description:&#x9;Configuration Standarization&#xD;&#xA;&#x9;Modified on:&#x9;11-05-2012&#xD;&#xA;&#x9;Modified By:&#x9;Muhammad Shoaib / Streebo Inc."
+          ParentId="Package"
+          Size="302,105"
+          Id="0de056b8-59bc-4608-b815-ac91d5a23599"
+          TopLeft="5.5,86.5566037735849">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="228.603773584906,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

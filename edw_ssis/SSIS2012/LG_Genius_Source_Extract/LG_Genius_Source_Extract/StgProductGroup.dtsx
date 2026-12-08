@@ -1,0 +1,1456 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/20/2012 4:45:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SHAID"
+  DTS:CreatorName="STREEBO\shahid.khan"
+  DTS:DTSID="{2F80AF96-E7A7-416E-8208-1CD2B9B81791}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.68"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="StgProductGroup"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="73"
+  DTS:VersionGUID="{E9FFFD5E-A77F-48C3-9F6E-BA3E93047721}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{D80C8CEE-40C4-476E-9AA2-7E970C59D3E5}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=ETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Genius]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{BD187F47-816E-42FF-95D0-8DEEF3752668}"
+      DTS:ObjectName="Genius">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=SRC_GENIUS_DB;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{033DBC79-6659-4209-859D-2F8DBE8C8DB1}"
+      DTS:ObjectName="Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=EDW_Staging;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsConfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{BE62BDB8-82D7-4BEA-8F40-771C6D8B0C9E}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;GeniusConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{5C925567-8510-4518-9905-9AA42E25F456}"
+      DTS:ObjectName="GeniusConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;StagingConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{437D5880-4AF6-4D21-A72D-61BF6A8DD1F7}"
+      DTS:ObjectName="StagingConn" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3A2E2C68-4E87-437D-9EA0-EA4B0E72915B}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CURRENT_DATETIME">
+      <DTS:VariableValue
+        DTS:DataType="7">4/27/2020 2:57:10 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{98F096FE-5860-4035-A509-1902461CF63B}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RETURN_VALUE">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E64256A3-26F4-4AD0-9C81-842E04E3EFDB}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ROW_COUNT">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SeqcStgProductGroup"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{18BA20B2-022C-48D9-80F1-EB99A7CC5711}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SeqcStgProductGroup">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SeqcStgProductGroup\DftStgProductGroup"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{8760677D-A888-4003-8DBA-64E26ECA944D}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DftStgProductGroup"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\SeqcStgProductGroup\DftStgProductGroup\CntSourceRowCount"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts the rows in a dataset."
+                  name="CntSourceRowCount">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::ROW_COUNT</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\CntSourceRowCount.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\CntSourceRowCount.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\SeqcStgProductGroup\DftStgProductGroup\CntSourceRowCount.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="DcnvSourceDataConversion"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[ProductGroupCode]"
+                          cachedDataType="wstr"
+                          cachedLength="5"
+                          cachedName="ProductGroupCode"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductGroupCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[ProductGroupName]"
+                          cachedDataType="wstr"
+                          cachedLength="8"
+                          cachedName="ProductGroupName"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductGroupName]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[ProductDepartmentCode]"
+                          cachedDataType="wstr"
+                          cachedLength="5"
+                          cachedName="ProductDepartmentCode"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductDepartmentCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[ProductDepartmentName]"
+                          cachedDataType="wstr"
+                          cachedLength="30"
+                          cachedName="ProductDepartmentName"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductDepartmentName]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[SectionCode]"
+                          cachedDataType="wstr"
+                          cachedLength="9"
+                          cachedName="SectionCode"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[SectionCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[SectionName]"
+                          cachedDataType="wstr"
+                          cachedLength="30"
+                          cachedName="SectionName"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[SectionName]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvProductGroupCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvProductGroupCode]"
+                          name="DcnvProductGroupCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductGroupCode]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvProductGroupName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvProductGroupName]"
+                          name="DcnvProductGroupName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductGroupName]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvProductDepartmentCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvProductDepartmentCode]"
+                          name="DcnvProductDepartmentCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductDepartmentCode]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvProductDepartmentName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvProductDepartmentName]"
+                          name="DcnvProductDepartmentName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductDepartmentName]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvSectionCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvSectionCode]"
+                          name="DcnvSectionCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[SectionCode]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvSectionName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvSectionName]"
+                          name="DcnvSectionName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[SectionName]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Updates column values using expressions"
+                  name="DerXfm"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Inputs[Derived Column Input].Columns[ENC1CD]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="5"
+                          cachedName="ENC1CD"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Inputs[Derived Column Input].Columns[ENC2CD]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="4"
+                          cachedName="ENC2CD"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC2CD]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Inputs[Derived Column Input].Columns[C1C1DS]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="30"
+                          cachedName="C1C1DS"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C1C1DS]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Inputs[Derived Column Input].Columns[C2C2DS]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="30"
+                          cachedName="C2C2DS"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C2C2DS]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductGroupCode]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="5"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductGroupCode]"
+                          name="ProductGroupCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[SUBSTRING](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]},1,2) == "CB" ? "PRO" : ([SUBSTRING](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]},1,1) == "C" ? "CAS" : ([SUBSTRING](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]},1,1) == "P" ? "PRO" : ([SUBSTRING](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]},1,1) == "F" ? "PRO" : "-9999")))</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">SUBSTRING(ENC1CD,1,2) == "CB" ? "PRO" : (SUBSTRING(ENC1CD,1,1) == "C" ? "CAS" : (SUBSTRING(ENC1CD,1,1) == "P" ? "PRO" : (SUBSTRING(ENC1CD,1,1) == "F" ? "PRO" : "-9999")))</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductGroupName]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="8"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductGroupName]"
+                          name="ProductGroupName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[SUBSTRING](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]},1,2) == "CB" ? "PROPERTY" : ([SUBSTRING](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]},1,1) == "C" ? "CASUALTY" : ([SUBSTRING](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]},1,1) == "P" ? "PROPERTY" : ([SUBSTRING](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]},1,1) == "F" ? "PROPERTY" : "-9999")))</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">SUBSTRING(ENC1CD,1,2) == "CB" ? "PROPERTY" : (SUBSTRING(ENC1CD,1,1) == "C" ? "CASUALTY" : (SUBSTRING(ENC1CD,1,1) == "P" ? "PROPERTY" : (SUBSTRING(ENC1CD,1,1) == "F" ? "PROPERTY" : "-9999")))</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductDepartmentCode]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="5"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductDepartmentCode]"
+                          name="ProductDepartmentCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[TRIM](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]})</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">TRIM(ENC1CD)</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductDepartmentName]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="30"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[ProductDepartmentName]"
+                          name="ProductDepartmentName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[TRIM](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C1C1DS]})</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">TRIM(C1C1DS)</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[SectionCode]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="9"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[SectionCode]"
+                          name="SectionCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[TRIM](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]}) + [TRIM](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC2CD]})</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">TRIM(ENC1CD) + TRIM(ENC2CD)</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[SectionName]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="30"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output].Columns[SectionName]"
+                          name="SectionName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[ISNULL](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C2C2DS]}) ? "Uncoded" : [TRIM](#{Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C2C2DS]})</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">ISNULL(C2C2DS) ? "Uncoded" : TRIM(C2C2DS)</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE_dstSTG_CBE_ProductGroup"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[STG_CBE_PRODUCTGROUP]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Staging]"
+                      connectionManagerRefId="Package.ConnectionManagers[Staging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].Columns[DcnvProductGroupCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvProductGroupCode"
+                          externalMetadataColumnId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].ExternalColumns[ProductGroupCode]"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvProductGroupCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].Columns[DcnvProductGroupName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvProductGroupName"
+                          externalMetadataColumnId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].ExternalColumns[ProductGroupName]"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvProductGroupName]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].Columns[DcnvProductDepartmentCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvProductDepartmentCode"
+                          externalMetadataColumnId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].ExternalColumns[ProductDepartmentCode]"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvProductDepartmentCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].Columns[DcnvProductDepartmentName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvProductDepartmentName"
+                          externalMetadataColumnId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].ExternalColumns[ProductDepartmentName]"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvProductDepartmentName]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].Columns[DcnvSectionCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvSectionCode"
+                          externalMetadataColumnId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].ExternalColumns[SectionCode]"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvSectionCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].Columns[DcnvSectionName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="DcnvSectionName"
+                          externalMetadataColumnId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].ExternalColumns[SectionName]"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[DcnvSectionName]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].ExternalColumns[ProductGroupCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="ProductGroupCode" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].ExternalColumns[ProductGroupName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="ProductGroupName" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].ExternalColumns[ProductDepartmentCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="ProductDepartmentCode" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].ExternalColumns[ProductDepartmentName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="ProductDepartmentName" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].ExternalColumns[SectionCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="SectionCode" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input].ExternalColumns[SectionName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="SectionName" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT  distinct Z_SDE.ENC1CD, Z_SDE.ENC2CD, Z_C1.C1C1CD, Z_C1.C1C1DS, Z_C2.C2C2DS, Z_C2.C2C2CD  
+FROM "ZUENDF00_SectionDetEndorsement" Z_SDE
+LEFT OUTER JOIN "ZHC1DF00_Class1" AS Z_C1 ON Z_SDE.ENC1CD = Z_C1.C1C1CD
+LEFT OUTER JOIN "ZHC2DF00_Class2" AS Z_C2 ON Z_SDE.ENC2CD = Z_C2.C2C2CD 
+where ENC1CD &lt;&gt; ' ' ORDER BY 1 ;</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Genius]"
+                      connectionManagerRefId="Package.ConnectionManagers[Genius]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].ExternalColumns[ENC1CD]"
+                          length="5"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC1CD]"
+                          name="ENC1CD"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC2CD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].ExternalColumns[ENC2CD]"
+                          length="4"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[ENC2CD]"
+                          name="ENC2CD"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C1C1CD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].ExternalColumns[C1C1CD]"
+                          length="5"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C1C1CD]"
+                          name="C1C1CD"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C1C1DS]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].ExternalColumns[C1C1DS]"
+                          length="30"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C1C1DS]"
+                          name="C1C1DS"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C2C2DS]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].ExternalColumns[C2C2DS]"
+                          length="30"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C2C2DS]"
+                          name="C2C2DS"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C2C2CD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].ExternalColumns[C2C2CD]"
+                          length="4"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].Columns[C2C2CD]"
+                          name="C2C2CD"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].ExternalColumns[ENC1CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="5"
+                          name="ENC1CD" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].ExternalColumns[ENC2CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="4"
+                          name="ENC2CD" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].ExternalColumns[C1C1CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="5"
+                          name="C1C1CD" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].ExternalColumns[C1C1DS]"
+                          codePage="1252"
+                          dataType="str"
+                          length="30"
+                          name="C1C1DS" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].ExternalColumns[C2C2DS]"
+                          codePage="1252"
+                          dataType="str"
+                          length="30"
+                          name="C2C2DS" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output].ExternalColumns[C2C2CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="4"
+                          name="C2C2CD" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[ENC1CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="5"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[ENC1CD]"
+                          name="ENC1CD" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[ENC2CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="4"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[ENC2CD]"
+                          name="ENC2CD" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[C1C1CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="5"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[C1C1CD]"
+                          name="C1C1CD" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[C1C1DS]"
+                          codePage="1252"
+                          dataType="str"
+                          length="30"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[C1C1DS]"
+                          name="C1C1DS" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[C2C2DS]"
+                          codePage="1252"
+                          dataType="str"
+                          length="30"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[C2C2DS]"
+                          name="C2C2DS" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[C2C2CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="4"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[C2C2CD]"
+                          name="C2C2CD" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\SeqcStgProductGroup\DftStgProductGroup.Paths[Data Conversion Output]"
+                  endId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup.Inputs[OLE DB Destination Input]"
+                  name="Data Conversion Output"
+                  startId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\SeqcStgProductGroup\DftStgProductGroup.Paths[Derived Column Output]"
+                  endId="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion.Inputs[Data Conversion Input]"
+                  name="Derived Column Output"
+                  startId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\SeqcStgProductGroup\DftStgProductGroup.Paths[OLE DB Source Output]"
+                  endId="Package\SeqcStgProductGroup\DftStgProductGroup\CntSourceRowCount.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\SeqcStgProductGroup\DftStgProductGroup.Paths[Row Count Output 1]"
+                  endId="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm.Inputs[Derived Column Input]"
+                  name="Row Count Output 1"
+                  startId="Package\SeqcStgProductGroup\DftStgProductGroup\CntSourceRowCount.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SqlUpdateETLControllerLog"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{E98A6359-66A5-4AC4-B5B9-EAE2E6D7ACCB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SqlUpdateETLControllerLog"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D80C8CEE-40C4-476E-9AA2-7E970C59D3E5}"
+          SQLTask:SqlStatementSource="DECLARE&#x9;@return_value int&#xA;&#xA;EXEC&#x9;@return_value = [dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = ?,&#xA;&#x9;&#x9;@pn_error_number = NULL,&#xA;&#x9;&#x9;@ps_comment = NULL,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#x9;&#x9;&#xA;SELECT&#x9;? = @return_value&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::ROW_COUNT"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::RETURN_VALUE"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{CD8D60A8-6501-4129-9ADF-D3296BF094F9}"
+      DTS:From="Package\SeqcStgProductGroup"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SqlUpdateETLControllerLog" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{DCCE8E20-74EE-4EF8-A17D-725D1A44D3CE}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{0F43BF81-07C4-47E7-A285-4E09256BE021}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="SUBSTRING( @[System::ErrorDescription], 1, 255 ) "
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="ERROR_DESCRIPTION">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{5E29F3C3-2D92-4170-AC42-A78A9E1EAA57}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{6F985B0D-A12D-480B-A1D7-ACD68D00E477}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SqlInsertErrorLog"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{D80C8CEE-40C4-476E-9AA2-7E970C59D3E5}"
+              SQLTask:SqlStatementSource="EXEC&#x9;[dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = NULL,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = 0,&#xA;&#x9;&#x9;@pn_error_number = ?,&#xA;&#x9;&#x9;@ps_comment = ?,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#xA;EXEC&#x9;[dbo].[insert_error_log]&#xA;&#x9;&#x9;@called_from_catch_block = 0,&#xA;&#x9;&#x9;@process_name = ?,&#xA;&#x9;&#x9;@object_name =  ?,&#xA;&#x9;&#x9;@user_message = ?,&#xA;&#x9;&#x9;@SQLErrorNumber = ?,&#xA;&#x9;&#x9;@SQLErrorProcedure = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::StartTime"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ERROR_DESCRIPTION"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="245,44"
+          Id="Package\SeqcStgProductGroup\DftStgProductGroup"
+          TopLeft="26.7547169811321,37.6415094339623" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="298,142"
+          Size="298,186"
+          Id="Package\SeqcStgProductGroup"
+          TopLeft="350.707547169811,8.29245283018867" />
+        <NodeLayout
+          Size="236,44"
+          Id="Package\SqlUpdateETLControllerLog"
+          TopLeft="382.141509433962,270.141509433962" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="499.764150943396,194.518867924528">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.15094339622641,75.622641509434"
+              Start="0,0"
+              End="0.15094339622641,68.122641509434">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.811320754717" />
+                  <mssgle:LineSegment
+                    End="0.15094339622641,37.811320754717" />
+                  <mssgle:LineSegment
+                    End="0.15094339622641,68.122641509434" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Job: CBE Load for Product&#xD;&#xA;Created: 05/08/2012&#xD;&#xA;Created by: M. Shahid khan / Streebo Inc."
+          ParentId="Package"
+          Size="226,78"
+          Id="832dd1ed-1b0a-45c1-a861-94c0a08db427"
+          TopLeft="5.5,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Modification:&#xD;&#xA;&#x9;Description:&#x9;Configuration Standarization&#xD;&#xA;&#x9;Modified on:&#x9;10-31-2012&#xD;&#xA;&#x9;Modified By:&#x9;M. Shahid Khan / Streebo Inc."
+          ParentId="Package"
+          Size="300,105"
+          Id="5e03e080-0206-4da6-8921-b82ed214e29e"
+          TopLeft="8.66981132075472,66.4433962264151">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="228.603773584906,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\SeqcStgProductGroup\DftStgProductGroup">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="237,44"
+          Id="Package\SeqcStgProductGroup\DftStgProductGroup\CntSourceRowCount"
+          TopLeft="9.57547169811321,110.367924528302" />
+        <NodeLayout
+          Size="231,44"
+          Id="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_dstSTG_CBE_ProductGroup"
+          TopLeft="12.7075471698113,441.084905660377" />
+        <NodeLayout
+          Size="234,44"
+          Id="Package\SeqcStgProductGroup\DftStgProductGroup\DcnvSourceDataConversion"
+          TopLeft="11.6132075471698,326.028301886792" />
+        <NodeLayout
+          Size="235,44"
+          Id="Package\SeqcStgProductGroup\DftStgProductGroup\DerXfm"
+          TopLeft="10.5943396226415,221.160377358491" />
+        <NodeLayout
+          Size="246,44"
+          Id="Package\SeqcStgProductGroup\DftStgProductGroup\OLE_srcSRC_ZUEN_SectionDetEndorsement_And_SRC_ZHC1DF00_CLASS1_And_SRC_ZHC2DF00_Class2"
+          TopLeft="5.5,5.5" />
+        <EdgeLayout
+          Id="Package\SeqcStgProductGroup\DftStgProductGroup.Paths[Data Conversion Output]"
+          TopLeft="128.405660377358,369.952830188679">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-0.377358490566039,71.1320754716982"
+              Start="0,0"
+              End="-0.377358490566039,63.6320754716982">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.5471698113208" />
+                  <mssgle:LineSegment
+                    End="-0.377358490566039,35.5471698113208" />
+                  <mssgle:LineSegment
+                    End="-0.377358490566039,63.6320754716982" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SeqcStgProductGroup\DftStgProductGroup.Paths[Derived Column Output]"
+          TopLeft="127.877358490566,265.084905660377">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.528301886792448,60.9433962264151"
+              Start="0,0"
+              End="0.528301886792448,53.4433962264151">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.4528301886792" />
+                  <mssgle:LineSegment
+                    End="0.528301886792448,30.4528301886792" />
+                  <mssgle:LineSegment
+                    End="0.528301886792448,53.4433962264151" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SeqcStgProductGroup\DftStgProductGroup.Paths[Row Count Output 1]"
+          TopLeft="127.877358490566,154.292452830189">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,66.8679245283019"
+              Start="0,0"
+              End="0,59.3679245283019">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,59.3679245283019" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SeqcStgProductGroup\DftStgProductGroup.Paths[OLE DB Source Output]"
+          TopLeft="128.292452830189,49.4245283018868">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-0.415094339622641,60.9433962264151"
+              Start="0,0"
+              End="-0.415094339622641,53.4433962264151">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.4528301886793" />
+                  <mssgle:LineSegment
+                    End="-0.415094339622641,30.4528301886793" />
+                  <mssgle:LineSegment
+                    End="-0.415094339622641,53.4433962264151" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

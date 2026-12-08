@@ -1,0 +1,1136 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/20/2012 4:45:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SHAID"
+  DTS:CreatorName="STREEBO\shahid.khan"
+  DTS:DTSID="{AAF266CB-AB33-4795-B807-47BB6D35DFF8}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.68"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="StgClaimUser"
+  DTS:PackageType="5"
+  DTS:VersionBuild="78"
+  DTS:VersionGUID="{D46EDA2E-3BF3-4678-BF92-76C98C1CDCEC}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{221932EE-9B3B-44F5-9545-D20C5FFD5E4B}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=ETL;Provider=SQLNCLI10.1;Integrated Security=SSPI;Application Name=SSIS-MPKG_EDW-{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}ETL;anslate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Genius]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6707DED2-71DC-46C3-AC87-C58388FACD85}"
+      DTS:ObjectName="Genius">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=SRC_GENIUS_DB;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{38496AC2-8BE4-4E15-B316-4A108F170D81}"
+      DTS:ObjectName="Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=EDW_Staging;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsConfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{F80CCBC6-6DEB-4B3F-A83D-E7D4FA8AC8D5}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;GeniusConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{589999A2-DF46-4165-8827-50897F110334}"
+      DTS:ObjectName="GeniusConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;StagingConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{E2C22D67-877D-4E89-9114-1ED1ACC15CDB}"
+      DTS:ObjectName="StagingConn" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D9D2FB0F-8010-478D-A143-95D73E6FDB49}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CURRENT_DATETIME">
+      <DTS:VariableValue
+        DTS:DataType="7">3/10/2020 5:58:33 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E4DFA0CC-D8BD-4E9C-BAE3-9A317268367D}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RETURN_VALUE">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{ABB92899-A8CB-4CD4-ADDB-56BB8BCE9EAA}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ROW_COUNT">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SeqcStgClaimUser"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{b126b7e4-205d-4686-b849-a42bcd3c57a8}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SeqcStgClaimUser">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SeqcStgClaimUser\DftStgClaimUser"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{2ac67203-8c6c-4f60-9a47-4912a6b67cd1}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DftStgClaimUser"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\SeqcStgClaimUser\DftStgClaimUser\CntOLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts the rows in a dataset."
+                  name="CntOLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::ROW_COUNT</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\CntOLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\CntOLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\SeqcStgClaimUser\DftStgClaimUser\CntOLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="DcnvDerXfm"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Inputs[Data Conversion Input].Columns[TempCLM_USER_CD]"
+                          cachedDataType="wstr"
+                          cachedLength="10"
+                          cachedName="TempCLM_USER_CD"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempCLM_USER_CD]" />
+                        <inputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Inputs[Data Conversion Input].Columns[TempCLM_USER_NAME]"
+                          cachedDataType="wstr"
+                          cachedLength="25"
+                          cachedName="TempCLM_USER_NAME"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempCLM_USER_NAME]" />
+                        <inputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Inputs[Data Conversion Input].Columns[TempFirstName]"
+                          cachedDataType="wstr"
+                          cachedLength="25"
+                          cachedName="TempFirstName"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempFirstName]" />
+                        <inputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Inputs[Data Conversion Input].Columns[TempLastName]"
+                          cachedDataType="wstr"
+                          cachedLength="25"
+                          cachedName="TempLastName"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempLastName]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output].Columns[CLM_USER_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output].Columns[CLM_USER_CD]"
+                          name="CLM_USER_CD"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempCLM_USER_CD]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output].Columns[CLM_USER_NAME]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output].Columns[CLM_USER_NAME]"
+                          name="CLM_USER_NAME"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempCLM_USER_NAME]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output].Columns[FirstName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output].Columns[FirstName]"
+                          name="FirstName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempFirstName]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output].Columns[LastName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output].Columns[LastName]"
+                          name="LastName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempLastName]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Updates column values using expressions"
+                  name="DerXfm"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Inputs[Derived Column Input].Columns[G0T8ID]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="G0T8ID"
+                          cachedSortKeyPosition="1"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[G0T8ID]" />
+                        <inputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Inputs[Derived Column Input].Columns[SRNAME]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="25"
+                          cachedName="SRNAME"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempCLM_USER_CD]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="10"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempCLM_USER_CD]"
+                          name="TempCLM_USER_CD"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[TRIM](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[G0T8ID]})</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">TRIM(G0T8ID)</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempCLM_USER_NAME]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="25"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempCLM_USER_NAME]"
+                          name="TempCLM_USER_NAME"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[LEN](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}) == 0 || [ISNULL](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}) ? "NoName" : (#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]})</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">LEN(SRNAME) == 0 || ISNULL(SRNAME) ? "NoName" : (SRNAME)</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempFirstName]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="25"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempFirstName]"
+                          name="TempFirstName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[LEN](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}) == 0 || [ISNULL](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}) ? "NoFirstName" : [SUBSTRING](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]},1,[FINDSTRING](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}," ",1))</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">LEN(SRNAME) == 0 || ISNULL(SRNAME) ? "NoFirstName" : SUBSTRING(SRNAME,1,FINDSTRING(SRNAME," ",1))</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempLastName]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="25"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output].Columns[TempLastName]"
+                          name="TempLastName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[LEN](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}) == 0 || [ISNULL](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}) ? "NoLastName" : ([FINDSTRING](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}," ",2) &gt; 0 ? [SUBSTRING](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]},[FINDSTRING](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}," ",1) + 1,[FINDSTRING](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}," ",2) - ([FINDSTRING](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}," ",1) + 1)) : [SUBSTRING](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]},[FINDSTRING](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}," ",1) + 1,[LEN](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}) - ([FINDSTRING](#{Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]}," ",1))))</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">LEN(SRNAME) == 0 || ISNULL(SRNAME) ? "NoLastName" : (FINDSTRING(SRNAME," ",2) &gt; 0 ? SUBSTRING(SRNAME,FINDSTRING(SRNAME," ",1) + 1,FINDSTRING(SRNAME," ",2) - (FINDSTRING(SRNAME," ",1) + 1)) : SUBSTRING(SRNAME,FINDSTRING(SRNAME," ",1) + 1,LEN(SRNAME) - (FINDSTRING(SRNAME," ",1))))</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE_dstSTG_CLM_TDS_CBE_ClaimUser"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[STG_CLM_TDS_CBE_ClaimUser]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Staging]"
+                      connectionManagerRefId="Package.ConnectionManagers[Staging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input].Columns[CLM_USER_CD]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="CLM_USER_CD"
+                          externalMetadataColumnId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input].ExternalColumns[CLM_USER_CD]"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output].Columns[CLM_USER_CD]" />
+                        <inputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input].Columns[CLM_USER_NAME]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="CLM_USER_NAME"
+                          externalMetadataColumnId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input].ExternalColumns[CLM_USER_NAME]"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output].Columns[CLM_USER_NAME]" />
+                        <inputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input].Columns[FirstName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="FirstName"
+                          externalMetadataColumnId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output].Columns[FirstName]" />
+                        <inputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input].Columns[LastName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="LastName"
+                          externalMetadataColumnId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input].ExternalColumns[LastName]"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output].Columns[LastName]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input].ExternalColumns[CLM_USER_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="CLM_USER_CD" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input].ExternalColumns[CLM_USER_NAME]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="CLM_USER_NAME" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input].ExternalColumns[FirstName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="FirstName" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input].ExternalColumns[LastName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="LastName" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT  distinct s1.G0T8ID, s2.SRNAME, s2.SRSECS, s2.SRUSER FROM ZKG0DF00_ClaimTransHeader s1
+left outer join  ZASRDF00_USER s2
+on s1.G0T8ID= s2.SRUSER</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Genius]"
+                      connectionManagerRefId="Package.ConnectionManagers[Genius]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output]"
+                      isSorted="true"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[G0T8ID]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].ExternalColumns[G0T8ID]"
+                          length="10"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[G0T8ID]"
+                          name="G0T8ID"
+                          sortKeyPosition="1"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].ExternalColumns[SRNAME]"
+                          length="25"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRNAME]"
+                          name="SRNAME"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRSECS]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].ExternalColumns[SRSECS]"
+                          length="1"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRSECS]"
+                          name="SRSECS"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRUSER]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].ExternalColumns[SRUSER]"
+                          length="10"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].Columns[SRUSER]"
+                          name="SRUSER"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].ExternalColumns[G0T8ID]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="G0T8ID" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].ExternalColumns[SRNAME]"
+                          codePage="1252"
+                          dataType="str"
+                          length="25"
+                          name="SRNAME" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].ExternalColumns[SRSECS]"
+                          codePage="1252"
+                          dataType="str"
+                          length="1"
+                          name="SRSECS" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output].ExternalColumns[SRUSER]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="SRUSER" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output].Columns[G0T8ID]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output].Columns[G0T8ID]"
+                          name="G0T8ID" />
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output].Columns[SRNAME]"
+                          codePage="1252"
+                          dataType="str"
+                          length="25"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output].Columns[SRNAME]"
+                          name="SRNAME" />
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output].Columns[SRSECS]"
+                          codePage="1252"
+                          dataType="str"
+                          length="1"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output].Columns[SRSECS]"
+                          name="SRSECS" />
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output].Columns[SRUSER]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output].Columns[SRUSER]"
+                          name="SRUSER" />
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\SeqcStgClaimUser\DftStgClaimUser.Paths[Data Conversion Output]"
+                  endId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_dstSTG_CLM_TDS_CBE_ClaimUser.Inputs[OLE DB Destination Input]"
+                  name="Data Conversion Output"
+                  startId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\SeqcStgClaimUser\DftStgClaimUser.Paths[Derived Column Output]"
+                  endId="Package\SeqcStgClaimUser\DftStgClaimUser\DcnvDerXfm.Inputs[Data Conversion Input]"
+                  name="Derived Column Output"
+                  startId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\SeqcStgClaimUser\DftStgClaimUser.Paths[OLE DB Source Output]"
+                  endId="Package\SeqcStgClaimUser\DftStgClaimUser\CntOLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\SeqcStgClaimUser\DftStgClaimUser\OLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\SeqcStgClaimUser\DftStgClaimUser.Paths[Row Count Output 1]"
+                  endId="Package\SeqcStgClaimUser\DftStgClaimUser\DerXfm.Inputs[Derived Column Input]"
+                  name="Row Count Output 1"
+                  startId="Package\SeqcStgClaimUser\DftStgClaimUser\CntOLE_srcZKG0DF00_ClaimTransHeade+ ZASRDF00_User.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SqlUpdateETLControllerLog"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{41fef265-8b8b-4c9f-a52e-2f061579bacb}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SqlUpdateETLControllerLog"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{221932EE-9B3B-44F5-9545-D20C5FFD5E4B}"
+          SQLTask:SqlStatementSource="DECLARE&#x9;@return_value int&#xA;&#xA;EXEC&#x9;@return_value = [dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = ?,&#xA;&#x9;&#x9;@pn_error_number = NULL,&#xA;&#x9;&#x9;@ps_comment = NULL,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#x9;&#x9;&#xA;SELECT&#x9;? = @return_value&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::ROW_COUNT"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::RETURN_VALUE"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{917ba302-7e2c-4c14-8aeb-403240467669}"
+      DTS:From="Package\SeqcStgClaimUser"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SqlUpdateETLControllerLog" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{36870177-ED03-4A27-B0A4-C744E70DDE5D}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{838C2350-30EE-4E18-B252-126D8E834DFF}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="SUBSTRING( @[System::ErrorDescription], 1, 255 ) "
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="ERROR_DESCRIPTION">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{92602B1C-33E9-4479-916D-2BE67867AB5F}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{05B8DF4F-90E7-434B-9144-102C79FF8C3F}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SqlInsertErrorLog"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{221932EE-9B3B-44F5-9545-D20C5FFD5E4B}"
+              SQLTask:SqlStatementSource="EXEC&#x9;[dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = NULL,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = 0,&#xA;&#x9;&#x9;@pn_error_number = ?,&#xA;&#x9;&#x9;@ps_comment = ?,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#xA;EXEC&#x9;[dbo].[insert_error_log]&#xA;&#x9;&#x9;@called_from_catch_block = 0,&#xA;&#x9;&#x9;@process_name = ?,&#xA;&#x9;&#x9;@object_name =  ?,&#xA;&#x9;&#x9;@user_message = ?,&#xA;&#x9;&#x9;@SQLErrorNumber = ?,&#xA;&#x9;&#x9;@SQLErrorProcedure = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::StartTime"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ERROR_DESCRIPTION"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="159,44"
+          Id="Package\SeqcStgClaimUser\DftStgClaimUser"
+          TopLeft="63.6981132075472,31.6792452830189" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="298,142"
+          Size="298,186"
+          Id="Package\SeqcStgClaimUser"
+          TopLeft="369.462264150943,44.1792452830189" />
+        <NodeLayout
+          Size="236,44"
+          Id="Package\SqlUpdateETLControllerLog"
+          TopLeft="399.915094339623,296.216981132075" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="518.518867924528,230.405660377358">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-0.830188679245282,65.811320754717"
+              Start="0,0"
+              End="-0.830188679245282,58.311320754717">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.9056603773585" />
+                  <mssgle:LineSegment
+                    End="-0.830188679245282,32.9056603773585" />
+                  <mssgle:LineSegment
+                    End="-0.830188679245282,58.311320754717" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Job: CBE Load for UA&#xD;&#xA;Created: 05/11/2012&#xD;&#xA;Created by: Muhammad Shoaib / Streebo Inc."
+          ParentId="Package"
+          Size="221,78"
+          Id="6384557a-43c1-4f53-8cf5-c8e70d85eb01"
+          TopLeft="7.2735849056603,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Modification:&#xD;&#xA;&#x9;Description:&#x9;Configuration Standarization&#xD;&#xA;&#x9;Modified on:&#x9;11-06-2012&#xD;&#xA;&#x9;Modified By:&#x9;Muhammad Shoaib / Streebo Inc."
+          ParentId="Package"
+          Size="302,105"
+          Id="2e6c9d51-9e14-4c0f-b2b5-cb1e6ffcad0e"
+          TopLeft="5.5,57.9528301886792">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="228.603773584906,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

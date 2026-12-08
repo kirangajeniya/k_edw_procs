@@ -1,0 +1,32 @@
+#!/bin/sh
+echo "Pre-commit: Testing DTSX packages for correct PackageFormatVersion value"
+files=$(git diff --name-only --cached --diff-filter=d)
+exit_code=0
+
+#IFS=$'\n' read -rd '' -a file_array <<<"$files"
+readarray -t file_array <<<"$files"
+
+for file in "${file_array[@]}"
+do
+
+		PackageFormatVersion=$(grep -r -i "PackageFormatVersion" "$file" | sed -n 's:.*DTS\:Name=\"PackageFormatVersion\">\(.*\)</DTS\:Property>.*:\1:p')
+
+		if [[ ( "$PackageFormatVersion" -lt 6 ) && ( "${file: -5}" = ".dtsx" ) ]]
+		then
+			if [ $exit_code = 0 ]
+			then
+				echo '==================================================================='
+				echo 'Packages in this repo MUST be developed on SSIS/SSDT 2012 or higher. '
+				echo 'Packages should be deployable to kal-test and kal-prod.'
+				echo 'Packages below had a bad version number and cannot be committed'
+				echo '==================================================================='
+			fi
+
+			exit_code=1
+			echo "$file PackageFormatVersion:$PackageFormatVersion"
+
+		fi
+
+done
+
+exit $exit_code

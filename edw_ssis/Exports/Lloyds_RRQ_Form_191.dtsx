@@ -1,0 +1,1275 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="3/8/2018 11:55:58 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWDBPLPT0037"
+  DTS:CreatorName="AWACGBL\kebroderick"
+  DTS:Description="SSIS Package Description"
+  DTS:DTSID="{7EE0365B-CA16-4CD9-957E-DE932785631B}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3002.113"
+  DTS:LocaleID="1033"
+  DTS:MaxErrorCount="0"
+  DTS:ObjectName="Lloyds_RRQ_Form_191"
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{87D764C7-126F-4015-9016-B5A869FE320D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AWAC_SMTP]"
+      DTS:CreationName="SMTP"
+      DTS:Description="SMTP Server"
+      DTS:DTSID="{8e4ae3ad-01c2-4364-8c0d-180b1a2f4e9a}"
+      DTS:ObjectName="AWAC_SMTP">
+      <DTS:ObjectData>
+        <SmtpConnectionManager
+          ConnectionString="SmtpServer=ussmtp.awacgbl.com;UseWindowsAuthentication=True;EnableSsl=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[EDW_PREPROD]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{ADC838F7-65DC-46E3-843F-BBA46E6C1661}"
+      DTS:ObjectName="EDW_PREPROD">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-UAT;Initial Catalog=EDW_PREPROD;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=false;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{27E39B7D-2BC1-44B3-9939-B97D9D389F1A}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-UAT;Initial Catalog=ETL;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=false;Application Name=SSIS-ClaimDataCunninghamLindsey-{27E39B7D-2BC1-44B3-9939-B97D9D389F1A}ETL;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Lloyds_RRQ_Form_191]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{62DC256B-5761-441D-9FA7-5B7DF0B483FF}"
+      DTS:ObjectName="Lloyds_RRQ_Form_191">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsOutputFilePathName] + "LLOYDS_RRQ_Form_191_"
++ REPLACE((DT_WSTR, 10)(DT_DBDATE)GETDATE(),"-","") + "_" 
++ Right("0" + (DT_STR,2,1252) DatePart("hh",getdate()),2) 
++ Right("0" + (DT_STR,2,1252) DatePart("mi",getdate()),2) 
++ Right("0" + (DT_STR,4,1252) DatePart("ss",getdate()),2) 
++".csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="\\awacgbl.com\awac\NewJersey\Europe\Regulatory\RRQ Data\Dev\LLOYDS_RRQ_Form_191_20250120_083012.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AsAtDateID"
+              DTS:DTSID="{C2A51C8B-5CBB-400E-BF00-95499B259F2B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PureYearOfAccount"
+              DTS:DTSID="{B2DAAC6F-A926-45A2-A741-16359F601042}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ReportingYearOfAccount"
+              DTS:DTSID="{916AD44E-44E3-4940-B733-2355A4F4BE6D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LOBCode"
+              DTS:DTSID="{2DD14D78-96DB-492E-9B44-A53F4CB6D834}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SyndicateReservingClassOfBusiness"
+              DTS:DTSID="{60AE5A13-AD2C-451A-9A90-476E0642ECD2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="8"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="RiskCode"
+              DTS:DTSID="{57FBB114-2798-4C28-B0B1-C5F01B351E86}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="1"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CarveOutRITCFlag"
+              DTS:DTSID="{85676FD3-BF11-4B80-B730-00BB04ABB15C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="131"
+              DTS:DataPrecision="38"
+              DTS:DataScale="4"
+              DTS:TextQualified="True"
+              DTS:ObjectName="GrossPremiumsSigned"
+              DTS:DTSID="{BAEBC3BC-4906-42DD-803A-28D57029B457}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="131"
+              DTS:DataPrecision="38"
+              DTS:DataScale="4"
+              DTS:TextQualified="True"
+              DTS:ObjectName="GrossSignedAcquisitionCosts"
+              DTS:DTSID="{F6AC0F2F-8E54-4C7A-8785-F83E42A49B4D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="131"
+              DTS:DataPrecision="38"
+              DTS:DataScale="4"
+              DTS:TextQualified="True"
+              DTS:ObjectName="GrossClaimsPaidIncludingALAE"
+              DTS:DTSID="{F5916E50-5918-4EF8-AB65-25A6B548A257}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="131"
+              DTS:DataPrecision="38"
+              DTS:DataScale="4"
+              DTS:TextQualified="True"
+              DTS:ObjectName="GrossAmountClaimsOutstandingReportedClaims"
+              DTS:DTSID="{2CFE89C0-C915-41F3-A1D7-E5969E3680CE}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="ETL_Connection"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[ETL].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{82081846-FD29-492D-AF72-E5CCE51AAA15}"
+      DTS:ObjectName="ConfigEtlServerName" />
+    <DTS:Configuration
+      DTS:ConfigurationString="ETL_Connection"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[EDW_PREPROD].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{9515AE9A-18E9-492A-A5AA-603B97FF5AE3}"
+      DTS:ObjectName="ConfigEdwPreProdServername" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;Lloyds_RRQ_Form_191_Output_Path&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{D2D485BC-2519-4EAF-B7B3-D86E93D30F30}"
+      DTS:ObjectName="vsOutputFilePathName" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A7A9FE6D-D74F-45B3-B694-B8CBF11E338E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vdtLogicalDate">
+      <DTS:VariableValue
+        DTS:DataType="7">1/20/2025 12:33:30 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B7D7E3BC-914B-4558-8AEA-F186F87BCAB7}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnETLLoadID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B7451853-83E9-4547-8189-38CDE1BF8D2F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4F258709-F110-4595-A713-B46E58F06910}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnParentLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E2624AAA-E801-4E65-8A85-1D1286CD478C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsExecutionDescription">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{ECDC69BD-E475-400B-9416-F90A8F0F8033}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsOutputFilePathName">
+      <DTS:VariableValue
+        DTS:DataType="8">\\awacgbl.com\awac\NewJersey\Europe\Regulatory\RRQ Data\Dev\</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Package Tasks"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{E63A470D-C59A-4EE3-9C42-CA060F7CE039}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Package Tasks">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:DTSID="{77BCCFE8-C4CE-498B-B556-43A2923A7F59}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT Lloyds_RRQ_Form_191"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              defaultBufferSize="3145728"
+              version="1">
+              <components>
+                <component
+                  refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191"
+                  componentClassID="Microsoft.FlatFileDestination"
+                  contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Flat File Destination"
+                  localeId="1033"
+                  name="DEST - Lloyds_RRQ_Form_191">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Specifies whether the data will overwrite or append to the destination file."
+                      name="Overwrite">true</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the text to write to the destination file before any data is written."
+                      expressionType="Notify"
+                      name="Header" />
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Connections[FlatFileConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Lloyds_RRQ_Form_191]"
+                      connectionManagerRefId="Package.ConnectionManagers[Lloyds_RRQ_Form_191]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input]"
+                      hasSideEffects="true"
+                      name="Flat File Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].Columns[AsAtDateID]"
+                          cachedDataType="i4"
+                          cachedName="AsAtDateID"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[AsAtDateID]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[AsAtDateID]" />
+                        <inputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].Columns[PureYearOfAccount]"
+                          cachedDataType="i4"
+                          cachedName="PureYearOfAccount"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[PureYearOfAccount]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[PureYearOfAccount]" />
+                        <inputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].Columns[ReportingYearOfAccount]"
+                          cachedDataType="i4"
+                          cachedName="ReportingYearOfAccount"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[ReportingYearOfAccount]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[ReportingYearOfAccount]" />
+                        <inputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].Columns[LOBCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="LOBCode"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[LOBCode]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[LOBCode]" />
+                        <inputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].Columns[SyndicateReservingClassOfBusiness]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="SyndicateReservingClassOfBusiness"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[SyndicateReservingClassOfBusiness]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[SyndicateReservingClassOfBusiness]" />
+                        <inputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].Columns[RiskCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="8"
+                          cachedName="RiskCode"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[RiskCode]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[RiskCode]" />
+                        <inputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].Columns[CarveOutRITCFlag]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="1"
+                          cachedName="CarveOutRITCFlag"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[CarveOutRITCFlag]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[CarveOutRITCFlag]" />
+                        <inputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].Columns[GrossPremiumsSigned]"
+                          cachedDataType="numeric"
+                          cachedName="GrossPremiumsSigned"
+                          cachedPrecision="38"
+                          cachedScale="4"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[GrossPremiumsSigned]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[GrossPremiumsSigned]" />
+                        <inputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].Columns[GrossSignedAcquisitionCosts]"
+                          cachedDataType="numeric"
+                          cachedName="GrossSignedAcquisitionCosts"
+                          cachedPrecision="38"
+                          cachedScale="4"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[GrossSignedAcquisitionCosts]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[GrossSignedAcquisitionCosts]" />
+                        <inputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].Columns[GrossClaimsPaidIncludingALAE]"
+                          cachedDataType="numeric"
+                          cachedName="GrossClaimsPaidIncludingALAE"
+                          cachedPrecision="38"
+                          cachedScale="4"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[GrossClaimsPaidIncludingALAE]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[GrossClaimsPaidIncludingALAE]" />
+                        <inputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].Columns[GrossAmountClaimsOutstandingReportedClaims]"
+                          cachedDataType="numeric"
+                          cachedName="GrossAmountClaimsOutstandingReportedClaims"
+                          cachedPrecision="38"
+                          cachedScale="4"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[GrossAmountClaimsOutstandingReportedClaims]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[GrossAmountClaimsOutstandingReportedClaims]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[AsAtDateID]"
+                          dataType="i4"
+                          name="AsAtDateID" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[PureYearOfAccount]"
+                          dataType="i4"
+                          name="PureYearOfAccount" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[ReportingYearOfAccount]"
+                          dataType="i4"
+                          name="ReportingYearOfAccount" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[LOBCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="LOBCode" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[SyndicateReservingClassOfBusiness]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="SyndicateReservingClassOfBusiness" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[RiskCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8"
+                          name="RiskCode" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[CarveOutRITCFlag]"
+                          codePage="1252"
+                          dataType="str"
+                          length="1"
+                          name="CarveOutRITCFlag" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[GrossPremiumsSigned]"
+                          dataType="numeric"
+                          name="GrossPremiumsSigned"
+                          precision="38"
+                          scale="4" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[GrossSignedAcquisitionCosts]"
+                          dataType="numeric"
+                          name="GrossSignedAcquisitionCosts"
+                          precision="38"
+                          scale="4" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[GrossClaimsPaidIncludingALAE]"
+                          dataType="numeric"
+                          name="GrossClaimsPaidIncludingALAE"
+                          precision="38"
+                          scale="4" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input].ExternalColumns[GrossAmountClaimsOutstandingReportedClaims]"
+                          dataType="numeric"
+                          name="GrossAmountClaimsOutstandingReportedClaims"
+                          precision="38"
+                          scale="4" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                </component>
+                <component
+                  refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="SRC - Lloyds_RRQ_Form_191"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[vw_ClaimDataCunninghamLindsey]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 	[AsAtDateID],
+		[PureYearOfAccount],
+		[ReportingYearOfAccount],
+		[LOBCode],
+		[SyndicateReservingClassOfBusiness],
+		[RiskCode],
+		[CarveOutRITCFlag],
+		SUM(ROUND([GrossPremiumsSigned], 2)) [GrossPremiumsSigned],
+		SUM(ROUND([GrossSignedAcquisitionCosts], 2)) [GrossSignedAcquisitionCosts],
+		SUM(ROUND([GrossClaimsPaidIncludingALAE], 2)) [GrossClaimsPaidIncludingALAE],
+		SUM(ROUND([GrossAmountClaimsOutstandingReportedClaims], 2)) [GrossAmountClaimsOutstandingReportedClaims]
+FROM	EDW_PREPROD.lloyds.Lloyds_RRQ_Form_191 rrq191
+WHERE	ExceptionReason = ''
+GROUP BY 
+		[AsAtDateID],
+		[PureYearOfAccount],
+		[ReportingYearOfAccount],
+		[LOBCode],
+		[SyndicateReservingClassOfBusiness],
+		[RiskCode],
+		[CarveOutRITCFlag]
+ORDER BY 
+		[AsAtDateID],
+		[PureYearOfAccount],
+		[ReportingYearOfAccount],
+		[LOBCode],
+		[SyndicateReservingClassOfBusiness],
+		[RiskCode]</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[EDW_PREPROD]"
+                      connectionManagerRefId="Package.ConnectionManagers[EDW_PREPROD]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[AsAtDateID]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[AsAtDateID]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[AsAtDateID]"
+                          name="AsAtDateID"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[PureYearOfAccount]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[PureYearOfAccount]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[PureYearOfAccount]"
+                          name="PureYearOfAccount"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[ReportingYearOfAccount]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[ReportingYearOfAccount]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[ReportingYearOfAccount]"
+                          name="ReportingYearOfAccount"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[LOBCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[LOBCode]"
+                          length="255"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[LOBCode]"
+                          name="LOBCode"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[SyndicateReservingClassOfBusiness]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[SyndicateReservingClassOfBusiness]"
+                          length="255"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[SyndicateReservingClassOfBusiness]"
+                          name="SyndicateReservingClassOfBusiness"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[RiskCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[RiskCode]"
+                          length="8"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[RiskCode]"
+                          name="RiskCode"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[CarveOutRITCFlag]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[CarveOutRITCFlag]"
+                          length="1"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[CarveOutRITCFlag]"
+                          name="CarveOutRITCFlag"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[GrossPremiumsSigned]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[GrossPremiumsSigned]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[GrossPremiumsSigned]"
+                          name="GrossPremiumsSigned"
+                          precision="38"
+                          scale="4"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[GrossSignedAcquisitionCosts]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[GrossSignedAcquisitionCosts]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[GrossSignedAcquisitionCosts]"
+                          name="GrossSignedAcquisitionCosts"
+                          precision="38"
+                          scale="4"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[GrossClaimsPaidIncludingALAE]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[GrossClaimsPaidIncludingALAE]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[GrossClaimsPaidIncludingALAE]"
+                          name="GrossClaimsPaidIncludingALAE"
+                          precision="38"
+                          scale="4"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[GrossAmountClaimsOutstandingReportedClaims]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[GrossAmountClaimsOutstandingReportedClaims]"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].Columns[GrossAmountClaimsOutstandingReportedClaims]"
+                          name="GrossAmountClaimsOutstandingReportedClaims"
+                          precision="38"
+                          scale="4"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[AsAtDateID]"
+                          dataType="i4"
+                          name="AsAtDateID" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[PureYearOfAccount]"
+                          dataType="i4"
+                          name="PureYearOfAccount" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[ReportingYearOfAccount]"
+                          dataType="i4"
+                          name="ReportingYearOfAccount" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[LOBCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="LOBCode" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[SyndicateReservingClassOfBusiness]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="SyndicateReservingClassOfBusiness" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[RiskCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8"
+                          name="RiskCode" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[CarveOutRITCFlag]"
+                          codePage="1252"
+                          dataType="str"
+                          length="1"
+                          name="CarveOutRITCFlag" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[GrossPremiumsSigned]"
+                          dataType="numeric"
+                          name="GrossPremiumsSigned"
+                          precision="38"
+                          scale="4" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[GrossSignedAcquisitionCosts]"
+                          dataType="numeric"
+                          name="GrossSignedAcquisitionCosts"
+                          precision="38"
+                          scale="4" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[GrossClaimsPaidIncludingALAE]"
+                          dataType="numeric"
+                          name="GrossClaimsPaidIncludingALAE"
+                          precision="38"
+                          scale="4" />
+                        <externalMetadataColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output].ExternalColumns[GrossAmountClaimsOutstandingReportedClaims]"
+                          dataType="numeric"
+                          name="GrossAmountClaimsOutstandingReportedClaims"
+                          precision="38"
+                          scale="4" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[AsAtDateID]"
+                          dataType="i4"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[AsAtDateID]"
+                          name="AsAtDateID" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[PureYearOfAccount]"
+                          dataType="i4"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[PureYearOfAccount]"
+                          name="PureYearOfAccount" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[ReportingYearOfAccount]"
+                          dataType="i4"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[ReportingYearOfAccount]"
+                          name="ReportingYearOfAccount" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[LOBCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[LOBCode]"
+                          name="LOBCode" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[SyndicateReservingClassOfBusiness]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[SyndicateReservingClassOfBusiness]"
+                          name="SyndicateReservingClassOfBusiness" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[RiskCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="8"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[RiskCode]"
+                          name="RiskCode" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[CarveOutRITCFlag]"
+                          codePage="1252"
+                          dataType="str"
+                          length="1"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[CarveOutRITCFlag]"
+                          name="CarveOutRITCFlag" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[GrossPremiumsSigned]"
+                          dataType="numeric"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[GrossPremiumsSigned]"
+                          name="GrossPremiumsSigned"
+                          precision="38"
+                          scale="4" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[GrossSignedAcquisitionCosts]"
+                          dataType="numeric"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[GrossSignedAcquisitionCosts]"
+                          name="GrossSignedAcquisitionCosts"
+                          precision="38"
+                          scale="4" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[GrossClaimsPaidIncludingALAE]"
+                          dataType="numeric"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[GrossClaimsPaidIncludingALAE]"
+                          name="GrossClaimsPaidIncludingALAE"
+                          precision="38"
+                          scale="4" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[GrossAmountClaimsOutstandingReportedClaims]"
+                          dataType="numeric"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[GrossAmountClaimsOutstandingReportedClaims]"
+                          name="GrossAmountClaimsOutstandingReportedClaims"
+                          precision="38"
+                          scale="4" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191.Paths[OLE DB Source Output]"
+                  endId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191.Inputs[Flat File Destination Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Package Tasks\SQL Run usp_load_LloydsRRQ_Form_191 Current Quarter"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{A54E4A08-A1F7-4DBF-A75E-0D1FDFB356A7}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Run usp_load_LloydsRRQ_Form_191 Current Quarter"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{ADC838F7-65DC-46E3-843F-BBA46E6C1661}"
+              SQLTask:SqlStatementSource="EXEC [lloyds].[usp_load_Lloyds_RRQ_Form_191]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Package Tasks.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{8B0D7707-1C0D-473D-AC54-CE846D7B9E98}"
+          DTS:From="Package\Package Tasks\SQL Run usp_load_LloydsRRQ_Form_191 Current Quarter"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Package Tasks\DFT Lloyds_RRQ_Form_191" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PostExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{e513b442-c321-462f-8ad8-d577f6e10f4e}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PostExecute"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{27E39B7D-2BC1-44B3-9939-B97D9D389F1A}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnEnd @logID = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="@LogID"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PreExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Creates the initial log entry in the primary execution log table"
+      DTS:DTSID="{6eecd560-d48a-4f13-95da-eab218e77277}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PreExecute"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{27E39B7D-2BC1-44B3-9939-B97D9D389F1A}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnBegin ?, ?, ?, ?, ?, ?, ?, ?, ?, ? output" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vnParentLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::vsExecutionDescription"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="System::PackageID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="System::MachineName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="System::ExecutionInstanceGUID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="6"
+            SQLTask:DtsVariableName="User::vdtLogicalDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="7"
+            SQLTask:DtsVariableName="System::UserName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="8"
+            SQLTask:DtsVariableName="User::vnETLLoadID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="9"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{B8574181-1046-4C64-B572-6D11DA2C00E1}"
+      DTS:From="Package\SQL Audit on PreExecute"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Package Tasks" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{2B733E6E-B674-4F90-A8FE-E12B3AA57280}"
+      DTS:From="Package\Package Tasks"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL Audit on PostExecute" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{5516BEEF-E2B1-4F62-AFF1-4DE916C27042}"
+      DTS:EventID="516"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{470D6941-4B83-4CCF-BEE6-FBE821349C00}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Audit on Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Logs the error that has occured"
+          DTS:DTSID="{53999eba-7fb4-45be-b07e-8e27e6ebbd84}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Audit on Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{27E39B7D-2BC1-44B3-9939-B97D9D389F1A}"
+              SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnError @logID = ?, @message = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@LogID"
+                SQLTask:DtsVariableName="User::vnLogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@message"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Package Tasks\DFT Lloyds_RRQ_Form_191"
+          TopLeft="75,94" />
+        <NodeLayout
+          Size="352,42"
+          Id="Package\Package Tasks\SQL Run usp_load_LloydsRRQ_Form_191 Current Quarter"
+          TopLeft="4.5,13.5" />
+        <EdgeLayout
+          Id="Package\Package Tasks.PrecedenceConstraints[Constraint]"
+          TopLeft="180.5,55.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,38.5"
+              Start="0,0"
+              End="0,31">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="362,191"
+          Size="362,234"
+          Id="Package\Package Tasks"
+          TopLeft="3,76" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SQL Audit on PostExecute"
+          TopLeft="71.5,335.5" />
+        <NodeLayout
+          Size="175,44"
+          Id="Package\SQL Audit on PreExecute"
+          TopLeft="104,9" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="187.75,53">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,23"
+              Start="0,0"
+              End="0,15.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="185.75,310">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,25.5"
+              Start="0,0"
+              End="0,18">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="SQL Audit on PreExecute:&#xA;Inserts Audit row in PackageExecutionLog before&#xA;Execution"
+          ParentId="Package"
+          Size="335,65"
+          Id="f8ae5074-a806-4c56-8bb0-7192c67ce1df"
+          TopLeft="267.5,12.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="SQL Audit on PostExecute:&#xA;Updates Audit row in PackageExecutionLog after&#xA;Successful Execution"
+          ParentId="Package"
+          Size="323,65"
+          Id="652118ec-5ee5-481e-beef-5a2ab4acf005"
+          TopLeft="320.5,315.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="168,44"
+          Id="Package.EventHandlers[OnError]\SQL Audit on Error"
+          TopLeft="60,60" />
+        <AnnotationLayout
+          Text="SQL Audit on Error:&#xA;Updates PackageExecutionLog on Error"
+          ParentId="Package.EventHandlers[OnError]"
+          Size="226,NaN"
+          Id="75983374-5473-4b12-b807-a60a1fa43bf5"
+          TopLeft="245,52">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\Package Tasks\DFT Lloyds_RRQ_Form_191">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="218,42"
+          Id="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191"
+          TopLeft="31.5,5.5" />
+        <NodeLayout
+          Size="236,42"
+          Id="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\DEST - Lloyds_RRQ_Form_191"
+          TopLeft="44,198" />
+        <EdgeLayout
+          Id="Package\Package Tasks\DFT Lloyds_RRQ_Form_191.Paths[OLE DB Source Output]"
+          TopLeft="140.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="21.5,150.5"
+              Start="0,0"
+              End="21.5,143">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,71.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,71.25"
+                    Point2="0,75.25"
+                    Point3="4,75.25" />
+                  <mssgle:LineSegment
+                    End="17.5,75.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="17.5,75.25"
+                    Point2="21.5,75.25"
+                    Point3="21.5,79.25" />
+                  <mssgle:LineSegment
+                    End="21.5,143" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Package Tasks\DFT Lloyds_RRQ_Form_191\SRC - Lloyds_RRQ_Form_191">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

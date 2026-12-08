@@ -1,0 +1,32 @@
+name: Deploy hotfix to production
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build:
+    name: hotfix_build_and_deploy_job
+    runs-on: [self-hosted, Windows, X64, organization]
+    steps:
+      - name: Echo worlflow name
+        run: echo "Deploy hotfix to production"
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run script
+        run: ./.ci/actions_scripts/deploy_hotfix.ps1 D:\github\edw_ssis_2017\builds prd hotfix
+
+  post_deploy_clean:
+    if: ${{ success() }}
+    name: Post build cleanup
+    runs-on: [self-hosted, Windows, X64, organization]
+    needs: build
+
+    steps:
+      - name: Echo current directory
+        run: pwd
+      - name: Remove directories
+        run: gci . -directory -recurse | Where {$_.FullName -notlike "*\.*\*" -and $_.FullName -notlike "*\.*"} | % {Remove-Item -Recurse -Force $_.Fullname}
+      - name: Remove DTSX files
+        run: Remove-Item *.dtsx

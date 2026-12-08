@@ -1,0 +1,905 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/20/2012 4:45:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SHAID"
+  DTS:CreatorName="STREEBO\shahid.khan"
+  DTS:DTSID="{A8B2A344-E9FF-48C3-81EA-DB4CD040A12C}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3257.3"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="StgPolicy_1_hashDeduction"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="79"
+  DTS:VersionGUID="{D139A7E0-2BED-4D58-B441-DEA4BF642662}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{CE5A7254-21B8-4059-8734-BAAFD0790C9C}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=ETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Genius]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{CC255ADF-A2BB-49A0-BEC1-161B70FE2F00}"
+      DTS:ObjectName="Genius">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-UAT;Initial Catalog=SRC_GENIUS_DB;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{D2A2B7C3-71FC-4C5A-ABE7-5D359BF7BBB7}"
+      DTS:ObjectName="Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=EDW_Staging;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsConfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{3AF80EDB-D245-4B4E-A189-B29EF8D42924}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;GeniusConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{35F7CB91-E575-40A1-8496-0AA42A1A5ADE}"
+      DTS:ObjectName="GeniusConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;StagingConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{756FA51A-8E36-46FF-9B59-3FC6136DFA3F}"
+      DTS:ObjectName="StagingConn" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B5C14A55-6DD5-4E8B-B1D9-2FF40CC17115}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CURRENT_DATETIME">
+      <DTS:VariableValue
+        DTS:DataType="7">4/8/2020 1:33:58 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{16B4AADD-636A-44C6-8D0E-0A48AC72B08D}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RETURN_VALUE">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D0B72220-6D64-4973-8A93-2F16AAD5317F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ROW_COUNT">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SeqcStgPolicy_1_hashDeduction"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{078CC20A-7295-499D-8D80-093E94146295}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SeqcStgPolicy_1_hashDeduction">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{0128062F-4085-4EBF-9335-945E17B64DC0}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DtfStgPolicy_1_hashDeduction"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE_dstHash_Deduction"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[Hash_Deduction]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Staging]"
+                      connectionManagerRefId="Package.ConnectionManagers[Staging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Inputs[OLE DB Destination Input].Columns[DDMASE]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="3"
+                          cachedName="DDMASE"
+                          cachedSortKeyPosition="2"
+                          externalMetadataColumnId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Inputs[OLE DB Destination Input].ExternalColumns[DDMASE]"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Outputs[Sort Output].Columns[DDMASE]" />
+                        <inputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Inputs[OLE DB Destination Input].Columns[DDDDPC]"
+                          cachedDataType="numeric"
+                          cachedName="DDDDPC"
+                          cachedPrecision="11"
+                          cachedScale="7"
+                          externalMetadataColumnId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Inputs[OLE DB Destination Input].ExternalColumns[DDDDPC]"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Outputs[Sort Output].Columns[DDDDPC]" />
+                        <inputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Inputs[OLE DB Destination Input].Columns[DDMANU]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="6"
+                          cachedName="DDMANU"
+                          cachedSortKeyPosition="1"
+                          externalMetadataColumnId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Inputs[OLE DB Destination Input].ExternalColumns[DDMANU]"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Outputs[Sort Output].Columns[DDMANU]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Inputs[OLE DB Destination Input].ExternalColumns[DDMANU]"
+                          codePage="1252"
+                          dataType="str"
+                          length="6"
+                          name="DDMANU" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Inputs[OLE DB Destination Input].ExternalColumns[DDMASE]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          name="DDMASE" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Inputs[OLE DB Destination Input].ExternalColumns[DDDDPC]"
+                          dataType="numeric"
+                          name="DDDDPC"
+                          precision="11"
+                          scale="7" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE_srcZUDD_Deduction"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+DDMANU, 
+DDMASE, 
+DDDDCD, 
+DDDDPC FROM SRC_GENIUS_DB.dbo.ZUDDDF00_Deduction DED
+WHERE DDDDCD ='%BROK'
+order by 1,2</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Genius]"
+                      connectionManagerRefId="Package.ConnectionManagers[Genius]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDMANU]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].ExternalColumns[DDMANU]"
+                          length="6"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDMANU]"
+                          name="DDMANU"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDMASE]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].ExternalColumns[DDMASE]"
+                          length="3"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDMASE]"
+                          name="DDMASE"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDDDPC]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].ExternalColumns[DDDDPC]"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDDDPC]"
+                          name="DDDDPC"
+                          precision="11"
+                          scale="7"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDDDCD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].ExternalColumns[DDDDCD]"
+                          length="6"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDDDCD]"
+                          name="DDDDCD"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].ExternalColumns[DDMANU]"
+                          codePage="1252"
+                          dataType="str"
+                          length="6"
+                          name="DDMANU" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].ExternalColumns[DDMASE]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          name="DDMASE" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].ExternalColumns[DDDDPC]"
+                          dataType="numeric"
+                          name="DDDDPC"
+                          precision="11"
+                          scale="7" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].ExternalColumns[DDDDCD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="6"
+                          name="DDDDCD" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output].Columns[DDMANU]"
+                          codePage="1252"
+                          dataType="str"
+                          length="6"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output].Columns[DDMANU]"
+                          name="DDMANU" />
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output].Columns[DDMASE]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output].Columns[DDMASE]"
+                          name="DDMASE" />
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output].Columns[DDDDCD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="6"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output].Columns[DDDDCD]"
+                          name="DDDDCD" />
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output].Columns[DDDDPC]"
+                          dataType="numeric"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output].Columns[DDDDPC]"
+                          name="DDDDPC"
+                          precision="11"
+                          scale="7" />
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction"
+                  componentClassID="Microsoft.Sort"
+                  contactInfo="Sort;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Sorts data."
+                  name="SrtOLE_srcZUDD_Deduction"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                      name="EliminateDuplicates">true</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the maximum number of threads to use for sorting."
+                      expressionType="Notify"
+                      name="MaximumThreads">-1</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Inputs[Sort Input]"
+                      name="Sort Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Inputs[Sort Input].Columns[DDMANU]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="6"
+                          cachedName="DDMANU"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDMANU]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the comparison options for character data."
+                              name="NewComparisonFlags">0</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the sort order of the column."
+                              name="NewSortKeyPosition">1</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Inputs[Sort Input].Columns[DDMASE]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="3"
+                          cachedName="DDMASE"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDMASE]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the comparison options for character data."
+                              name="NewComparisonFlags">0</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the sort order of the column."
+                              name="NewSortKeyPosition">2</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Inputs[Sort Input].Columns[DDDDPC]"
+                          cachedDataType="numeric"
+                          cachedName="DDDDPC"
+                          cachedPrecision="11"
+                          cachedScale="7"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDDDPC]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the comparison options for character data."
+                              name="NewComparisonFlags">0</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the sort order of the column."
+                              name="NewSortKeyPosition">0</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Outputs[Sort Output]"
+                      isSorted="true"
+                      name="Sort Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Outputs[Sort Output].Columns[DDMANU]"
+                          codePage="1252"
+                          dataType="str"
+                          length="6"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Outputs[Sort Output].Columns[DDMANU]"
+                          name="DDMANU"
+                          sortKeyPosition="1">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the lineage identifier of the input column that is associated with this output column."
+                              name="SortColumnId">#{Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDMANU]}</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Outputs[Sort Output].Columns[DDMASE]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Outputs[Sort Output].Columns[DDMASE]"
+                          name="DDMASE"
+                          sortKeyPosition="2">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the lineage identifier of the input column that is associated with this output column."
+                              name="SortColumnId">#{Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDMASE]}</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Outputs[Sort Output].Columns[DDDDPC]"
+                          dataType="numeric"
+                          lineageId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Outputs[Sort Output].Columns[DDDDPC]"
+                          name="DDDDPC"
+                          precision="11"
+                          scale="7">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the lineage identifier of the input column that is associated with this output column."
+                              name="SortColumnId">#{Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output].Columns[DDDDPC]}</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction.Paths[OLE DB Source Output]"
+                  endId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Inputs[Sort Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_srcZUDD_Deduction.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction.Paths[Sort Output]"
+                  endId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\OLE_dstHash_Deduction.Inputs[OLE DB Destination Input]"
+                  name="Sort Output"
+                  startId="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction\SrtOLE_srcZUDD_Deduction.Outputs[Sort Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SqlUpdateETLControllerLog"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{3597A357-F2DA-4891-A4D7-B459A4E074E5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SqlUpdateETLControllerLog"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CE5A7254-21B8-4059-8734-BAAFD0790C9C}"
+          SQLTask:SqlStatementSource="DECLARE&#x9;@return_value int&#xA;&#xA;EXEC&#x9;@return_value = [dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = ?,&#xA;&#x9;&#x9;@pn_error_number = NULL,&#xA;&#x9;&#x9;@ps_comment = NULL,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#x9;&#x9;&#xA;SELECT&#x9;? = @return_value&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::ROW_COUNT"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::RETURN_VALUE"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{C6C31F81-0463-4900-9A83-83F7D6D3EDFF}"
+      DTS:From="Package\SeqcStgPolicy_1_hashDeduction"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SqlUpdateETLControllerLog" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{BAF57C28-DC45-4A18-9B2D-6871E7090F24}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{2624DEC3-CE4F-4A8C-808C-63878A15AA4E}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="SUBSTRING( @[System::ErrorDescription], 1, 255 ) "
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="ERROR_DESCRIPTION">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{34F10273-D902-4775-BF32-1DB087A53902}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{C3316355-7903-4741-9401-42A08BC8E536}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SqlInsertErrorLog"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{CE5A7254-21B8-4059-8734-BAAFD0790C9C}"
+              SQLTask:SqlStatementSource="EXEC&#x9;[dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = NULL,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = 0,&#xA;&#x9;&#x9;@pn_error_number = ?,&#xA;&#x9;&#x9;@ps_comment = ?,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#xA;EXEC&#x9;[dbo].[insert_error_log]&#xA;&#x9;&#x9;@called_from_catch_block = 0,&#xA;&#x9;&#x9;@process_name = ?,&#xA;&#x9;&#x9;@object_name =  ?,&#xA;&#x9;&#x9;@user_message = ?,&#xA;&#x9;&#x9;@SQLErrorNumber = ?,&#xA;&#x9;&#x9;@SQLErrorProcedure = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::StartTime"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ERROR_DESCRIPTION"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="211,44"
+          Id="Package\SeqcStgPolicy_1_hashDeduction\DtfStgPolicy_1_hashDeduction"
+          TopLeft="47.6981132075472,36.6603773584906" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="298,142"
+          Size="298,186"
+          Id="Package\SeqcStgPolicy_1_hashDeduction"
+          TopLeft="339.915094339623,87.1603773584906" />
+        <NodeLayout
+          Size="236,44"
+          Id="Package\SqlUpdateETLControllerLog"
+          TopLeft="371.349056603774,373.537735849057" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="488.971698113208,273.38679245283">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.150943396226417,100.150943396226"
+              Start="0,0"
+              End="0.150943396226417,92.6509433962264">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.0754716981132" />
+                  <mssgle:LineSegment
+                    End="0.150943396226417,50.0754716981132" />
+                  <mssgle:LineSegment
+                    End="0.150943396226417,92.6509433962264" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Job: CBE Load for Policy &#xD;&#xA;Comments: Step 1 Hash Deduction&#xD;&#xA;Created: 05/14/2012&#xD;&#xA;Created by: Muhammad Shoaib / Streebo Inc."
+          ParentId="Package"
+          Size="226,92"
+          Id="53b2fd9a-3597-4c9c-b64b-24d2c7e586aa"
+          TopLeft="5.65094339622635,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Modification:&#xD;&#xA;&#x9;Description:&#x9;Configuration Standarization&#xD;&#xA;&#x9;Modified on:&#x9;11-05-2012&#xD;&#xA;&#x9;Modified By:&#x9;Muhammad Shoaib / Streebo Inc."
+          ParentId="Package"
+          Size="320,92"
+          Id="274392f8-6f06-4d63-9613-85becf260887"
+          TopLeft="5.5,75.0094339622642">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="228.603773584906,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

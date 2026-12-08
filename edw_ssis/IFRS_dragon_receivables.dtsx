@@ -1,0 +1,1937 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12:00:00 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName=""
+  DTS:CreatorName=""
+  DTS:DTSID="{10083823-6AF7-45B5-BFDB-589BAA27855E}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:ForceExecutionResult="0"
+  DTS:LastModifiedProductVersion="14.0.3002.113"
+  DTS:LocaleID="1033"
+  DTS:MaxErrorCount="7"
+  DTS:ObjectName="IFRS_dragon_receivables"
+  DTS:PackageType="5"
+  DTS:VersionBuild="432"
+  DTS:VersionGUID="{60614357-D918-4BD6-939C-F25F51AD6A97}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DRAGON_DW]"
+      DTS:CreationName="MSORA"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{0E27F3DE-AC1A-42D8-A705-E9CAB411B9B6}"
+      DTS:ObjectName="DRAGON_DW">
+      <DTS:ObjectData>
+        <OracleXMLPackage>
+          <OraConnectionString>SERVER=DRAGON;USERNAME=awacdw;ORACLEHOME=;ORACLEHOME64=;WINAUTH=0</OraConnectionString>
+          <OraRetain>True</OraRetain>
+          <OraInitialCatalog></OraInitialCatalog>
+          <OraServerName>DRAGON</OraServerName>
+          <OraUserName>awacdw</OraUserName>
+          <OraOracleHome></OraOracleHome>
+          <OraOracleHome64></OraOracleHome64>
+          <OraWinAuthentication>False</OraWinAuthentication>
+          <OraEnableDetailedTracing>True</OraEnableDetailedTracing>
+          <OraPassword
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAHyBjSJH9UUuLT58iSSqdlwAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAABNFWMXjSqof44N3LT9c/6vAAAAAASAAACgAAAAEAAAANoHag0/f8Bk9/ww+m0dU0cYAAAA1U8srTQd2IgdOuoUn9jM7LVuo22fBqkJFAAAABz+b5NUJzIk3n2DWr2r4bQSyN6q</OraPassword>
+        </OracleXMLPackage>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[dw]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{CEFA830D-49D1-4EC2-A325-4A8B01AE8BD1}"
+      DTS:ObjectName="dw">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=dw-uat;Initial Catalog=EDW_PREPROD;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{CEFA830D-49D1-4EC2-A325-4A8B01AE8BD1}dw-dev.SRC_DRW_DB;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{C1A70E8A-3515-445A-A600-436D9333F827}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=dw-uat;Initial Catalog=ETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-darwin_extract_AR_System-{C1A70E8A-3515-445A-A600-436D9333F827}dw-devb.ETL;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="dw_server"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[ETL].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{7728BF47-8A0C-47CF-A3F4-9BCAB8E4188B}"
+      DTS:ObjectName="ETL" />
+    <DTS:Configuration
+      DTS:ConfigurationString="dw_server"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[dw].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{61CE748E-A3D2-4D66-A873-ED757D3F8DFE}"
+      DTS:ObjectName="dw" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;dragonora&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{8D4DD754-549C-49DF-A261-0C3A404A52DB}"
+      DTS:ObjectName="dragonora" />
+  </DTS:Configurations>
+  <DTS:Variables />
+  <DTS:LoggingOptions
+    DTS:FilterKind="0"
+    DTS:LoggingMode="1" />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{4B02F12D-D58E-4E97-B557-1C0D905FDD97}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="extract AR data from dragon to ifrs_receivables_dragon_raw_data table"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[ifrs_receivables_dragon_raw_data]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[dw]"
+                  connectionManagerRefId="Package.ConnectionManagers[dw]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[POLICY_NUMBER]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="4000"
+                      cachedName="POLICY_NUMBER"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[POLICY_NUMBER]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[POLICY_NUMBER]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[POLICY_CARRIER]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="250"
+                      cachedName="POLICY_CARRIER"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[POLICY_CARRIER]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[POLICY_CARRIER]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BRANCH]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="BRANCH"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BRANCH]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[BRANCH]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SUBEFFDATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="SUBEFFDATE"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SUBEFFDATE]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SUBEFFDATE]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SUBEXPDATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="SUBEXPDATE"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SUBEXPDATE]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SUBEXPDATE]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PRODUCER_ID]"
+                      cachedDataType="r8"
+                      cachedName="PRODUCER_ID"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PRODUCER_ID]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[PRODUCER_ID]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PRODUCER_NAME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="500"
+                      cachedName="PRODUCER_NAME"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PRODUCER_NAME]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[PRODUCER_NAME]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[INSURED_COUNTRY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="INSURED_COUNTRY"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[INSURED_COUNTRY]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[INSURED_COUNTRY]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CURRENCY_CODE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="CURRENCY_CODE"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CURRENCY_CODE]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[CURRENCY_CODE]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[GROSS_PRM_USD]"
+                      cachedDataType="r8"
+                      cachedName="GROSS_PRM_USD"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[GROSS_PRM_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[GROSS_PRM_USD]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[COMM_AMT_USD]"
+                      cachedDataType="r8"
+                      cachedName="COMM_AMT_USD"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[COMM_AMT_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[COMM_AMT_USD]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SURCHARGE_USD]"
+                      cachedDataType="r8"
+                      cachedName="SURCHARGE_USD"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SURCHARGE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SURCHARGE_USD]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[STATE_TAX_USD]"
+                      cachedDataType="r8"
+                      cachedName="STATE_TAX_USD"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[STATE_TAX_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[STATE_TAX_USD]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[HANDLING_FEE_USD]"
+                      cachedDataType="r8"
+                      cachedName="HANDLING_FEE_USD"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HANDLING_FEE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[HANDLING_FEE_USD]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MCARE_USD]"
+                      cachedDataType="r8"
+                      cachedName="MCARE_USD"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MCARE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[MCARE_USD]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MISC_FEE_USD]"
+                      cachedDataType="r8"
+                      cachedName="MISC_FEE_USD"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MISC_FEE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[MISC_FEE_USD]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[POLICY_ADMIN_FEE_USD]"
+                      cachedDataType="r8"
+                      cachedName="POLICY_ADMIN_FEE_USD"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[POLICY_ADMIN_FEE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[POLICY_ADMIN_FEE_USD]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NET_DUE_AMT_USD]"
+                      cachedDataType="r8"
+                      cachedName="NET_DUE_AMT_USD"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NET_DUE_AMT_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[NET_DUE_AMT_USD]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TOT_PAYMENTS_APPLIED_AMT_USD]"
+                      cachedDataType="r8"
+                      cachedName="TOT_PAYMENTS_APPLIED_AMT_USD"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TOT_PAYMENTS_APPLIED_AMT_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[TOT_PAYMENTS_APPLIED_AMT_USD]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BALANCE_DUE_USD]"
+                      cachedDataType="r8"
+                      cachedName="BALANCE_DUE_USD"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BALANCE_DUE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[BALANCE_DUE_USD]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[GROSS_PREMIUM_ORIGINAL]"
+                      cachedDataType="r8"
+                      cachedName="GROSS_PREMIUM_ORIGINAL"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[GROSS_PREMIUM_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[GROSS_PREMIUM_ORIGINAL]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[COMMISSION_AMOUNT_ORIGINAL]"
+                      cachedDataType="r8"
+                      cachedName="COMMISSION_AMOUNT_ORIGINAL"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[COMMISSION_AMOUNT_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[COMMISSION_AMOUNT_ORIGINAL]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SURCHARGE_ORIGINAL]"
+                      cachedDataType="r8"
+                      cachedName="SURCHARGE_ORIGINAL"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SURCHARGE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SURCHARGE_ORIGINAL]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TAX_ORIGINAL]"
+                      cachedDataType="r8"
+                      cachedName="TAX_ORIGINAL"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TAX_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[TAX_ORIGINAL]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[HANDLING_FEE_ORIGINAL]"
+                      cachedDataType="r8"
+                      cachedName="HANDLING_FEE_ORIGINAL"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HANDLING_FEE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[HANDLING_FEE_ORIGINAL]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MCARE_ORIGINAL]"
+                      cachedDataType="r8"
+                      cachedName="MCARE_ORIGINAL"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MCARE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[MCARE_ORIGINAL]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MISC_FEE_ORIGINAL]"
+                      cachedDataType="r8"
+                      cachedName="MISC_FEE_ORIGINAL"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MISC_FEE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[MISC_FEE_ORIGINAL]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[POLICY_ADMIN_FEE_ORIGINAL]"
+                      cachedDataType="r8"
+                      cachedName="POLICY_ADMIN_FEE_ORIGINAL"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[POLICY_ADMIN_FEE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[POLICY_ADMIN_FEE_ORIGINAL]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NET_DUE_AMOUNT_ORIGINAL]"
+                      cachedDataType="r8"
+                      cachedName="NET_DUE_AMOUNT_ORIGINAL"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NET_DUE_AMOUNT_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[NET_DUE_AMOUNT_ORIGINAL]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TOT_PAYMENTS_APPLIED_AMT_ORIG]"
+                      cachedDataType="r8"
+                      cachedName="TOT_PAYMENTS_APPLIED_AMT_ORIG"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TOT_PAYMENTS_APPLIED_AMT_ORIG]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[TOT_PAYMENTS_APPLIED_AMT_ORIG]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BALANCE_DUE_ORIG]"
+                      cachedDataType="r8"
+                      cachedName="BALANCE_DUE_ORIG"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BALANCE_DUE_ORIG]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[BALANCE_DUE_ORIG]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[REPORTING_PERIOD]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="REPORTING_PERIOD"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[reporting_period]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[REPORTING_PERIOD]" />
+                    <inputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SETTLEMENT_DUE_DATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="SETTLEMENT_DUE_DATE"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SETTLEMENT_DUE_DATE]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SETTLEMENT_DUE_DATE]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[POLICY_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="POLICY_NUMBER" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[POLICY_CARRIER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="POLICY_CARRIER" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BRANCH]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="BRANCH" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SUBEFFDATE]"
+                      dataType="dbTimeStamp"
+                      name="SUBEFFDATE" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SUBEXPDATE]"
+                      dataType="dbTimeStamp"
+                      name="SUBEXPDATE" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PRODUCER_ID]"
+                      dataType="r8"
+                      name="PRODUCER_ID" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PRODUCER_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="PRODUCER_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[INSURED_COUNTRY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="INSURED_COUNTRY" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CURRENCY_CODE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
+                      name="CURRENCY_CODE" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[GROSS_PRM_USD]"
+                      dataType="r8"
+                      name="GROSS_PRM_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[COMM_AMT_USD]"
+                      dataType="r8"
+                      name="COMM_AMT_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SURCHARGE_USD]"
+                      dataType="r8"
+                      name="SURCHARGE_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[STATE_TAX_USD]"
+                      dataType="r8"
+                      name="STATE_TAX_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HANDLING_FEE_USD]"
+                      dataType="r8"
+                      name="HANDLING_FEE_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MCARE_USD]"
+                      dataType="r8"
+                      name="MCARE_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MISC_FEE_USD]"
+                      dataType="r8"
+                      name="MISC_FEE_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[POLICY_ADMIN_FEE_USD]"
+                      dataType="r8"
+                      name="POLICY_ADMIN_FEE_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NET_DUE_AMT_USD]"
+                      dataType="r8"
+                      name="NET_DUE_AMT_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TOT_PAYMENTS_APPLIED_AMT_USD]"
+                      dataType="r8"
+                      name="TOT_PAYMENTS_APPLIED_AMT_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BALANCE_DUE_USD]"
+                      dataType="r8"
+                      name="BALANCE_DUE_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[GROSS_PREMIUM_ORIGINAL]"
+                      dataType="r8"
+                      name="GROSS_PREMIUM_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[COMMISSION_AMOUNT_ORIGINAL]"
+                      dataType="r8"
+                      name="COMMISSION_AMOUNT_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SURCHARGE_ORIGINAL]"
+                      dataType="r8"
+                      name="SURCHARGE_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TAX_ORIGINAL]"
+                      dataType="r8"
+                      name="TAX_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HANDLING_FEE_ORIGINAL]"
+                      dataType="r8"
+                      name="HANDLING_FEE_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MCARE_ORIGINAL]"
+                      dataType="r8"
+                      name="MCARE_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MISC_FEE_ORIGINAL]"
+                      dataType="r8"
+                      name="MISC_FEE_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[POLICY_ADMIN_FEE_ORIGINAL]"
+                      dataType="r8"
+                      name="POLICY_ADMIN_FEE_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NET_DUE_AMOUNT_ORIGINAL]"
+                      dataType="r8"
+                      name="NET_DUE_AMOUNT_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TOT_PAYMENTS_APPLIED_AMT_ORIG]"
+                      dataType="r8"
+                      name="TOT_PAYMENTS_APPLIED_AMT_ORIG" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BALANCE_DUE_ORIG]"
+                      dataType="r8"
+                      name="BALANCE_DUE_ORIG" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[reporting_period]"
+                      dataType="dbDate"
+                      name="reporting_period" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SETTLEMENT_DUE_DATE]"
+                      dataType="dbTimeStamp"
+                      name="SETTLEMENT_DUE_DATE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source"
+              componentClassID="Attunity.SSISOraSrc"
+              contactInfo="Oracle Source;Microsoft Connector for Oracle by Attunity; Attunity Ltd.; All Rights Reserved; http://www.attunity.com;7"
+              description="Microsoft Oracle Source Component by Attunity"
+              name="Oracle Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The name of the table to be fetched."
+                  expressionType="Notify"
+                  name="TableName"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand">with x as
+(select case when extract(month from sysdate) in (3,6,9,12) then add_months(trunc(sysdate,'q'),3) - 1 else trunc(sysdate,'Q')-1 end as end_date from dual)
+select arbal.policy_number || '/' || case when LENGTH(arbal.policy_subid) &lt; 6 then rpad('0',  6 - LENGTH(arbal.policy_subid), '0') || arbal.policy_subid else TO_CHAR(arbal.policy_subid) end as policy_number,
+       policy_carrier,
+       br.businessunitcode as branch,
+       sub.subeffdate,
+       sub.subexpdate, 
+       customer_prodid as producer_id,
+       customer_entity_name as producer_name,
+       arbal.Insured_Country,
+       arbal.currency_code,
+       arbal.gross_prm_usd,
+       arbal.comm_amt_usd,
+       arbal.surcharge_usd,
+       arbal.state_tax_usd,
+       arbal.handling_fee_usd,
+       arbal.mcare_usd,
+       arbal.misc_fee_usd,
+       arbal.policy_admin_fee_usd,
+       arbal.net_due_amt_usd,
+       arbal.tot_payments_applied_amt_usd,
+       arbal.balance_due_usd,
+       arbal.gross_premium_original,
+       arbal.commission_amount_original,
+       arbal.surcharge_original,
+       arbal.tax_original,
+       arbal.handling_fee_original,
+       arbal.mcare_original,
+       arbal.misc_fee_original,
+       arbal.policy_admin_fee_original,
+       arbal.net_due_amount_original,
+       arbal.tot_payments_applied_amt_orig, 
+       arbal.balance_due_orig,
+       TRUNC(x.end_date, 'MM')as reporting_period, payment_due_date  AS SETTLEMENT_DUE_DATE from (
+select policy_number,policy_subid,insured_name,customer_prodid,customer_entity_name,policy_carrier,
+       sum(gross_prm_usd) as gross_prm_usd,
+       sum(comm_amt_usd) as comm_amt_usd,
+       sum(surcharge_usd) as surcharge_usd,
+       sum(state_tax_usd) as state_tax_usd,
+       sum(handling_fee_usd) as handling_fee_usd,
+       sum(mcare_usd) as mcare_usd,
+       sum(misc_fee_usd) as misc_fee_usd,
+       sum(policy_admin_fee_usd) as policy_admin_fee_usd,
+       sum(net_due_amt_usd) as net_due_amt_usd,
+       sum(tot_payments_applied_amt_usd) as tot_payments_applied_amt_usd,
+       sum(balance_due_usd) as balance_due_usd,
+       Insured_Country,
+       currency_code,
+       sum(gross_premium_original) as gross_premium_original,
+       sum(commission_amount_original) as commission_amount_original,
+       sum(surcharge_original) as surcharge_original,
+       sum(tax_original) as tax_original,
+       sum(handling_fee_original) as handling_fee_original,
+       sum(mcare_original) as mcare_original,
+       sum(misc_fee_original) as misc_fee_original,
+       sum(policy_admin_fee_original) as policy_admin_fee_original,
+       sum(net_due_amount_original) as net_due_amount_original,
+       sum(tot_payments_applied_amt_orig) as tot_payments_applied_amt_orig, 
+       sum(balance_due_orig) as balance_due_orig, payment_due_date from (
+--PART1
+----------------
+select 'E' rectype,' Non-Program' ProgramSort,
+       insured_name,customer_prodid,customer_entity_name,carrier policy_carrier,
+       subpolicyno as policy_number,subid as policy_subid,
+       nvl(gross_prm,0) as gross_prm_usd,
+       nvl(comm_amt,0) as comm_amt_usd,
+       nvl(surcharge,0) as surcharge_usd,
+       nvl(state_tax,0) as state_tax_usd,
+       nvl(handling_fee,0) as handling_fee_usd,
+       nvl(mcare,0) as mcare_usd,
+       nvl(misc_fee,0) as misc_fee_usd,
+       nvl(policy_admin_fee,0) as policy_admin_fee_usd,
+       net_due_amt as net_due_amt_usd,tot_payments_applied_amt as tot_payments_applied_amt_usd,
+       net_due_amt-tot_payments_applied_amt as balance_due_usd,
+       decode(insured_country,'US','United States','USA','United States','CAN','Canada', 'GBR','United Kingdom','BMU','Bermuda','MEX','Mexico','IRL','Ireland', NULL,'United States',insured_country) AS Insured_Country,
+       nvl(currency_iso_code,'USD') as currency_code,
+       nvl(gross_premium_original,0) as gross_premium_original,
+       nvl(commission_amount_original,0) as commission_amount_original,
+       nvl(surcharge_original,0) as surcharge_original,
+       nvl(tax_original,0) as tax_original,
+       nvl(handling_fee_original,0) as handling_fee_original,
+       nvl(mcare_original,0) as mcare_original,
+       nvl(misc_fee_original,0) as misc_fee_original,
+       nvl(policy_admin_fee_original,0) as policy_admin_fee_original,
+       nvl(net_due_amount_original,0) as net_due_amount_original,
+       nvl(tot_payments_applied_amt_orig,0) as tot_payments_applied_amt_orig, 
+       nvl(net_due_amount_original,0) - nvl(tot_payments_applied_amt_orig,0) as balance_due_orig, 
+       subproduct, productionsegment, comments,IsProgram , payment_due_date
+from (select insured_name,customer_prodid,customer_entity_name,carrier,payment_due_date,
+            gross_prm,comm_amt,surcharge,state_tax,handling_fee,mcare,misc_fee,policy_admin_fee,net_due_amt,insured_country,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then gross_prm else gross_premium_original end as gross_premium_original,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then comm_amt else commission_amount_original end as commission_amount_original,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then surcharge else surcharge_original end as surcharge_original,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then state_tax else tax_original end as tax_original,
+            handling_fee as handling_fee_original,mcare as mcare_original,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then misc_fee else misc_fee_original end as misc_fee_original,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then policy_admin_fee else policy_admin_fee_original end as policy_admin_fee_original,
+            nvl(t.tot_payments_applied_amt,0) as tot_payments_applied_amt,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then nvl(t.tot_payments_applied_amt,0) else nvl(t.tot_payments_applied_amt_orig,0) end as tot_payments_applied_amt_orig,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then net_due_amt else nvl(net_due_amount_original,0) end as net_due_amount_original,
+            s.subproduct, ps.productionsegment, 
+            to_char(substr(a.notes || ' ' || a.refund_reason,1,2000)) as comments,a.currency_iso_code,
+            dw_st.PROGRAMBUSINESS(S.subproduct, S.subprogram, S.SOURCE, S.subprodid) IsProgram,
+            s.subpolicyno,s.subid,x.end_date 
+     from bill_st.customer_bill_item  a,
+          bill_st.customer_bill c,
+          bill_st.customer cc,
+          submission s, 
+          dw_st.productionsegment ps,
+            (select b.bill_item_id,
+                    sum(b.payment_applied_amt) as tot_payments_applied_amt,                
+                    sum(b.payment_applied_amt_original) as tot_payments_applied_amt_orig
+             from bill_st.payment_applied b,
+                  bill_st.bill_payment d,
+                  x
+            where b.payment_id=d.payment_id 
+            and trunc(nvl(payment_deposit_date,x.end_date))&lt;=trunc(x.end_date)       
+            and trunc(nvl(payment_applied_date,x.end_date))&lt;=trunc(x.end_date)     
+            group by b.bill_item_id)  t,
+            x
+where   c.bill_id=a.bill_id  
+and t.bill_item_id(+)=a.bill_item_id 
+and trunc(booking_date) &lt;= x.end_date
+and c.customer_id=cc.customer_id
+AND c.subid=s.subid  
+AND s.subproductionsegmentid=ps.productionsegmentid
+and carrier in ('AWAU','AWNAC','CIC','CSIC','DNA','DPUI','DSI','GAIC','PRIC','AWRE','AWIC','AWSLIC','AWSIC','VSIC')
+and cc.customer_prodid &lt;&gt;289 --exclude APA
+and dw_st.PROGRAMBUSINESS(S.subproduct, S.subprogram, S.SOURCE, S.subprodid) &lt;&gt; 'Y'
+and decode(insured_country,'US','United States','USA','United States','CAN','Canada', 'GBR','United Kingdom','BMU','Bermuda','MEX','Mexico','IRL','Ireland', NULL,'United States',insured_country) IN ('United States','Canada','United Kingdom','Bermuda','Mexico','Ireland')
+)
+where ((nvl(currency_iso_code, 'USD')='USD' and abs(nvl(net_due_amt,0) - nvl(tot_payments_applied_amt,0)) &gt; 0.1) or 
+        (nvl(currency_iso_code, 'USD')&lt;&gt;'USD' AND abs(nvl(net_due_amount_original,0)-nvl(tot_payments_applied_amt_orig,0))&gt;0.1))
+--Programs except APA - includes  K&amp;B,PGU,Empire
+-------------------------------------------------------------------------------------
+--PART2
+union all
+select 'P' rectype,customer_entity_name ProgramSort,
+       insured_name,customer_prodid,customer_entity_name,carrier policy_carrier,
+       subpolicyno as policy_number,subid as policy_subid,
+       nvl(gross_prm,0) as gross_prm_usd,
+       nvl(comm_amt,0) as comm_amt_usd,
+       nvl(surcharge,0) as surcharge_usd,
+       nvl(state_tax,0) as state_tax_usd,
+       nvl(handling_fee,0) as handling_fee_usd,
+       nvl(mcare,0) as mcare_usd,
+       nvl(misc_fee,0) as misc_fee_usd,
+       nvl(policy_admin_fee,0) as policy_admin_fee_usd,
+       net_due_amt as net_due_amt_usd,tot_payments_applied_amt as tot_payments_applied_amt_usd,
+       net_due_amt-tot_payments_applied_amt as balance_due_usd,
+       decode(insured_country,'US','United States','USA','United States','CAN','Canada', 'GBR','United Kingdom','BMU','Bermuda','MEX','Mexico','IRL','Ireland', NULL,'United States',insured_country) AS Insured_Country,
+       nvl(currency_iso_code,'USD') as currency_code,
+       nvl(gross_premium_original,0) as gross_premium_original,
+       nvl(commission_amount_original,0) as commission_amount_original,
+       nvl(surcharge_original,0) as surcharge_original,
+       nvl(tax_original,0) as tax_original,
+       nvl(handling_fee_original,0) as handling_fee_original,
+       nvl(mcare_original,0) as mcare_original,
+       nvl(misc_fee_original,0) as misc_fee_original,
+       nvl(policy_admin_fee_original,0) as policy_admin_fee_original,
+       nvl(net_due_amount_original,0) as net_due_amount_original,
+       nvl(tot_payments_applied_amt_orig,0) as tot_payments_applied_amt_orig, 
+       nvl(net_due_amount_original,0) - nvl(tot_payments_applied_amt_orig,0) as balance_due_orig, 
+       subproduct, productionsegment, comments,IsProgram , payment_due_date
+from 
+(select insured_name,customer_prodid,customer_entity_name,a.carrier,payment_due_date,
+            gross_prm,comm_amt,surcharge,state_tax,handling_fee,mcare,misc_fee,policy_admin_fee,net_due_amt,insured_country,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then gross_prm else gross_premium_original end as gross_premium_original,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then comm_amt else commission_amount_original end as commission_amount_original,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then surcharge else surcharge_original end as surcharge_original,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then state_tax else tax_original end as tax_original,
+            handling_fee as handling_fee_original,mcare as mcare_original,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then misc_fee else misc_fee_original end as misc_fee_original,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then policy_admin_fee else policy_admin_fee_original end as policy_admin_fee_original,
+            nvl(t.tot_payments_applied_amt,0) as tot_payments_applied_amt,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then nvl(t.tot_payments_applied_amt,0) else nvl(t.tot_payments_applied_amt_orig,0) end as tot_payments_applied_amt_orig,
+            case when nvl(a.currency_iso_code,'USD') = 'USD' then net_due_amt else nvl(net_due_amount_original,0) end as net_due_amount_original,
+       s.subproduct, ps.productionsegment , to_char(substr(a.notes || ' ' || a.refund_reason,1,2000)) as comments,a.currency_iso_code,
+dw_st.PROGRAMBUSINESS(S.subproduct, S.subprogram, S.SOURCE, S.subprodid) IsProgram,s.subpolicyno,s.subid,x.end_date
+from bill_st.customer_bill_item  a,
+     bill_st.customer_bill c,
+     bill_st.customer cc,
+    submission s, dw_st.productionsegment ps,
+    (select b.bill_item_id,
+            sum(b.payment_applied_amt) as tot_payments_applied_amt,
+               sum(b.payment_applied_amt_original) as tot_payments_applied_amt_orig 
+     from bill_st.payment_applied b,
+          bill_st.bill_payment d,
+          x
+    where b.payment_id=d.payment_id 
+   and trunc(nvl(payment_deposit_date,x.end_date))&lt;=trunc(x.end_date)   
+    and trunc(nvl(payment_applied_date,x.end_date))&lt;=trunc(x.end_date)
+    group by b.bill_item_id)  t, 
+    x
+where   c.bill_id=a.bill_id  
+and t.bill_item_id(+)=a.bill_item_id 
+and trunc(booking_date) &lt;= x.end_date
+and c.customer_id=cc.customer_id
+AND c.subid=s.subid  
+AND s.subproductionsegmentid=ps.productionsegmentid
+and carrier in ('AWAU','AWNAC','CIC','CSIC','DNA','DPUI','DSI','GAIC','PRIC','AWRE','AWIC','AWSLIC','AWSIC','VSIC')
+and cc.customer_prodid &lt;&gt;289 --exclude APA
+and dw_st.PROGRAMBUSINESS(S.subproduct, S.subprogram, S.SOURCE, S.subprodid) = 'Y'
+and decode(insured_country,'US','United States','USA','United States','CAN','Canada', 'GBR','United Kingdom','BMU','Bermuda','MEX','Mexico','IRL','Ireland', NULL,'United States',insured_country) IN ('United States','Canada','United Kingdom','Bermuda','Mexico','Ireland')
+)
+where ((nvl(currency_iso_code, 'USD')='USD' and abs(nvl(net_due_amt,0) - nvl(tot_payments_applied_amt,0)) &gt; 0.1) or 
+        (nvl(currency_iso_code, 'USD')&lt;&gt;'USD' AND abs(nvl(net_due_amount_original,0)-nvl(tot_payments_applied_amt_orig,0))&gt;0.1))
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+--PART3
+
+Union All
+--APA
+SELECT   'A' rectype, customer_entity_name Program_Sort,accname, cc.customer_prodid,cc.customer_entity_name, policy_carrier,
+         policy_number, policy_subid,
+         SUM(gross_prm_usd) as gross_prm_usd,
+         SUM(comm_amt_usd) as comm_amt_usd,
+         SUM(surcharge_usd) as surcharge_usd,
+         SUM(state_tax_usd) as state_tax_usd,
+         SUM(handling_fee_usd) as handling_fee_usd,
+         SUM(mcare_usd) as mcare_usd,
+         SUM(misc_fee_usd) as misc_fee_usd,
+         SUM(policy_admin_fee_usd) as policy_admin_fee_usd,
+         SUM(netdue) as net_due_amt_usd,
+         SUM(totalpaid) as tot_payments_applied_amt_usd,
+         SUM(netdue-totalpaid) as balance_due_usd,
+         insured_country,'USD' as currency_code,
+         SUM(gross_prm_usd) as gross_premium_original,
+         SUM(comm_amt_usd) as commission_amount_original,
+         SUM(surcharge_usd) as surcharge_original,
+         SUM(state_tax_usd) as tax_original,
+         SUM(handling_fee_usd) as handling_fee_original,
+         SUM(mcare_usd) as mcare_original,
+         SUM(misc_fee_usd) as misc_fee_original,
+         SUM(policy_admin_fee_usd) as policy_admin_fee_original,
+         SUM(netdue) as net_due_amount_original,
+         SUM(totalpaid) as tot_payments_applied_amt_orig,
+         SUM(netdue-totalpaid) as balance_due_orig,
+         subproduct, productionsegment, comments, 'Y' IsProgram , duedate as payment_due_date 
+    FROM (SELECT DISTINCT policy_number acc_policy_number,
+                          policy_subid acc_policy_subid, accname, policy_product as Subproduct, policy_prodsegment as productionsegment,
+                          decode(country_iso_code,'US','United States',  'USA','United States',  'CAN','Canada',   'GBR','United Kingdom', 'BMU','Bermuda',  'MEX','Mexico',  'IRL','Ireland',  NULL,'United States','United States') AS insured_country
+                  FROM dw_st.darwin_trx, dw_st.ACCOUNT
+                    WHERE policy_account_number = accid) acc,
+         (SELECT policy_number, policy_subid, policy_carrier,
+                 gross_prm_usd,comm_amt_usd,surcharge_usd,state_tax_usd,handling_fee_usd,mcare_usd,misc_fee_usd,policy_admin_fee_usd,
+                 netdue,0 as totalpaid, comments, duedate
+            FROM x, (SELECT policy_number, policy_subid, carrier_abbrev as policy_carrier, duedate,
+                   SUM (gross_prm_usd) gross_prm_usd,
+                   SUM (comm_amt_usd) comm_amt_usd,
+                   SUM (surcharge_usd) surcharge_usd,
+                   SUM (state_tax_usd) state_tax_usd,
+                   SUM (handling_fee_usd) handling_fee_usd,
+                   SUM (mcare_usd) mcare_usd,
+                   SUM (misc_fee_usd) misc_fee_usd,
+                   SUM (policy_admin_fee_usd) policy_admin_fee_usd,
+                   SUM (netdue) netdue,comments
+                      FROM (SELECT policy_subid, policy_number, carrier_abbrev,policy_product as Subproduct, policy_prodsegment as productionsegment,  
+                                   case when to_char(policy_trx_eff_date,'DD') &lt; to_char(ADD_MONTHS(policy_trx_eff_date,monthsoffset),'DD') then
+                                       case when ADD_MONTHS(policy_trx_eff_date,monthsoffset) &lt; TO_DATE ('01-08-2008 00:00:00', 'DD-MM-YYYY HH24:MI:SS') then
+                                           policy_trx_eff_date + numtoyminterval(monthsoffset, 'month') + 45
+                                       else
+                                           policy_trx_eff_date + numtoyminterval(monthsoffset, 'month') + 60 end
+                                   else
+                                       case when ADD_MONTHS(policy_trx_eff_date,monthsoffset) &lt; TO_DATE ('01-08-2008 00:00:00', 'DD-MM-YYYY HH24:MI:SS') then
+                                           ADD_MONTHS(policy_trx_eff_date,monthsoffset) + 45
+                                       else
+                                           ADD_MONTHS(policy_trx_eff_date,monthsoffset) + 60 end
+                                   end duedate,
+                                       policy_trx_premium_change * pct as gross_prm_usd,
+                                       nvl(policy_trx_commission_amount,0) * pct as comm_amt_usd,
+                                       nvl(policy_trx_surcharge_amount,0) * pct as surcharge_usd,
+                                       0 as state_tax_usd,
+                                       0 as handling_fee_usd,
+                                       0 as mcare_usd,
+                                       0 as misc_fee_usd,
+                                       0 as policy_admin_fee_usd,
+                                   (policy_trx_premium_change - nvl(policy_trx_commission_amount,0) + nvl(policy_trx_surcharge_amount,0)) * pct netdue, 
+                                 policy_trx_comments||' '||policy_trx_reason AS comments
+                              FROM dw_st.darwin_trx,dw_st.dw_carrier, x,
+                                   (SELECT DISTINCT 0 monthsoffset, .35 pct FROM bill_st.payment_type
+                                    UNION ALL
+                                    SELECT DISTINCT 3 monthsoffset, .22 pct FROM bill_st.payment_type
+                                    UNION ALL
+                                    SELECT DISTINCT 6 monthsoffset, .22 pct FROM bill_st.payment_type
+                                    UNION ALL
+                                    SELECT DISTINCT 9 monthsoffset, .21 pct FROM bill_st.payment_type)
+                             WHERE policy_producer_number = 289
+                              and trunc(policy_trx_booking_date) &lt;= x.end_date                            
+                               and policy_bill_plan_id = 2
+                               and policy_carrier = dw_carrier.carrier
+                               and carrier_abbrev in ('AWAU','AWNAC','CIC','CSIC','DNA','DPUI','DSI','GAIC','PRIC','AWRE','AWIC','AWSLIC','AWSIC','VSIC')                             
+                              AND decode(country_iso_code,'US','United States',  'USA','United States',  'CAN','Canada',   'GBR','United Kingdom', 'BMU','Bermuda',  'MEX','Mexico',  'IRL','Ireland',  NULL,'United States','United States') IN ('United States','Canada','United Kingdom','Bermuda','Mexico','Ireland') 
+                            ------------------------------------------------------------------------------------
+                            UNION ALL
+                            SELECT policy_subid, policy_number, carrier_abbrev,policy_product as Subproduct, policy_prodsegment as productionsegment,  
+                                   CASE WHEN TRUNC(POLICY_TRX_BOOKING_DATE) &lt; TO_DATE ('01-08-2008 00:00:00', 'DD-MM-YYYY HH24:MI:SS') THEN
+                                       policy_trx_eff_date + 45 else policy_trx_eff_date + 60 end as duedate,
+                                       policy_trx_premium_change as gross_prm_usd,
+                                       nvl(policy_trx_commission_amount,0) as comm_amt_usd,
+                                       nvl(policy_trx_surcharge_amount,0) as surcharge_usd,
+                                       0 as state_tax_usd,
+                                       0 as handling_fee_usd,
+                                       0 as mcare_usd,
+                                       0 as misc_fee_usd,
+                                       0 as policy_admin_fee_usd,
+                                   policy_trx_premium_change - nvl(policy_trx_commission_amount,0) + nvl(policy_trx_surcharge_amount,0) as netdue,
+                                 policy_trx_comments||' '||policy_trx_reason AS comments
+                              FROM dw_st.darwin_trx,dw_st.dw_carrier,x
+                             WHERE policy_producer_number = 289
+                               and trunc(policy_trx_booking_date) &lt;= x.end_date                              
+                               and nvl(policy_bill_plan_id,0) &lt;&gt; 2
+                               and policy_carrier = dw_carrier.carrier
+                              and carrier_abbrev in ('AWAU','AWNAC','CIC','CSIC','DNA','DPUI','DSI','GAIC','PRIC','AWRE','AWIC','AWSLIC','AWSIC','VSIC')
+                              AND decode(country_iso_code,'US','United States',  'USA','United States',  'CAN','Canada',   'GBR','United Kingdom', 'BMU','Bermuda',  'MEX','Mexico',  'IRL','Ireland',  NULL,'United States','United States') IN ('United States','Canada','United Kingdom','Bermuda','Mexico','Ireland')
+                               )      
+                  GROUP BY policy_number,policy_subid,carrier_abbrev,duedate,comments)
+         WHERE TRUNC (duedate) &gt;= TO_DATE ('16-10-2006 00:00:00', 'DD-MM-YYYY HH24:MI:SS')
+-----------------------------------------------------------------------------          
+      UNION ALL
+      SELECT policy_number, subid, carrier as policy_carrier, 0, 0, 0, 0, 0, 0, 0, 0, 0, arpaid as totalpaid, comments, duedate
+        FROM x,(SELECT policy_number, subid, carrier, payment_due_date duedate,
+                     SUM(NVL(t.tot_payments_applied_amt, 0)) AS arpaid, to_char(substr(c.notes || ' ' || c.refund_reason,1,2000)) as comments
+                  FROM bill_st.customer a,bill_st.customer_bill b,bill_st.customer_bill_item c,
+                       (SELECT b.bill_item_id, SUM(b.payment_applied_amt) AS tot_payments_applied_amt
+                            FROM bill_st.payment_applied b,bill_st.bill_payment d, x
+                           WHERE b.payment_id = d.payment_id
+                             AND TRUNC(NVL(payment_deposit_date,x.end_date)) &lt;= TRUNC(x.end_date)
+                             AND TRUNC(NVL(payment_applied_date,x.end_date)) &lt;= TRUNC(x.end_date)
+                        GROUP BY b.bill_item_id) t, x
+                 WHERE a.customer_id = b.customer_id
+                   and b.bill_id = c.bill_id
+                   and customer_prodid = 289
+                   and trunc(booking_date) &lt;= x.end_date
+                   and t.bill_item_id = c.bill_item_id
+                   and carrier in ('AWAU','AWNAC','CIC','CSIC','DNA','DPUI','DSI','GAIC','PRIC','AWRE','AWIC','AWSLIC','AWSIC','VSIC')
+                   and trunc(payment_due_date) &gt;= TO_DATE ('16-10-2006 00:00:00', 'DD-MM-YYYY HH24:MI:SS')
+              GROUP BY policy_number, subid, carrier, payment_due_date,to_char(substr(c.notes || ' ' || c.refund_reason,1,2000)))) main,bill_st.customer cc
+   WHERE policy_number = acc_policy_number
+     AND policy_subid = acc_policy_subid
+     and cc.customer_prodid=289
+GROUP BY policy_number, policy_subid, policy_carrier, subproduct, productionsegment, accname,cc.customer_prodid,cc.customer_entity_name,insured_country,comments,duedate
+HAVING abs(SUM(netdue-totalpaid)) &gt; 0.01 
+AND decode(insured_country,'US','United States',  'USA','United States',  'CAN','Canada',   'GBR','United Kingdom', 'BMU','Bermuda',  'MEX','Mexico',  'IRL','Ireland',  NULL,'United States' ,'United States') IN ('United States','Canada','United Kingdom','Bermuda','Mexico','Ireland')) 
+group by  policy_number,policy_subid,insured_name,customer_prodid,customer_entity_name,policy_carrier,Insured_Country,currency_code,payment_due_date
+having sum(balance_due_usd) &lt;&gt; 0 or sum(balance_due_orig) &lt;&gt; 0) arbal,dw_st.submission sub,dw_st.aw_branch br,x
+where arbal.policy_subid = sub.subid
+and sub.subbranch = br.branchcode
+ORDER BY arbal.policy_number,arbal.policy_subid</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of rows fetched in a batch."
+                  expressionType="Notify"
+                  name="BatchSize">100</property>
+                <property
+                  dataType="System.Int32"
+                  description="Number of pre-fetched rows."
+                  expressionType="Notify"
+                  name="PrefetchCount">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Determines the chunk size allocation for LOB columns"
+                  expressionType="Notify"
+                  name="LobChunkSize">32768</property>
+                <property
+                  dataType="System.Int32"
+                  description="The code page to use when code page information is unavailable from the data source."
+                  expressionType="Notify"
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Int32"
+                  description="The mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">1</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Connections[MSOraConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DRAGON_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DRAGON_DW]"
+                  description="The Oracle runtime connection"
+                  name="MSOraConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output]"
+                  errorRowDisposition="FailComponent"
+                  name="Oracle Source Output"
+                  truncationRowDisposition="FailComponent">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[POLICY_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[POLICY_NUMBER]"
+                      length="4000"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[POLICY_NUMBER]"
+                      name="POLICY_NUMBER" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[POLICY_CARRIER]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[POLICY_CARRIER]"
+                      length="250"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[POLICY_CARRIER]"
+                      name="POLICY_CARRIER" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[BRANCH]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[BRANCH]"
+                      length="15"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[BRANCH]"
+                      name="BRANCH" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SUBEFFDATE]"
+                      dataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SUBEFFDATE]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SUBEFFDATE]"
+                      name="SUBEFFDATE" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SUBEXPDATE]"
+                      dataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SUBEXPDATE]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SUBEXPDATE]"
+                      name="SUBEXPDATE" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[PRODUCER_ID]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[PRODUCER_ID]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[PRODUCER_ID]"
+                      name="PRODUCER_ID" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[PRODUCER_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[PRODUCER_NAME]"
+                      length="500"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[PRODUCER_NAME]"
+                      name="PRODUCER_NAME" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[INSURED_COUNTRY]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[INSURED_COUNTRY]"
+                      length="200"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[INSURED_COUNTRY]"
+                      name="INSURED_COUNTRY" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[CURRENCY_CODE]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[CURRENCY_CODE]"
+                      length="3"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[CURRENCY_CODE]"
+                      name="CURRENCY_CODE" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[GROSS_PRM_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[GROSS_PRM_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[GROSS_PRM_USD]"
+                      name="GROSS_PRM_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[COMM_AMT_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[COMM_AMT_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[COMM_AMT_USD]"
+                      name="COMM_AMT_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SURCHARGE_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SURCHARGE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SURCHARGE_USD]"
+                      name="SURCHARGE_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[STATE_TAX_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[STATE_TAX_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[STATE_TAX_USD]"
+                      name="STATE_TAX_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[HANDLING_FEE_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[HANDLING_FEE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[HANDLING_FEE_USD]"
+                      name="HANDLING_FEE_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[MCARE_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[MCARE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[MCARE_USD]"
+                      name="MCARE_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[MISC_FEE_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[MISC_FEE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[MISC_FEE_USD]"
+                      name="MISC_FEE_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[POLICY_ADMIN_FEE_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[POLICY_ADMIN_FEE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[POLICY_ADMIN_FEE_USD]"
+                      name="POLICY_ADMIN_FEE_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[NET_DUE_AMT_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[NET_DUE_AMT_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[NET_DUE_AMT_USD]"
+                      name="NET_DUE_AMT_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[TOT_PAYMENTS_APPLIED_AMT_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[TOT_PAYMENTS_APPLIED_AMT_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[TOT_PAYMENTS_APPLIED_AMT_USD]"
+                      name="TOT_PAYMENTS_APPLIED_AMT_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[BALANCE_DUE_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[BALANCE_DUE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[BALANCE_DUE_USD]"
+                      name="BALANCE_DUE_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[GROSS_PREMIUM_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[GROSS_PREMIUM_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[GROSS_PREMIUM_ORIGINAL]"
+                      name="GROSS_PREMIUM_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[COMMISSION_AMOUNT_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[COMMISSION_AMOUNT_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[COMMISSION_AMOUNT_ORIGINAL]"
+                      name="COMMISSION_AMOUNT_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SURCHARGE_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SURCHARGE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SURCHARGE_ORIGINAL]"
+                      name="SURCHARGE_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[TAX_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[TAX_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[TAX_ORIGINAL]"
+                      name="TAX_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[HANDLING_FEE_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[HANDLING_FEE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[HANDLING_FEE_ORIGINAL]"
+                      name="HANDLING_FEE_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[MCARE_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[MCARE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[MCARE_ORIGINAL]"
+                      name="MCARE_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[MISC_FEE_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[MISC_FEE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[MISC_FEE_ORIGINAL]"
+                      name="MISC_FEE_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[POLICY_ADMIN_FEE_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[POLICY_ADMIN_FEE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[POLICY_ADMIN_FEE_ORIGINAL]"
+                      name="POLICY_ADMIN_FEE_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[NET_DUE_AMOUNT_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[NET_DUE_AMOUNT_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[NET_DUE_AMOUNT_ORIGINAL]"
+                      name="NET_DUE_AMOUNT_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[TOT_PAYMENTS_APPLIED_AMT_ORIG]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[TOT_PAYMENTS_APPLIED_AMT_ORIG]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[TOT_PAYMENTS_APPLIED_AMT_ORIG]"
+                      name="TOT_PAYMENTS_APPLIED_AMT_ORIG" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[BALANCE_DUE_ORIG]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[BALANCE_DUE_ORIG]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[BALANCE_DUE_ORIG]"
+                      name="BALANCE_DUE_ORIG" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[REPORTING_PERIOD]"
+                      dataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[REPORTING_PERIOD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[REPORTING_PERIOD]"
+                      name="REPORTING_PERIOD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SETTLEMENT_DUE_DATE]"
+                      dataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SETTLEMENT_DUE_DATE]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].Columns[SETTLEMENT_DUE_DATE]"
+                      name="SETTLEMENT_DUE_DATE" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[POLICY_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="4000"
+                      name="POLICY_NUMBER" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[POLICY_CARRIER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="POLICY_CARRIER" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[BRANCH]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="BRANCH" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SUBEFFDATE]"
+                      dataType="dbTimeStamp"
+                      name="SUBEFFDATE" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SUBEXPDATE]"
+                      dataType="dbTimeStamp"
+                      name="SUBEXPDATE" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[PRODUCER_ID]"
+                      dataType="r8"
+                      name="PRODUCER_ID" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[PRODUCER_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="500"
+                      name="PRODUCER_NAME" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[INSURED_COUNTRY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="INSURED_COUNTRY" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[CURRENCY_CODE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="CURRENCY_CODE" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[GROSS_PRM_USD]"
+                      dataType="r8"
+                      name="GROSS_PRM_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[COMM_AMT_USD]"
+                      dataType="r8"
+                      name="COMM_AMT_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SURCHARGE_USD]"
+                      dataType="r8"
+                      name="SURCHARGE_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[STATE_TAX_USD]"
+                      dataType="r8"
+                      name="STATE_TAX_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[HANDLING_FEE_USD]"
+                      dataType="r8"
+                      name="HANDLING_FEE_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[MCARE_USD]"
+                      dataType="r8"
+                      name="MCARE_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[MISC_FEE_USD]"
+                      dataType="r8"
+                      name="MISC_FEE_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[POLICY_ADMIN_FEE_USD]"
+                      dataType="r8"
+                      name="POLICY_ADMIN_FEE_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[NET_DUE_AMT_USD]"
+                      dataType="r8"
+                      name="NET_DUE_AMT_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[TOT_PAYMENTS_APPLIED_AMT_USD]"
+                      dataType="r8"
+                      name="TOT_PAYMENTS_APPLIED_AMT_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[BALANCE_DUE_USD]"
+                      dataType="r8"
+                      name="BALANCE_DUE_USD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[GROSS_PREMIUM_ORIGINAL]"
+                      dataType="r8"
+                      name="GROSS_PREMIUM_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[COMMISSION_AMOUNT_ORIGINAL]"
+                      dataType="r8"
+                      name="COMMISSION_AMOUNT_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SURCHARGE_ORIGINAL]"
+                      dataType="r8"
+                      name="SURCHARGE_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[TAX_ORIGINAL]"
+                      dataType="r8"
+                      name="TAX_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[HANDLING_FEE_ORIGINAL]"
+                      dataType="r8"
+                      name="HANDLING_FEE_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[MCARE_ORIGINAL]"
+                      dataType="r8"
+                      name="MCARE_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[MISC_FEE_ORIGINAL]"
+                      dataType="r8"
+                      name="MISC_FEE_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[POLICY_ADMIN_FEE_ORIGINAL]"
+                      dataType="r8"
+                      name="POLICY_ADMIN_FEE_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[NET_DUE_AMOUNT_ORIGINAL]"
+                      dataType="r8"
+                      name="NET_DUE_AMOUNT_ORIGINAL" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[TOT_PAYMENTS_APPLIED_AMT_ORIG]"
+                      dataType="r8"
+                      name="TOT_PAYMENTS_APPLIED_AMT_ORIG" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[BALANCE_DUE_ORIG]"
+                      dataType="r8"
+                      name="BALANCE_DUE_ORIG" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[REPORTING_PERIOD]"
+                      dataType="dbTimeStamp"
+                      name="REPORTING_PERIOD" />
+                    <externalMetadataColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SETTLEMENT_DUE_DATE]"
+                      dataType="dbTimeStamp"
+                      name="SETTLEMENT_DUE_DATE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output]"
+                  isErrorOut="true"
+                  name="Oracle Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[POLICY_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[POLICY_NUMBER]"
+                      length="4000"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[POLICY_NUMBER]"
+                      name="POLICY_NUMBER" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[POLICY_CARRIER]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[POLICY_CARRIER]"
+                      length="250"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[POLICY_CARRIER]"
+                      name="POLICY_CARRIER" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[BRANCH]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[BRANCH]"
+                      length="15"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[BRANCH]"
+                      name="BRANCH" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[SUBEFFDATE]"
+                      dataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SUBEFFDATE]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[SUBEFFDATE]"
+                      name="SUBEFFDATE" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[SUBEXPDATE]"
+                      dataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SUBEXPDATE]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[SUBEXPDATE]"
+                      name="SUBEXPDATE" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[PRODUCER_ID]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[PRODUCER_ID]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[PRODUCER_ID]"
+                      name="PRODUCER_ID" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[PRODUCER_NAME]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[PRODUCER_NAME]"
+                      length="500"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[PRODUCER_NAME]"
+                      name="PRODUCER_NAME" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[INSURED_COUNTRY]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[INSURED_COUNTRY]"
+                      length="200"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[INSURED_COUNTRY]"
+                      name="INSURED_COUNTRY" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[CURRENCY_CODE]"
+                      codePage="1252"
+                      dataType="str"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[CURRENCY_CODE]"
+                      length="3"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[CURRENCY_CODE]"
+                      name="CURRENCY_CODE" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[GROSS_PRM_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[GROSS_PRM_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[GROSS_PRM_USD]"
+                      name="GROSS_PRM_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[COMM_AMT_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[COMM_AMT_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[COMM_AMT_USD]"
+                      name="COMM_AMT_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[SURCHARGE_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SURCHARGE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[SURCHARGE_USD]"
+                      name="SURCHARGE_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[STATE_TAX_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[STATE_TAX_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[STATE_TAX_USD]"
+                      name="STATE_TAX_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[HANDLING_FEE_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[HANDLING_FEE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[HANDLING_FEE_USD]"
+                      name="HANDLING_FEE_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[MCARE_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[MCARE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[MCARE_USD]"
+                      name="MCARE_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[MISC_FEE_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[MISC_FEE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[MISC_FEE_USD]"
+                      name="MISC_FEE_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[POLICY_ADMIN_FEE_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[POLICY_ADMIN_FEE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[POLICY_ADMIN_FEE_USD]"
+                      name="POLICY_ADMIN_FEE_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[NET_DUE_AMT_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[NET_DUE_AMT_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[NET_DUE_AMT_USD]"
+                      name="NET_DUE_AMT_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[TOT_PAYMENTS_APPLIED_AMT_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[TOT_PAYMENTS_APPLIED_AMT_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[TOT_PAYMENTS_APPLIED_AMT_USD]"
+                      name="TOT_PAYMENTS_APPLIED_AMT_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[BALANCE_DUE_USD]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[BALANCE_DUE_USD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[BALANCE_DUE_USD]"
+                      name="BALANCE_DUE_USD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[GROSS_PREMIUM_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[GROSS_PREMIUM_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[GROSS_PREMIUM_ORIGINAL]"
+                      name="GROSS_PREMIUM_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[COMMISSION_AMOUNT_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[COMMISSION_AMOUNT_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[COMMISSION_AMOUNT_ORIGINAL]"
+                      name="COMMISSION_AMOUNT_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[SURCHARGE_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SURCHARGE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[SURCHARGE_ORIGINAL]"
+                      name="SURCHARGE_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[TAX_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[TAX_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[TAX_ORIGINAL]"
+                      name="TAX_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[HANDLING_FEE_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[HANDLING_FEE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[HANDLING_FEE_ORIGINAL]"
+                      name="HANDLING_FEE_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[MCARE_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[MCARE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[MCARE_ORIGINAL]"
+                      name="MCARE_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[MISC_FEE_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[MISC_FEE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[MISC_FEE_ORIGINAL]"
+                      name="MISC_FEE_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[POLICY_ADMIN_FEE_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[POLICY_ADMIN_FEE_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[POLICY_ADMIN_FEE_ORIGINAL]"
+                      name="POLICY_ADMIN_FEE_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[NET_DUE_AMOUNT_ORIGINAL]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[NET_DUE_AMOUNT_ORIGINAL]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[NET_DUE_AMOUNT_ORIGINAL]"
+                      name="NET_DUE_AMOUNT_ORIGINAL" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[TOT_PAYMENTS_APPLIED_AMT_ORIG]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[TOT_PAYMENTS_APPLIED_AMT_ORIG]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[TOT_PAYMENTS_APPLIED_AMT_ORIG]"
+                      name="TOT_PAYMENTS_APPLIED_AMT_ORIG" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[BALANCE_DUE_ORIG]"
+                      dataType="r8"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[BALANCE_DUE_ORIG]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[BALANCE_DUE_ORIG]"
+                      name="BALANCE_DUE_ORIG" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[REPORTING_PERIOD]"
+                      dataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[REPORTING_PERIOD]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[REPORTING_PERIOD]"
+                      name="REPORTING_PERIOD" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[SETTLEMENT_DUE_DATE]"
+                      dataType="dbTimeStamp"
+                      externalMetadataColumnId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output].ExternalColumns[SETTLEMENT_DUE_DATE]"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[SETTLEMENT_DUE_DATE]"
+                      name="SETTLEMENT_DUE_DATE" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table.Paths[Oracle Source Output]"
+              endId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Oracle Source Output"
+              startId="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source.Outputs[Oracle Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Insert current quarter data into ifrs_receivables_dragon table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{0E60AD0F-E67B-49B0-8806-0B7CB2A105DF}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Insert current quarter data into ifrs_receivables_dragon table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CEFA830D-49D1-4EC2-A325-4A8B01AE8BD1}"
+          SQLTask:SqlStatementSource="UPDATE  [EDW_PREPROD].[dbo].[ifrs_receivables_dragon_raw_data]&#xA;SET  [POLICY_CARRIER] = 'DSI'&#xA;WHERE [POLICY_CARRIER] = 'AWSLIC'&#xA;&#xA;UPDATE  [EDW_PREPROD].[dbo].[ifrs_receivables_dragon_raw_data]&#xA;SET  [POLICY_CARRIER] = 'DNA'&#xA;WHERE [POLICY_CARRIER] = 'AWSIC'&#xA;&#xA;UPDATE  [EDW_PREPROD].[dbo].[ifrs_receivables_dragon_raw_data]&#xA;SET  [POLICY_CARRIER] = 'AWRE'&#xA;WHERE [POLICY_CARRIER] = 'AWIC'&#xA;&#xA;UPDATE  [EDW_PREPROD].[dbo].[ifrs_receivables_dragon_raw_data]&#xA;SET  [POLICY_CARRIER] = 'NUIC'&#xA;WHERE [POLICY_CARRIER] = 'AWNAC'&#xA;&#xA;truncate table [EDW_PREPROD].[dbo].[ifrs_DragonARLcodeLookup]&#xA;&#xA;insert into [EDW_PREPROD].[dbo].[ifrs_DragonARLcodeLookup]&#xA;SELECT distinct &#xA;       pol.[PLCY_NBR]&#xA;      ,MAP_TRX_BRCH.[TXN_BRCH_CD]&#xA;      ,MAP_TRX_BRCH.[TXN_BRCH_NAME]&#xA;      ,TRX_INSURER.[TRANSACTION_INSURER_CODE]&#xA;      ,TRX_INSURER.[TRANSACTION_INSURER_NAME]&#xA;      ,ASSRD.[TRANSACTION_ASSURED_CODE]&#xA;      ,ASSRD.[TRANSACTION_ASSURED_NAME]&#xA;      ,rs.[MBU]&#xA;      ,rs.[L01]&#xA;      ,rs.[L02]&#xA;      ,rs.[L03]&#xA;      ,rs.[L04]&#xA;      ,rs.[L05]&#xA;      ,rs.[L06]&#xA;      ,rs.[L07]&#xA;      ,rs.[L08]&#xA;      ,rs.[L09]&#xA;      ,rs.[L10]&#xA;      ,rs.[GD1]&#xA;      ,rs.[GD8]&#xA;  FROM [EDW_PREPROD].[WHSUSR].[RS_DIRECT_UNDERWRITING] rs&#xA;  LEFT JOIN AW_EDW.dbo.forcebatch AS fb ON 1 = 0&#xA;  INNER JOIN EDW_PREPROD.dbo.MAP_POLICY_DIRECT pol on rs.DIRECT_MSTR_PLCY_OID = pol.BE_ID&#xA;  INNER JOIN EDW_PREPROD.dbo.MAP_TRANSACTION_INSURER_EDW TRX_INSURER ON RS.TRANSACTION_INSURER_OID = TRX_INSURER.BE_ID AND TRX_INSURER.END_DATE = '12/31/9999'&#xA;  INNER JOIN EDW_PREPROD.dbo.MAP_TRX_BRCH MAP_TRX_BRCH ON RS.TXN_BRCH_OID = MAP_TRX_BRCH.BE_ID AND MAP_TRX_BRCH.END_DATE = '12/31/9999'&#xA;  INNER JOIN EDW_PREPROD.dbo.MAP_TRANSACTION_ASSURED_EDW ASSRD ON pol.ASSRD_CD=ASSRD.TRANSACTION_ASSURED_CODE collate database_default AND ASSRD.END_DATE='12/31/9999'&#xA;  where rs.source_key = 3 and rs.premiumusd &lt;&gt; 0&#xA;&#xA;update arbal&#xA;set POLICY_CARRIER = look2.[TRANSACTION_INSURER_CODE],&#xA;BRANCH = look2.[TXN_BRCH_CD]&#xA;  FROM [EDW_PREPROD].[dbo].[ifrs_receivables_dragon_raw_data] arbal&#xA;  left outer join [EDW_PREPROD].[dbo].[ifrs_DragonARLcodeLookup] look&#xA;  on arbal.policy_number collate database_default = look.[PLCY_NBR]&#xA;  and arbal.branch collate database_default = look.[TXN_BRCH_CD]&#xA;  and arbal.policy_carrier collate database_default = look.[TRANSACTION_INSURER_CODE]&#xA;  left outer join [EDW_PREPROD].[dbo].[ifrs_DragonARLcodeLookup] look2&#xA;  on arbal.policy_number collate database_default = look2.[PLCY_NBR]&#xA;where look.[PLCY_NBR] is null&#xA;&#xA;declare @v_current_period date&#xA;&#xA;set @v_current_period = (select distinct [reporting_period] from [EDW_PREPROD].[dbo].[ifrs_receivables_dragon_raw_data])&#xA;&#xA;delete from [EDW_PREPROD].[dbo].[ifrs_receivables_dragon]&#xA;where [reporting_period] = @v_current_period&#xA;&#xA;INSERT INTO [EDW_PREPROD].[dbo].[ifrs_receivables_dragon]&#xA;           ([POLICY_NUMBER]&#xA;           ,[POLICY_CARRIER]&#xA;           ,[BRANCH]&#xA;           ,[SUBEFFDATE]&#xA;           ,[SUBEXPDATE]&#xA;           ,[PRODUCER_ID]&#xA;           ,[PRODUCER_NAME]&#xA;           ,[INSURED_COUNTRY]&#xA;           ,[CURRENCY_CODE]&#xA;           ,[GROSS_PRM_USD]&#xA;           ,[COMM_AMT_USD]&#xA;           ,[SURCHARGE_USD]&#xA;           ,[STATE_TAX_USD]&#xA;           ,[HANDLING_FEE_USD]&#xA;           ,[MCARE_USD]&#xA;           ,[MISC_FEE_USD]&#xA;           ,[POLICY_ADMIN_FEE_USD]&#xA;           ,[NET_DUE_AMT_USD]&#xA;           ,[TOT_PAYMENTS_APPLIED_AMT_USD]&#xA;           ,[BALANCE_DUE_USD]&#xA;           ,[GROSS_PREMIUM_ORIGINAL]&#xA;           ,[COMMISSION_AMOUNT_ORIGINAL]&#xA;           ,[SURCHARGE_ORIGINAL]&#xA;           ,[TAX_ORIGINAL]&#xA;           ,[HANDLING_FEE_ORIGINAL]&#xA;           ,[MCARE_ORIGINAL]&#xA;           ,[MISC_FEE_ORIGINAL]&#xA;           ,[POLICY_ADMIN_FEE_ORIGINAL]&#xA;           ,[NET_DUE_AMOUNT_ORIGINAL]&#xA;           ,[TOT_PAYMENTS_APPLIED_AMT_ORIG]&#xA;           ,[BALANCE_DUE_ORIG]&#xA;           ,[reporting_period]&#xA;&#x9;&#x9;   ,[SETTLEMENT_DUE_DATE])&#xA;SELECT [POLICY_NUMBER]&#xA;      ,[POLICY_CARRIER]&#xA;      ,[BRANCH]&#xA;      ,[SUBEFFDATE]&#xA;      ,[SUBEXPDATE]&#xA;      ,[PRODUCER_ID]&#xA;      ,[PRODUCER_NAME]&#xA;      ,[INSURED_COUNTRY]&#xA;      ,[CURRENCY_CODE]&#xA;      ,sum([GROSS_PRM_USD]) as [GROSS_PRM_USD]&#xA;      ,sum([COMM_AMT_USD]) as [COMM_AMT_USD]&#xA;      ,sum([SURCHARGE_USD]) as [SURCHARGE_USD]&#xA;      ,sum([STATE_TAX_USD]) as [STATE_TAX_USD]&#xA;      ,sum([HANDLING_FEE_USD]) as [HANDLING_FEE_USD]&#xA;      ,sum([MCARE_USD]) as [MCARE_USD]&#xA;      ,sum([MISC_FEE_USD]) as [MISC_FEE_USD]&#xA;      ,sum([POLICY_ADMIN_FEE_USD]) as [POLICY_ADMIN_FEE_USD]&#xA;      ,sum([NET_DUE_AMT_USD]) as [NET_DUE_AMT_USD]&#xA;      ,sum([TOT_PAYMENTS_APPLIED_AMT_USD]) as [TOT_PAYMENTS_APPLIED_AMT_USD]&#xA;      ,sum([BALANCE_DUE_USD]) as [BALANCE_DUE_USD]&#xA;      ,sum([GROSS_PREMIUM_ORIGINAL]) as [GROSS_PREMIUM_ORIGINAL]&#xA;      ,sum([COMMISSION_AMOUNT_ORIGINAL]) as [COMMISSION_AMOUNT_ORIGINAL]&#xA;      ,sum([SURCHARGE_ORIGINAL]) as [SURCHARGE_ORIGINAL]&#xA;      ,sum([TAX_ORIGINAL]) as [TAX_ORIGINAL]&#xA;      ,sum([HANDLING_FEE_ORIGINAL]) as [HANDLING_FEE_ORIGINAL]&#xA;      ,sum([MCARE_ORIGINAL]) as [MCARE_ORIGINAL]&#xA;      ,sum([MISC_FEE_ORIGINAL]) as [MISC_FEE_ORIGINAL]&#xA;      ,sum([POLICY_ADMIN_FEE_ORIGINAL]) as [POLICY_ADMIN_FEE_ORIGINAL]&#xA;      ,sum([NET_DUE_AMOUNT_ORIGINAL]) as [NET_DUE_AMOUNT_ORIGINAL]&#xA;      ,sum([TOT_PAYMENTS_APPLIED_AMT_ORIG]) as [TOT_PAYMENTS_APPLIED_AMT_ORIG]&#xA;      ,sum([BALANCE_DUE_ORIG]) as [BALANCE_DUE_ORIG]&#xA;      ,[reporting_period]&#xA;&#x9;  ,[SETTLEMENT_DUE_DATE]&#xA;  FROM [EDW_PREPROD].[dbo].[ifrs_receivables_dragon_raw_data]&#xA;  group by [POLICY_NUMBER]&#xA;      ,[POLICY_CARRIER]&#xA;      ,[BRANCH]&#xA;      ,[SUBEFFDATE]&#xA;      ,[SUBEXPDATE]&#xA;      ,[PRODUCER_ID]&#xA;      ,[PRODUCER_NAME]&#xA;      ,[INSURED_COUNTRY]&#xA;      ,[CURRENCY_CODE]&#xA;      ,[reporting_period]&#xA;&#x9;  ,[SETTLEMENT_DUE_DATE]&#xA;order by 1&#xA;&#xA;update arbal&#xA;set AssuredCode = look.TRANSACTION_ASSURED_CODE,&#xA;    AssuredName = look.TRANSACTION_ASSURED_NAME,&#xA; MBU = look.MBU,&#xA; L01 = look.L01,&#xA; L02 = look.L02,&#xA; L03 = look.L03,&#xA; L04 = look.L04,&#xA; L05 = look.L05,&#xA; L06 = look.L06,&#xA; L07 = look.L07,&#xA; L08 = look.L08,&#xA; L09 = look.L09,&#xA; L10 = look.L10,&#xA; GD1 = look.GD1,&#xA; GD8 = look.GD8&#xA;  FROM [EDW_PREPROD].[dbo].[ifrs_receivables_dragon] arbal&#xA;  inner join [EDW_PREPROD].[dbo].[ifrs_DragonARLcodeLookup] look&#xA;  on arbal.policy_number collate database_default = look.[PLCY_NBR]&#xA;  and arbal.branch collate database_default = look.[TXN_BRCH_CD]&#xA;  and arbal.policy_carrier collate database_default = look.[TRANSACTION_INSURER_CODE]&#xA;  and arbal.reporting_period = @v_current_period&#xA;&#xA;update [EDW_PREPROD].[dbo].[ifrs_receivables_dragon]&#xA;set [BALANCE_DUE_PREM_USD] = case when [NET_DUE_AMT_USD] = 0 then [BALANCE_DUE_USD] else case when [TOT_PAYMENTS_APPLIED_AMT_USD] = 0 then [BALANCE_DUE_USD]-[COMM_AMT_USD] else [BALANCE_DUE_USD] - ([COMM_AMT_USD] - round([COMM_AMT_USD]*([TOT_PAYMENTS_APPLIED_AMT_USD]/[NET_DUE_AMT_USD]),2)) end end,&#xA;    [BALANCE_DUE_COMM_USD] = case when [NET_DUE_AMT_USD] = 0 then 0 else case when [TOT_PAYMENTS_APPLIED_AMT_USD] = 0 then [COMM_AMT_USD] else [COMM_AMT_USD] - round([COMM_AMT_USD]*([TOT_PAYMENTS_APPLIED_AMT_USD]/[NET_DUE_AMT_USD]),2) end end,&#xA;    [BALANCE_DUE_PREM_ORIGINAL] = case when [NET_DUE_AMOUNT_ORIGINAL] = 0 then [BALANCE_DUE_ORIG] else case when [TOT_PAYMENTS_APPLIED_AMT_ORIG] = 0 then [BALANCE_DUE_ORIG]-[COMMISSION_AMOUNT_ORIGINAL] else [BALANCE_DUE_ORIG] - ([COMMISSION_AMOUNT_ORIGINAL] - round([COMMISSION_AMOUNT_ORIGINAL]*([TOT_PAYMENTS_APPLIED_AMT_ORIG]/[NET_DUE_AMOUNT_ORIGINAL]),2)) end end,&#xA;    [BALANCE_DUE_COMM_ORIGINAL] = case when [NET_DUE_AMOUNT_ORIGINAL] = 0 then 0 else case when [TOT_PAYMENTS_APPLIED_AMT_ORIG] = 0 then [COMMISSION_AMOUNT_ORIGINAL] else [COMMISSION_AMOUNT_ORIGINAL] - round([COMMISSION_AMOUNT_ORIGINAL]*([TOT_PAYMENTS_APPLIED_AMT_ORIG]/[NET_DUE_AMOUNT_ORIGINAL]),2) end end&#xA;where reporting_period = @v_current_period&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate ifrs_receivables_dragon_raw_data table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{63D9B4BA-16B1-4E3A-B0F7-DFD18B98B911}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate ifrs_receivables_dragon_raw_data table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CEFA830D-49D1-4EC2-A325-4A8B01AE8BD1}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [EDW_PREPROD].[dbo].[ifrs_receivables_dragon_raw_data]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{A22B47B4-FBEC-44CF-B01B-58349876879D}"
+      DTS:From="Package\Truncate ifrs_receivables_dragon_raw_data table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{212267D4-CFE0-462A-A36F-047B8457AE23}"
+      DTS:From="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Insert current quarter data into ifrs_receivables_dragon table" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{39FFF02D-E27C-4816-9207-66D5CF008F98}"
+      DTS:EventID="107215756"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{06D8B2DB-9E42-46FE-8B49-C7813AE9A7A9}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">0</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables />
+    </DTS:EventHandler>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnTaskFailed]"
+      DTS:CreationName="OnTaskFailed"
+      DTS:DTSID="{34FC8162-1ADC-49F2-BD0E-11C09AC251C1}"
+      DTS:EventID="524294"
+      DTS:EventName="OnTaskFailed"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{049115EF-AA31-4240-B1AC-6FE5565840E2}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnTaskFailed]\SqlInsertErrorLog"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:Disabled="True"
+          DTS:DTSID="{39415764-DEF0-42C7-9219-E8767E4786E0}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SqlInsertErrorLog"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:DTSID="{C09FD5C8-5903-475B-8AF8-507014BE3E4D}"
+              DTS:IncludeInDebugDump="2345"
+              DTS:Namespace="User"
+              DTS:ObjectName="ERROR_DESCRIPTION">
+              <DTS:VariableValue
+                DTS:DataType="8"
+                xml:space="preserve"></DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{CEFA830D-49D1-4EC2-A325-4A8B01AE8BD1}"
+              SQLTask:SqlStatementSource="EXEC etl.[dbo].[insert_error_log]&#xA;  @called_from_catch_block = 0,&#xA;  @process_name = ?,&#xA;  @object_name =  ?,&#xA;  @user_message = ?,&#xA;  @SQLErrorNumber = ?,&#xA;  @SQLErrorProcedure = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::StartTime"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ERROR_DESCRIPTION"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="417,42"
+          Id="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table"
+          TopLeft="60,183" />
+        <NodeLayout
+          Size="367,42"
+          Id="Package\Insert current quarter data into ifrs_receivables_dragon table"
+          TopLeft="70,300" />
+        <NodeLayout
+          Size="311,42"
+          Id="Package\Truncate ifrs_receivables_dragon_raw_data table"
+          TopLeft="62,60" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="217.5,102">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="51,81"
+              Start="0,0"
+              End="51,73.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,36.5"
+                    Point2="0,40.5"
+                    Point3="4,40.5" />
+                  <mssgle:LineSegment
+                    End="47,40.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="47,40.5"
+                    Point2="51,40.5"
+                    Point3="51,44.5" />
+                  <mssgle:LineSegment
+                    End="51,73.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="268.5,225">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-15,75"
+              Start="0,0"
+              End="-15,67.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.5"
+                    Point2="0,37.5"
+                    Point3="-4,37.5" />
+                  <mssgle:LineSegment
+                    End="-11,37.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-11,37.5"
+                    Point2="-15,37.5"
+                    Point3="-15,41.5" />
+                  <mssgle:LineSegment
+                    End="-15,67.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnTaskFailed]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="135.773584905661,43.9245283018868"
+          Id="Package.EventHandlers[OnTaskFailed]\SqlInsertErrorLog"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="144,42"
+          Id="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\Oracle Source"
+          TopLeft="162,76" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination"
+          TopLeft="157,193" />
+        <EdgeLayout
+          Id="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table.Paths[Oracle Source Output]"
+          TopLeft="234,118">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.5,75"
+              Start="0,0"
+              End="8.5,67.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.5"
+                    Point2="0,37.5"
+                    Point3="4,37.5" />
+                  <mssgle:LineSegment
+                    End="4.5,37.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.5,37.5"
+                    Point2="8.5,37.5"
+                    Point3="8.5,41.5" />
+                  <mssgle:LineSegment
+                    End="8.5,67.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\extract AR data from dragon to ifrs_receivables_dragon_raw_data table\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

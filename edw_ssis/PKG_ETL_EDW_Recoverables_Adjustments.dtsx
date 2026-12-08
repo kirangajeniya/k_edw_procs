@@ -1,0 +1,2872 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/17/2014 10:16:24 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWNYDDWSIS01"
+  DTS:CreatorName="AWACGBL\admin-kebroderick"
+  DTS:DTSID="{57907DD5-9636-4542-A6BE-94BB11B81695}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3002.107"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="PKG_ETL_EDW_Recoverables_Adjustments"
+  DTS:PackageType="5"
+  DTS:VersionBuild="215"
+  DTS:VersionGUID="{63C5FFBF-0010-4D7B-8B6D-E67B44E57EAC}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AW_SRC]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{BD7D5CBE-25F7-4D18-8483-CC58515BE127}"
+      DTS:ObjectName="AW_SRC">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW;Initial Catalog=AW_SRC;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AW_STG]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{0908C163-43C2-4759-A6E2-9B487B562EFB}"
+      DTS:ObjectName="AW_STG">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW;Initial Catalog=AW_STG;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ConfigConn]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{0f70b529-2f80-4e4d-8a92-b1f864626edf}"
+      DTS:ObjectName="ConfigConn">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=dw;Initial Catalog=ETL;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=false;Application Name=SSIS-insight OB load-{2ACD9C5E-265D-43C2-8F0F-867B084007FE}DestinationConnectionOLEDB;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CsvConn]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{0CE4F95C-68F9-4EEA-8280-416F2E8B8492}"
+      DTS:ObjectName="CsvConn">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::varSrcPath]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="6153"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="\\awacgbl.com\awac\Allied\EDW\Recoverables\Adjustments\PRD\manual_adjustments.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Segment"
+              DTS:DTSID="{08FFD8C4-6B90-4030-A678-BEB085964D96}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionInsurerCode"
+              DTS:DTSID="{967C1DCD-9A5A-4306-8042-3F8078EAA3F3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionInsurerName"
+              DTS:DTSID="{1C57E01E-1C3B-4A52-B77B-2EA4F2C017EE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionBranchCode"
+              DTS:DTSID="{252F10F1-6B96-4B52-AF47-E6C67BA15400}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CededPolicyNumber"
+              DTS:DTSID="{C5EC7F83-4E35-4830-9443-F0B7FC2BB46E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PolicySource"
+              DTS:DTSID="{DC6C4D6D-A438-4A32-A757-E4C7F7CE1E18}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ParticipantCode"
+              DTS:DTSID="{695467B0-ECFC-4413-AAF1-622E16D432CD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Participant_Name"
+              DTS:DTSID="{83D94437-9782-495C-A735-E7F0387F198F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FACorTreaty"
+              DTS:DTSID="{D07F3EDA-088B-46A9-82F7-05B6AF8B7BC4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PropertyCasualty"
+              DTS:DTSID="{9B09CC3F-AB5F-4E72-94E9-817EE4E7AE2E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AmountUSD"
+              DTS:DTSID="{B9C7857E-E058-45D3-B99F-8C9F163BEAED}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Period"
+              DTS:DTSID="{CA00CEE9-8C16-462E-9CA9-010606D5E3FF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AdjustmentType"
+              DTS:DTSID="{68638379-5B37-4A6A-855A-957E7096E697}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="L01"
+              DTS:DTSID="{F1363C27-462D-4CB1-B77B-2AAE028B38A8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="L06"
+              DTS:DTSID="{F55A909D-3D55-499C-AAE0-0532BC0AF66F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="MBU"
+              DTS:DTSID="{DB003D21-DCF2-4D0A-B981-B5E178E979EB}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Preprod]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{69F768F5-07B2-4320-8D1A-E6EE297DF7F4}"
+      DTS:ObjectName="Preprod">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW;Initial Catalog=EDW_PREPROD;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="dw_server"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[ConfigConn].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{41320DD6-9F53-418D-8A29-DF19AEDD3574}"
+      DTS:ObjectName="Config_ConfigConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ConfigConn&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;PreprodConn_KAL&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{7E641F87-F1AD-4BFB-A959-6CAE4E2D2C60}"
+      DTS:ObjectName="Config_PreprodConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ConfigConn&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;LookupRecoverablesDropDirectory&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{024F602C-0AB4-44FB-AC2C-6FEE4955A324}"
+      DTS:ObjectName="Config_LookupRecoverableAdjustments" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ConfigConn&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;AwSrcConn_KAL&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{BDF7DC60-BD97-40B1-8843-2138F4FC803E}"
+      DTS:ObjectName="Config_AW_SRC" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ConfigConn&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;AwStgConn_KAL&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{1A575AE7-1311-4900-8F07-E88A0EA3964B}"
+      DTS:ObjectName="Config_AW_STG" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A5F21E12-F6C5-404F-8AA3-7DBB57A80C1D}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="SUBSTRING( @[User::varSrcFile] , 1, FINDSTRING( @[User::varSrcFile], &quot;.&quot;,1)-1) + &quot;.&quot; + @[User::varTimestamp]  + &quot;.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="varDestFile">
+      <DTS:VariableValue
+        DTS:DataType="8">manual_adjustments.20141014102534.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{05C7E2EC-A413-47E7-A8FC-5F33BF871A04}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::varSrcFolder] + &quot;\\&quot; +  &quot;archive\\&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="varDestFolder">
+      <DTS:VariableValue
+        DTS:DataType="8">\\awacgbl.com\awac\Allied\EDW\Recoverables\Adjustments\PRD\archive\</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F8B8557B-75F4-4689-B2EE-AA16D229A6A9}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::varDestFolder] +  @[User::varDestFile]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="varDestPath">
+      <DTS:VariableValue
+        DTS:DataType="8">\\awacgbl.com\awac\Allied\EDW\Recoverables\Adjustments\PRD\archive\manual_adjustments.20141014102534.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{59CA4174-49D8-488E-8B07-B0A599CD2EA0}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="varFileExists">
+      <DTS:VariableValue
+        DTS:DataType="11">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5B53E223-9F88-46C2-92AC-9B0EDDB6A010}"
+      DTS:Expression="&quot;manual_adjustments_&quot; + @[User::varAccountingPeriod]  + &quot;.xlsx&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="varSrcFile">
+      <DTS:VariableValue
+        DTS:DataType="8">manual_adjustments.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{06E31964-AD58-4BAE-8FCE-589BA204CE97}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="varSrcFolder">
+      <DTS:VariableValue
+        DTS:DataType="8">\\awacgbl.com\awac\Allied\EDW\Recoverables\Adjustments\PRD</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EFEABCDA-6168-4A82-AD36-08D944858AE6}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::varSrcFolder] + &quot;\\&quot; +  @[User::varSrcFile]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="varSrcPath">
+      <DTS:VariableValue
+        DTS:DataType="8">\\awacgbl.com\awac\Allied\EDW\Recoverables\Adjustments\PRD\manual_adjustments.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FDAA666C-42DC-4A4C-9A13-D079D5A4163C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="varTimestamp">
+      <DTS:VariableValue
+        DTS:DataType="8">20141014102534</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Foreach Loop Container"
+      DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:Description="Foreach Loop Container"
+      DTS:DTSID="{09EF776C-08FF-4D39-9588-965612F68D47}"
+      DTS:ExecutableType="STOCK:FOREACHLOOP"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Foreach Loop Container">
+      <DTS:ForEachEnumerator
+        DTS:CreationName="Microsoft.ForEachFileEnumerator"
+        DTS:DTSID="{9FD8DABE-3D12-4291-B237-CABA7681E059}"
+        DTS:ObjectName="{9FD8DABE-3D12-4291-B237-CABA7681E059}">
+        <DTS:PropertyExpression
+          DTS:Name="Directory">@[User::varSrcFolder]</DTS:PropertyExpression>
+        <DTS:PropertyExpression
+          DTS:Name="FileSpec">"manual_adjustments_*.csv"</DTS:PropertyExpression>
+        <DTS:ObjectData>
+          <ForEachFileEnumeratorProperties>
+            <FEFEProperty
+              Folder="\\awacgbl.com\awac\Allied\EDW\Recoverables\Adjustments\PRD" />
+            <FEFEProperty
+              FileSpec="manual_adjustments_*.csv" />
+            <FEFEProperty
+              FileNameRetrievalType="1" />
+            <FEFEProperty
+              Recurse="0" />
+          </ForEachFileEnumeratorProperties>
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\Archive File"
+          DTS:CreationName="Microsoft.FileSystemTask"
+          DTS:Description="File System Task"
+          DTS:DTSID="{bc97fda2-2b54-47be-bca0-43b7447f4c04}"
+          DTS:ExecutableType="Microsoft.FileSystemTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Archive File"
+          DTS:TaskContact="File System Task;Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <FileSystemData
+              TaskSourcePath="User::varSrcPath"
+              TaskIsSourceVariable="True"
+              TaskDestinationPath="User::varDestPath"
+              TaskIsDestinationVariable="True" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\Delete File"
+          DTS:CreationName="Microsoft.FileSystemTask"
+          DTS:Description="File System Task"
+          DTS:DTSID="{94ed633b-b28a-4e46-b609-d9f60251c0b5}"
+          DTS:ExecutableType="Microsoft.FileSystemTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Delete File"
+          DTS:TaskContact="File System Task;Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <FileSystemData
+              TaskOperationType="DeleteFile"
+              TaskSourcePath="User::varSrcPath"
+              TaskIsSourceVariable="True" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\Load to AW_SRC"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{77aa9253-4a16-4e55-af5c-52e6aae9ab65}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load to AW_SRC"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  localeId="6153"
+                  name="AW_SRC sun lookup_recoverable_adjustments"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[sun].[LOOKUP_RECOVERABLE_ADJUSTMENTS]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[AW_SRC]"
+                      connectionManagerRefId="Package.ConnectionManagers[AW_SRC]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[Segment]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="Segment"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[Segment]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[Segment]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[Period]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="Period"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[Period]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[Period]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[AdjustmentType]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="AdjustmentType"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[AdjustmentType]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[AdjustmentType]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[AmountUSD]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="AmountUSD"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[AmountUSD]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[AmountUSD]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[FACorTreaty]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="FACorTreaty"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[FACorTreaty]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[FACorTreaty]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[L01]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="L01"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[L01]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[L01]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[L06]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="L06"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[L06]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[L06]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[MBU]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="MBU"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[MBU]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[MBU]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[ParticipantCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="ParticipantCode"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[ParticipantCode]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[ParticipantCode]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[PolicySource]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="PolicySource"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[PolicySource]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[PolicySource]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[PropertyCasualty]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="PropertyCasualty"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[PropertyCasualty]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[PropertyCasualty]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[TransactionBranchCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="TransactionBranchCode"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[TransactionBranchCode]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[TransactionBranchCode]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[TransactionInsurerCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="TransactionInsurerCode"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[TransactionInsurerCode]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[TransactionInsurerCode]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[TransactionInsurerName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="TransactionInsurerName"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[TransactionInsurerName]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[TransactionInsurerName]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[CededPolicyNumber]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="CededPolicyNumber"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[CededPolicyNumber]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[CededPolicyNumber]" />
+                        <inputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].Columns[Participant_Name]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="Participant_Name"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[Participant_Name]"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[Participant_Name]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[Segment]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="Segment" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[TransactionInsurerCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="TransactionInsurerCode" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[TransactionInsurerName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="TransactionInsurerName" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[CededPolicyNumber]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="CededPolicyNumber" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[PolicySource]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="PolicySource" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[ParticipantCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="ParticipantCode" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[FACorTreaty]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="FACorTreaty" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[PropertyCasualty]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="PropertyCasualty" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[AdjustmentType]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="AdjustmentType" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[Period]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="Period" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[AmountUSD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="AmountUSD" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[ParticipantGroup]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="ParticipantGroup" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[Participant_Name]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="Participant_Name" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[ParticipantName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="ParticipantName" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[TransactionBranchCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="TransactionBranchCode" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[L01]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="L01" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[L06]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="L06" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input].ExternalColumns[MBU]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="MBU" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source"
+                  componentClassID="Microsoft.FlatFileSource"
+                  contactInfo="Flat File Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Flat File Source"
+                  localeId="6153"
+                  name="Flat File Source"
+                  usesDispositions="true"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Specifies whether zero-length columns are treated as null."
+                      name="RetainNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                      name="FileNameColumnName"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Connections[FlatFileConnection]"
+                      connectionManagerID="Package.ConnectionManagers[CsvConn]"
+                      connectionManagerRefId="Package.ConnectionManagers[CsvConn]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output]"
+                      name="Flat File Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[Segment]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Segment]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[Segment]"
+                          name="Segment"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[Period]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Period]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[Period]"
+                          name="Period"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[AdjustmentType]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AdjustmentType]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[AdjustmentType]"
+                          name="AdjustmentType"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[TransactionInsurerCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[TransactionInsurerCode]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[TransactionInsurerCode]"
+                          name="TransactionInsurerCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[TransactionInsurerName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[TransactionInsurerName]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[TransactionInsurerName]"
+                          name="TransactionInsurerName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[TransactionBranchCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[TransactionBranchCode]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[TransactionBranchCode]"
+                          name="TransactionBranchCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[PolicySource]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PolicySource]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[PolicySource]"
+                          name="PolicySource"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[ParticipantCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ParticipantCode]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[ParticipantCode]"
+                          name="ParticipantCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[FACorTreaty]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[FACorTreaty]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[FACorTreaty]"
+                          name="FACorTreaty"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[PropertyCasualty]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PropertyCasualty]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[PropertyCasualty]"
+                          name="PropertyCasualty"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[AmountUSD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AmountUSD]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[AmountUSD]"
+                          name="AmountUSD"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[L01]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[L01]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[L01]"
+                          name="L01"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[L06]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[L06]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[L06]"
+                          name="L06"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[MBU]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[MBU]"
+                          length="50"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[MBU]"
+                          name="MBU"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[Participant_Name]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Participant_Name]"
+                          length="255"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[Participant_Name]"
+                          name="Participant_Name"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[CededPolicyNumber]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[CededPolicyNumber]"
+                          length="255"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].Columns[CededPolicyNumber]"
+                          name="CededPolicyNumber"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Segment]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="Segment" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Participant_Name]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="Participant_Name" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Period]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="Period" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AdjustmentType]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="AdjustmentType" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[TransactionInsurerCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="TransactionInsurerCode" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[TransactionInsurerName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="TransactionInsurerName" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[TransactionBranchCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="TransactionBranchCode" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[CededPolicyNumber]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="CededPolicyNumber" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PolicySource]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="PolicySource" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ParticipantCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="ParticipantCode" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[FACorTreaty]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="FACorTreaty" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PropertyCasualty]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="PropertyCasualty" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AmountUSD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="AmountUSD" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[L01]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="L01" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[L06]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="L06" />
+                        <externalMetadataColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[MBU]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="MBU" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Error Output]"
+                      isErrorOut="true"
+                      name="Flat File Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          codePage="1252"
+                          dataType="text"
+                          description="Flat File Source Error Output Column"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          name="Flat File Source Error Output Column" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Foreach Loop Container\Load to AW_SRC.Paths[Flat File Source Output]"
+                  endId="Package\Foreach Loop Container\Load to AW_SRC\AW_SRC sun lookup_recoverable_adjustments.Inputs[OLE DB Destination Input]"
+                  name="Flat File Source Output"
+                  startId="Package\Foreach Loop Container\Load to AW_SRC\Flat File Source.Outputs[Flat File Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\Load to AW_STG"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{099f8ce3-1fe9-4cb5-8447-6e67a4333ab7}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load to AW_STG"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{0908C163-43C2-4759-A6E2-9B487B562EFB}"
+              SQLTask:SqlStatementSource="EXEC AW_STG.sun.usp_load_STG_LOOKUP_RECOVERABLE_ADJUSTMENTS" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\Load to EDW_PREPROD"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{14749ac6-6212-4d33-bee2-257ea4956a57}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Load to EDW_PREPROD"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{69F768F5-07B2-4320-8D1A-E6EE297DF7F4}"
+              SQLTask:SqlStatementSource="EXEC EDW_PREPROD.dbo.usp_load_LOOKUP_RECOVERABLE_ADJUSTMENTS" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\Package Setup, timestamp and file check"
+          DTS:CreationName="Microsoft.ScriptTask"
+          DTS:Description="Script Task"
+          DTS:DTSID="{73c782cb-c58d-4e0b-873b-d20a15c2db1b}"
+          DTS:ExecutableType="Microsoft.ScriptTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Package Setup, timestamp and file check"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ScriptProject
+              Name="ST_3746354583b248e08bfe0382605f935a"
+              VSTAMajorVersion="15"
+              VSTAMinorVersion="0"
+              Language="CSharp"
+              ReadOnlyVariables="User::varSrcPath"
+              ReadWriteVariables="User::varFileExists,User::varTimestamp">
+              <ProjectItem
+                Name="Properties\Settings.settings"
+                Encoding="UTF8"><![CDATA[<?xml version='1.0' encoding='iso-8859-1'?>
+<SettingsFile xmlns="uri:settings" CurrentProfile="(Default)">
+  <Profiles>
+    <Profile Name="(Default)" />
+  </Profiles>
+  <Settings />
+</SettingsFile>]]></ProjectItem>
+              <ProjectItem
+                Name="Properties\Resources.resx"
+                Encoding="UTF8"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+</root>]]></ProjectItem>
+              <ProjectItem
+                Name="st_3746354583b248e08bfe0382605f935a.csproj"
+                Encoding="UTF16LE"><![CDATA[<?xml version="1.0" encoding="utf-16"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- This section defines project-level properties.
+
+       Configuration - Specifies whether the default configuration is Release or Debug.
+       Platform - Specifies what CPU the output of this project can run on.
+       OutputType - Must be "Library" for VSTA.
+       NoStandardLibraries - Set to "false" for VSTA.
+       RootNamespace - In C#, this specifies the namespace given to new files.
+                       In Visual Basic, all objects are wrapped in this namespace at runtime.
+       AssemblyName - Name of the output assembly.
+  -->
+  <PropertyGroup>
+    <ProjectTypeGuids>{30D016F9-3734-4E33-A861-5E7D899E18F3};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Library</OutputType>
+    <NoStandardLibraries>false</NoStandardLibraries>
+    <RootNamespace>ST_e2b40cfbcb4a46918bbb54fa3976e68f.csproj</RootNamespace>
+    <AssemblyName>st_3746354583b248e08bfe0382605f935a</AssemblyName>
+    <ProjectGuid>{D0675631-7733-4EDC-A63F-64A45D13EA71}</ProjectGuid>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
+  </PropertyGroup>
+  <!-- This section defines properties that are set when the "Debug" configuration is
+       selected.
+
+       DebugSymbols - If true, create symbols (.pdb). If false, do not create symbols.
+       Optimize - If true, optimize the build output. If false, do not optimize.
+       OutputPath - Output path of the project relative to the project file.
+       EnableUnmanagedDebugging - If true, starting the debugger will attach both managed and unmanaged debuggers.
+       DefineConstants - Constants defined for the preprocessor.
+       Warning Level - Warning level for the compiler.
+  -->
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <Optimize>false</Optimize>
+    <OutputPath>.\bin\Debug\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <!-- This section defines properties that are set when the "Release" configuration is
+       selected.
+
+       DebugSymbols - If true, create symbols (.pdb). If false, do not create symbols.
+       Optimize - If true, optimize the build output. If false, do not optimize.
+       OutputPath - Output path of the project relative to the project file.
+       EnableUnmanagedDebugging - If true, starting the debugger will attach both managed and unmanaged debuggers.
+       DefineConstants - Constants defined for the preprocessor.
+       Warning Level - Warning level for the compiler.
+  -->
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <OutputPath>.\bin\Release\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <!-- This section enables pre- and post-build steps. However,
+       it is recommended that MSBuild tasks be used instead of these properties.
+  -->
+  <PropertyGroup>
+    <PreBuildEvent></PreBuildEvent>
+    <PostBuildEvent></PostBuildEvent>
+  </PropertyGroup>
+  <!-- This sections specifies references for the project. -->
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.SqlServer.ManagedDTS, Version=14.0.0.0, Culture=Neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.ScriptTask, Version=14.0.0.0, Culture=Neutral, PublicKeyToken=89845dcd8080cc91" />
+  </ItemGroup>
+  <!-- This section defines the user source files that are part of the
+       project.
+
+       Compile - Specifies a source file to compile.
+       EmbeddedResource - Specifies a .resx file for embedded resources.
+       None - Specifies a file that is not to be passed to the compiler (for instance,
+              a text file or XML file).
+       AppDesigner - Specifies the directory where the application properties files can
+                     be found.
+  -->
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="ScriptMain.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <!-- Include the default configuration information and metadata files for the add-in.
+         These files are copied to the build output directory when the project is
+         built, and the path to the configuration file is passed to add-in on the command
+         line when debugging.
+    -->
+  </ItemGroup>
+  <!-- Include the build rules for a C# project.-->
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- This section defines VSTA properties that describe the host-changable project properties. -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{30D016F9-3734-4E33-A861-5E7D899E18F3}">
+        <ProjectProperties HostName="VSTAHostName" HostPackage="{B3A685AA-7EAF-4BC6-9940-57959FA5AC07}" ApplicationType="usd" Language="cs" TemplatesPath="" DebugInfoExeName="" />
+        <Host Name="SSIS_ScriptTask" />
+        <ProjectClient>
+          <HostIdentifier>SSIS_ST140</HostIdentifier>
+        </ProjectClient>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>]]></ProjectItem>
+              <ProjectItem
+                Name="ScriptMain.cs"
+                Encoding="UTF8"><![CDATA[/*
+   Microsoft SQL Server Integration Services Script Task
+   Write scripts using Microsoft Visual C# 2008.
+   The ScriptMain is the entry point class of the script.
+*/
+
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Runtime;
+using System.Windows.Forms;
+using System.IO;
+
+namespace ST_e2b40cfbcb4a46918bbb54fa3976e68f.csproj
+{
+    [Microsoft.SqlServer.Dts.Tasks.ScriptTask.SSISScriptTaskEntryPointAttribute]
+    public partial class ScriptMain : Microsoft.SqlServer.Dts.Tasks.ScriptTask.VSTARTScriptObjectModelBase
+    {
+
+        #region VSTA generated code
+        enum ScriptResults
+        {
+            Success = Microsoft.SqlServer.Dts.Runtime.DTSExecResult.Success,
+            Failure = Microsoft.SqlServer.Dts.Runtime.DTSExecResult.Failure
+        };
+        #endregion
+
+        /*
+		The execution engine calls this method when the task executes.
+		To access the object model, use the Dts property. Connections, variables, events,
+		and logging features are available as members of the Dts property as shown in the following examples.
+
+		To reference a variable, call Dts.Variables["MyCaseSensitiveVariableName"].Value;
+		To post a log entry, call Dts.Log("This is my log text", 999, null);
+		To fire an event, call Dts.Events.FireInformation(99, "test", "hit the help message", "", 0, true);
+
+		To use the connections collection use something like the following:
+		ConnectionManager cm = Dts.Connections.Add("OLEDB");
+		cm.ConnectionString = "Data Source=localhost;Initial Catalog=AdventureWorks;Provider=SQLNCLI10;Integrated Security=SSPI;Auto Translate=False;";
+
+		Before returning from this method, set the value of Dts.TaskResult to indicate success or failure.
+		
+		To open Help, press F1.
+	*/
+
+        public void Main()
+        {
+            // TODO: Add your code here
+            Dts.Variables["varTimestamp"].Value = DateTime.Now.ToString("yyyyMMddHHmmss");
+            
+            //MessageBox.Show((String)Dts.Variables["varSrcPath"].Value);
+            
+            //if (File.Exists((String)Dts.Variables["varSrcPath"].Value))
+            //{
+            //    Dts.Variables["varFileExists"].Value = true;
+            //}
+
+            Dts.TaskResult = (int)ScriptResults.Success;
+        }
+    }
+}]]></ProjectItem>
+              <ProjectItem
+                Name="Project"
+                Encoding="UTF16LE"><![CDATA[<?xml version="1.0" encoding="UTF-16" standalone="yes"?>
+<c:Project xmlns:c="http://schemas.microsoft.com/codeprojectml/2010/08/main" xmlns:msb="http://schemas.microsoft.com/developer/msbuild/2003" runtimeVersion="4.0" schemaVersion="1.0">
+  <msb:PropertyGroup>
+    <msb:CodeName>st_3746354583b248e08bfe0382605f935a</msb:CodeName>
+    <msb:Language>msBuild</msb:Language>
+    <msb:DisplayName>st_3746354583b248e08bfe0382605f935a</msb:DisplayName>
+    <msb:ProjectId>{BD8DC8D0-A5BD-40D1-A13A-DB8D3583ADC7}</msb:ProjectId>
+  </msb:PropertyGroup>
+  <msb:ItemGroup>
+    <msb:Project Include="st_3746354583b248e08bfe0382605f935a.csproj" />
+    <msb:File Include="Properties\Resources.resx" />
+    <msb:File Include="Properties\Settings.settings" />
+    <msb:File Include="Properties\AssemblyInfo.cs" />
+    <msb:File Include="Properties\Resources.Designer.cs" />
+    <msb:File Include="Properties\Settings.Designer.cs" />
+    <msb:File Include="ScriptMain.cs" />
+  </msb:ItemGroup>
+</c:Project>]]></ProjectItem>
+              <ProjectItem
+                Name="Properties\Settings.Designer.cs"
+                Encoding="UTF8"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope = "member", Target = "ST_e2b40cfbcb4a46918bbb54fa3976e68f.csproj.Properties.Settings.get_Default():ST_e2b40cfbcb4a46918bbb54fa3976e68f.csproj.Properties.Sett" +
+    "ings")]
+
+namespace ST_e2b40cfbcb4a46918bbb54fa3976e68f.csproj.Properties
+{
+
+
+    internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase
+    {
+
+        [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+        private static Settings defaultInstance = new Settings();
+
+        public static Settings Default
+        {
+            get
+            {
+                return defaultInstance;
+            }
+        }
+    }
+}]]></ProjectItem>
+              <ProjectItem
+                Name="Properties\AssemblyInfo.cs"
+                Encoding="UTF8"><![CDATA[using System.Reflection;
+using System.Runtime.CompilerServices;
+
+//
+// General Information about an assembly is controlled through the following 
+// set of attributes. Change these attribute values to modify the information
+// associated with an assembly.
+//
+[assembly: AssemblyTitle("ST_e2b40cfbcb4a46918bbb54fa3976e68f.csproj")]
+[assembly: AssemblyDescription("")]
+[assembly: AssemblyConfiguration("")]
+[assembly: AssemblyCompany("Microsoft")]
+[assembly: AssemblyProduct("ST_e2b40cfbcb4a46918bbb54fa3976e68f.csproj")]
+[assembly: AssemblyCopyright("Copyright @ Microsoft 2014")]
+[assembly: AssemblyTrademark("")]
+[assembly: AssemblyCulture("")]
+//
+// Version information for an assembly consists of the following four values:
+//
+//      Major Version
+//      Minor Version 
+//      Build Number
+//      Revision
+//
+// You can specify all the values or you can default the Revision and Build Numbers 
+// by using the '*' as shown below:
+
+[assembly: AssemblyVersion("1.0.*")]]]></ProjectItem>
+              <ProjectItem
+                Name="Properties\Resources.Designer.cs"
+                Encoding="UTF8"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope = "member", Target = "ST_e2b40cfbcb4a46918bbb54fa3976e68f.csproj.Properties.Resources.get_ResourceManager():System.Resources.Resou" +
+    "rceManager")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope = "member", Target = "ST_e2b40cfbcb4a46918bbb54fa3976e68f.csproj.Properties.Resources.get_Culture():System.Globalization.CultureIn" +
+    "fo")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope = "member", Target = "ST_e2b40cfbcb4a46918bbb54fa3976e68f.csproj.Properties.Resources.set_Culture(System.Globalization.CultureInfo" +
+    "):Void")]
+
+namespace ST_e2b40cfbcb4a46918bbb54fa3976e68f.csproj.Properties
+{
+
+
+    /// <summary>
+    ///   A strongly-typed resource class, for looking up localized strings, etc.
+    /// </summary>
+    // This class was auto-generated by the StronglyTypedResourceBuilder
+    // class via a tool like ResGen or Visual Studio.
+    // To add or remove a member, edit your .ResX file then rerun ResGen
+    // with the /str option, or rebuild your VS project.
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+    internal class Resources
+    {
+
+        private static global::System.Resources.ResourceManager resourceMan;
+
+        private static global::System.Globalization.CultureInfo resourceCulture;
+
+        [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
+        internal Resources()
+        {
+        }
+
+        /// <summary>
+        ///   Returns the cached ResourceManager instance used by this class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Resources.ResourceManager ResourceManager
+        {
+            get
+            {
+                if ((resourceMan == null))
+                {
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("ST_e2b40cfbcb4a46918bbb54fa3976e68f.csproj.Properties.Resources", typeof(Resources).Assembly);
+                    resourceMan = temp;
+                }
+                return resourceMan;
+            }
+        }
+
+        /// <summary>
+        ///   Overrides the current thread's CurrentUICulture property for all
+        ///   resource lookups using this strongly typed resource class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Globalization.CultureInfo Culture
+        {
+            get
+            {
+                return resourceCulture;
+            }
+            set
+            {
+                resourceCulture = value;
+            }
+        }
+    }
+}]]></ProjectItem>
+              <BinaryItem
+                Name="st_3746354583b248e08bfe0382605f935a.dll">TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAgAAAAA4fug4AtAnNIbgBTM0hVGhpcyBwcm9ncmFtIGNhbm5vdCBiZSBydW4gaW4gRE9TIG1v
+ZGUuDQ0KJAAAAAAAAABQRQAATAEDACy/zF4AAAAAAAAAAOAAIiALATAAABAAAAAIAAAAAAAAOi4A
+AAAgAAAAQAAAAAAAEAAgAAAAAgAABAAAAAAAAAAGAAAAAAAAAACAAAAAAgAAAAAAAAMAYIUAABAA
+ABAAAAAAEAAAEAAAAAAAABAAAAAAAAAAAAAAAOgtAABPAAAAAEAAALAEAAAAAAAAAAAAAAAAAAAA
+AAAAAGAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAIAAACAAAAAAAAAAAAAAACCAAAEgAAAAAAAAAAAAAAC50ZXh0AAAAQA4AAAAgAAAAEAAAAAIA
+AAAAAAAAAAAAAAAAACAAAGAucnNyYwAAALAEAAAAQAAAAAYAAAASAAAAAAAAAAAAAAAAAABAAABA
+LnJlbG9jAAAMAAAAAGAAAAACAAAAGAAAAAAAAAAAAAAAAAAAQAAAQgAAAAAAAAAAAAAAAAAAAAAc
+LgAAAAAAAEgAAAACAAUA/CAAADQMAAABAAAAAAAAADAtAAC4AAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAABMwAwA5AAAAAQAAEQIoEAAACm8RAAAKcgEAAHBvEgAACigT
+AAAKChIAchsAAHAoFAAACm8VAAAKAigQAAAKFm8WAAAKKh4CKBcAAAoqHgIoGAAACiqufgEAAAQt
+HnI5AABw0AMAAAIoGQAACm8aAAAKcxsAAAqAAQAABH4BAAAEKhp+AgAABCoeAoACAAAEKhp+AwAA
+BCoeAigcAAAKKi5zCAAABoADAAAEKgBCU0pCAQABAAAAAAAMAAAAdjQuMC4zMDMxOQAAAAAFAGwA
+AADIAwAAI34AADQEAACoBQAAI1N0cmluZ3MAAAAA3AkAALwAAAAjVVMAmAoAABAAAAAjR1VJRAAA
+AKgKAACMAQAAI0Jsb2IAAAAAAAAAAgAAAVcdogEJAwAAAPoBMwAWAAABAAAAHgAAAAUAAAAGAAAA
+CQAAAAEAAAAcAAAAAgAAABAAAAABAAAAAgAAAAMAAAAEAAAAAQAAAAQAAAABAAAAAQAAAAAAqQMB
+AAAAAAAGAC4CeQQGAL0CeQQGAHoBZgQPAPQEAAAGAKcBJwQGABECJwQGAPIBJwQGAKQCJwQGAE4C
+JwQGAGcCJwQGAL4BJwQGANkB6wIKAIICWAMKAPkAWAMGAJsA2gMGAOED2gMGAF0BZgQGAG4F2gMG
+AEkEmQQGADkEEgQOAC0BkwMOAI4BkwMOABUB/QMGAEIBeQQKAIEDWAMSAD0FpAASAG4ApAAGAMQA
+2gMGAHcA2gMGAJwFJwQAAAAAAQAAAAAAAQABAAEAEADyAw4DOQABAAEAAAAQAKAEAwVJAAEAAwAA
+ARAARwUDBV0AAwAHAAMBAABgBQAAQQAEAAoAEQDmA24AEQDpAHIAEQBeAHYABgYpAHoAVoBQBX0A
+VoDJAH0AUCAAAAAAhgD4AwYAAQCVIAAAAACGGFkEBgABAJ0gAAAAAIMYWQQGAAEApSAAAAAAkwhF
+BIEAAQDRIAAAAACTCNEAhgABANggAAAAAJMI3QCLAAEA4CAAAAAAlgh1BZEAAgDnIAAAAACGGFkE
+BgACAO8gAAAAAJEYXwSWAAIAAAABAOUCCQBZBAEAEQBZBAYAGQBZBAoAKQBZBBAAMQBZBBAAOQBZ
+BBAAQQBZBBAASQBZBBAAUQBZBBAAWQBZBBAAYQBZBBAAaQBZBAYAiQBZBAYAsQBZBBUAwQBZBAYA
+cQBYBSAAyQA5BSUA0QDRAyoAeQCQBTAAeQAFAzUA2QDbAjoAyQCBBQEAcQBZBAYAkQBZBAYA4QCJ
+AD8A4QCYBUYAmQBZBEsAuQBZBAYACAAUAGQACAAYAGkAKQBzANEALgALAKkALgATALIALgAbANEA
+LgAjANoALgArAAoBLgAzAAoBLgA7ABABLgBDANoALgBLAB8BLgBTAAoBLgBbAD8BQwBjAGkASQBz
+ANEAYQB7AGkAYwBrAGkAGwADAAEABAADAAAASQSaAAAA8QCfAAAAeQWkAAIABAADAAIABQAFAAEA
+BgAFAAIABwAHAASAAAABAAAAGx12FQAAAAAAADEAAAAEAAAAAAAAAAAAAABSAFUAAAAAAA4AAAAA
+AAAAAAAAAFsAOQMAAAAABAAAAAAAAAAAAAAAUgDaAwAAAAAOAAAAAAAAAAAAAABbAAoAAAAAAAAA
+AAABAAAAqgQAAAUAAgAAAAA8TW9kdWxlPgBNaWNyb3NvZnQuU3FsU2VydmVyLk1hbmFnZWREVFMA
+dmFsdWVfXwBzdF8zNzQ2MzU0NTgzYjI0OGUwOGJmZTAzODI2MDVmOTM1YQBtc2NvcmxpYgBkZWZh
+dWx0SW5zdGFuY2UAVmFyaWFibGUAUnVudGltZVR5cGVIYW5kbGUAR2V0VHlwZUZyb21IYW5kbGUA
+RGF0ZVRpbWUATWljcm9zb2Z0LlNxbFNlcnZlci5EdHMuUnVudGltZQBUeXBlAEZhaWx1cmUAZ2V0
+X0N1bHR1cmUAc2V0X0N1bHR1cmUAcmVzb3VyY2VDdWx0dXJlAFZTVEFSVFNjcmlwdE9iamVjdE1v
+ZGVsQmFzZQBBcHBsaWNhdGlvblNldHRpbmdzQmFzZQBFZGl0b3JCcm93c2FibGVTdGF0ZQBDb21w
+aWxlckdlbmVyYXRlZEF0dHJpYnV0ZQBEZWJ1Z2dlck5vblVzZXJDb2RlQXR0cmlidXRlAERlYnVn
+Z2FibGVBdHRyaWJ1dGUARWRpdG9yQnJvd3NhYmxlQXR0cmlidXRlAEFzc2VtYmx5VGl0bGVBdHRy
+aWJ1dGUAQXNzZW1ibHlUcmFkZW1hcmtBdHRyaWJ1dGUAVGFyZ2V0RnJhbWV3b3JrQXR0cmlidXRl
+AEFzc2VtYmx5Q29uZmlndXJhdGlvbkF0dHJpYnV0ZQBBc3NlbWJseURlc2NyaXB0aW9uQXR0cmli
+dXRlAENvbXBpbGF0aW9uUmVsYXhhdGlvbnNBdHRyaWJ1dGUAQXNzZW1ibHlQcm9kdWN0QXR0cmli
+dXRlAEFzc2VtYmx5Q29weXJpZ2h0QXR0cmlidXRlAFNTSVNTY3JpcHRUYXNrRW50cnlQb2ludEF0
+dHJpYnV0ZQBBc3NlbWJseUNvbXBhbnlBdHRyaWJ1dGUAUnVudGltZUNvbXBhdGliaWxpdHlBdHRy
+aWJ1dGUAc2V0X1ZhbHVlAHZhbHVlAFN5c3RlbS5SdW50aW1lLlZlcnNpb25pbmcAVG9TdHJpbmcA
+U1RfZTJiNDBjZmJjYjRhNDY5MThiYmI1NGZhMzk3NmU2OGYuY3Nwcm9qAE1pY3Jvc29mdC5TcWxT
+ZXJ2ZXIuU2NyaXB0VGFzawBNaWNyb3NvZnQuU3FsU2VydmVyLkR0cy5UYXNrcy5TY3JpcHRUYXNr
+AFNjcmlwdE9iamVjdE1vZGVsAFN5c3RlbS5Db21wb25lbnRNb2RlbABzdF8zNzQ2MzU0NTgzYjI0
+OGUwOGJmZTAzODI2MDVmOTM1YS5kbGwAZ2V0X0l0ZW0AU3lzdGVtAEVudW0AcmVzb3VyY2VNYW4A
+U2NyaXB0TWFpbgBTeXN0ZW0uQ29uZmlndXJhdGlvbgBTeXN0ZW0uR2xvYmFsaXphdGlvbgBTeXN0
+ZW0uUmVmbGVjdGlvbgBDdWx0dXJlSW5mbwBnZXRfUmVzb3VyY2VNYW5hZ2VyAC5jdG9yAC5jY3Rv
+cgBTeXN0ZW0uRGlhZ25vc3RpY3MAU3lzdGVtLlJ1bnRpbWUuQ29tcGlsZXJTZXJ2aWNlcwBTeXN0
+ZW0uUmVzb3VyY2VzAFNUX2UyYjQwY2ZiY2I0YTQ2OTE4YmJiNTRmYTM5NzZlNjhmLmNzcHJvai5Q
+cm9wZXJ0aWVzLlJlc291cmNlcy5yZXNvdXJjZXMARGVidWdnaW5nTW9kZXMAU1RfZTJiNDBjZmJj
+YjRhNDY5MThiYmI1NGZhMzk3NmU2OGYuY3Nwcm9qLlByb3BlcnRpZXMAZ2V0X1ZhcmlhYmxlcwBT
+ZXR0aW5ncwBTdWNjZXNzAGdldF9EdHMAU2NyaXB0UmVzdWx0cwBPYmplY3QAZ2V0X0RlZmF1bHQA
+c2V0X1Rhc2tSZXN1bHQAZ2V0X05vdwBnZXRfQXNzZW1ibHkAAAAAABl2AGEAcgBUAGkAbQBlAHMA
+dABhAG0AcAAAHXkAeQB5AHkATQBNAGQAZABIAEgAbQBtAHMAcwAAf1MAVABfAGUAMgBiADQAMABj
+AGYAYgBjAGIANABhADQANgA5ADEAOABiAGIAYgA1ADQAZgBhADMAOQA3ADYAZQA2ADgAZgAuAGMA
+cwBwAHIAbwBqAC4AUAByAG8AcABlAHIAdABpAGUAcwAuAFIAZQBzAG8AdQByAGMAZQBzAAAAAADm
+84uG4pt3QpHVqfjB8ZdFAAQgAQEIAyAAAQUgAQEREQQgAQEOBSABARFVBAcBET0EIAASZQQgABJp
+BSABEm0cBAAAET0EIAEODgQgAQEcBgABEnERdQQgABJ5BiACAQ4SeQi3elxWGTTgiQiJhF3NgIDM
+kQQAAAAABAEAAAADBhJNAwYSUQMGEhACBggDBhEUBAAAEk0EAAASUQUAAQESUQQAABIQAwAAAQQI
+ABJNBAgAElEECAASEAgBAAgAAAAAAB4BAAEAVAIWV3JhcE5vbkV4Y2VwdGlvblRocm93cwEIAQAC
+AAAAAAAvAQAqU1RfZTJiNDBjZmJjYjRhNDY5MThiYmI1NGZhMzk3NmU2OGYuY3Nwcm9qAAAFAQAA
+AAAOAQAJTWljcm9zb2Z0AAAfAQAaQ29weXJpZ2h0IEAgTWljcm9zb2Z0IDIwMTQAAEkBABouTkVU
+RnJhbWV3b3JrLFZlcnNpb249djQuNQEAVA4URnJhbWV3b3JrRGlzcGxheU5hbWUSLk5FVCBGcmFt
+ZXdvcmsgNC41AAAAtAAAAM7K774BAAAAkQAAAGxTeXN0ZW0uUmVzb3VyY2VzLlJlc291cmNlUmVh
+ZGVyLCBtc2NvcmxpYiwgVmVyc2lvbj00LjAuMC4wLCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tl
+eVRva2VuPWI3N2E1YzU2MTkzNGUwODkjU3lzdGVtLlJlc291cmNlcy5SdW50aW1lUmVzb3VyY2VT
+ZXQCAAAAAAAAAAAAAABQQURQQURQtAAAABAuAAAAAAAAAAAAACouAAAAIAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAcLgAAAAAAAAAAAAAAAF9Db3JEbGxNYWluAG1zY29yZWUuZGxsAAAAAAD/JQAgABAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAABABAAAAAYAACAAAAAAAAAAAAAAAAAAAABAAEAAAAwAACAAAAAAAAAAAAAAAAAAAABAAAA
+AABIAAAAWEAAAFQEAAAAAAAAAAAAAFQENAAAAFYAUwBfAFYARQBSAFMASQBPAE4AXwBJAE4ARgBP
+AAAAAAC9BO/+AAABAAAAAQB2FRsdAAABAHYVGx0/AAAAAAAAAAQAAAACAAAAAAAAAAAAAAAAAAAA
+RAAAAAEAVgBhAHIARgBpAGwAZQBJAG4AZgBvAAAAAAAkAAQAAABUAHIAYQBuAHMAbABhAHQAaQBv
+AG4AAAAAAAAAsAS0AwAAAQBTAHQAcgBpAG4AZwBGAGkAbABlAEkAbgBmAG8AAACQAwAAAQAwADAA
+MAAwADAANABiADAAAAAaAAEAAQBDAG8AbQBtAGUAbgB0AHMAAAAAAAAANAAKAAEAQwBvAG0AcABh
+AG4AeQBOAGEAbQBlAAAAAABNAGkAYwByAG8AcwBvAGYAdAAAAH4AKwABAEYAaQBsAGUARABlAHMA
+YwByAGkAcAB0AGkAbwBuAAAAAABTAFQAXwBlADIAYgA0ADAAYwBmAGIAYwBiADQAYQA0ADYAOQAx
+ADgAYgBiAGIANQA0AGYAYQAzADkANwA2AGUANgA4AGYALgBjAHMAcAByAG8AagAAAAAAPAAOAAEA
+RgBpAGwAZQBWAGUAcgBzAGkAbwBuAAAAAAAxAC4AMAAuADcANAA1ADEALgA1ADQAOQA0AAAAcAAo
+AAEASQBuAHQAZQByAG4AYQBsAE4AYQBtAGUAAABzAHQAXwAzADcANAA2ADMANQA0ADUAOAAzAGIA
+MgA0ADgAZQAwADgAYgBmAGUAMAAzADgAMgA2ADAANQBmADkAMwA1AGEALgBkAGwAbAAAAFoAGwAB
+AEwAZQBnAGEAbABDAG8AcAB5AHIAaQBnAGgAdAAAAEMAbwBwAHkAcgBpAGcAaAB0ACAAQAAgAE0A
+aQBjAHIAbwBzAG8AZgB0ACAAMgAwADEANAAAAAAAKgABAAEATABlAGcAYQBsAFQAcgBhAGQAZQBt
+AGEAcgBrAHMAAAAAAAAAAAB4ACgAAQBPAHIAaQBnAGkAbgBhAGwARgBpAGwAZQBuAGEAbQBlAAAA
+cwB0AF8AMwA3ADQANgAzADUANAA1ADgAMwBiADIANAA4AGUAMAA4AGIAZgBlADAAMwA4ADIANgAw
+ADUAZgA5ADMANQBhAC4AZABsAGwAAAB2ACsAAQBQAHIAbwBkAHUAYwB0AE4AYQBtAGUAAAAAAFMA
+VABfAGUAMgBiADQAMABjAGYAYgBjAGIANABhADQANgA5ADEAOABiAGIAYgA1ADQAZgBhADMAOQA3
+ADYAZQA2ADgAZgAuAGMAcwBwAHIAbwBqAAAAAABAAA4AAQBQAHIAbwBkAHUAYwB0AFYAZQByAHMA
+aQBvAG4AAAAxAC4AMAAuADcANAA1ADEALgA1ADQAOQA0AAAARAAOAAEAQQBzAHMAZQBtAGIAbAB5
+ACAAVgBlAHIAcwBpAG8AbgAAADEALgAwAC4ANwA0ADUAMQAuADUANAA5ADQAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAwAAAA8PgAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</BinaryItem>
+            </ScriptProject>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\Script Task"
+          DTS:CreationName="Microsoft.ScriptTask"
+          DTS:Description="Script Task"
+          DTS:Disabled="True"
+          DTS:DTSID="{BA96D358-1E25-4E0A-B7C6-99B0A5072C5E}"
+          DTS:ExecutableType="Microsoft.ScriptTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Script Task"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ScriptProject
+              Name="ST_15a7ee03eda04b1c9f5d8447d95961e2"
+              VSTAMajorVersion="15"
+              VSTAMinorVersion="0"
+              Language="CSharp"
+              ReadOnlyVariables="User::varDestFile,User::varDestFolder,User::varDestPath,User::varSrcFile,User::varSrcFolder,User::varSrcPath">
+              <ProjectItem
+                Name="Properties\Settings.settings"
+                Encoding="UTF8"><![CDATA[<?xml version='1.0' encoding='iso-8859-1'?>
+<SettingsFile xmlns="uri:settings" CurrentProfile="(Default)">
+  <Profiles>
+    <Profile Name="(Default)" />
+  </Profiles>
+  <Settings />
+</SettingsFile>]]></ProjectItem>
+              <ProjectItem
+                Name="st_15a7ee03eda04b1c9f5d8447d95961e2.csproj"
+                Encoding="UTF16LE"><![CDATA[<?xml version="1.0" encoding="utf-16"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- This section defines project-level properties.
+
+       Configuration - Specifies whether the default configuration is Release or Debug.
+       Platform - Specifies what CPU the output of this project can run on.
+       OutputType - Must be "Library" for VSTA.
+       NoStandardLibraries - Set to "false" for VSTA.
+       RootNamespace - In C#, this specifies the namespace given to new files.
+                       In Visual Basic, all objects are wrapped in this namespace at runtime.
+       AssemblyName - Name of the output assembly.
+  -->
+  <PropertyGroup>
+    <ProjectTypeGuids>{30D016F9-3734-4E33-A861-5E7D899E18F3};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Library</OutputType>
+    <NoStandardLibraries>false</NoStandardLibraries>
+    <RootNamespace>ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj</RootNamespace>
+    <AssemblyName>ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj</AssemblyName>
+    <ProjectGuid>{66903971-0172-4757-B8FC-176740EE4241}</ProjectGuid>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkProfile></TargetFrameworkProfile>
+  </PropertyGroup>
+  <!-- This section defines properties that are set when the "Debug" configuration is
+       selected.
+
+       DebugSymbols - If true, create symbols (.pdb). If false, do not create symbols.
+       Optimize - If true, optimize the build output. If false, do not optimize.
+       OutputPath - Output path of the project relative to the project file.
+       EnableUnmanagedDebugging - If true, starting the debugger will attach both managed and unmanaged debuggers.
+       DefineConstants - Constants defined for the preprocessor.
+       Warning Level - Warning level for the compiler.
+  -->
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <Optimize>false</Optimize>
+    <OutputPath>.\bin\Debug\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <!-- This section defines properties that are set when the "Release" configuration is
+       selected.
+
+       DebugSymbols - If true, create symbols (.pdb). If false, do not create symbols.
+       Optimize - If true, optimize the build output. If false, do not optimize.
+       OutputPath - Output path of the project relative to the project file.
+       EnableUnmanagedDebugging - If true, starting the debugger will attach both managed and unmanaged debuggers.
+       DefineConstants - Constants defined for the preprocessor.
+       Warning Level - Warning level for the compiler.
+  -->
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <OutputPath>.\bin\Release\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <!-- This section enables pre- and post-build steps. However,
+       it is recommended that MSBuild tasks be used instead of these properties.
+  -->
+  <PropertyGroup>
+    <PreBuildEvent></PreBuildEvent>
+    <PostBuildEvent></PostBuildEvent>
+  </PropertyGroup>
+  <!-- This sections specifies references for the project. -->
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.SqlServer.ManagedDTS, Version=14.0.0.0, Culture=Neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.ScriptTask, Version=14.0.0.0, Culture=Neutral, PublicKeyToken=89845dcd8080cc91" />
+  </ItemGroup>
+  <!-- This section defines the user source files that are part of the
+       project.
+
+       Compile - Specifies a source file to compile.
+       EmbeddedResource - Specifies a .resx file for embedded resources.
+       None - Specifies a file that is not to be passed to the compiler (for instance,
+              a text file or XML file).
+       AppDesigner - Specifies the directory where the application properties files can
+                     be found.
+  -->
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="ScriptMain.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <!-- Include the default configuration information and metadata files for the add-in.
+         These files are copied to the build output directory when the project is
+         built, and the path to the configuration file is passed to add-in on the command
+         line when debugging.
+    -->
+  </ItemGroup>
+  <!-- Include the build rules for a C# project.-->
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- This section defines VSTA properties that describe the host-changable project properties. -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{30D016F9-3734-4E33-A861-5E7D899E18F3}">
+        <ProjectProperties HostName="VSTAHostName" HostPackage="{B3A685AA-7EAF-4BC6-9940-57959FA5AC07}" ApplicationType="usd" Language="cs" TemplatesPath="" DebugInfoExeName="" />
+        <Host Name="SSIS_ScriptTask" />
+        <ProjectClient>
+          <HostIdentifier>SSIS_ST140</HostIdentifier>
+        </ProjectClient>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>]]></ProjectItem>
+              <ProjectItem
+                Name="Properties\Resources.resx"
+                Encoding="UTF8"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+</root>]]></ProjectItem>
+              <ProjectItem
+                Name="ScriptMain.cs"
+                Encoding="UTF8"><![CDATA[/*
+   Microsoft SQL Server Integration Services Script Task
+   Write scripts using Microsoft Visual C# 2008.
+   The ScriptMain is the entry point class of the script.
+*/
+
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Runtime;
+using System.Windows.Forms;
+
+namespace ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj
+{
+    [Microsoft.SqlServer.Dts.Tasks.ScriptTask.SSISScriptTaskEntryPointAttribute]
+    public partial class ScriptMain : Microsoft.SqlServer.Dts.Tasks.ScriptTask.VSTARTScriptObjectModelBase
+    {
+
+        #region VSTA generated code
+        enum ScriptResults
+        {
+            Success = Microsoft.SqlServer.Dts.Runtime.DTSExecResult.Success,
+            Failure = Microsoft.SqlServer.Dts.Runtime.DTSExecResult.Failure
+        };
+        #endregion
+
+        /*
+		The execution engine calls this method when the task executes.
+		To access the object model, use the Dts property. Connections, variables, events,
+		and logging features are available as members of the Dts property as shown in the following examples.
+
+		To reference a variable, call Dts.Variables["MyCaseSensitiveVariableName"].Value;
+		To post a log entry, call Dts.Log("This is my log text", 999, null);
+		To fire an event, call Dts.Events.FireInformation(99, "test", "hit the help message", "", 0, true);
+
+		To use the connections collection use something like the following:
+		ConnectionManager cm = Dts.Connections.Add("OLEDB");
+		cm.ConnectionString = "Data Source=localhost;Initial Catalog=AdventureWorks;Provider=SQLNCLI10;Integrated Security=SSPI;Auto Translate=False;";
+
+		Before returning from this method, set the value of Dts.TaskResult to indicate success or failure.
+		
+		To open Help, press F1.
+	*/
+
+        public void Main()
+        {
+            // TODO: Add your code here
+
+            MessageBox.Show((String)Dts.Variables["varSrcFolder"].Value
+                    + "\n" + (String)Dts.Variables["varSrcFile"].Value
+                    + "\n" + (String)Dts.Variables["varSrcPath"].Value);
+
+            MessageBox.Show((String)Dts.Variables["varDestFolder"].Value
+                    + "\n" + (String)Dts.Variables["varDestFile"].Value
+                    + "\n" + (String)Dts.Variables["varDestPath"].Value);
+
+            Dts.TaskResult = (int)ScriptResults.Success;
+        }
+    }
+}]]></ProjectItem>
+              <ProjectItem
+                Name="Project"
+                Encoding="UTF16LE"><![CDATA[<?xml version="1.0" encoding="UTF-16" standalone="yes"?>
+<c:Project xmlns:c="http://schemas.microsoft.com/codeprojectml/2010/08/main" xmlns:msb="http://schemas.microsoft.com/developer/msbuild/2003" runtimeVersion="4.0" schemaVersion="1.0">
+  <msb:PropertyGroup>
+    <msb:CodeName>st_15a7ee03eda04b1c9f5d8447d95961e2</msb:CodeName>
+    <msb:Language>msBuild</msb:Language>
+    <msb:DisplayName>st_15a7ee03eda04b1c9f5d8447d95961e2</msb:DisplayName>
+    <msb:ProjectId>{DD03E6D2-62F0-4701-B773-49887295C3E1}</msb:ProjectId>
+  </msb:PropertyGroup>
+  <msb:ItemGroup>
+    <msb:Project Include="st_15a7ee03eda04b1c9f5d8447d95961e2.csproj" />
+    <msb:File Include="Properties\Settings.settings" />
+    <msb:File Include="Properties\AssemblyInfo.cs" />
+    <msb:File Include="Properties\Resources.resx" />
+    <msb:File Include="Properties\Resources.Designer.cs" />
+    <msb:File Include="Properties\Settings.Designer.cs" />
+    <msb:File Include="ScriptMain.cs" />
+  </msb:ItemGroup>
+</c:Project>]]></ProjectItem>
+              <ProjectItem
+                Name="Properties\Settings.Designer.cs"
+                Encoding="UTF8"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope = "member", Target = "ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj.Properties.Settings.get_Default():ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj.Properties.Sett" +
+    "ings")]
+
+namespace ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj.Properties
+{
+
+
+    internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase
+    {
+
+        [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+        private static Settings defaultInstance = new Settings();
+
+        public static Settings Default
+        {
+            get
+            {
+                return defaultInstance;
+            }
+        }
+    }
+}]]></ProjectItem>
+              <ProjectItem
+                Name="Properties\AssemblyInfo.cs"
+                Encoding="UTF8"><![CDATA[using System.Reflection;
+using System.Runtime.CompilerServices;
+
+//
+// General Information about an assembly is controlled through the following 
+// set of attributes. Change these attribute values to modify the information
+// associated with an assembly.
+//
+[assembly: AssemblyTitle("ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj")]
+[assembly: AssemblyDescription("")]
+[assembly: AssemblyConfiguration("")]
+[assembly: AssemblyCompany("")]
+[assembly: AssemblyProduct("ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj")]
+[assembly: AssemblyCopyright("Copyright @  2016")]
+[assembly: AssemblyTrademark("")]
+[assembly: AssemblyCulture("")]
+//
+// Version information for an assembly consists of the following four values:
+//
+//      Major Version
+//      Minor Version 
+//      Build Number
+//      Revision
+//
+// You can specify all the values or you can default the Revision and Build Numbers 
+// by using the '*' as shown below:
+
+[assembly: AssemblyVersion("1.0.*")]]]></ProjectItem>
+              <ProjectItem
+                Name="Properties\Resources.Designer.cs"
+                Encoding="UTF8"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope = "member", Target = "ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj.Properties.Resources.get_ResourceManager():System.Resources.Resou" +
+    "rceManager")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope = "member", Target = "ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj.Properties.Resources.get_Culture():System.Globalization.CultureIn" +
+    "fo")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope = "member", Target = "ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj.Properties.Resources.set_Culture(System.Globalization.CultureInfo" +
+    "):Void")]
+
+namespace ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj.Properties
+{
+
+
+    /// <summary>
+    ///   A strongly-typed resource class, for looking up localized strings, etc.
+    /// </summary>
+    // This class was auto-generated by the StronglyTypedResourceBuilder
+    // class via a tool like ResGen or Visual Studio.
+    // To add or remove a member, edit your .ResX file then rerun ResGen
+    // with the /str option, or rebuild your VS project.
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+    internal class Resources
+    {
+
+        private static global::System.Resources.ResourceManager resourceMan;
+
+        private static global::System.Globalization.CultureInfo resourceCulture;
+
+        [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
+        internal Resources()
+        {
+        }
+
+        /// <summary>
+        ///   Returns the cached ResourceManager instance used by this class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Resources.ResourceManager ResourceManager
+        {
+            get
+            {
+                if ((resourceMan == null))
+                {
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj.Properties.Resources", typeof(Resources).Assembly);
+                    resourceMan = temp;
+                }
+                return resourceMan;
+            }
+        }
+
+        /// <summary>
+        ///   Overrides the current thread's CurrentUICulture property for all
+        ///   resource lookups using this strongly typed resource class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Globalization.CultureInfo Culture
+        {
+            get
+            {
+                return resourceCulture;
+            }
+            set
+            {
+                resourceCulture = value;
+            }
+        }
+    }
+}]]></ProjectItem>
+              <BinaryItem
+                Name="ST_15a7ee03eda04b1c9f5d8447d95961e2.csproj.dll">TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAgAAAAA4fug4AtAnNIbgBTM0hVGhpcyBwcm9ncmFtIGNhbm5vdCBiZSBydW4gaW4gRE9TIG1v
+ZGUuDQ0KJAAAAAAAAABQRQAATAEDADS/zF4AAAAAAAAAAOAAIiALATAAABAAAAAIAAAAAAAAgi8A
+AAAgAAAAQAAAAAAAEAAgAAAAAgAABAAAAAAAAAAGAAAAAAAAAACAAAAAAgAAAAAAAAMAYIUAABAA
+ABAAAAAAEAAAEAAAAAAAABAAAAAAAAAAAAAAADAvAABPAAAAAEAAAKwEAAAAAAAAAAAAAAAAAAAA
+AAAAAGAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAIAAACAAAAAAAAAAAAAAACCAAAEgAAAAAAAAAAAAAAC50ZXh0AAAAiA8AAAAgAAAAEAAAAAIA
+AAAAAAAAAAAAAAAAACAAAGAucnNyYwAAAKwEAAAAQAAAAAYAAAASAAAAAAAAAAAAAAAAAABAAABA
+LnJlbG9jAAAMAAAAAGAAAAACAAAAGAAAAAAAAAAAAAAAAAAAQAAAQgAAAAAAAAAAAAAAAAAAAABk
+LwAAAAAAAEgAAAACAAUA4CEAAJgMAAABAAAAAAAAAHguAAC4AAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAABMwBQAbAQAAAAAAABuNGAAAASUWAigQAAAKbxEAAApyAQAA
+cG8SAAAKbxMAAAp0GAAAAaIlF3IbAABwoiUYAigQAAAKbxEAAApyHwAAcG8SAAAKbxMAAAp0GAAA
+AaIlGXIbAABwoiUaAigQAAAKbxEAAApyNQAAcG8SAAAKbxMAAAp0GAAAAaIoFAAACigVAAAKJhuN
+GAAAASUWAigQAAAKbxEAAApySwAAcG8SAAAKbxMAAAp0GAAAAaIlF3IbAABwoiUYAigQAAAKbxEA
+AApyZwAAcG8SAAAKbxMAAAp0GAAAAaIlGXIbAABwoiUaAigQAAAKbxEAAApyfwAAcG8SAAAKbxMA
+AAp0GAAAAaIoFAAACigVAAAKJgIoEAAAChZvFgAACioeAigXAAAKKh4CKBgAAAoqrn4BAAAELR5y
+lwAAcNADAAACKBkAAApvGgAACnMbAAAKgAEAAAR+AQAABCoafgIAAAQqHgKAAgAABCoafgMAAAQq
+HgIoHAAACioucwgAAAaAAwAABCoAAABCU0pCAQABAAAAAAAMAAAAdjQuMC4zMDMxOQAAAAAFAGwA
+AADkAwAAI34AAFAEAACwBQAAI1N0cmluZ3MAAAAAAAoAABgBAAAjVVMAGAsAABAAAAAjR1VJRAAA
+ACgLAABwAQAAI0Jsb2IAAAAAAAAAAgAAAVcdoAEJAwAAAPoBMwAWAAABAAAAIAAAAAUAAAAGAAAA
+CQAAAAEAAAAcAAAAAgAAABAAAAACAAAAAwAAAAQAAAABAAAABQAAAAEAAAABAAAAAAB6AwEAAAAA
+AAYAAQJRBAYAkAJRBAYATQE+BA8AzAQAAAYAegH/AwYA5AH/AwYAxQH/AwYAdwL/AwYAIQL/AwYA
+OgL/AwYAkQH/AwYArAG+AgoAVQIpAwoAzAApAwYAuQOyAwYAMAE+BAYAYgWyAwYAIQRxBAYAEQTq
+Aw4AAAFkAw4AYQFkAw4A6ADVAwYAFQFRBAYA2AKyAwoAUgMpAxIAFQV3ABIASgB3ABYAlgUoBRYA
+dQUoBQYAlwCyAwYAUwCyAwYApQX/AwAAAAABAAAAAAABAAEAAQAQAMoD3wI5AAEAAQAAABAAeATb
+BEUAAQADAAABEAAfBdsEWQADAAcAAwEAAE0FAAA9AAQACgARAL4DbAARALwAcAARADoAdAAGBikA
+eABWgD0FewBWgJwAewBQIAAAAACGANADBgABAHchAAAAAIYYMQQGAAEAfyEAAAAAgxgxBAYAAQCH
+IQAAAACTCB0EfwABALMhAAAAAJMIpACEAAEAuiEAAAAAkwiwAIkAAQDCIQAAAACWCGkFjwACAMkh
+AAAAAIYYMQQGAAIA0SEAAAAAkRg3BJQAAgAAAAEAuAIJADEEAQARADEEBgAZADEECgApADEEEAAx
+ADEEEAA5ADEEEABBADEEEABJADEEEABRADEEEABZADEEEABhADEEEABpADEEBgCBADEEBgCpADEE
+FQC5ADEEBgBxAEUFGwDJABEFIADRAKkDJQDZAK4CKwDBAFsFLwDhAJEFNQDJAIIFAQBxADEEBgCJ
+ADEEBgDxAGUAOwDxAKEFQgCRADEESACxADEEBgAIABQAYgAIABgAZwApAHMAzwAuAAsApwAuABMA
+sAAuABsAzwAuACMA2AAuACsACAEuADMACAEuADsACAEuAEMA2AAuAEsADgEuAFMACAEuAFsAJQFD
+AGMAZwBJAHMAzwBhAHsAZwBjAGsAZwADAAEABAADAAAAIQSYAAAAxACdAAAAbQWiAAIABAADAAIA
+BQAFAAEABgAFAAIABwAHAASAAAABAAAAGx16FQAAAAAAAN8CAAAEAAAAAAAAAAAAAABQADEAAAAA
+AA4AAAAAAAAAAAAAAFkACgMAAAAABAAAAAAAAAAAAAAAUACyAwAAAAAOAAAAAAAAAAAAAABZAAoA
+AAAAAAQAAAAAAAAAAAAAAFAAKAUAAAAAAAAAAAEAAACCBAAABQACAAAAAAAAPE1vZHVsZT4ATWlj
+cm9zb2Z0LlNxbFNlcnZlci5NYW5hZ2VkRFRTAHZhbHVlX18AbXNjb3JsaWIAZGVmYXVsdEluc3Rh
+bmNlAFZhcmlhYmxlAFJ1bnRpbWVUeXBlSGFuZGxlAEdldFR5cGVGcm9tSGFuZGxlAE1pY3Jvc29m
+dC5TcWxTZXJ2ZXIuRHRzLlJ1bnRpbWUAVHlwZQBGYWlsdXJlAGdldF9DdWx0dXJlAHNldF9DdWx0
+dXJlAHJlc291cmNlQ3VsdHVyZQBWU1RBUlRTY3JpcHRPYmplY3RNb2RlbEJhc2UAQXBwbGljYXRp
+b25TZXR0aW5nc0Jhc2UARWRpdG9yQnJvd3NhYmxlU3RhdGUAQ29tcGlsZXJHZW5lcmF0ZWRBdHRy
+aWJ1dGUARGVidWdnZXJOb25Vc2VyQ29kZUF0dHJpYnV0ZQBEZWJ1Z2dhYmxlQXR0cmlidXRlAEVk
+aXRvckJyb3dzYWJsZUF0dHJpYnV0ZQBBc3NlbWJseVRpdGxlQXR0cmlidXRlAEFzc2VtYmx5VHJh
+ZGVtYXJrQXR0cmlidXRlAFRhcmdldEZyYW1ld29ya0F0dHJpYnV0ZQBBc3NlbWJseUNvbmZpZ3Vy
+YXRpb25BdHRyaWJ1dGUAQXNzZW1ibHlEZXNjcmlwdGlvbkF0dHJpYnV0ZQBDb21waWxhdGlvblJl
+bGF4YXRpb25zQXR0cmlidXRlAEFzc2VtYmx5UHJvZHVjdEF0dHJpYnV0ZQBBc3NlbWJseUNvcHly
+aWdodEF0dHJpYnV0ZQBTU0lTU2NyaXB0VGFza0VudHJ5UG9pbnRBdHRyaWJ1dGUAQXNzZW1ibHlD
+b21wYW55QXR0cmlidXRlAFJ1bnRpbWVDb21wYXRpYmlsaXR5QXR0cmlidXRlAGdldF9WYWx1ZQB2
+YWx1ZQBTeXN0ZW0uUnVudGltZS5WZXJzaW9uaW5nAFN0cmluZwBTVF8xNWE3ZWUwM2VkYTA0YjFj
+OWY1ZDg0NDdkOTU5NjFlMi5jc3Byb2oATWljcm9zb2Z0LlNxbFNlcnZlci5TY3JpcHRUYXNrAE1p
+Y3Jvc29mdC5TcWxTZXJ2ZXIuRHRzLlRhc2tzLlNjcmlwdFRhc2sAU2NyaXB0T2JqZWN0TW9kZWwA
+U3lzdGVtLkNvbXBvbmVudE1vZGVsAFNUXzE1YTdlZTAzZWRhMDRiMWM5ZjVkODQ0N2Q5NTk2MWUy
+LmNzcHJvai5kbGwAZ2V0X0l0ZW0AU3lzdGVtAEVudW0AcmVzb3VyY2VNYW4AU2NyaXB0TWFpbgBT
+eXN0ZW0uQ29uZmlndXJhdGlvbgBTeXN0ZW0uR2xvYmFsaXphdGlvbgBTeXN0ZW0uUmVmbGVjdGlv
+bgBDdWx0dXJlSW5mbwBnZXRfUmVzb3VyY2VNYW5hZ2VyAC5jdG9yAC5jY3RvcgBTeXN0ZW0uRGlh
+Z25vc3RpY3MAU3lzdGVtLlJ1bnRpbWUuQ29tcGlsZXJTZXJ2aWNlcwBTeXN0ZW0uUmVzb3VyY2Vz
+AFNUXzE1YTdlZTAzZWRhMDRiMWM5ZjVkODQ0N2Q5NTk2MWUyLmNzcHJvai5Qcm9wZXJ0aWVzLlJl
+c291cmNlcy5yZXNvdXJjZXMARGVidWdnaW5nTW9kZXMAU1RfMTVhN2VlMDNlZGEwNGIxYzlmNWQ4
+NDQ3ZDk1OTYxZTIuY3Nwcm9qLlByb3BlcnRpZXMAZ2V0X1ZhcmlhYmxlcwBTZXR0aW5ncwBTeXN0
+ZW0uV2luZG93cy5Gb3JtcwBTdWNjZXNzAGdldF9EdHMAU2NyaXB0UmVzdWx0cwBDb25jYXQAT2Jq
+ZWN0AGdldF9EZWZhdWx0AERpYWxvZ1Jlc3VsdABzZXRfVGFza1Jlc3VsdABTaG93AE1lc3NhZ2VC
+b3gAZ2V0X0Fzc2VtYmx5AAAAABl2AGEAcgBTAHIAYwBGAG8AbABkAGUAcgAAAwoAABV2AGEAcgBT
+AHIAYwBGAGkAbABlAAAVdgBhAHIAUwByAGMAUABhAHQAaAAAG3YAYQByAEQAZQBzAHQARgBvAGwA
+ZABlAHIAABd2AGEAcgBEAGUAcwB0AEYAaQBsAGUAABd2AGEAcgBEAGUAcwB0AFAAYQB0AGgAAH9T
+AFQAXwAxADUAYQA3AGUAZQAwADMAZQBkAGEAMAA0AGIAMQBjADkAZgA1AGQAOAA0ADQANwBkADkA
+NQA5ADYAMQBlADIALgBjAHMAcAByAG8AagAuAFAAcgBvAHAAZQByAHQAaQBlAHMALgBSAGUAcwBv
+AHUAcgBjAGUAcwAAANXYMWiuTdlLmiXsG9tWiUMABCABAQgDIAABBSABARERBCABAQ4FIAEBEVEE
+IAASZQQgABJpBSABEm0cAyAAHAUAAQ4dDgUAARF1DgYAARJ5EX0FIAASgIEHIAIBDhKAgQi3elxW
+GTTgiQiJhF3NgIDMkQQAAAAABAEAAAADBhJJAwYSTQMGEhACBggDBhEUBAAAEkkEAAASTQUAAQES
+TQQAABIQAwAAAQQIABJJBAgAEk0ECAASEAgBAAgAAAAAAB4BAAEAVAIWV3JhcE5vbkV4Y2VwdGlv
+blRocm93cwEIAQACAAAAAAAvAQAqU1RfMTVhN2VlMDNlZGEwNGIxYzlmNWQ4NDQ3ZDk1OTYxZTIu
+Y3Nwcm9qAAAFAQAAAAAWAQARQ29weXJpZ2h0IEAgIDIwMTYAAEkBABouTkVURnJhbWV3b3JrLFZl
+cnNpb249djQuNQEAVA4URnJhbWV3b3JrRGlzcGxheU5hbWUSLk5FVCBGcmFtZXdvcmsgNC41ALQA
+AADOyu++AQAAAJEAAABsU3lzdGVtLlJlc291cmNlcy5SZXNvdXJjZVJlYWRlciwgbXNjb3JsaWIs
+IFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1uZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1
+NjE5MzRlMDg5I1N5c3RlbS5SZXNvdXJjZXMuUnVudGltZVJlc291cmNlU2V0AgAAAAAAAAAAAAAA
+UEFEUEFEULQAAABYLwAAAAAAAAAAAAByLwAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZC8AAAAA
+AAAAAAAAAABfQ29yRGxsTWFpbgBtc2NvcmVlLmRsbAAAAAAA/yUAIAAQAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAABABAAAAAYAACAAAAAAAAAAAAAAAAAAAABAAEAAAAwAACAAAAAAAAAAAAAAAAAAAABAAAA
+AABIAAAAWEAAAFAEAAAAAAAAAAAAAFAENAAAAFYAUwBfAFYARQBSAFMASQBPAE4AXwBJAE4ARgBP
+AAAAAAC9BO/+AAABAAAAAQB6FRsdAAABAHoVGx0/AAAAAAAAAAQAAAACAAAAAAAAAAAAAAAAAAAA
+RAAAAAEAVgBhAHIARgBpAGwAZQBJAG4AZgBvAAAAAAAkAAQAAABUAHIAYQBuAHMAbABhAHQAaQBv
+AG4AAAAAAAAAsASwAwAAAQBTAHQAcgBpAG4AZwBGAGkAbABlAEkAbgBmAG8AAACMAwAAAQAwADAA
+MAAwADAANABiADAAAAAaAAEAAQBDAG8AbQBtAGUAbgB0AHMAAAAAAAAAIgABAAEAQwBvAG0AcABh
+AG4AeQBOAGEAbQBlAAAAAAAAAAAAfgArAAEARgBpAGwAZQBEAGUAcwBjAHIAaQBwAHQAaQBvAG4A
+AAAAAFMAVABfADEANQBhADcAZQBlADAAMwBlAGQAYQAwADQAYgAxAGMAOQBmADUAZAA4ADQANAA3
+AGQAOQA1ADkANgAxAGUAMgAuAGMAcwBwAHIAbwBqAAAAAAA8AA4AAQBGAGkAbABlAFYAZQByAHMA
+aQBvAG4AAAAAADEALgAwAC4ANwA0ADUAMQAuADUANAA5ADgAAAB+AC8AAQBJAG4AdABlAHIAbgBh
+AGwATgBhAG0AZQAAAFMAVABfADEANQBhADcAZQBlADAAMwBlAGQAYQAwADQAYgAxAGMAOQBmADUA
+ZAA4ADQANAA3AGQAOQA1ADkANgAxAGUAMgAuAGMAcwBwAHIAbwBqAC4AZABsAGwAAAAAAEgAEgAB
+AEwAZQBnAGEAbABDAG8AcAB5AHIAaQBnAGgAdAAAAEMAbwBwAHkAcgBpAGcAaAB0ACAAQAAgACAA
+MgAwADEANgAAACoAAQABAEwAZQBnAGEAbABUAHIAYQBkAGUAbQBhAHIAawBzAAAAAAAAAAAAhgAv
+AAEATwByAGkAZwBpAG4AYQBsAEYAaQBsAGUAbgBhAG0AZQAAAFMAVABfADEANQBhADcAZQBlADAA
+MwBlAGQAYQAwADQAYgAxAGMAOQBmADUAZAA4ADQANAA3AGQAOQA1ADkANgAxAGUAMgAuAGMAcwBw
+AHIAbwBqAC4AZABsAGwAAAAAAHYAKwABAFAAcgBvAGQAdQBjAHQATgBhAG0AZQAAAAAAUwBUAF8A
+MQA1AGEANwBlAGUAMAAzAGUAZABhADAANABiADEAYwA5AGYANQBkADgANAA0ADcAZAA5ADUAOQA2
+ADEAZQAyAC4AYwBzAHAAcgBvAGoAAAAAAEAADgABAFAAcgBvAGQAdQBjAHQAVgBlAHIAcwBpAG8A
+bgAAADEALgAwAC4ANwA0ADUAMQAuADUANAA5ADgAAABEAA4AAQBBAHMAcwBlAG0AYgBsAHkAIABW
+AGUAcgBzAGkAbwBuAAAAMQAuADAALgA3ADQANQAxAC4ANQA0ADkAOAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAwAAACEPwAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</BinaryItem>
+            </ScriptProject>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\Truncate AW_SRC LOOKUP_RECOVERABLE_ADJUSTMENTS"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{d0718551-1789-4277-98c3-6a01988d9b2c}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Truncate AW_SRC LOOKUP_RECOVERABLE_ADJUSTMENTS"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{69F768F5-07B2-4320-8D1A-E6EE297DF7F4}"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE AW_SRC.sun.LOOKUP_RECOVERABLE_ADJUSTMENTS&#xA;TRUNCATE TABLE AW_STG.sun.STG_LOOKUP_RECOVERABLE_ADJUSTMENTS" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Foreach Loop Container.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{031A8602-A939-4AD2-8291-BE9E431C5428}"
+          DTS:From="Package\Foreach Loop Container\Package Setup, timestamp and file check"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Foreach Loop Container\Script Task" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{2D4A7350-5EF1-4320-83DC-675C7942E64C}"
+          DTS:From="Package\Foreach Loop Container\Truncate AW_SRC LOOKUP_RECOVERABLE_ADJUSTMENTS"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Foreach Loop Container\Load to AW_SRC" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{C4630D9E-3754-4716-9CDD-57397F85026A}"
+          DTS:From="Package\Foreach Loop Container\Load to AW_SRC"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\Foreach Loop Container\Load to AW_STG" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{11043DC4-C2C3-4B22-9FFC-DEB8F8E2BD29}"
+          DTS:From="Package\Foreach Loop Container\Load to AW_STG"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\Foreach Loop Container\Load to EDW_PREPROD" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 4]"
+          DTS:CreationName=""
+          DTS:DTSID="{88773E54-49B1-47C7-8BC1-450E0AD91FD1}"
+          DTS:From="Package\Foreach Loop Container\Archive File"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 4"
+          DTS:To="Package\Foreach Loop Container\Delete File" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 5]"
+          DTS:CreationName=""
+          DTS:DTSID="{F107B57C-0945-4598-B2F9-6297B5C4EBC2}"
+          DTS:From="Package\Foreach Loop Container\Load to EDW_PREPROD"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 5"
+          DTS:To="Package\Foreach Loop Container\Archive File" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 6]"
+          DTS:CreationName=""
+          DTS:DTSID="{9BC07AE8-06D5-4F05-86D1-782D2607853E}"
+          DTS:From="Package\Foreach Loop Container\Script Task"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 6"
+          DTS:To="Package\Foreach Loop Container\Truncate AW_SRC LOOKUP_RECOVERABLE_ADJUSTMENTS" />
+      </DTS:PrecedenceConstraints>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{65272005-5EFC-4B94-B149-7D510D574E7F}"
+          DTS:ObjectName="{65272005-5EFC-4B94-B149-7D510D574E7F}"
+          DTS:ValueIndex="0"
+          DTS:VariableName="User::varSrcFile" />
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Foreach Loop Container\Archive File"
+          TopLeft="72.4528301886792,498.433962264151" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Foreach Loop Container\Delete File"
+          TopLeft="72.4528301886792,580.094339622642" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Foreach Loop Container\Load to AW_SRC"
+          TopLeft="72.4528301886792,253.452830188679" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Foreach Loop Container\Load to AW_STG"
+          TopLeft="72.4528301886792,335.11320754717" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Foreach Loop Container\Load to EDW_PREPROD"
+          TopLeft="72.4528301886792,416.77358490566" />
+        <NodeLayout
+          Size="187,44"
+          Id="Package\Foreach Loop Container\Package Setup, timestamp and file check"
+          TopLeft="47.0188679245283,90.1320754716981" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\Foreach Loop Container\Script Task"
+          TopLeft="72.4528301886792,8.47169811320755" />
+        <NodeLayout
+          Size="266,44"
+          Id="Package\Foreach Loop Container\Truncate AW_SRC LOOKUP_RECOVERABLE_ADJUSTMENTS"
+          TopLeft="7.54716981132071,171.792452830189" />
+        <EdgeLayout
+          Id="Package\Foreach Loop Container.PrecedenceConstraints[Constraint]"
+          TopLeft="140.339622641509,90.1320754716981">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="20.7547169811321,-37.7358490566038"
+              Start="0,0"
+              End="20.7547169811321,-30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-18.8679245283019" />
+                  <mssgle:LineSegment
+                    End="20.7547169811321,-18.8679245283019" />
+                  <mssgle:LineSegment
+                    End="20.7547169811321,-30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 1]"
+          TopLeft="140.339622641509,215.716981132075">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 2]"
+          TopLeft="140.339622641509,297.377358490566">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 3]"
+          TopLeft="140.339622641509,379.037735849057">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 4]"
+          TopLeft="140.339622641509,542.358490566038">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 5]"
+          TopLeft="140.339622641509,460.698113207547">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Foreach Loop Container.PrecedenceConstraints[Constraint 6]"
+          TopLeft="119.584905660377,52.3962264150943">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="20.7547169811321,119.396226415094"
+              Start="0,0"
+              End="20.7547169811321,111.896226415094">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,89.5471698113208" />
+                  <mssgle:LineSegment
+                    End="20.7547169811321,89.5471698113208" />
+                  <mssgle:LineSegment
+                    End="20.7547169811321,111.896226415094" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="281,631"
+          Size="281,675"
+          Id="Package\Foreach Loop Container"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

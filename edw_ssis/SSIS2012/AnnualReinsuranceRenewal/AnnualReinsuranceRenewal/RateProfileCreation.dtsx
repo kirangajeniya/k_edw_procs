@@ -1,0 +1,2166 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="3/28/2024 8:11:46 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="CPC-Manik-I7RNP"
+  DTS:CreatorName="AWACGBL\mas"
+  DTS:DTSID="{277BD7D9-D6E4-4B87-A1F0-9B30D400681A}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5397.1"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="RateProfileCreation"
+  DTS:PackageType="5"
+  DTS:VersionBuild="54"
+  DTS:VersionGUID="{6650FBBD-645B-45F9-B7DD-4D5378341AD2}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Actuarial]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{30A436A4-B595-474B-8B17-30C0D2B9F759}"
+      DTS:ObjectName="Actuarial">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::Actuarial_ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=sharedservices-db-uat;Initial Catalog=Actuarial;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-RateProfileCreation-{30A436A4-B595-474B-8B17-30C0D2B9F759}sharedservices-db-uat.Actuarial;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[apm_history.accdb]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{B2BEA363-6F50-4192-B719-C06D480544B4}"
+      DTS:ObjectName="apm_history.accdb">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::APM_History_Database]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=C:\Users\dasingh\Allied World\Thakore, Jaimik - 00 - Team Share Folder\08 - SSIS Packages\apm_history.accdb;Provider=Microsoft.ACE.OLEDB.16.0;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[NA_PL-MedicalRateChanges]"
+      DTS:CreationName="EXCEL"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{EBEAA8AE-72C0-49DD-9D72-C5460E11FAD6}"
+      DTS:ObjectName="NA_PL-MedicalRateChanges">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[User::RateChangesWorkingFilePath]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\dasingh\Allied World\Thakore, Jaimik - 00 - Team Share Folder\11 - SIM2\2024\Professional and Medical\(2) Data\Work\yyyy NA PL-Medical Rate Changes (yyyy-mm-dd V#).xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B4326C73-D206-415A-B108-18E5FEECA8FF}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::UnderwritingFolderPath] + &quot;\\&quot;+  @[User::RateChangesActualFileName]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ActualFileNewPath">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\dasingh\Allied World\Thakore, Jaimik - 00 - Team Share Folder\11 - SIM2\2024\Professional and Medical\(3) Underwriting Exhibits\2023 NA PL-Medical Rate Changes (2024-04-23 V1).xlsx</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EFC294C3-ED58-437D-BAFA-1DF6DF37C125}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::UnderwritingFolderPath] +&quot;\\&quot;+ @[User::RateChangesTemplateFileName]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ActualFileOldPath">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\dasingh\Allied World\Thakore, Jaimik - 00 - Team Share Folder\11 - SIM2\2024\Professional and Medical\(3) Underwriting Exhibits\yyyy NA PL-Medical Rate Changes (yyyy-mm-dd V#).xlsx</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AA3449BD-556F-4E40-8C63-46561AF2DD81}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ExecutionResult">
+      <DTS:VariableValue
+        DTS:DataType="8">Failure</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{86ACC675-EB1D-42C9-9696-56362C8E0322}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileVersionCounter">
+      <DTS:VariableValue
+        DTS:DataType="3">1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0E7BF175-26EC-4EB1-9EC3-E7B14528558A}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="(DT_WSTR,4)(YEAR(GETDATE())-1) + &quot; NA PL-Medical Rate Changes (&quot; + LEFT(  (DT_WSTR,50)GETDATE(), 10 ) + &quot; V&quot;+ (DT_WSTR,5) @[User::FileVersionCounter] +&quot;).xlsx&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="RateChangesActualFileName">
+      <DTS:VariableValue
+        DTS:DataType="8">2023 NA PL-Medical Rate Changes (2024-04-23 V1).xlsx</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{047A1C69-1D13-42EE-9781-5144D835DBED}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="RateChangesTemplateFileName">
+      <DTS:VariableValue
+        DTS:DataType="8">yyyy NA PL-Medical Rate Changes (yyyy-mm-dd V#).xlsx</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EE9D7ECA-5F1E-4CFB-99E4-046FD6A03A13}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::TemplatesFolderPath] + &quot;\\&quot; +  @[User::RateChangesTemplateFileName]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="RateChangesTemplateFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\dasingh\Allied World\Thakore, Jaimik - 00 - Team Share Folder\11 - SIM2\00 - Templates\yyyy NA PL-Medical Rate Changes (yyyy-mm-dd V#).xlsx</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{114595FC-CDBC-44F0-A430-DD7AFE5CEA57}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::WorkingFolderPath] + &quot;\\&quot; +  @[User::RateChangesTemplateFileName]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="RateChangesWorkingFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\dasingh\Allied World\Thakore, Jaimik - 00 - Team Share Folder\11 - SIM2\2024\Professional and Medical\(2) Data\Work\yyyy NA PL-Medical Rate Changes (yyyy-mm-dd V#).xlsx</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{16919F78-2312-4527-BFC2-251B495F1D87}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RunId">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{ED3F95DC-8422-4804-95E4-55D96F1774A4}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::RRProcessFolder] + &quot;\\00 - Templates&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TemplatesFolderPath">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\dasingh\Allied World\Thakore, Jaimik - 00 - Team Share Folder\11 - SIM2\00 - Templates</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3CB31F9E-6D9B-4A96-820E-3D86F383E5A2}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::RRProcessFolder] +&quot;\\&quot; + (DT_WSTR,4) YEAR(GETDATE()) + &quot;\\Professional and Medical&quot; + &quot;\\(3) Underwriting Exhibits&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="UnderwritingFolderPath">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\dasingh\Allied World\Thakore, Jaimik - 00 - Team Share Folder\11 - SIM2\2024\Professional and Medical\(3) Underwriting Exhibits</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9474BBAA-72B2-4FDE-98A7-64199EC26FFB}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::RRProcessFolder] +&quot;\\&quot; + (DT_WSTR,4) YEAR(GETDATE()) + &quot;\\Professional and Medical&quot; + &quot;\\(2) Data\\Work&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WorkingFolderPath">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\dasingh\Allied World\Thakore, Jaimik - 00 - Team Share Folder\11 - SIM2\2024\Professional and Medical\(2) Data\Work</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\File Version Decision"
+      DTS:AssignExpression="@FileVersionCounter = @FileVersionCounter + 1"
+      DTS:CreationName="STOCK:FORLOOP"
+      DTS:Description="For Loop Container"
+      DTS:DTSID="{FF4A71C3-E410-429F-9EF4-AAC40A49C0FD}"
+      DTS:EvalExpression="@ExecutionResult == &quot;Failure&quot;"
+      DTS:ExecutableType="STOCK:FORLOOP"
+      DTS:InitExpression="@FileVersionCounter = 1"
+      DTS:LocaleID="-1"
+      DTS:MaxConcurrent="1"
+      DTS:ObjectName="File Version Decision">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\File Version Decision\Registering File Name Success"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{42C23F2A-F8D7-4053-96E6-FBB83A5B26D7}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Registering File Name Success"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{30A436A4-B595-474B-8B17-30C0D2B9F759}"
+              SQLTask:SqlStatementSource="SELECT 'Success' AS ExecutionResult"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="0"
+                SQLTask:DtsVariableName="User::ExecutionResult" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\File Version Decision\Renaming to Actual File Name"
+          DTS:CreationName="Microsoft.FileSystemTask"
+          DTS:Description="File System Task"
+          DTS:DTSID="{2C8DC525-1546-460E-B91B-1694CD5B16F8}"
+          DTS:ExecutableType="Microsoft.FileSystemTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Renaming to Actual File Name"
+          DTS:TaskContact="File System Task;Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:EventHandlers>
+            <DTS:EventHandler
+              DTS:refId="Package\File Version Decision\Renaming to Actual File Name.EventHandlers[OnError]"
+              DTS:CreationName="OnError"
+              DTS:DTSID="{52F207F1-46C9-4BA7-99C1-DE0B10307D53}"
+              DTS:EventID="-1797307328"
+              DTS:EventName="OnError"
+              DTS:LocaleID="-1">
+              <DTS:Variables>
+                <DTS:Variable
+                  DTS:CreationName=""
+                  DTS:Description="The propagate property of the event"
+                  DTS:DTSID="{A6E25F10-8419-49CF-AE2A-9940CB713B33}"
+                  DTS:IncludeInDebugDump="6789"
+                  DTS:Namespace="System"
+                  DTS:ObjectName="Propagate">
+                  <DTS:VariableValue
+                    DTS:DataType="11">0</DTS:VariableValue>
+                </DTS:Variable>
+              </DTS:Variables>
+              <DTS:Executables />
+            </DTS:EventHandler>
+          </DTS:EventHandlers>
+          <DTS:ObjectData>
+            <FileSystemData
+              TaskOperationType="RenameFile"
+              TaskSourcePath="User::ActualFileOldPath"
+              TaskIsSourceVariable="True"
+              TaskDestinationPath="User::ActualFileNewPath"
+              TaskIsDestinationVariable="True" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\File Version Decision.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{2BD8D0A3-6D3B-460C-A477-D34AF2C5085E}"
+          DTS:From="Package\File Version Decision\Renaming to Actual File Name"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\File Version Decision\Registering File Name Success" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Move to Actual Location"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="File System Task"
+      DTS:DTSID="{F5BAD27D-5757-4EC9-80A3-0905EEAF42D5}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Move to Actual Location"
+      DTS:TaskContact="File System Task;Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOperationType="MoveFile"
+          TaskOverwriteDestFile="True"
+          TaskSourcePath="User::RateChangesWorkingFilePath"
+          TaskIsSourceVariable="True"
+          TaskDestinationPath="User::ActualFileOldPath"
+          TaskIsDestinationVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Move to Working Folder"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="File System Task"
+      DTS:DTSID="{3CA4FC98-5960-4FAE-A94D-D8B6F68E743C}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Move to Working Folder"
+      DTS:TaskContact="File System Task;Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOverwriteDestFile="True"
+          TaskSourcePath="User::RateChangesTemplateFilePath"
+          TaskIsSourceVariable="True"
+          TaskDestinationPath="User::RateChangesWorkingFilePath"
+          TaskIsDestinationVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\RateChange_PL_Treaty_Aggregate"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{B66D54AD-550B-4098-91B2-9F86FB7787F8}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="RateChange_PL_Treaty_Aggregate"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:EventHandlers>
+        <DTS:EventHandler
+          DTS:refId="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnError]"
+          DTS:CreationName="OnError"
+          DTS:DTSID="{1CDF8BF8-AC3A-42E7-B6F2-FE724E5B8E93}"
+          DTS:EventID="0"
+          DTS:EventName="OnError"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{50B3B787-AE79-4CAE-A420-089D9D691F7B}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{07431397-960c-49c8-a8d2-96191b48b7c9}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Error"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ",'" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Error', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Failure', '" + REPLACE( (DT_WSTR,20)@[System::ErrorCode] + " :: " + @[System::ErrorDescription], "'", "''" ) + "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{30A436A4-B595-474B-8B17-30C0D2B9F759}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0,'2024-04-23 13:22:04', 'Error', 'RateProfileCreation', '', 'Failure', '0 :: ')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnError]\Update ProcessRun Status"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{f9374170-638d-45b8-b1ec-4087c635a5bb}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Update ProcessRun Status"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"UPDATE RR_ProcessRunStats
+SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution' 
+WHERE RunID = " +  (DT_WSTR,20) @[User::RunId]</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{30A436A4-B595-474B-8B17-30C0D2B9F759}"
+                  SQLTask:SqlStatementSource="UPDATE RR_ProcessRunStats&#xA;SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution' &#xA;WHERE RunID = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:PrecedenceConstraints>
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+              DTS:CreationName=""
+              DTS:DTSID="{4286483b-3a0f-4330-9df0-248b090b6353}"
+              DTS:From="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint"
+              DTS:To="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnError]\Update ProcessRun Status" />
+          </DTS:PrecedenceConstraints>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnPostExecute]"
+          DTS:CreationName="OnPostExecute"
+          DTS:DTSID="{ECB2EB6F-E052-4D5C-B9C5-4C6211149079}"
+          DTS:EventID="0"
+          DTS:EventName="OnPostExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{93257736-B44F-41B9-B81F-CF38B94E5F61}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{53e3abbe-fd8e-46bf-a1c8-4f4ea49c3b24}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Completed"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ",'" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Success', '" + @[System::SourceName] + " - TaskExecution Completed."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{30A436A4-B595-474B-8B17-30C0D2B9F759}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0,'2024-04-23 13:22:04', 'Information', 'RateProfileCreation', '', 'Success', ' - TaskExecution Completed.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnPreExecute]"
+          DTS:CreationName="OnPreExecute"
+          DTS:DTSID="{0A8F012F-9B9F-4372-B719-7CC535AD35A4}"
+          DTS:EventID="0"
+          DTS:EventName="OnPreExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{FB69F892-527A-4EF4-8707-996A9DBB6DBE}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{4f1ee7fb-d49d-48dd-b5df-9bcaaaa8209f}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Initiation"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ",'" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Initiation', '" + @[System::SourceName] + " - TaskExecution Started."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{30A436A4-B595-474B-8B17-30C0D2B9F759}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0,'2024-04-23 13:22:04', 'Information', 'RateProfileCreation', '', 'Initiation', ' - TaskExecution Started.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+      </DTS:EventHandlers>
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination"
+              componentClassID="Microsoft.ExcelDestination"
+              contactInfo="Excel Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Excel Destination"
+              name="Excel Destination"
+              usesDispositions="true">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">data$_xlnm#_FilterDatabase</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[NA_PL-MedicalRateChanges]"
+                  connectionManagerRefId="Package.ConnectionManagers[NA_PL-MedicalRateChanges]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Excel Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].Columns[UW Unit]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="UW Unit"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[UW Unit]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[UW Unit]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].Columns[Year]"
+                      cachedDataType="r8"
+                      cachedName="Year"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Year]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Year]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].Columns[SUBPOLICYNO]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="SUBPOLICYNO"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[SUBPOLICYNO]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SUBPOLICYNO]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].Columns[SumOfNXP]"
+                      cachedDataType="r8"
+                      cachedName="SumOfNXP"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[SumOfNXP]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SumOfNXP]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].Columns[Quarter]"
+                      cachedDataType="r8"
+                      cachedName="Quarter"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Quarter]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Quarter]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].Columns[Month]"
+                      cachedDataType="r8"
+                      cachedName="Month"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Month]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Month]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].Columns[ProductGroup]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ProductGroup"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[ProductGroup]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[ProductGroup]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].Columns[SumOfNXP Rate Change Weight]"
+                      cachedDataType="r8"
+                      cachedName="SumOfNXP Rate Change Weight"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[SumOfNXP Rate Change Weight]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SumOfNXP Rate Change Weight]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[UW Unit]"
+                      dataType="wstr"
+                      length="255"
+                      name="UW Unit" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Year]"
+                      dataType="wstr"
+                      length="255"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[SUBPOLICYNO]"
+                      dataType="wstr"
+                      length="255"
+                      name="SUBPOLICYNO" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[SumOfNXP]"
+                      dataType="wstr"
+                      length="255"
+                      name="SumOfNXP" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Quarter]"
+                      dataType="wstr"
+                      length="255"
+                      name="Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Month]"
+                      dataType="wstr"
+                      length="255"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[ProductGroup]"
+                      dataType="wstr"
+                      length="255"
+                      name="ProductGroup" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[SumOfNXP Rate Change Weight]"
+                      dataType="wstr"
+                      length="255"
+                      name="SumOfNXP Rate Change Weight" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Reinsurance Group]"
+                      dataType="wstr"
+                      length="255"
+                      name="Reinsurance Group" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Outputs[Excel Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Excel Destination Error Output"
+                  synchronousInputId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source 1"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT main_history.[UW Unit]
+	,main_history.[Year]
+	,main_history.SUBPOLICYNO
+	,Sum(main_history.NXP) AS SumOfNXP
+	,Sum(main_history.[NXP Rate Change Weight]) AS [SumOfNXP Rate Change Weight]
+	,main_history.[Quarter]
+	,main_history.[Month]
+	,IIf([UW Unit]='HEALTHCARE MGMT LIAB',IIf([LOB]='D&amp;O','HCML DO','HCML EO') ,IIf([UW Unit]='E&amp;O',[Product Group 1],IIf([UW Unit]='Medical',[Product Detail],[UW Unit]))) AS ProductGroup 
+FROM main_history 
+WHERE (((main_history.RateChgUpdated) LIKE 'Y%')) 
+GROUP BY main_history.[UW Unit]
+	,main_history.[Year]
+	,main_history.SUBPOLICYNO
+	,main_history.[Quarter]
+	,main_history.[Month]
+	,IIf([UW Unit]='HEALTHCARE MGMT LIAB',IIf([LOB]='D&amp;O','HCML DO','HCML EO') ,IIf([UW Unit]='E&amp;O',[Product Group 1],IIf([UW Unit]='Medical',[Product Detail],[UW Unit]))) 
+HAVING (((main_history.[UW Unit])='E&amp;O' 
+	OR (main_history.[UW Unit])='HEALTHCARE MGMT LIAB' 
+	OR (main_history.[UW Unit])='PRIVATE/NFP' 
+	OR (main_history.[UW Unit])='PUBLIC' 
+	OR (main_history.[UW Unit])='MEDICAL') 
+	AND ((main_history.[Year]) BETWEEN (YEAR(DATE())-1) AND  (YEAR(DATE())-1)  ))</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[apm_history.accdb]"
+                  connectionManagerRefId="Package.ConnectionManagers[apm_history.accdb]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[UW Unit]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[UW Unit]"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[UW Unit]"
+                      name="UW Unit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Year]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Year]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Year]"
+                      name="Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SUBPOLICYNO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[SUBPOLICYNO]"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SUBPOLICYNO]"
+                      name="SUBPOLICYNO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SumOfNXP]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[SumOfNXP]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SumOfNXP]"
+                      name="SumOfNXP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SumOfNXP Rate Change Weight]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[SumOfNXP Rate Change Weight]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SumOfNXP Rate Change Weight]"
+                      name="SumOfNXP Rate Change Weight"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Quarter]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Quarter]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Quarter]"
+                      name="Quarter"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Month]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Month]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Month]"
+                      name="Month"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[ProductGroup]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[ProductGroup]"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[ProductGroup]"
+                      name="ProductGroup"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[UW Unit]"
+                      dataType="wstr"
+                      length="255"
+                      name="UW Unit" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Year]"
+                      dataType="r8"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[SUBPOLICYNO]"
+                      dataType="wstr"
+                      length="255"
+                      name="SUBPOLICYNO" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[SumOfNXP]"
+                      dataType="r8"
+                      name="SumOfNXP" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[SumOfNXP Rate Change Weight]"
+                      dataType="r8"
+                      name="SumOfNXP Rate Change Weight" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Quarter]"
+                      dataType="r8"
+                      name="Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Month]"
+                      dataType="r8"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[ProductGroup]"
+                      dataType="wstr"
+                      length="255"
+                      name="ProductGroup" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[UW Unit]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[UW Unit]"
+                      name="UW Unit" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Year]"
+                      dataType="r8"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Year]"
+                      name="Year" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[SUBPOLICYNO]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[SUBPOLICYNO]"
+                      name="SUBPOLICYNO" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[SumOfNXP]"
+                      dataType="r8"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[SumOfNXP]"
+                      name="SumOfNXP" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[SumOfNXP Rate Change Weight]"
+                      dataType="r8"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[SumOfNXP Rate Change Weight]"
+                      name="SumOfNXP Rate Change Weight" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Quarter]"
+                      dataType="r8"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Quarter]"
+                      name="Quarter" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Month]"
+                      dataType="r8"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Month]"
+                      name="Month" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[ProductGroup]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[ProductGroup]"
+                      name="ProductGroup" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\RateChange_PL_Treaty_Aggregate.Paths[OLE DB Source Output]"
+              endId="Package\RateChange_PL_Treaty_Aggregate\Excel Destination.Inputs[Excel Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\RateChange_PL_Treaty_Aggregate_BDA"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{E921A45E-490B-4D2F-8008-72B349A03685}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="RateChange_PL_Treaty_Aggregate_BDA"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:EventHandlers>
+        <DTS:EventHandler
+          DTS:refId="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnError]"
+          DTS:CreationName="OnError"
+          DTS:DTSID="{E1C804BB-E1EB-42CE-9738-3783ECFC39AE}"
+          DTS:EventID="-1"
+          DTS:EventName="OnError"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{31C1CDD8-87DF-4746-B5FD-D61E3C4C182E}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{cfee4d57-e5bf-4669-b5d2-d6c7c040ee06}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Error"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ",'" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Error', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Failure', '" + REPLACE( (DT_WSTR,20)@[System::ErrorCode] + " :: " + @[System::ErrorDescription], "'", "''" ) + "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{30A436A4-B595-474B-8B17-30C0D2B9F759}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0,'2024-04-23 13:22:04', 'Error', 'RateProfileCreation', '', 'Failure', '0 :: ')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnError]\Update ProcessRun Status"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{b61a8a6b-3636-46f0-9195-dcf8c14f0f9d}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Update ProcessRun Status"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"UPDATE RR_ProcessRunStats
+SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution' 
+WHERE RunID = " +  (DT_WSTR,20) @[User::RunId]</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{30A436A4-B595-474B-8B17-30C0D2B9F759}"
+                  SQLTask:SqlStatementSource="UPDATE RR_ProcessRunStats&#xA;SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution' &#xA;WHERE RunID = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:PrecedenceConstraints>
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+              DTS:CreationName=""
+              DTS:DTSID="{e23bdbf2-22f4-4bc0-a48a-219352a2cb99}"
+              DTS:From="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint"
+              DTS:To="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnError]\Update ProcessRun Status" />
+          </DTS:PrecedenceConstraints>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnPostExecute]"
+          DTS:CreationName="OnPostExecute"
+          DTS:DTSID="{903C2DE2-C3EC-4B69-9AC0-C3B87C3DFD53}"
+          DTS:EventID="0"
+          DTS:EventName="OnPostExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{5757615A-8930-4866-8EB4-0EDF1B31E07D}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{1623ec4b-95ac-4ccd-9dd8-55360bd0e9aa}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Completed"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ",'" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Success', '" + @[System::SourceName] + " - TaskExecution Completed."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{30A436A4-B595-474B-8B17-30C0D2B9F759}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0,'2024-04-23 13:22:04', 'Information', 'RateProfileCreation', '', 'Success', ' - TaskExecution Completed.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnPreExecute]"
+          DTS:CreationName="OnPreExecute"
+          DTS:DTSID="{EFCBEFBC-677D-4E81-8131-AD7BF850B98B}"
+          DTS:EventID="0"
+          DTS:EventName="OnPreExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{E8F7B848-918A-4213-A5E1-2EF06DDA400B}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{83cf79a7-d19b-4bca-a038-5be25852298f}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Initiation"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ",'" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Initiation', '" + @[System::SourceName] + " - TaskExecution Started."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{30A436A4-B595-474B-8B17-30C0D2B9F759}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0,'2024-04-23 13:22:04', 'Information', 'RateProfileCreation', '', 'Initiation', ' - TaskExecution Started.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+      </DTS:EventHandlers>
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination"
+              componentClassID="Microsoft.ExcelDestination"
+              contactInfo="Excel Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Excel Destination"
+              name="Excel Destination"
+              usesDispositions="true">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">'bermuda data$'_xlnm#_FilterDatabase</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[NA_PL-MedicalRateChanges]"
+                  connectionManagerRefId="Package.ConnectionManagers[NA_PL-MedicalRateChanges]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Excel Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].Columns[UW Unit]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="UW Unit"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[UW Unit]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[UW Unit]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].Columns[Product Group 2]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Product Group 2"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Product Group 2]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Product Group 2]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].Columns[Year]"
+                      cachedDataType="r8"
+                      cachedName="Year"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Year]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Year]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].Columns[SUBPOLICYNO]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="SUBPOLICYNO"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[SUBPOLICYNO]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SUBPOLICYNO]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].Columns[ACCNAME]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ACCNAME"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[ACCNAME]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[ACCNAME]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].Columns[SumOfNXP]"
+                      cachedDataType="r8"
+                      cachedName="SumOfNXP"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[SumOfNXP]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SumOfNXP]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].Columns[SumOfNXP Rate Change Weight]"
+                      cachedDataType="r8"
+                      cachedName="SumOfNXP Rate Change Weight"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[SumOfNXP Rate Change Weight]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SumOfNXP Rate Change Weight]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].Columns[Quarter]"
+                      cachedDataType="r8"
+                      cachedName="Quarter"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Quarter]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Quarter]" />
+                    <inputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].Columns[Month]"
+                      cachedDataType="r8"
+                      cachedName="Month"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Month]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Month]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[UW Unit]"
+                      dataType="wstr"
+                      length="255"
+                      name="UW Unit" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Product Group 2]"
+                      dataType="wstr"
+                      length="255"
+                      name="Product Group 2" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Year]"
+                      dataType="wstr"
+                      length="255"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[SUBPOLICYNO]"
+                      dataType="wstr"
+                      length="255"
+                      name="SUBPOLICYNO" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[ACCNAME]"
+                      dataType="wstr"
+                      length="255"
+                      name="ACCNAME" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[SumOfNXP]"
+                      dataType="wstr"
+                      length="255"
+                      name="SumOfNXP" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[SumOfNXP Rate Change Weight]"
+                      dataType="wstr"
+                      length="255"
+                      name="SumOfNXP Rate Change Weight" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Quarter]"
+                      dataType="wstr"
+                      length="255"
+                      name="Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Month]"
+                      dataType="wstr"
+                      length="255"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input].ExternalColumns[Reinsurance Group]"
+                      dataType="wstr"
+                      length="255"
+                      name="Reinsurance Group" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Outputs[Excel Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Excel Destination Error Output"
+                  synchronousInputId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Outputs[Excel Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source 1"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT main_history.[UW Unit]
+	,main_history.[Product Group 2]
+	,main_history.Year
+	,main_history.SUBPOLICYNO
+	,main_history.ACCNAME
+	,Sum(main_history.NXP) AS SumOfNXP
+	,Sum(main_history.[NXP Rate Change Weight]) AS [SumOfNXP Rate Change Weight]
+	,main_history.Quarter
+	,main_history.Month 
+FROM main_history
+WHERE (((main_history.RateChgUpdated) LIKE 'Y%')) 
+GROUP BY main_history.[UW Unit]
+	,main_history.[Product Group 2]
+	,main_history.Year
+	,main_history.SUBPOLICYNO
+	,main_history.ACCNAME
+	,main_history.Quarter
+	,main_history.Month
+,main_history.[Product Group 0] 
+HAVING (((main_history.[UW Unit])='BERMUDA') 
+	AND ((main_history.[Year]) BETWEEN (YEAR(DATE())-1) AND  (YEAR(DATE())-1)  )
+	AND ((main_history.[Product Group 0])='Bermuda HC' 
+	OR (main_history.[Product Group 0])='Bermuda PL'))</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[apm_history.accdb]"
+                  connectionManagerRefId="Package.ConnectionManagers[apm_history.accdb]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[UW Unit]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[UW Unit]"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[UW Unit]"
+                      name="UW Unit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Product Group 2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Product Group 2]"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Product Group 2]"
+                      name="Product Group 2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Year]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Year]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Year]"
+                      name="Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SUBPOLICYNO]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[SUBPOLICYNO]"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SUBPOLICYNO]"
+                      name="SUBPOLICYNO"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[ACCNAME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[ACCNAME]"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[ACCNAME]"
+                      name="ACCNAME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SumOfNXP]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[SumOfNXP]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SumOfNXP]"
+                      name="SumOfNXP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SumOfNXP Rate Change Weight]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[SumOfNXP Rate Change Weight]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[SumOfNXP Rate Change Weight]"
+                      name="SumOfNXP Rate Change Weight"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Quarter]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Quarter]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Quarter]"
+                      name="Quarter"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Month]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Month]"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].Columns[Month]"
+                      name="Month"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[UW Unit]"
+                      dataType="wstr"
+                      length="255"
+                      name="UW Unit" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Product Group 2]"
+                      dataType="wstr"
+                      length="255"
+                      name="Product Group 2" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Year]"
+                      dataType="r8"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[SUBPOLICYNO]"
+                      dataType="wstr"
+                      length="255"
+                      name="SUBPOLICYNO" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[ACCNAME]"
+                      dataType="wstr"
+                      length="255"
+                      name="ACCNAME" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[SumOfNXP]"
+                      dataType="r8"
+                      name="SumOfNXP" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[SumOfNXP Rate Change Weight]"
+                      dataType="r8"
+                      name="SumOfNXP Rate Change Weight" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Quarter]"
+                      dataType="r8"
+                      name="Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output].ExternalColumns[Month]"
+                      dataType="r8"
+                      name="Month" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[UW Unit]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[UW Unit]"
+                      name="UW Unit" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Product Group 2]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Product Group 2]"
+                      name="Product Group 2" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Year]"
+                      dataType="r8"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Year]"
+                      name="Year" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[SUBPOLICYNO]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[SUBPOLICYNO]"
+                      name="SUBPOLICYNO" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[ACCNAME]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[ACCNAME]"
+                      name="ACCNAME" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[SumOfNXP]"
+                      dataType="r8"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[SumOfNXP]"
+                      name="SumOfNXP" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[SumOfNXP Rate Change Weight]"
+                      dataType="r8"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[SumOfNXP Rate Change Weight]"
+                      name="SumOfNXP Rate Change Weight" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Quarter]"
+                      dataType="r8"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Quarter]"
+                      name="Quarter" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Month]"
+                      dataType="r8"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[Month]"
+                      name="Month" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\RateChange_PL_Treaty_Aggregate_BDA.Paths[OLE DB Source Output]"
+              endId="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination.Inputs[Excel Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{CEAFD84E-D18B-464B-9D40-608514D1453F}"
+      DTS:From="Package\Move to Working Folder"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\RateChange_PL_Treaty_Aggregate" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{F85113CB-03D1-4816-B78B-E3970048BB88}"
+      DTS:From="Package\Move to Working Folder"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\RateChange_PL_Treaty_Aggregate_BDA" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{BCFE2303-B130-471D-89D2-6A0A9DFB463A}"
+      DTS:From="Package\RateChange_PL_Treaty_Aggregate"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Move to Actual Location" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{B2FF21B9-680C-40C9-9DB8-C59A3C45C656}"
+      DTS:From="Package\RateChange_PL_Treaty_Aggregate_BDA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Move to Actual Location" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{D0FC753F-1FF9-4748-AA3E-A17E9D946D8A}"
+      DTS:From="Package\Move to Actual Location"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\File Version Decision" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170,42"
+          Id="Package\File Version Decision\Registering File Name Success"
+          TopLeft="6.50000000000001,107.5" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\File Version Decision\Renaming to Actual File Name"
+          TopLeft="5.50000000000001,5.5" />
+        <EdgeLayout
+          Id="Package\File Version Decision.PrecedenceConstraints[Constraint]"
+          TopLeft="91.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="183,204"
+          Size="183,248"
+          Id="Package\File Version Decision"
+          TopLeft="367,312.5" />
+        <NodeLayout
+          Size="196,42"
+          Id="Package\Move to Actual Location"
+          TopLeft="360.5,210.5" />
+        <NodeLayout
+          Size="195,42"
+          Id="Package\Move to Working Folder"
+          TopLeft="361,5.5" />
+        <NodeLayout
+          Size="254,42"
+          Id="Package\RateChange_PL_Treaty_Aggregate"
+          TopLeft="5.5,108" />
+        <NodeLayout
+          Size="277,43"
+          Id="Package\RateChange_PL_Treaty_Aggregate_BDA"
+          TopLeft="320,107.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="427.333333333333,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-294.833333333333,60.5"
+              Start="0,0"
+              End="-294.833333333333,53">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.4954221770092" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.4954221770092"
+                    Point2="0,24.4954221770092"
+                    Point3="-4,24.4954221770092" />
+                  <mssgle:LineSegment
+                    End="-290.833333333333,24.4954221770092" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-290.833333333333,24.4954221770092"
+                    Point2="-294.833333333333,24.4954221770092"
+                    Point3="-294.833333333333,28.4954221770092" />
+                  <mssgle:LineSegment
+                    End="-294.833333333333,53" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="489.666666666667,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-31.1666666666666,60"
+              Start="0,0"
+              End="-31.1666666666666,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.292980671414" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.292980671414"
+                    Point2="0,24.292980671414"
+                    Point3="-4,24.292980671414" />
+                  <mssgle:LineSegment
+                    End="-27.1666666666666,24.292980671414" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-27.1666666666666,24.292980671414"
+                    Point2="-31.1666666666666,24.292980671414"
+                    Point3="-31.1666666666666,28.292980671414" />
+                  <mssgle:LineSegment
+                    End="-31.1666666666666,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="132.5,150">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="294.666666666667,60.5"
+              Start="0,0"
+              End="294.666666666667,53">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.0060728744939" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.0060728744939"
+                    Point2="0,36.0060728744939"
+                    Point3="4,36.0060728744939" />
+                  <mssgle:LineSegment
+                    End="290.666666666667,36.0060728744939" />
+                  <mssgle:CubicBezierSegment
+                    Point1="290.666666666667,36.0060728744939"
+                    Point2="294.666666666667,36.0060728744939"
+                    Point3="294.666666666667,40.0060728744939" />
+                  <mssgle:LineSegment
+                    End="294.666666666667,53" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="458.5,150.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="31.3333333333333,60"
+              Start="0,0"
+              End="31.3333333333333,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.7085020242915" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.7085020242915"
+                    Point2="0,35.7085020242915"
+                    Point3="4,35.7085020242915" />
+                  <mssgle:LineSegment
+                    End="27.3333333333333,35.7085020242915" />
+                  <mssgle:CubicBezierSegment
+                    Point1="27.3333333333333,35.7085020242915"
+                    Point2="31.3333333333333,35.7085020242915"
+                    Point3="31.3333333333333,39.7085020242915" />
+                  <mssgle:LineSegment
+                    End="31.3333333333333,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="458.5,252.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\RateChange_PL_Treaty_Aggregate">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="166,42"
+          Id="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1"
+          TopLeft="277,19" />
+        <NodeLayout
+          Size="136,43"
+          Id="Package\RateChange_PL_Treaty_Aggregate\Excel Destination"
+          TopLeft="117.999996483326,128.666662822167" />
+        <EdgeLayout
+          Id="Package\RateChange_PL_Treaty_Aggregate.Paths[OLE DB Source Output]"
+          TopLeft="360,61">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-174.000003516674,67.666662822167"
+              Start="0,0"
+              End="-174.000003516674,60.166662822167">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.8333314110835" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.8333314110835"
+                    Point2="0,33.8333314110835"
+                    Point3="-4,33.8333314110835" />
+                  <mssgle:LineSegment
+                    End="-170.000003516674,33.8333314110835" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-170.000003516674,33.8333314110835"
+                    Point2="-174.000003516674,33.8333314110835"
+                    Point3="-174.000003516674,37.8333314110835" />
+                  <mssgle:LineSegment
+                    End="-174.000003516674,60.166662822167" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <DtsEventHandler
+    design-time-name="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnPreExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="249,42"
+          Id="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnPostExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="261,42"
+          Id="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="206,42"
+          Id="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnError]\Populate Audit Log - Error"
+          TopLeft="60,60" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnError]\Update ProcessRun Status"
+          TopLeft="350,62" />
+        <EdgeLayout
+          Id="Package\RateChange_PL_Treaty_Aggregate.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+          TopLeft="266,82">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84,0"
+              Start="0,0"
+              End="76.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="76.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <PipelineComponentMetadata
+    design-time-name="Package\RateChange_PL_Treaty_Aggregate\Excel Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\RateChange_PL_Treaty_Aggregate\OLE DB Source 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\RateChange_PL_Treaty_Aggregate_BDA">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="136,43"
+          Id="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination"
+          TopLeft="149.999995529652,158.666661938032" />
+        <NodeLayout
+          Size="166,42"
+          Id="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1"
+          TopLeft="157,38" />
+        <EdgeLayout
+          Id="Package\RateChange_PL_Treaty_Aggregate_BDA.Paths[OLE DB Source Output]"
+          TopLeft="240,80">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-22.000004470348,78.666661938032"
+              Start="0,0"
+              End="-22.000004470348,71.166661938032">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.333330969016" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,35.333330969016"
+                    Point2="0,39.333330969016"
+                    Point3="-4,39.333330969016" />
+                  <mssgle:LineSegment
+                    End="-18.000004470348,39.333330969016" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.000004470348,39.333330969016"
+                    Point2="-22.000004470348,39.333330969016"
+                    Point3="-22.000004470348,43.333330969016" />
+                  <mssgle:LineSegment
+                    End="-22.000004470348,71.166661938032" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <DtsEventHandler
+    design-time-name="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnPreExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="249,42"
+          Id="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnPostExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="261,42"
+          Id="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="206,42"
+          Id="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnError]\Populate Audit Log - Error"
+          TopLeft="60,60" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnError]\Update ProcessRun Status"
+          TopLeft="350,62" />
+        <EdgeLayout
+          Id="Package\RateChange_PL_Treaty_Aggregate_BDA.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+          TopLeft="266,82">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84,0"
+              Start="0,0"
+              End="76.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="76.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <PipelineComponentMetadata
+    design-time-name="Package\RateChange_PL_Treaty_Aggregate_BDA\Excel Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\RateChange_PL_Treaty_Aggregate_BDA\OLE DB Source 1">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
