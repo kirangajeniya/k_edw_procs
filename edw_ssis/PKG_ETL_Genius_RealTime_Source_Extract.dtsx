@@ -1,0 +1,1294 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CheckpointFileName="D:\ETL\Checkpoint\CHK_PKG_ETL_Genius_RealTime_Source_Extract.xml"
+  DTS:CheckpointUsage="1"
+  DTS:CreationDate="3/17/2009 12:59:57 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWNYPWKS200"
+  DTS:CreatorName="AWACGBL\admin-jedevine"
+  DTS:DTSID="{9F057317-9216-4A6C-B0D1-09D464702252}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.68"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="PKG_ETL_Genius_RealTime_Source_Extract"
+  DTS:PackageType="5"
+  DTS:SaveCheckpoints="True"
+  DTS:VersionBuild="195"
+  DTS:VersionGUID="{59FAE2B4-E19E-4674-A15E-EC5CAB621986}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=ETL;Provider=SQLNCLI10.1;Integrated Security=SSPI;Application Name=SSIS-MPKG_EDW-{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}ETL;anslate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Genius]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6e199256-8fba-487a-8266-3a6d8b8adb5e}"
+      DTS:ObjectName="Genius">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=SRC_GENIUS_DB;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9426B62E-4D46-4019-A436-9A7E6458EBCD}"
+      DTS:ObjectName="Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=EDW_Staging;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[TIRS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A2BE2635-1728-4603-957F-5BE43BE894AF}"
+      DTS:ObjectName="TIRS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DEV;Initial Catalog=SRC_TIRS_DB;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsConfig"
+      DTS:ConfigurationType="1"
+      DTS:ConfigurationVariable="\Package.Connections[ETL].Properties[ConnectionString]"
+      DTS:CreationName=""
+      DTS:DTSID="{C9279D89-D8D7-4003-8AF0-727195E6B7D2}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;StagingConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{C5014040-9B38-48CF-B2B2-C49A9DADA216}"
+      DTS:ObjectName="StagingConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;TIRSConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{0670967F-BE14-485A-8CD8-90180DC08F8B}"
+      DTS:ObjectName="TIRSConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;GeniusConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{95D23A17-1F8F-4852-96D2-73EB58F9A072}"
+      DTS:ObjectName="GeniusConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vnLogID"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnParentLogID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{8DE6921F-7736-46C5-A820-AE1E1B0CBC5A}"
+      DTS:ObjectName="vnParentLogID" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vdtLogicalDate"
+      DTS:ConfigurationVariable="\Package.Variables[User::vdtLogicalDate].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{EF198741-7477-449B-8B1D-344F63F9D93C}"
+      DTS:ObjectName="vdtLogicalDate" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vnETLLoadID"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnETLLoadID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{C6F1AEE9-DB03-4519-A6AE-4AC0B159AF62}"
+      DTS:ObjectName="vnETLLoadID" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;CheckpointFileLocation&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{A121045F-BA18-49AA-8268-384446C43DB7}"
+      DTS:ObjectName="CheckpointFileLocation" />
+  </DTS:Configurations>
+  <DTS:LogProviders>
+    <DTS:LogProvider
+      DTS:ConfigString="ETL"
+      DTS:CreationName="Microsoft.LogProviderSQLServer"
+      DTS:Description="Writes log entries for events to a SQL Server database"
+      DTS:DTSID="{D089F423-A9E7-4615-BEC9-67B37FFAD4B5}"
+      DTS:ObjectName="SSIS log provider for SQL Server">
+      <DTS:ObjectData>
+        <InnerObject />
+      </DTS:ObjectData>
+    </DTS:LogProvider>
+  </DTS:LogProviders>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C69A6FD0-3406-4FD5-98C7-8B86E3798BAF}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vdtCDCDate">
+      <DTS:VariableValue
+        DTS:DataType="7">6/26/2009 9:47:29 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CA5CD270-5239-4B00-9EAE-CCA6B5BA8F34}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vdtLogicalDate">
+      <DTS:VariableValue
+        DTS:DataType="7">3/17/2009 1:08:02 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DC8F7268-1C62-4ADC-9FB8-F066E7741064}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnETLLoadID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{99B2E137-3FCE-4C6F-914A-55A62D2C19A9}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A923860D-CF8D-41EE-ABC7-3A188F4A1372}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnParentLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{53A10B73-B5D6-47D0-87C4-35C114307DEA}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsCheckpointFileLocation">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\ETL\Checkpoint</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:LoggingOptions
+    DTS:FilterKind="0"
+    DTS:LoggingMode="1">
+    <DTS:Property
+      DTS:DataType="8"
+      DTS:Name="EventFilter">5,7,OnError,13,OnInformation,13,OnPostExecute,12,OnPreExecute,9,OnWarning</DTS:Property>
+    <DTS:Property
+      DTS:EventName="Diagnostic"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnError"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnExecStatusChanged"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnInformation"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePostEndOfRowset"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePostPrimeOutput"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePreEndOfRowset"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePrePrimeOutput"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelineRowsSent"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPostExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPostValidate"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPreExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPreValidate"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnProgress"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnQueryCancel"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnTaskFailed"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnVariableValueChanged"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnWarning"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:SelectedLogProviders>
+      <DTS:SelectedLogProvider
+        DTS:InstanceID="{D089F423-A9E7-4615-BEC9-67B37FFAD4B5}" />
+    </DTS:SelectedLogProviders>
+  </DTS:LoggingOptions>
+  <DTS:PropertyExpression
+    DTS:Name="CheckpointFileName">@[User::vsCheckpointFileLocation] + "\\CHK_" +  @[System::PackageName] + ".xml"</DTS:PropertyExpression>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SEQC Process RT"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{BF9436E0-5AEC-43F2-8E33-452604F3394E}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQC Process RT">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQC Process RT\SEQ - Run Genius Extract"
+          DTS:CreationName="STOCK:SEQUENCE"
+          DTS:Description="Sequence Container"
+          DTS:DTSID="{05923627-be3e-414b-8b22-c25d86a7338e}"
+          DTS:ExecutableType="STOCK:SEQUENCE"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SEQ - Run Genius Extract">
+          <DTS:Variables />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\SEQC Process RT\SEQ - Run Genius Extract\SQL - GeniusRealTime Group #1"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Executes the Genius Real Time Processing Group 1 via the Import Data procedure"
+              DTS:DTSID="{f8d95c67-37cd-4126-8184-f39ca8188f03}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:FailPackageOnFailure="True"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - GeniusRealTime Group #1"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="3">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+                  SQLTask:SqlStatementSource="exec usp_SSIS_DataImport ?, GeniusRealTime, 1" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+                  <SQLTask:ParameterBinding
+                    SQLTask:ParameterName="@BatchID"
+                    SQLTask:DtsVariableName="User::vnETLLoadID"
+                    SQLTask:ParameterDirection="Input"
+                    SQLTask:DataType="3"
+                    SQLTask:ParameterSize="-1" />
+                </SQLTask:SqlTaskData>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SEQC Process RT\SEQ - Run Genius Extract\SQL - GeniusRealTime Group #2"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Executes the Genius Real Time Processing Group 2 via the Import Data procedure"
+              DTS:DTSID="{bf71ca37-ad52-48c9-8aa2-3341df4eb8f2}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:FailPackageOnFailure="True"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - GeniusRealTime Group #2"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="4">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+                  SQLTask:SqlStatementSource="exec usp_SSIS_DataImport ?, GeniusRealTime, 2" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+                  <SQLTask:ParameterBinding
+                    SQLTask:ParameterName="@BatchID"
+                    SQLTask:DtsVariableName="User::vnETLLoadID"
+                    SQLTask:ParameterDirection="Input"
+                    SQLTask:DataType="3"
+                    SQLTask:ParameterSize="-1" />
+                </SQLTask:SqlTaskData>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SEQC Process RT\SEQ - Run Genius Extract\SQL - GeniusRealTime Group #3"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Executes the GeniusRealTime Processing Group 3 via the Import Data procedure"
+              DTS:DTSID="{f71f2b92-864d-4000-9f4a-24895eb83f98}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:FailPackageOnFailure="True"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - GeniusRealTime Group #3"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="0">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+                  SQLTask:SqlStatementSource="exec usp_SSIS_DataImport ?, GeniusRealTime, 3" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+                  <SQLTask:ParameterBinding
+                    SQLTask:ParameterName="@BatchID"
+                    SQLTask:DtsVariableName="User::vnETLLoadID"
+                    SQLTask:ParameterDirection="Input"
+                    SQLTask:DataType="3"
+                    SQLTask:ParameterSize="-1" />
+                </SQLTask:SqlTaskData>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SEQC Process RT\SEQ - Run Genius Extract\SQL - GeniusRealTime Group #4"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Executes the GeniusRealTime Processing Group 4 via the Import Data procedure"
+              DTS:DTSID="{bc263aae-1357-4b5e-8572-ec8ae117082f}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:FailPackageOnFailure="True"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - GeniusRealTime Group #4"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="2">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+                  SQLTask:SqlStatementSource="exec usp_SSIS_DataImport ?, GeniusRealTime, 4" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+                  <SQLTask:ParameterBinding
+                    SQLTask:ParameterName="@BatchID"
+                    SQLTask:DtsVariableName="User::vnETLLoadID"
+                    SQLTask:ParameterDirection="Input"
+                    SQLTask:DataType="3"
+                    SQLTask:ParameterSize="-1" />
+                </SQLTask:SqlTaskData>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SEQC Process RT\SEQ - Run Genius Extract\SQL - GeniusRealTime Group #5"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Executes the GeniusRealTime Processing Group 5 via the Import Data procedure"
+              DTS:DTSID="{877d5e05-f0d2-4814-9177-8ee958ccd1ab}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:FailPackageOnFailure="True"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - GeniusRealTime Group #5"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="1">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+                  SQLTask:SqlStatementSource="exec usp_SSIS_DataImport ?, GeniusRealTime, 5" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+                  <SQLTask:ParameterBinding
+                    SQLTask:ParameterName="@BatchID"
+                    SQLTask:DtsVariableName="User::vnETLLoadID"
+                    SQLTask:ParameterDirection="Input"
+                    SQLTask:DataType="3"
+                    SQLTask:ParameterSize="-1" />
+                </SQLTask:SqlTaskData>
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT"
+          DTS:CreationName="STOCK:SEQUENCE"
+          DTS:Description="Sequence Container"
+          DTS:DTSID="{8B975015-E14B-4A52-8B69-BFC4FA98BFDF}"
+          DTS:ExecutableType="STOCK:SEQUENCE"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SEQC Rename RT to Genius and Genius to RT">
+          <DTS:Variables />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT\SQL - Drop Recreate RT #1"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Drops and Recreates Table for RT#1"
+              DTS:DTSID="{c2ca6a3a-331a-4776-8789-87d464cf4c6b}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:FailPackageOnFailure="True"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - Drop Recreate RT #1"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="0">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{6e199256-8fba-487a-8266-3a6d8b8adb5e}"
+                  SQLTask:SqlStatementSource="&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUNIDF00_NameInvolvement_RT') &#xA;EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUNIDF00_NameInvolvement_RT','ZUNIDF00_NameInvolvement_RT_TMP' &#xA;GO&#xA;&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUNIDF00_NameInvolvement') &#xA;EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUNIDF00_NameInvolvement','ZUNIDF00_NameInvolvement_RT' &#xA;GO&#xA;&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUNIDF00_NameInvolvement_RT_TMP') &#xA;EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUNIDF00_NameInvolvement_RT_TMP','ZUNIDF00_NameInvolvement' &#xA;GO&#xA;&#xA;&#xA;&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+                  <SQLTask:ParameterBinding
+                    SQLTask:ParameterName="@BatchID"
+                    SQLTask:DtsVariableName="User::vnETLLoadID"
+                    SQLTask:ParameterDirection="Input"
+                    SQLTask:DataType="3"
+                    SQLTask:ParameterSize="-1" />
+                </SQLTask:SqlTaskData>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT\SQL - Drop Recreate RT #2"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Drops and Recreates Table for RT#2"
+              DTS:DTSID="{138e4ff1-e3c5-4cc4-bc3a-c5b7057cc53f}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:FailPackageOnFailure="True"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - Drop Recreate RT #2"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="4">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{6e199256-8fba-487a-8266-3a6d8b8adb5e}"
+                  SQLTask:SqlStatementSource="IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUCODF00_Coverage_RT') &#xA;EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUCODF00_Coverage_RT','ZUCODF00_Coverage_RT_TMP' &#xA;GO&#xA;&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUCODF00_Coverage') &#xA;EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUCODF00_Coverage','ZUCODF00_Coverage_RT' &#xA;GO&#xA;&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUCODF00_Coverage_RT_TMP') &#xA;EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUCODF00_Coverage_RT_TMP','ZUCODF00_Coverage' &#xA;GO&#xA;&#xA;&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+                  <SQLTask:ParameterBinding
+                    SQLTask:ParameterName="@BatchID"
+                    SQLTask:DtsVariableName="User::vnETLLoadID"
+                    SQLTask:ParameterDirection="Input"
+                    SQLTask:DataType="3"
+                    SQLTask:ParameterSize="-1" />
+                </SQLTask:SqlTaskData>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT\SQL - Drop Recreate RT #3"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Drops and Recreates Table for RT#3"
+              DTS:DTSID="{13c7f8d5-a28d-4003-91be-dbf137706c05}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:FailPackageOnFailure="True"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - Drop Recreate RT #3"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="1">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{6e199256-8fba-487a-8266-3a6d8b8adb5e}"
+                  SQLTask:SqlStatementSource="IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='CAELDF00_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'CAELDF00_RT','CAELDF00_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNAQDF00_AddressHeader_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNAQDF00_AddressHeader_RT','ZNAQDF00_AddressHeader_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNUDF00_NameUsage_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNUDF00_NameUsage_RT','ZNNUDF00_NameUsage_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNZDF00_NametoAddress_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNZDF00_NametoAddress_RT','ZNNZDF00_NametoAddress_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUDDDF00_Deduction_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUDDDF00_Deduction_RT','ZUDDDF00_Deduction_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUDGDF00_DeductionGroup_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUDGDF00_DeductionGroup_RT','ZUDGDF00_DeductionGroup_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUDVDF00_DeductionGroupVersion_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUDVDF00_DeductionGroupVersion_RT','ZUDVDF00_DeductionGroupVersion_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUMADF00_Master_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUMADF00_Master_RT','ZUMADF00_Master_RT_TMP' &#xA;GO&#xA;&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='CAELDF00') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'CAELDF00','CAELDF00_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNAQDF00_AddressHeader') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNAQDF00_AddressHeader','ZNAQDF00_AddressHeader_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNUDF00_NameUsage') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNUDF00_NameUsage','ZNNUDF00_NameUsage_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNZDF00_NametoAddress') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNZDF00_NametoAddress','ZNNZDF00_NametoAddress_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUDDDF00_Deduction') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUDDDF00_Deduction','ZUDDDF00_Deduction_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUDGDF00_DeductionGroup') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUDGDF00_DeductionGroup','ZUDGDF00_DeductionGroup_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUDVDF00_DeductionGroupVersion') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUDVDF00_DeductionGroupVersion','ZUDVDF00_DeductionGroupVersion_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUMADF00_Master') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUMADF00_Master','ZUMADF00_Master_RT' &#xA;GO&#xA;&#xA;&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='CAELDF00_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'CAELDF00_RT_TMP','CAELDF00' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNAQDF00_AddressHeader_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNAQDF00_AddressHeader_RT_TMP','ZNAQDF00_AddressHeader' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNUDF00_NameUsage_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNUDF00_NameUsage_RT_TMP','ZNNUDF00_NameUsage' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNZDF00_NametoAddress_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNZDF00_NametoAddress_RT_TMP','ZNNZDF00_NametoAddress' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUDDDF00_Deduction_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUDDDF00_Deduction_RT_TMP','ZUDDDF00_Deduction' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUDGDF00_DeductionGroup_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUDGDF00_DeductionGroup_RT_TMP','ZUDGDF00_DeductionGroup' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUDVDF00_DeductionGroupVersion_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUDVDF00_DeductionGroupVersion_RT_TMP','ZUDVDF00_DeductionGroupVersion' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUMADF00_Master_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUMADF00_Master_RT_TMP','ZUMADF00_Master' &#xA;GO&#xA;&#xA;&#xA;&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+                  <SQLTask:ParameterBinding
+                    SQLTask:ParameterName="@BatchID"
+                    SQLTask:DtsVariableName="User::vnETLLoadID"
+                    SQLTask:ParameterDirection="Input"
+                    SQLTask:DataType="3"
+                    SQLTask:ParameterSize="-1" />
+                </SQLTask:SqlTaskData>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT\SQL - Drop Recreate RT #4"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Drops and Recreates Table for RT#4"
+              DTS:DTSID="{ba124db1-ea39-4fcd-b6e8-cffc1c6a1430}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:FailPackageOnFailure="True"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - Drop Recreate RT #4"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="2">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{6e199256-8fba-487a-8266-3a6d8b8adb5e}"
+                  SQLTask:SqlStatementSource="IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZACADF00_CurrencyCode_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZACADF00_CurrencyCode_RT','ZACADF00_CurrencyCode_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHAADF00_Area_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHAADF00_Area_RT','ZHAADF00_Area_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHAVDF00_Value_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHAVDF00_Value_RT','ZHAVDF00_Value_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHC1DF00_Class1_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHC1DF00_Class1_RT','ZHC1DF00_Class1_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHC2DF00_Class2_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHC2DF00_Class2_RT','ZHC2DF00_Class2_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHDPDF00_Department_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHDPDF00_Department_RT','ZHDPDF00_Department_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHKTDF00_CoverageType_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHKTDF00_CoverageType_RT','ZHKTDF00_CoverageType_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHREDF00_SectionType_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHREDF00_SectionType_RT','ZHREDF00_SectionType_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHRTDF00_MasterStatus_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHRTDF00_MasterStatus_RT','ZHRTDF00_MasterStatus_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZKFADF00_ClaimMaster_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZKFADF00_ClaimMaster_RT','ZKFADF00_ClaimMaster_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNPDF00_PersonDetail_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNPDF00_PersonDetail_RT','ZNNPDF00_PersonDetail_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZPKPDF00_Product_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZPKPDF00_Product_RT','ZPKPDF00_Product_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUCDDF00_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUCDDF00_RT','ZUCDDF00_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUMKDF00_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUMKDF00_RT','ZUMKDF00_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUMYDF00_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUMYDF00_RT','ZUMYDF00_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUSFDF00_SectionDetail_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUSFDF00_SectionDetail_RT','ZUSFDF00_SectionDetail_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUSKDF00_Section_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUSKDF00_Section_RT','ZUSKDF00_Section_RT_TMP' &#xA;GO&#xA;&#xA;&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZACADF00_CurrencyCode') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZACADF00_CurrencyCode','ZACADF00_CurrencyCode_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHAADF00_Area') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHAADF00_Area','ZHAADF00_Area_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHAVDF00_Value') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHAVDF00_Value','ZHAVDF00_Value_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHC1DF00_Class1') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHC1DF00_Class1','ZHC1DF00_Class1_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHC2DF00_Class2') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHC2DF00_Class2','ZHC2DF00_Class2_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHDPDF00_Department') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHDPDF00_Department','ZHDPDF00_Department_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHKTDF00_CoverageType') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHKTDF00_CoverageType','ZHKTDF00_CoverageType_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHREDF00_SectionType') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHREDF00_SectionType','ZHREDF00_SectionType_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHRTDF00_MasterStatus') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHRTDF00_MasterStatus','ZHRTDF00_MasterStatus_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZKFADF00_ClaimMaster') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZKFADF00_ClaimMaster','ZKFADF00_ClaimMaster_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNPDF00_PersonDetail') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNPDF00_PersonDetail','ZNNPDF00_PersonDetail_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZPKPDF00_Product') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZPKPDF00_Product','ZPKPDF00_Product_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUCDDF00') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUCDDF00','ZUCDDF00_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUMKDF00') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUMKDF00','ZUMKDF00_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUMYDF00') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUMYDF00','ZUMYDF00_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUSFDF00_SectionDetail') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUSFDF00_SectionDetail','ZUSFDF00_SectionDetail_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUSKDF00_Section') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUSKDF00_Section','ZUSKDF00_Section_RT' &#xA;GO&#xA;&#xA;&#xA;&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZACADF00_CurrencyCode_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZACADF00_CurrencyCode_RT_TMP','ZACADF00_CurrencyCode' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHAADF00_Area_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHAADF00_Area_RT_TMP','ZHAADF00_Area' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHAVDF00_Value_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHAVDF00_Value_RT_TMP','ZHAVDF00_Value' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHC1DF00_Class1_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHC1DF00_Class1_RT_TMP','ZHC1DF00_Class1' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHC2DF00_Class2_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHC2DF00_Class2_RT_TMP','ZHC2DF00_Class2' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHDPDF00_Department_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHDPDF00_Department_RT_TMP','ZHDPDF00_Department' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHKTDF00_CoverageType_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHKTDF00_CoverageType_RT_TMP','ZHKTDF00_CoverageType' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHREDF00_SectionType_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHREDF00_SectionType_RT_TMP','ZHREDF00_SectionType' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZHRTDF00_MasterStatus_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZHRTDF00_MasterStatus_RT_TMP','ZHRTDF00_MasterStatus' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZKFADF00_ClaimMaster_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZKFADF00_ClaimMaster_RT_TMP','ZKFADF00_ClaimMaster' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNPDF00_PersonDetail_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNPDF00_PersonDetail_RT_TMP','ZNNPDF00_PersonDetail' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZPKPDF00_Product_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZPKPDF00_Product_RT_TMP','ZPKPDF00_Product' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUCDDF00_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUCDDF00_RT_TMP','ZUCDDF00' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUMKDF00_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUMKDF00_RT_TMP','ZUMKDF00' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUMYDF00_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUMYDF00_RT_TMP','ZUMYDF00' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUSFDF00_SectionDetail_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUSFDF00_SectionDetail_RT_TMP','ZUSFDF00_SectionDetail' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUSKDF00_Section_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUSKDF00_Section_RT_TMP','ZUSKDF00_Section' &#xA;GO&#xA;&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+                  <SQLTask:ParameterBinding
+                    SQLTask:ParameterName="@BatchID"
+                    SQLTask:DtsVariableName="User::vnETLLoadID"
+                    SQLTask:ParameterDirection="Input"
+                    SQLTask:DataType="3"
+                    SQLTask:ParameterSize="-1" />
+                </SQLTask:SqlTaskData>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT\SQL - Drop Recreate RT #5"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Drops and Recreates Table for RT#5"
+              DTS:DTSID="{61e9a79a-7154-4290-bdff-35f84961fbe3}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:FailPackageOnFailure="True"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - Drop Recreate RT #5"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="3">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{6e199256-8fba-487a-8266-3a6d8b8adb5e}"
+                  SQLTask:SqlStatementSource="IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNADDF00_PostalAddress_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNADDF00_PostalAddress_RT','ZNADDF00_PostalAddress_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNADF00_Name_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNADF00_Name_RT','ZNNADF00_Name_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNCDF00_CompanyDetail_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNCDF00_CompanyDetail_RT','ZNNCDF00_CompanyDetail_RT_TMP' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUM0DF00_RT') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUM0DF00_RT','ZUM0DF00_RT_TMP' &#xA;GO&#xA;&#xA;&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNADDF00_PostalAddress') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNADDF00_PostalAddress','ZNADDF00_PostalAddress_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNADF00_Name') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNADF00_Name','ZNNADF00_Name_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNCDF00_CompanyDetail') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNCDF00_CompanyDetail','ZNNCDF00_CompanyDetail_RT' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUM0DF00') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUM0DF00','ZUM0DF00_RT' &#xA;GO&#xA;&#xA;&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNADDF00_PostalAddress_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNADDF00_PostalAddress_RT_TMP','ZNADDF00_PostalAddress' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNADF00_Name_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNADF00_Name_RT_TMP','ZNNADF00_Name' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZNNCDF00_CompanyDetail_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZNNCDF00_CompanyDetail_RT_TMP','ZNNCDF00_CompanyDetail' &#xA;GO&#xA;IF EXISTS (SELECT * FROM SRC_GENIUS_DB.dbo.sysobjects WHERE [name]='ZUM0DF00_RT_TMP') EXECUTE SRC_GENIUS_DB.dbo.sp_rename 'ZUM0DF00_RT_TMP','ZUM0DF00' &#xA;GO&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+                  <SQLTask:ParameterBinding
+                    SQLTask:ParameterName="@BatchID"
+                    SQLTask:DtsVariableName="User::vnETLLoadID"
+                    SQLTask:ParameterDirection="Input"
+                    SQLTask:DataType="3"
+                    SQLTask:ParameterSize="-1" />
+                </SQLTask:SqlTaskData>
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQC Process RT.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{949E36F3-6AE2-4F64-B724-4A075E6E7E2C}"
+          DTS:From="Package\SEQC Process RT\SEQ - Run Genius Extract"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PostExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{0713e7ab-66bf-4996-9432-cde67cd9c19c}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PostExecute"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnEnd @logID = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="@LogID"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PreExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Creates the initial log entry in the primary execution log table"
+      DTS:DTSID="{f4e46619-124c-4745-ab72-da6129907abc}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PreExecute"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnBegin ?, null, ?, ?, ?, ?, ?, ?, ?,? output" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vnParentLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::PackageID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="System::MachineName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="System::ExecutionInstanceGUID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::vdtLogicalDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="6"
+            SQLTask:DtsVariableName="System::UserName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="8"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="7"
+            SQLTask:DtsVariableName="User::vnETLLoadID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{66D58EA1-BE44-4225-8112-1E4F7FC2C8DF}"
+      DTS:From="Package\SQL Audit on PreExecute"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SEQC Process RT" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{16CDFF9D-AB90-4A47-8782-03E4FABC549B}"
+      DTS:From="Package\SEQC Process RT"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL Audit on PostExecute" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{2115CF11-F8E4-4BBA-9D12-14EA1F73CA63}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{604DCB6E-F4F5-4B13-B19C-1BD6C5F704A0}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Audit on Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Logs the error that has occured"
+          DTS:DTSID="{60df4136-15d5-423f-b1cb-de14017881d6}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Audit on Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+              SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnError @logID = ?, @message = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@LogID"
+                SQLTask:DtsVariableName="User::vnLogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@message"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnPostExecute]"
+      DTS:CreationName="OnPostExecute"
+      DTS:DTSID="{366D87B2-EB69-4169-A04F-859FA0BE4791}"
+      DTS:EventID="0"
+      DTS:EventName="OnPostExecute"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{D266F992-4CF8-4688-BB4D-D7AF8AE38215}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables />
+    </DTS:EventHandler>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnPreExecute]"
+      DTS:CreationName="OnPreExecute"
+      DTS:DTSID="{BDF936B3-46C5-445B-9B15-BB25608448F3}"
+      DTS:EventID="0"
+      DTS:EventName="OnPreExecute"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{818E2BD7-470F-43D5-A5EF-A2C01C50B189}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables />
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="177,44"
+          Id="Package\SEQC Process RT\SEQ - Run Genius Extract\SQL - GeniusRealTime Group #1"
+          TopLeft="50.188679245283,41.9433962264151" />
+        <NodeLayout
+          Size="177,44"
+          Id="Package\SEQC Process RT\SEQ - Run Genius Extract\SQL - GeniusRealTime Group #2"
+          TopLeft="469.358490566038,41.9433962264151" />
+        <NodeLayout
+          Size="177,44"
+          Id="Package\SEQC Process RT\SEQ - Run Genius Extract\SQL - GeniusRealTime Group #3"
+          TopLeft="252.075471698113,125.490566037736" />
+        <NodeLayout
+          Size="177,44"
+          Id="Package\SEQC Process RT\SEQ - Run Genius Extract\SQL - GeniusRealTime Group #4"
+          TopLeft="50.188679245283,225.339622641509" />
+        <NodeLayout
+          Size="177,44"
+          Id="Package\SEQC Process RT\SEQ - Run Genius Extract\SQL - GeniusRealTime Group #5"
+          TopLeft="469.358490566038,225.339622641509" />
+        <ContainerLayout
+          HeaderHeight="43.698113207547166"
+          IsExpanded="True"
+          PanelSize="684,326"
+          Size="684,370"
+          Id="Package\SEQC Process RT\SEQ - Run Genius Extract"
+          TopLeft="111.849056603774,67.5283018867924" />
+        <NodeLayout
+          Size="177,44"
+          Id="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT\SQL - Drop Recreate RT #1"
+          TopLeft="28.1132075471698,30.7358490566037" />
+        <NodeLayout
+          Size="177,44"
+          Id="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT\SQL - Drop Recreate RT #2"
+          TopLeft="479.924528301887,30.6981132075472" />
+        <NodeLayout
+          Size="177,44"
+          Id="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT\SQL - Drop Recreate RT #3"
+          TopLeft="256.641509433962,104.320754716981" />
+        <NodeLayout
+          Size="177,44"
+          Id="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT\SQL - Drop Recreate RT #4"
+          TopLeft="32.0377358490566,186.698113207547" />
+        <NodeLayout
+          Size="177,44"
+          Id="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT\SQL - Drop Recreate RT #5"
+          TopLeft="483.811320754717,186.698113207547" />
+        <ContainerLayout
+          HeaderHeight="43.698113207547166"
+          IsExpanded="True"
+          PanelSize="694,252"
+          Size="694,296"
+          Id="Package\SEQC Process RT\SEQC Rename RT to Genius and Genius to RT"
+          TopLeft="106.490566037736,492.245283018868" />
+        <EdgeLayout
+          Id="Package\SEQC Process RT.PrecedenceConstraints[Constraint]"
+          TopLeft="453.924528301887,437.679245283019">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-0.452830188679258,54.5660377358491"
+              Start="0,0"
+              End="-0.452830188679258,47.0660377358491">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.2830188679246" />
+                  <mssgle:LineSegment
+                    End="-0.452830188679258,27.2830188679246" />
+                  <mssgle:LineSegment
+                    End="-0.452830188679258,47.0660377358491" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43.698113207547166"
+          IsExpanded="True"
+          PanelSize="925,833"
+          Size="925,877"
+          Id="Package\SEQC Process RT"
+          TopLeft="5.5,180.933962264151" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\SQL Audit on PostExecute"
+          TopLeft="335.047169811321,1149.42452830189" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\SQL Audit on PreExecute"
+          TopLeft="335.047169811321,5.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="468.066037735849,1057.91509433962">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-65.1320754716981,91.5094339622642"
+              Start="0,0"
+              End="-65.1320754716981,84.0094339622642">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.7358490566038" />
+                  <mssgle:LineSegment
+                    End="-65.1320754716981,45.7358490566038" />
+                  <mssgle:LineSegment
+                    End="-65.1320754716981,84.0094339622642" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="402.933962264151,49.4245283018868">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="65.1320754716981,131.509433962264"
+              Start="0,0"
+              End="65.1320754716981,124.009433962264">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,65.7735849056604" />
+                  <mssgle:LineSegment
+                    End="65.1320754716981,65.7735849056604" />
+                  <mssgle:LineSegment
+                    End="65.1320754716981,124.009433962264" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="SQL Audit on PostExecute:&#xD;&#xA;Inserts Audit row in PackageExecutionLog after&#xD;&#xA;Successful Execution"
+          ParentId="Package"
+          Size="323,65"
+          Id="ce08dbd4-00b2-4931-a1d2-45a47d56b1fa"
+          TopLeft="492.669811320755,1152.44339622642">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="SEQC - Process RT&#xD;&#xA;Processes RT data from Genius"
+          ParentId="Package"
+          Size="398,51"
+          Id="e37ffcc8-18e6-4012-97d9-8c41855a219f"
+          TopLeft="492.669811320755,149.688679245283">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="SQL Audit on PreExecute:&#xD;&#xA;Inserts Audit row in PackageExecutionLog before&#xD;&#xA;Execution"
+          ParentId="Package"
+          Size="291,79"
+          Id="2c5eb4fb-ac74-450c-b81f-13861026fe91"
+          TopLeft="492.669811320755,6.59433962264148">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="177.698113207548,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SQL Audit on Error"
+          TopLeft="5.5,5.5" />
+        <AnnotationLayout
+          Text="SQL Audit on Error:&#xD;&#xA;Updates PackageExecutionLog on Error"
+          ParentId="Package.EventHandlers[OnError]"
+          Size="268.377358490567,NaN"
+          Id="65b55e83-74f5-48b3-9f9d-2b2d65c46090"
+          TopLeft="216.669811320755,13.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

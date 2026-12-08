@@ -1,0 +1,1 @@
+D:\ProcedeExtracts\PsTools\psexec64.exe \\AWNJTCEDEAPP21 C:\PROCEDE\Batch\Exe\ProcessProcede.BAT C:\PROCEDE\Batch\Exe \\AWNJTCEDEAPP21\PROCEDE_UAT\BATCH\LOGS1482_Procede_Log_20240408_080413.txt -accepteula -nobanner

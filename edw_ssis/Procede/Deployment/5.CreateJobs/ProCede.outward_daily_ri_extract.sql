@@ -1,0 +1,91 @@
+USE [msdb]
+GO
+
+DECLARE @jobId uniqueidentifier;
+DECLARE @jobName VARCHAR(MAX) = 'ProCede.outward_daily_ri_extract';
+DECLARE @jobRunStepName VARCHAR(MAX) = 'Run Procede Outward Bridge daily RI Extract';
+
+SELECT @jobId = job_id FROM msdb.dbo.sysjobs WHERE name = @jobName
+IF @jobId IS NOT NULL
+BEGIN
+	EXEC msdb.dbo.sp_delete_job @job_id=@jobId, @delete_unused_schedule=1
+	SET @jobId = NULL
+END
+
+DECLARE @SANDBOX_SRV VARCHAR(MAX) = 'AWNJTEDWETL02'
+DECLARE @SANDBOX_OWNER VARCHAR(MAX) = 'AWACGBL\srv-sql-etl-uat'
+
+DECLARE @SSIS_UAT_SRV VARCHAR(MAX) = 'AWNJTSSISSQL01'
+DECLARE @SSIS_UAT_OWNER VARCHAR(MAX) = 'AWACGBL\srv-edw-uat'
+
+DECLARE @SSIS_PRD_SRV VARCHAR(MAX) = 'AWNJPSSISSQL01'
+DECLARE @SSIS_PRD_OWNER VARCHAR(MAX) = 'AWACGBL\srv-edw'
+
+DECLARE @EnvRefId INT
+SELECT @EnvRefId = reference_id FROM SSISDB.internal.environment_references
+WHERE environment_name = 'PROCEDE'
+
+DECLARE @OWNER VARCHAR(MAX)
+
+SET @OWNER		=	CASE 
+						WHEN @@SERVERNAME = @SANDBOX_SRV THEN @SANDBOX_OWNER
+						WHEN @@SERVERNAME = @SSIS_UAT_SRV THEN @SSIS_UAT_OWNER
+						WHEN @@SERVERNAME = @SSIS_PRD_SRV THEN @SSIS_PRD_OWNER
+					END
+
+BEGIN TRANSACTION
+DECLARE @ReturnCode INT
+SELECT @ReturnCode = 0
+
+IF NOT EXISTS (SELECT name FROM msdb.dbo.syscategories WHERE name=N'ProCede' AND category_class=1)
+BEGIN
+EXEC @ReturnCode = msdb.dbo.sp_add_category @class=N'JOB', @type=N'LOCAL', @name=N'ProCede'
+IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
+
+END
+
+EXEC @ReturnCode =  msdb.dbo.sp_add_job @job_name=@jobName, 
+		@enabled=1, 
+		@notify_level_eventlog=2, 
+		@notify_level_email=2, 
+		@notify_level_netsend=0, 
+		@notify_level_page=0, 
+		@delete_level=0, 
+		@description=N'Runs the Procede Outward Bridge daily RI Extract', 
+		@category_name=N'ProCede', 
+		@owner_login_name=@OWNER, 
+		@notify_email_operator_name=N'Procede Group', @job_id = @jobId OUTPUT
+IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
+
+DECLARE @cmd NVARCHAR(MAX) = N'/ISSERVER "\"\SSISDB\Procede\Procede\Procede_Outward_RI_ExtractData.dtsx\"" /SERVER "\"' + @@SERVERNAME + '\"" /ENVREFERENCE ' + CONVERT(VARCHAR,@EnvRefId)
+			+ N' /Par "\"$ServerOption::LOGGING_LEVEL(Int16)\"";1 /Par "\"$ServerOption::SYNCHRONIZED(Boolean)\"";True /CALLERINFO SQLAGENT /REPORTING E';
+
+EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=@jobRunStepName, 
+		@step_id=1, 
+		@cmdexec_success_code=0, 
+		@on_success_action=1, 
+		@on_success_step_id=0, 
+		@on_fail_action=2, 
+		@on_fail_step_id=0, 
+		@retry_attempts=0, 
+		@retry_interval=0, 
+		@os_run_priority=0, @subsystem=N'SSIS', 
+		@command=@cmd, 
+		@database_name=N'master', 
+		@flags=0
+IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
+
+EXEC @ReturnCode = msdb.dbo.sp_update_job @job_id = @jobId, @start_step_id = 1
+IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
+
+EXEC @ReturnCode = msdb.dbo.sp_add_jobserver @job_id = @jobId, @server_name = N'(local)'
+IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
+COMMIT TRANSACTION
+GOTO EndSave
+QuitWithRollback:
+	IF (@@TRANCOUNT > 0) ROLLBACK TRANSACTION
+EndSave:
+
+--EXEC msdb.dbo.sp_start_job_wait @job_name = 'ProCede.outward_daily_ri_extract', @step_name = 'Run Procede Outward Bridge daily RI Extract'
+--EXEC msdb.dbo.sp_start_job_wait @job_name = @jobName, @step_name = @jobRunStepName
+

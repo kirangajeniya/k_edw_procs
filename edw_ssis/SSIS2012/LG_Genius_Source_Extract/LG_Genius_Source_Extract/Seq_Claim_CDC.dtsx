@@ -1,0 +1,1393 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/20/2012 4:45:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SHAID"
+  DTS:CreatorName="STREEBO\shahid.khan"
+  DTS:DTSID="{657BC052-F660-48E7-A335-01E15B8CDB4D}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.68"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Seq_Claim_CDC"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="114"
+  DTS:VersionGUID="{B0730AE4-7EC6-464A-A47C-FA944180CB20}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{B0E46774-EA8B-4CC3-9618-C614B4D79CF0}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=ETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1C98E3E1-0CFF-46E0-8017-CCF34964ACCF}"
+      DTS:ObjectName="Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=EDW_Staging;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsConfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{F8EAEDE6-7969-4FB6-8363-3C5CC19B876C}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;StagingConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{1A612652-0755-4DE9-B7D8-5424A47309CF}"
+      DTS:ObjectName="StagingConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;PackageFileLocation&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{7E6C4A02-32CA-496B-9966-5DB0FDAE0385}"
+      DTS:ObjectName="PackageFileLocation" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{78A09608-A5EC-4FFB-84E6-134D24602B1B}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CURRENT_DATETIME">
+      <DTS:VariableValue
+        DTS:DataType="7">4/28/2020 7:04:31 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D415D256-FE74-4823-B631-B8FA5534013F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RETURN_VALUE">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{55FD955B-56AC-4994-AEAC-87A41B9B6CC8}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ROW_COUNT">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1F79F8E4-87A2-4CAB-8814-6EF15EBA9DC4}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsPackageFileLocation">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\ETL\Packages</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\EptStgDenialReason"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{9A5C8DA3-9307-4194-A56C-B8DA967DE075}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EptStgDenialReason"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>StgDenialReason.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EptstgFirstMvmtType"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{1F0B5F9C-7E8A-4217-B339-E32433D0B0CF}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EptstgFirstMvmtType"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>StgFirstMvmtType.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EptStgIntegratedOccurrence"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{C3349306-B695-492D-A4BB-B1B77D708253}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EptStgIntegratedOccurrence"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>StgIntegratedOccurrence.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EptstgLevel1Catastrophe"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{B0666B92-F9BD-4E08-89F7-3342CFE130AE}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EptstgLevel1Catastrophe"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>StgLevel1Catastrophe.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EptStgLevel2Catastrophe"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{8E466342-0693-4710-AB77-48C1CD4AB84F}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EptStgLevel2Catastrophe"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>StgLevel2Catastrophe.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SeqcSeq_Claim_CDC"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{0C9FFA34-5450-427F-A8BC-2FCD174EC7AB}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SeqcSeq_Claim_CDC">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SeqcSeq_Claim_CDC\EptClm_narrtve"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{596DAC5A-3B20-437F-B7F7-BB4766FF63D7}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="EptClm_narrtve"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>SeqClm_Narrative.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SeqcSeq_Claim_CDC\EptJob_seq_Claims_CreateCDCTable_2"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{26C7938F-4F4C-4893-A5A1-A734A42E59D7}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="EptJob_seq_Claims_CreateCDCTable_2"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>Seq_Claims_CreateCDCTable_2.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SeqcSeq_Claim_CDC\EptSeqCLAIM_TDS_CDC"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{6AF5F49E-7650-4C45-B937-9A45996CADE2}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="EptSeqCLAIM_TDS_CDC"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>SeqCLAIM_TDS_CDC.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SeqcSeq_Claim_CDC\EptSeqPostETL_Claim"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{AC3968B0-FE47-4344-B8BE-D4490DBD809F}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="EptSeqPostETL_Claim"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>SeqPostETL_Claim.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_62"
+          DTS:CreationName="STOCK:SEQUENCE"
+          DTS:Description="Sequence Container"
+          DTS:DTSID="{E1F9AB8A-4621-46CB-A1AE-B93EF6CCFD66}"
+          DTS:ExecutableType="STOCK:SEQUENCE"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SeqcSequencer_62">
+          <DTS:Variables />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_62\EptSeqClaimSection_CDC"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{CE3B7F00-B557-4282-A5B6-370EA4A05B91}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptSeqClaimSection_CDC"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>SeqClaimSection_CDC.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_62\EptSeqClaim_CDC"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{D4FE3E2C-C013-4574-9666-AD12290806F1}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptSeqClaim_CDC"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>SeqClaim_CDC.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7"
+          DTS:CreationName="STOCK:SEQUENCE"
+          DTS:Description="Sequence Container"
+          DTS:DTSID="{1F4E206F-EC7B-46EB-B2FF-1EBBD4F92E4E}"
+          DTS:ExecutableType="STOCK:SEQUENCE"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SeqcSequencer_7">
+          <DTS:Variables />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgAction"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{6B6A6126-3B6D-41C1-A184-0E9171215B1F}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgAction"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgAction.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgAuthorisationStatus"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{C947C9F3-8258-4A13-AAB4-7372D0B8C302}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgAuthorisationStatus"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgAuthorisationStatus.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgAuthorizedBy"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{BFF68C25-41A6-4CF3-8462-B06D71C39A64}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgAuthorizedBy"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgAuthorizedBy.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptstgClaimHandler"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{4A7517CB-5CAD-41B3-B521-628C1040A04F}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptstgClaimHandler"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>SeqClaimHandler.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgClaimMvmtType2"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{A3400B0E-25CA-4F05-A5F3-BFDB79053B16}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgClaimMvmtType2"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgClaimMvmtType2.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgClaimStatus"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{2AE4144D-2DD0-4B85-BFBF-C9D990EF0B39}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgClaimStatus"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgClaimStatus.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgClaimType"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{EAAF0811-FA46-4C21-B3ED-288F2D21A80D}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgClaimType"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgClaimType.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptstgClaimUser"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{F28DD5E7-4030-4238-886E-CFA304553BAC}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptstgClaimUser"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgClaimUser.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgDateOfLossQual"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{F8E5CBBC-EAE4-4432-8E95-12AD5A676E7E}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgDateOfLossQual"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgDateOfLossQual.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgFGUAmount"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{02EA8025-0F65-44BD-BAE5-C59C01538548}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgFGUAmount"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgFGUAmount.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptstgGGNOutstandingType"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{F84EF7D5-0D8D-49A3-B085-3E54C7DCFADB}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptstgGGNOutstandingType"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgGGNOutstandingType.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgLevel3Catastrophe"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{140F6892-C647-4C75-862A-846E86956336}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgLevel3Catastrophe"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgLevel3Catastrophe.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgLossAnalysis2"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{18B848C9-3EC5-404D-9048-AD9DA809B1FD}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgLossAnalysis2"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgLossAnalysis2.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgLossAnalysis3"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{A82E9C76-DDC8-4240-B915-CEFD4B7BDC00}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgLossAnalysis3"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgLossAnalysis3.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgLossAnalysis4"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{7354AE23-F105-4621-9EFC-0DB563F60159}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgLossAnalysis4"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgLossAnalysis4.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgLossArea"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{33C248BB-AD48-4967-A2B7-D87AF78597D4}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgLossArea"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgLossArea.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgLossCause"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{F63EC446-9F7A-4D67-850F-037E93B6673B}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgLossCause"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgLossCause.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgOriginBranch"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{AE5A1325-FAE5-473A-B1DC-676F10A25610}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgOriginBranch"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgOriginBranch.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgOSStatus"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{A3C4385E-4833-4DF8-86AC-0D1998D25BB2}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgOSStatus"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgOSStatus.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgOutstandingPayment"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{793EF208-AFED-40C3-A4A9-31D9D91D8218}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgOutstandingPayment"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgOutstandingPayment.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgSecondMovementType"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{F785BDE6-E77F-4DA8-8E35-841500D65C0C}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgSecondMovementType"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgSecondMovementType.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgSubrogation"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{9B688035-5838-4462-8508-520EE9076149}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgSubrogation"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgSubrogation.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgThirdMovementType"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{637365C8-28AE-4671-8FF6-BD8C2835E369}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgThirdMovementType"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgThirdMovementType.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgUserLastUpdated"
+              DTS:CreationName="Microsoft.ExecutePackageTask"
+              DTS:Description="Execute Package Task"
+              DTS:DTSID="{0F3ED310-6C3E-46D8-8F93-487770427F99}"
+              DTS:ExecutableType="Microsoft.ExecutePackageTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="EptStgUserLastUpdated"
+              DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <ExecutePackageTask>
+                  <UseProjectReference>True</UseProjectReference>
+                  <PackageName>StgUserLastUpdated.dtsx</PackageName>
+                </ExecutePackageTask>
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SeqcSeq_Claim_CDC.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{6095C430-D2FF-4AFB-A307-6D9445E10A62}"
+          DTS:From="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\SeqcSeq_Claim_CDC\EptClm_narrtve" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SeqcSeq_Claim_CDC.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{ADA5AD6C-5BD4-44DF-844E-DE8AB71F4ED0}"
+          DTS:From="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\SeqcSeq_Claim_CDC\EptJob_seq_Claims_CreateCDCTable_2" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SeqcSeq_Claim_CDC.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{824C1403-9FE8-44AA-81FD-3003AC95D46D}"
+          DTS:From="Package\SeqcSeq_Claim_CDC\EptJob_seq_Claims_CreateCDCTable_2"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\SeqcSeq_Claim_CDC\SeqcSequencer_62" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SeqcSeq_Claim_CDC.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{6D3629CA-8336-4C0A-8DE7-F7C44433AC8E}"
+          DTS:From="Package\SeqcSeq_Claim_CDC\SeqcSequencer_62"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\SeqcSeq_Claim_CDC\EptSeqCLAIM_TDS_CDC" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SeqcSeq_Claim_CDC.PrecedenceConstraints[Constraint 4]"
+          DTS:CreationName=""
+          DTS:DTSID="{E7F3F25B-6D60-40D4-97F5-AD7C72258B8A}"
+          DTS:From="Package\SeqcSeq_Claim_CDC\EptSeqCLAIM_TDS_CDC"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 4"
+          DTS:To="Package\SeqcSeq_Claim_CDC\EptSeqPostETL_Claim" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SqlSeq_Claim_CDC"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{585F7DEB-FF57-4FB8-91DD-F3DD40CD4E26}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SqlSeq_Claim_CDC"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1C98E3E1-0CFF-46E0-8017-CCF34964ACCF}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="TRUNCATE table genius.ClaimUser&#xA;TRUNCATE table genius.AuthorisationStatus&#xA;TRUNCATE table genius.OS_Status&#xA;TRUNCATE table genius.ClaimAuthorizedBy&#xA;TRUNCATE table genius.ClaimUserLastUpdated&#xA;TRUNCATE table genius.ClaimThirdMovementType&#xA;TRUNCATE table genius.OutstandingPayment&#xA;TRUNCATE table genius.GGNOutstandingType&#xA;TRUNCATE table genius.FGUAmount&#xA;TRUNCATE table genius.ClaimMvmtType2&#xA;TRUNCATE table genius.ClaimSubrogation&#xA;TRUNCATE table genius.ClaimSecondMovementType&#xA;TRUNCATE table genius.ClaimOriginatingBranch&#xA;TRUNCATE table genius.ClaimLossCause&#xA;TRUNCATE table genius.ClaimLossArea&#xA;TRUNCATE table genius.ClaimLossAnalysis4&#xA;TRUNCATE table genius.ClaimLossAnalysis3&#xA;TRUNCATE table genius.ClaimLossAnalysis2&#xA;TRUNCATE table genius.ClaimLevel3Catastrophe&#xA;TRUNCATE table genius.ClaimLevel2Catastrophe&#xA;TRUNCATE table genius.ClaimLevel1Catastrophe&#xA;TRUNCATE table genius.ClaimIntegratedOccurrence&#xA;TRUNCATE table genius.ClaimFirstMovementType&#xA;TRUNCATE table genius.ClaimDenialReason&#xA;TRUNCATE table genius.ClaimDateOfLossQual&#xA;TRUNCATE table genius.ClaimType&#xA;TRUNCATE table genius.ClaimStatus&#xA;TRUNCATE table genius.ClaimAction&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SqlUpdateETLControllerLog"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{6F20E3B0-FB25-4646-A718-CC74367680A5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SqlUpdateETLControllerLog"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B0E46774-EA8B-4CC3-9618-C614B4D79CF0}"
+          SQLTask:SqlStatementSource="DECLARE&#x9;@return_value int&#xA;&#xA;EXEC&#x9;@return_value = [dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = ?,&#xA;&#x9;&#x9;@pn_error_number = NULL,&#xA;&#x9;&#x9;@ps_comment = NULL,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#x9;&#x9;&#xA;SELECT&#x9;? = @return_value&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::ROW_COUNT"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::RETURN_VALUE"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{D9F9D45B-0102-48FC-92E7-CAA6202D3616}"
+      DTS:From="Package\SqlSeq_Claim_CDC"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SeqcSeq_Claim_CDC" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{68C9DD56-BFAA-4D49-9FA7-A08552A08925}"
+      DTS:From="Package\SeqcSeq_Claim_CDC"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SqlUpdateETLControllerLog" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{ECEFC535-3BC7-4A6C-BE95-52053FB28AA3}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{A257570B-A1A5-45DF-A79F-F7585BFF40D2}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="SUBSTRING( @[System::ErrorDescription], 1, 255 ) "
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="ERROR_DESCRIPTION">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{C37241CF-9045-4268-89AB-BBF8634EE9F4}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{17794412-9888-4F96-A040-F8C2AD3EB134}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SqlInsertErrorLog"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{B0E46774-EA8B-4CC3-9618-C614B4D79CF0}"
+              SQLTask:SqlStatementSource="EXEC&#x9;[dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = NULL,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = NULL,&#xA;&#x9;&#x9;@pn_error_number = ?,&#xA;&#x9;&#x9;@ps_comment = ?,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#xA;EXEC&#x9;[dbo].[insert_error_log]&#xA;&#x9;&#x9;@called_from_catch_block = 0,&#xA;&#x9;&#x9;@process_name = ?,&#xA;&#x9;&#x9;@object_name =  ?,&#xA;&#x9;&#x9;@user_message = ?,&#xA;&#x9;&#x9;@SQLErrorNumber = ?,&#xA;&#x9;&#x9;@SQLErrorProcedure = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::StartTime"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ERROR_DESCRIPTION"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="135,44"
+          Id="Package\EptStgDenialReason"
+          TopLeft="826.22641509434,31.5660377358491" />
+        <NodeLayout
+          Size="160,44"
+          Id="Package\EptstgFirstMvmtType"
+          TopLeft="976.981132075472,32.4339622641509" />
+        <NodeLayout
+          Size="174,44"
+          Id="Package\EptStgIntegratedOccurrence"
+          TopLeft="1154.83018867925,33.4905660377358" />
+        <NodeLayout
+          Size="152,44"
+          Id="Package\EptstgLevel1Catastrophe"
+          TopLeft="1353.50943396226,34.811320754717" />
+        <NodeLayout
+          Size="163,44"
+          Id="Package\EptStgLevel2Catastrophe"
+          TopLeft="1529.09433962264,35.8301886792453" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SeqcSeq_Claim_CDC\EptClm_narrtve"
+          TopLeft="529.77358490566,422.056603773585" />
+        <NodeLayout
+          Size="148,53"
+          Id="Package\SeqcSeq_Claim_CDC\EptJob_seq_Claims_CreateCDCTable_2"
+          TopLeft="1103.96226415094,420.584905660377" />
+        <NodeLayout
+          Size="159,44"
+          Id="Package\SeqcSeq_Claim_CDC\EptSeqCLAIM_TDS_CDC"
+          TopLeft="1098.03773584906,671.603773584906" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SeqcSeq_Claim_CDC\EptSeqPostETL_Claim"
+          TopLeft="1110.56603773585,757.037735849057" />
+        <NodeLayout
+          Size="141,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_62\EptSeqClaim_CDC"
+          TopLeft="41.4339622641508,16.5471698113208" />
+        <NodeLayout
+          Size="145,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_62\EptSeqClaimSection_CDC"
+          TopLeft="208.339622641509,16.5471698113208" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="394,85"
+          Size="394,125"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_62"
+          TopLeft="980.981132075472,515.754716981132" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgAction"
+          TopLeft="29.8490566037735,30.9245283018868" />
+        <NodeLayout
+          Size="165,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgAuthorisationStatus"
+          TopLeft="1155.54716981132,206.622641509434" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgAuthorizedBy"
+          TopLeft="829.88679245283,204.396226415094" />
+        <NodeLayout
+          Size="154,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptstgClaimHandler"
+          TopLeft="339.396226415095,30.9622641509434" />
+        <NodeLayout
+          Size="158,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgClaimMvmtType2"
+          TopLeft="1531.54716981132,122.77358490566" />
+        <NodeLayout
+          Size="146,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgClaimStatus"
+          TopLeft="179.622641509434,30.4716981132075" />
+        <NodeLayout
+          Size="145,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgClaimType"
+          TopLeft="514.679245283019,30.4339622641509" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptstgClaimUser"
+          TopLeft="1359.50943396226,206.207547169811" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgDateOfLossQual"
+          TopLeft="673.396226415094,30.3962264150943" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgFGUAmount"
+          TopLeft="30.8301886792456,195.716981132075" />
+        <NodeLayout
+          Size="146,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptstgGGNOutstandingType"
+          TopLeft="185.433962264151,198.358490566038" />
+        <NodeLayout
+          Size="140,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgLevel3Catastrophe"
+          TopLeft="30.2264150943397,116.77358490566" />
+        <NodeLayout
+          Size="145,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgLossAnalysis2"
+          TopLeft="183.924528301887,114.358490566038" />
+        <NodeLayout
+          Size="151,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgLossAnalysis3"
+          TopLeft="345.88679245283,115.754716981132" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgLossAnalysis4"
+          TopLeft="518.377358490566,115.943396226415" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgLossArea"
+          TopLeft="675.660377358491,118.283018867925" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgLossCause"
+          TopLeft="828.33962264151,118.962264150943" />
+        <NodeLayout
+          Size="154,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgOriginBranch"
+          TopLeft="979.132075471698,119.415094339623" />
+        <NodeLayout
+          Size="142,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgOSStatus"
+          TopLeft="985.207547169811,205.11320754717" />
+        <NodeLayout
+          Size="155,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgOutstandingPayment"
+          TopLeft="344.867924528302,201.11320754717" />
+        <NodeLayout
+          Size="171,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgSecondMovementType"
+          TopLeft="1157.50943396226,119.905660377358" />
+        <NodeLayout
+          Size="146,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgSubrogation"
+          TopLeft="1356.60377358491,122.283018867925" />
+        <NodeLayout
+          Size="146,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgThirdMovementType"
+          TopLeft="514.603773584906,202.924528301887" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7\EptStgUserLastUpdated"
+          TopLeft="676.22641509434,203.301886792453" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="1703,271"
+          Size="1703,314"
+          Id="Package\SeqcSeq_Claim_CDC\SeqcSequencer_7"
+          TopLeft="36.4905660377358,48.4339622641509" />
+        <EdgeLayout
+          Id="Package\SeqcSeq_Claim_CDC.PrecedenceConstraints[Constraint]"
+          TopLeft="597.207547169811,362.924528301887">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-0.0754716981132333,59.1320754716981"
+              Start="0,0"
+              End="-0.0754716981132333,51.6320754716981">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.5471698113208" />
+                  <mssgle:LineSegment
+                    End="-0.0754716981132333,29.5471698113208" />
+                  <mssgle:LineSegment
+                    End="-0.0754716981132333,51.6320754716981" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SeqcSeq_Claim_CDC.PrecedenceConstraints[Constraint 1]"
+          TopLeft="1178.33962264151,362.924528301887">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-0.377358490565939,57.6603773584906"
+              Start="0,0"
+              End="-0.377358490565939,50.1603773584906">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.2452830188679" />
+                  <mssgle:LineSegment
+                    End="-0.377358490565939,43.2452830188679" />
+                  <mssgle:LineSegment
+                    End="-0.377358490565939,50.1603773584906" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SeqcSeq_Claim_CDC.PrecedenceConstraints[Constraint 2]"
+          TopLeft="1177.96226415094,473.377358490566">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.188679245283083,42.3773584905661"
+              Start="0,0"
+              End="0.188679245283083,34.8773584905661">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.1698113207547" />
+                  <mssgle:LineSegment
+                    End="0.188679245283083,21.1698113207547" />
+                  <mssgle:LineSegment
+                    End="0.188679245283083,34.8773584905661" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SeqcSeq_Claim_CDC.PrecedenceConstraints[Constraint 3]"
+          TopLeft="1178.15094339623,640.509433962264">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-0.528301886792406,31.0943396226415"
+              Start="0,0"
+              End="-0.528301886792406,23.5943396226415">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.5471698113208" />
+                  <mssgle:LineSegment
+                    End="-0.528301886792406,15.5471698113208" />
+                  <mssgle:LineSegment
+                    End="-0.528301886792406,23.5943396226415" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SeqcSeq_Claim_CDC.PrecedenceConstraints[Constraint 4]"
+          TopLeft="1177.62264150943,715.528301886792">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.339622641509322,41.5094339622642"
+              Start="0,0"
+              End="0.339622641509322,34.0094339622642">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.754716981132" />
+                  <mssgle:LineSegment
+                    End="0.339622641509322,20.754716981132" />
+                  <mssgle:LineSegment
+                    End="0.339622641509322,34.0094339622642" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="1775,832"
+          Size="1775,876"
+          Id="Package\SeqcSeq_Claim_CDC"
+          TopLeft="5.5,213.990566037736" />
+        <NodeLayout
+          Size="172,44"
+          Id="Package\SqlSeq_Claim_CDC"
+          TopLeft="806.820754716981,91.8773584905661" />
+        <NodeLayout
+          Size="236,44"
+          Id="Package\SqlUpdateETLControllerLog"
+          TopLeft="774.707547169811,1154.93396226415" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="892.933962264151,135.801886792453">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.0754716981132333,78.188679245283"
+              Start="0,0"
+              End="0.0754716981132333,70.688679245283">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.0943396226415" />
+                  <mssgle:LineSegment
+                    End="0.0754716981132333,39.0943396226415" />
+                  <mssgle:LineSegment
+                    End="0.0754716981132333,70.688679245283" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="893.009433962264,1089.72641509434">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-0.528301886792406,65.2075471698114"
+              Start="0,0"
+              End="-0.528301886792406,57.7075471698114">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.6037735849056" />
+                  <mssgle:LineSegment
+                    End="-0.528301886792406,32.6037735849056" />
+                  <mssgle:LineSegment
+                    End="-0.528301886792406,57.7075471698114" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Job: This Package Calls 35 Packges&#xA;Dated: 05/03/2012&#xA;Created by: Muhammad Shoaib / Streebo Inc."
+          ParentId="Package"
+          Size="279,65"
+          Id="dd93b06b-3717-42c0-96bd-7fcb8e9b8170"
+          TopLeft="35.1226415094338,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Modification:&#xA; Description: Configuration Standarization&#xA; Modified on: 11-06-2012&#xA; Modified By: Muhammad Shoaib / Streebo Inc."
+          ParentId="Package"
+          Size="346,78"
+          Id="74ead487-6cf5-45ed-ba6c-2e60e7de6679"
+          TopLeft="40.9716981132074,59.8396226415094">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="228.603773584906,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

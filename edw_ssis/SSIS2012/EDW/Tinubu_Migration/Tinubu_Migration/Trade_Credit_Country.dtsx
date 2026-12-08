@@ -1,0 +1,1493 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="2/29/2024 12:50:45 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWCHDSSISSQL01"
+  DTS:CreatorName="AWACGBL\admin-jisoni"
+  DTS:DelayValidation="True"
+  DTS:DTSID="{08CE2D0B-FA6C-4E93-9281-ACE2A9070805}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5270.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Trade_Credit_Country"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="116"
+  DTS:VersionGUID="{5CAB6386-49B8-45B9-9835-925D052BE747}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AW_SRC]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{1E996FB5-4BC9-458B-A5F9-529B36439B10}"
+      DTS:ObjectName="AW_SRC">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::DestinationConnectionString]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=dw-dev;Initial Catalog=aw_src;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{4EFA8DBB-98F7-494B-B098-A25D35545739}"
+      DTS:ObjectName="ETL">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::ConfigurationAndErrorLogConnectionString]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=dw-dev;Initial Catalog=etl;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Tinubu_Source]"
+      DTS:CreationName="ADO.NET:System.Data.OracleClient.OracleConnection, System.Data.OracleClient, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{701A3622-1571-46D1-BA88-19504C5FA14D}"
+      DTS:ObjectName="Tinubu_Source">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::SourceConnectionString]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=OS_QA;User ID=awacdw;Unicode=True;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"></DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E20EB8D9-EF22-442E-A085-BD9EA3211879}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="GetCount">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{115D50A3-5262-46C3-9433-26D324701B3A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F04A70C4-F409-49B6-B5A6-0EFCB1580613}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MaxUpdatedDate">
+      <DTS:VariableValue
+        DTS:DataType="8">2024/03/13 11:59:35</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{04ADF7AE-8CB7-4217-B46F-5ED0E3608B85}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vdtLogicalDate">
+      <DTS:VariableValue
+        DTS:DataType="7">4/10/2024 1:37:18 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{00571A94-E9A8-4C2D-9A90-38DA48FCB86C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnETLLoadID">
+      <DTS:VariableValue
+        DTS:DataType="3">5</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{711E7A62-23B6-437C-BF00-7DCE16230102}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">1230</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{51BD760C-DAE4-49E3-AF41-E53ACB177843}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnParentLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DC92813C-B89F-4B35-A31A-68D9C260AA17}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[System::PackageName] + &quot; &quot; + (DT_STR, 8, 1252) @[User::vnLogID]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsExecutionDescription">
+      <DTS:VariableValue
+        DTS:DataType="8">Trade_Credit_Country 1230</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Get ID from the Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{853B840B-4953-4518-9D43-E6C8E8A2C368}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get ID from the Table"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{4EFA8DBB-98F7-494B-B098-A25D35545739}"
+          SQLTask:SqlStatementSource="Select ID From uwops.SSIS_Controller With (Nolock) Where PackageName = ? and IsActive = 1"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::ID" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="100" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Initial Load"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{23E4E397-3DB7-4591-9A34-02F2298010B0}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Initial Load">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Initial Load\Initial Load"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{E5F7B89B-0053-4097-8602-BAAC63A3BBBE}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Initial Load"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Trade_Credit_Country Destination"
+                  usesDispositions="true"
+                  validateExternalMetadata="False"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[darwin].[Trade_Credit_Country]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[AW_SRC]"
+                      connectionManagerRefId="Package.ConnectionManagers[AW_SRC]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].Columns[COUNTRY_CODE]"
+                          cachedDataType="numeric"
+                          cachedName="COUNTRY_CODE"
+                          cachedPrecision="38"
+                          cachedScale="4"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[COUNTRY_CODE]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[COUNTRY_CODE]" />
+                        <inputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].Columns[COUNTRY]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="COUNTRY"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[COUNTRY]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[COUNTRY]" />
+                        <inputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].Columns[AGG_LIMIT]"
+                          cachedDataType="numeric"
+                          cachedName="AGG_LIMIT"
+                          cachedPrecision="12"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[AGG_LIMIT]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[AGG_LIMIT]" />
+                        <inputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].Columns[EXPIRATION_DATE]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="EXPIRATION_DATE"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[EXPIRATION_DATE]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[EXPIRATION_DATE]" />
+                        <inputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].Columns[AGG_SET_BY]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="AGG_SET_BY"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[AGG_SET_BY]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[AGG_SET_BY]" />
+                        <inputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].Columns[AGG_SET_BY_DATE]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="AGG_SET_BY_DATE"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[AGG_SET_BY_DATE]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[AGG_SET_BY_DATE]" />
+                        <inputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].Columns[SP_RATING]"
+                          cachedDataType="wstr"
+                          cachedLength="10"
+                          cachedName="SP_RATING"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[SP_RATING]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[SP_RATING]" />
+                        <inputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].Columns[LAST_UPDATE_DATE]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="LAST_UPDATE_DATE"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[LAST_UPDATE_DATE]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[LAST_UPDATE_DATE]" />
+                        <inputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].Columns[ORR]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="ORR"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[ORR]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[ORR]" />
+                        <inputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].Columns[RATING]"
+                          cachedDataType="wstr"
+                          cachedLength="4000"
+                          cachedName="RATING"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[RATING]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[RATING]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[COUNTRY_CODE]"
+                          dataType="numeric"
+                          name="COUNTRY_CODE"
+                          precision="38" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[COUNTRY]"
+                          dataType="wstr"
+                          length="100"
+                          name="COUNTRY" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[AGG_LIMIT]"
+                          dataType="numeric"
+                          name="AGG_LIMIT"
+                          precision="12" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[EXPIRATION_DATE]"
+                          dataType="dbTimeStamp"
+                          name="EXPIRATION_DATE" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[AGG_SET_BY]"
+                          dataType="wstr"
+                          length="100"
+                          name="AGG_SET_BY" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[AGG_SET_BY_DATE]"
+                          dataType="dbTimeStamp"
+                          name="AGG_SET_BY_DATE" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[SP_RATING]"
+                          dataType="wstr"
+                          length="10"
+                          name="SP_RATING" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[LAST_UPDATE_DATE]"
+                          dataType="dbTimeStamp"
+                          name="LAST_UPDATE_DATE" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[ORR]"
+                          dataType="wstr"
+                          length="100"
+                          name="ORR" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input].ExternalColumns[RATING]"
+                          dataType="wstr"
+                          length="4000"
+                          name="RATING" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source"
+                  componentClassID="Microsoft.ManagedComponentHost"
+                  contactInfo="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server."
+                  name="Trade_Credit_Country Source"
+                  usesDispositions="true"
+                  validateExternalMetadata="False"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the SQL statement used by the component to extract data."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT        COUNTRY_CODE, COUNTRY, AGG_LIMIT, EXPIRATION_DATE, AGG_SET_BY, AGG_SET_BY_DATE, SP_RATING, ORR, RATING, LAST_UPDATE_DATE
+FROM            DW_API.V_DW_TRADE_CREDIT_COUNTRY</property>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">30</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether to allow non-string external columns to be implicitly converted to strings at the output columns."
+                      name="AllowImplicitStringConversion">true</property>
+                    <property
+                      dataType="System.String"
+                      description="The Source database table name."
+                      expressionType="Notify"
+                      name="TableOrViewName"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specify the mode to retrieve external column information"
+                      name="AccessMode"
+                      typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                    <property
+                      dataType="System.String"
+                      name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Connections[IDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Tinubu_Source]"
+                      connectionManagerRefId="Package.ConnectionManagers[Tinubu_Source]"
+                      description="Managed connection manager"
+                      name="IDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output]"
+                      name="ADO NET Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[COUNTRY_CODE]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[COUNTRY_CODE]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[COUNTRY_CODE]"
+                          name="COUNTRY_CODE"
+                          precision="38"
+                          scale="4"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[COUNTRY]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[COUNTRY]"
+                          length="100"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[COUNTRY]"
+                          name="COUNTRY"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[AGG_LIMIT]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[AGG_LIMIT]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[AGG_LIMIT]"
+                          name="AGG_LIMIT"
+                          precision="12"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[EXPIRATION_DATE]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[EXPIRATION_DATE]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[EXPIRATION_DATE]"
+                          name="EXPIRATION_DATE"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[AGG_SET_BY]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[AGG_SET_BY]"
+                          length="100"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[AGG_SET_BY]"
+                          name="AGG_SET_BY"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[AGG_SET_BY_DATE]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[AGG_SET_BY_DATE]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[AGG_SET_BY_DATE]"
+                          name="AGG_SET_BY_DATE"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[SP_RATING]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[SP_RATING]"
+                          length="10"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[SP_RATING]"
+                          name="SP_RATING"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[ORR]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[ORR]"
+                          length="100"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[ORR]"
+                          name="ORR"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[RATING]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[RATING]"
+                          length="4000"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[RATING]"
+                          name="RATING"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[LAST_UPDATE_DATE]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[LAST_UPDATE_DATE]"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].Columns[LAST_UPDATE_DATE]"
+                          name="LAST_UPDATE_DATE"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[COUNTRY_CODE]"
+                          dataType="numeric"
+                          name="COUNTRY_CODE"
+                          precision="38"
+                          scale="4" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[COUNTRY]"
+                          dataType="wstr"
+                          length="100"
+                          name="COUNTRY" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[AGG_LIMIT]"
+                          dataType="numeric"
+                          name="AGG_LIMIT"
+                          precision="12" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[EXPIRATION_DATE]"
+                          dataType="dbTimeStamp"
+                          name="EXPIRATION_DATE" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[AGG_SET_BY]"
+                          dataType="wstr"
+                          length="100"
+                          name="AGG_SET_BY" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[AGG_SET_BY_DATE]"
+                          dataType="dbTimeStamp"
+                          name="AGG_SET_BY_DATE" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[SP_RATING]"
+                          dataType="wstr"
+                          length="10"
+                          name="SP_RATING" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[ORR]"
+                          dataType="wstr"
+                          length="100"
+                          name="ORR" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[RATING]"
+                          dataType="wstr"
+                          length="4000"
+                          name="RATING" />
+                        <externalMetadataColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output].ExternalColumns[LAST_UPDATE_DATE]"
+                          dataType="dbTimeStamp"
+                          name="LAST_UPDATE_DATE" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output]"
+                      isErrorOut="true"
+                      name="ADO NET Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[COUNTRY_CODE]"
+                          dataType="numeric"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[COUNTRY_CODE]"
+                          name="COUNTRY_CODE"
+                          precision="38"
+                          scale="4" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[COUNTRY]"
+                          dataType="wstr"
+                          length="100"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[COUNTRY]"
+                          name="COUNTRY" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[AGG_LIMIT]"
+                          dataType="numeric"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[AGG_LIMIT]"
+                          name="AGG_LIMIT"
+                          precision="12" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[EXPIRATION_DATE]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[EXPIRATION_DATE]"
+                          name="EXPIRATION_DATE" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[AGG_SET_BY]"
+                          dataType="wstr"
+                          length="100"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[AGG_SET_BY]"
+                          name="AGG_SET_BY" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[AGG_SET_BY_DATE]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[AGG_SET_BY_DATE]"
+                          name="AGG_SET_BY_DATE" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[SP_RATING]"
+                          dataType="wstr"
+                          length="10"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[SP_RATING]"
+                          name="SP_RATING" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[ORR]"
+                          dataType="wstr"
+                          length="100"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[ORR]"
+                          name="ORR" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[RATING]"
+                          dataType="wstr"
+                          length="4000"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[RATING]"
+                          name="RATING" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[LAST_UPDATE_DATE]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[LAST_UPDATE_DATE]"
+                          name="LAST_UPDATE_DATE" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Initial Load\Initial Load.Paths[ADO NET Source Output]"
+                  endId="Package\Initial Load\Initial Load\Trade_Credit_Country Destination.Inputs[OLE DB Destination Input]"
+                  name="ADO NET Source Output"
+                  startId="Package\Initial Load\Initial Load\Trade_Credit_Country Source.Outputs[ADO NET Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Initial Load\SQL Audit on PostExecute"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{8563507b-7c40-4794-9673-916beac2ec4f}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Audit on PostExecute"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{4EFA8DBB-98F7-494B-B098-A25D35545739}"
+              SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnEnd @logID = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@LogID"
+                SQLTask:DtsVariableName="User::vnLogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Initial Load\Truncate Table"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{E44795C5-5372-433A-8125-5821D2839F90}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Truncate Table"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{1E996FB5-4BC9-458B-A5F9-529B36439B10}"
+              SQLTask:SqlStatementSource="Truncate Table darwin.Trade_Credit_Country" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Initial Load\Update Configuration Table"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{B243FD24-C045-4DEB-A17E-438BD169443F}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Update Configuration Table"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{4EFA8DBB-98F7-494B-B098-A25D35545739}"
+              SQLTask:SqlStatementSource="Update uwops.SSIS_Controller Set Initial_Load = 1,InProgress = 0, IsSuccessful = 1, Last_Run_Date = GETDATE() Where ID = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::ID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Initial Load.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{5FAC237C-71D9-41DF-87E8-69C31CC5ABCB}"
+          DTS:From="Package\Initial Load\Truncate Table"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Initial Load\Initial Load" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Initial Load.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{24D5FC3E-DCDA-44E0-8E8A-66D12DBDE7FE}"
+          DTS:From="Package\Initial Load\Initial Load"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Initial Load\Update Configuration Table" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Initial Load.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{E8DA3202-BF86-4BB0-ADAC-869E938712B1}"
+          DTS:From="Package\Initial Load\Update Configuration Table"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\Initial Load\SQL Audit on PostExecute" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PreExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5ab21f63-e571-41ce-8cac-56b704c0cc0a}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PreExecute"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{4EFA8DBB-98F7-494B-B098-A25D35545739}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnBegin ?, ?, ?, ?, ?, ?, ?, ?, ?, ? output" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vnParentLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::vsExecutionDescription"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="System::PackageID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="System::MachineName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="System::ExecutionInstanceGUID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="6"
+            SQLTask:DtsVariableName="User::vdtLogicalDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="7"
+            SQLTask:DtsVariableName="System::UserName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="8"
+            SQLTask:DtsVariableName="User::vnETLLoadID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="9"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Configuration Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{71105A9A-0CF0-4F39-937C-39D3361FE378}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Configuration Table"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{4EFA8DBB-98F7-494B-B098-A25D35545739}"
+          SQLTask:SqlStatementSource="Update uwops.SSIS_Controller Set InProgress = 1, IsSuccessful = 0 Where ID = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::ID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{C155EC3E-7CF3-402B-B411-20C03B8EED01}"
+      DTS:From="Package\Get ID from the Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Update Configuration Table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{C7995AA0-ED3A-43A3-8F0A-DF4EB981E1E4}"
+      DTS:Expression="@[User::InitialLoad] == 1"
+      DTS:From="Package\Update Configuration Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Initial Load" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{CF432C34-3E63-48D7-B6F0-59C3794E5789}"
+      DTS:From="Package\SQL Audit on PreExecute"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Get ID from the Table" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{CEDC13F7-A4CA-4EAD-9FF0-643481BE87A3}"
+      DTS:EventID="1862296320"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{B550D744-B89C-43DB-882D-2CB31663784F}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Log Error on Failure"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{8b1b7400-b67a-4723-826b-eecf4c58565d}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Log Error on Failure">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{4EFA8DBB-98F7-494B-B098-A25D35545739}"
+              SQLTask:SqlStatementSource="Insert Into uwops.SSIS_Build_Log(Project_Name, Package_Name, Machine_Name, Error_Code, Error_Description, Log_Date) Values&#xA;('Tinubu',?,?,?,?,Getdate())" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="100" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::MachineName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="100" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="100" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Send Mail For Errors"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{d1b2bdd0-ed05-460f-9455-ed11b8e6a7a9}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Send Mail For Errors">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{4EFA8DBB-98F7-494B-B098-A25D35545739}"
+              SQLTask:SqlStatementSource="uwops.usp_SendMailOnError 'Tinubu', ?,?,?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="$Project::SQLMailProfile"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="50" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="$Project::ToMailID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="1000" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="$Project::SubjectLineForMail"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="1000" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Audit on Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{7d0cc6ef-f660-4963-a7c6-379cb1f78d42}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Audit on Error">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{4EFA8DBB-98F7-494B-B098-A25D35545739}"
+              SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnError @logID = ?, @message = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@LogID"
+                SQLTask:DtsVariableName="User::vnLogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@message"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Update Configuration Table"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{B8D4887D-A340-45E6-981A-0FB36A64F76A}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Update Configuration Table">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{4EFA8DBB-98F7-494B-B098-A25D35545739}"
+              SQLTask:SqlStatementSource="Update uwops.SSIS_Controller Set InProgress = 0, IsSuccessful = 0, Last_Run_Date = GETDATE() Where ID = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::ID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Update IsSent Status"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{5dd2f8e6-0b9a-4cd2-92d3-8340569a1c00}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Update IsSent Status">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{4EFA8DBB-98F7-494B-B098-A25D35545739}"
+              SQLTask:SqlStatementSource="Update uwops.SSIS_Build_Log Set IsSent = 1 Where Project_Name = 'Tinubu' and IsSent = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{B6A0BE3F-DBC6-4046-BF32-6BB6662904D2}"
+          DTS:From="Package.EventHandlers[OnError]\Log Error on Failure"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package.EventHandlers[OnError]\Update Configuration Table" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package.EventHandlers[OnError].PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{960EE679-DB7B-48C6-94EC-601364622DE9}"
+          DTS:From="Package.EventHandlers[OnError]\Update Configuration Table"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package.EventHandlers[OnError]\SQL Audit on Error" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package.EventHandlers[OnError].PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{86BE5D51-9362-4B0B-8930-487A0C39E039}"
+          DTS:From="Package.EventHandlers[OnError]\SQL Audit on Error"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package.EventHandlers[OnError]\Send Mail For Errors" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package.EventHandlers[OnError].PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{BB72346F-3FF4-407F-86BD-A3DF7CD04F3A}"
+          DTS:From="Package.EventHandlers[OnError]\Send Mail For Errors"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package.EventHandlers[OnError]\Update IsSent Status" />
+      </DTS:PrecedenceConstraints>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="184,42"
+          Id="Package\Get ID from the Table"
+          TopLeft="39,159" />
+        <NodeLayout
+          Size="132,42"
+          Id="Package\Initial Load\Initial Load"
+          TopLeft="103,88" />
+        <NodeLayout
+          Size="209,42"
+          Id="Package\Initial Load\SQL Audit on PostExecute"
+          TopLeft="71,246" />
+        <NodeLayout
+          Size="153,42"
+          Id="Package\Initial Load\Truncate Table"
+          TopLeft="95,16.5" />
+        <NodeLayout
+          Size="213,42"
+          Id="Package\Initial Load\Update Configuration Table"
+          TopLeft="68,167" />
+        <EdgeLayout
+          Id="Package\Initial Load.PrecedenceConstraints[Constraint]"
+          TopLeft="170.25,58.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.5"
+              Start="0,0"
+              End="0,22">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Initial Load.PrecedenceConstraints[Constraint 1]"
+          TopLeft="171.75,130">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37"
+              Start="0,0"
+              End="0,29.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Initial Load.PrecedenceConstraints[Constraint 2]"
+          TopLeft="175,209">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37"
+              Start="0,0"
+              End="0,29.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="355,366"
+          Size="355,409"
+          Id="Package\Initial Load"
+          TopLeft="285,60" />
+        <NodeLayout
+          Size="204,42"
+          Id="Package\SQL Audit on PreExecute"
+          TopLeft="28,85" />
+        <NodeLayout
+          Size="213,42"
+          Id="Package\Update Configuration Table"
+          TopLeft="22,245" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="129.75,201">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44"
+              Start="0,0"
+              End="0,36.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="235,265.25">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="50,0"
+              Start="0,0"
+              End="42.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="42.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="130.5,127">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32"
+              Start="0,0"
+              End="0,24.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="177,42"
+          Id="Package.EventHandlers[OnError]\Log Error on Failure"
+          TopLeft="178.5,80" />
+        <NodeLayout
+          Size="180,42"
+          Id="Package.EventHandlers[OnError]\Send Mail For Errors"
+          TopLeft="177,315.5" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package.EventHandlers[OnError]\SQL Audit on Error"
+          TopLeft="178,241" />
+        <NodeLayout
+          Size="213,42"
+          Id="Package.EventHandlers[OnError]\Update Configuration Table"
+          TopLeft="162,162" />
+        <NodeLayout
+          Size="183,42"
+          Id="Package.EventHandlers[OnError]\Update IsSent Status"
+          TopLeft="181,396.5" />
+        <EdgeLayout
+          Id="Package.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+          TopLeft="267.75,122">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40"
+              Start="0,0"
+              End="0,32.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.EventHandlers[OnError].PrecedenceConstraints[Constraint 1]"
+          TopLeft="266.25,204">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37"
+              Start="0,0"
+              End="0,29.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.EventHandlers[OnError].PrecedenceConstraints[Constraint 2]"
+          TopLeft="265.5,283">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.5"
+              Start="0,0"
+              End="0,25">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.EventHandlers[OnError].PrecedenceConstraints[Constraint 3]"
+          TopLeft="269.75,357.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39"
+              Start="0,0"
+              End="0,31.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\Initial Load\Initial Load">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="226,42"
+          Id="Package\Initial Load\Initial Load\Trade_Credit_Country Source"
+          TopLeft="173,19" />
+        <NodeLayout
+          Size="246,42"
+          Id="Package\Initial Load\Initial Load\Trade_Credit_Country Destination"
+          TopLeft="165,120" />
+        <EdgeLayout
+          Id="Package\Initial Load\Initial Load.Paths[ADO NET Source Output]"
+          TopLeft="287,61">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59"
+              Start="0,0"
+              End="0,51.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Initial Load\Initial Load\Trade_Credit_Country Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Initial Load\Initial Load\Trade_Credit_Country Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

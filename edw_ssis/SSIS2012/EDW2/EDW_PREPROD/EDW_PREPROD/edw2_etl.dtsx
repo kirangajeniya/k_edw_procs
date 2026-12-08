@@ -1,0 +1,2212 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/4/2017 7:25:06 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWNJTKALI01"
+  DTS:CreatorName="AWACGBL\admin-SaNambikani"
+  DTS:DTSID="{9C5576DC-2C8E-4253-A580-44E3C339E97B}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3002.113"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="edw2_etl"
+  DTS:PackageType="5"
+  DTS:VersionBuild="204"
+  DTS:VersionGUID="{A763EE5A-7847-4863-84BA-7CC6B55046A1}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[cn_sql_edw_preprod]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{29024D26-B7A9-4274-B931-399E35D14B9A}"
+      DTS:ObjectName="cn_sql_edw_preprod">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::EDW_PREPROD]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=dw;Initial Catalog=EDW_Staging;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-ETL_Control_Mock-{F8D6D545-6FC0-43A9-B938-6157332671B7}dw-dev.EDW_Staging;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[cn_sql_edw_staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F8D6D545-6FC0-43A9-B938-6157332671B7}"
+      DTS:ObjectName="cn_sql_edw_staging">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::EDW_PREPROD]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=dw;Initial Catalog=EDW_Staging;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-ETL_Control_Mock-{F8D6D545-6FC0-43A9-B938-6157332671B7}dw-dev.EDW_Staging;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[cn_sql_etl]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+      DTS:ObjectName="cn_sql_etl">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::EDW_PREPROD]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=dw;Initial Catalog=ETL;Provider=SQLOLEDB.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-ETL_Control_Mock-{F8D6D545-6FC0-43A9-B938-6157332671B7}dw-dev.EDW_Staging;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;cn_sql_etl&quot;;&quot;[dbo].[etl_configuration_edw2]&quot;;&quot;edw2_etl&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{2E434AC2-6411-400F-9F3C-2CDFB18C2EE2}"
+      DTS:ObjectName="Configuration_edw2_etl" />
+  </DTS:Configurations>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{0AACDF42-B722-45F0-A659-EE67CD38D1A6}"
+      DTS:ObjectName="source_key">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">6</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B6C44DBB-2514-4DB8-8F70-EEACCCB0C43A}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="groupname_additional_load_edw">
+      <DTS:VariableValue
+        DTS:DataType="8">fgen_load_additional_flds_preprod</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E9959FEC-1C7A-4D6E-A724-683CFDC92427}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="groupname_stage_map_load">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{299D7949-1592-4F13-821A-415229EAFB73}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="SingleWorker">
+      <DTS:VariableValue
+        DTS:DataType="3">1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{384FDE1F-3B70-46DD-A6C6-172FEE1FC3D0}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::source_key]==&quot;&quot;?0: (DT_I4) @[$Package::source_key]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="source_key">
+      <DTS:VariableValue
+        DTS:DataType="3">6</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\additional_load"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{0E76DE17-1D62-4E59-B45B-95C75485A38E}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="additional_load"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>PKG_ETL_CTL_TaskQueue_parent.dtsx</PackageName>
+          <ParameterAssignment>
+            <ParameterName>GroupName</ParameterName>
+            <BindedVariableOrParameterName>User::groupname_additional_load_edw</BindedVariableOrParameterName>
+          </ParameterAssignment>
+          <ParameterAssignment>
+            <ParameterName>NumberOfEngines</ParameterName>
+            <BindedVariableOrParameterName>User::SingleWorker</BindedVariableOrParameterName>
+          </ParameterAssignment>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\load_map_tables"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{B47FE725-E221-4351-B60E-BCBC58970886}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="load_map_tables">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\cognos_map_policy"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{B657C6CB-CD76-42AD-A48F-912070C5E9DC}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:FailParentOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="cognos_map_policy"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>edw2_load_aw_stg_map_policy.dtsx</PackageName>
+              <ParameterAssignment>
+                <ParameterName>source_key_list</ParameterName>
+                <BindedVariableOrParameterName>$Package::source_key</BindedVariableOrParameterName>
+              </ParameterAssignment>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\end_m1"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{b5478dd1-5791-4f84-b448-356143703a66}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="end_m1"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 0,'cognos_map_policy'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\end_m2"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{3248b0c0-762e-42de-9a6e-58f8d2955203}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="end_m2"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 0,'mpd_mpri'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\end_m3"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{c5246048-c258-4bc3-bfb4-a64af50b637d}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="end_m3"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 0,'map_clm_edw'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\end_sml"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{59160766-3372-4e7b-8e4a-81662a755ce3}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="end_sml"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 ?, 0,'stage_map_load'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="NewParameterName"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\get group names"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{0d2351a9-93f9-4d22-8da1-786c73b4271b}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="get group names"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="SELECT staging_map_load FROM etl.dbo.etl_group_list_edw2&#xA;WHERE source_key = ?"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="staging_map_load"
+                SQLTask:DtsVariableName="User::groupname_stage_map_load" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="NewParameterName"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\map_clm"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{AD0A7172-9E38-448E-A572-6B97DE507BDA}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="map_clm"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F8D6D545-6FC0-43A9-B938-6157332671B7}"
+              SQLTask:SqlStatementSource="DECLARE @sourcekey AS INT&#xA;SET @sourcekey = ?&#xA;&#xA;BEGIN &#xA;&#xA;&#x9;&#x9;IF @sourcekey IN ( 5, 6 )&#xA;&#x9;&#x9;BEGIN&#xA;&#x9;&#x9;&#x9;EXEC EDW_PREPROD.dbo.usp_delete_claimundo_premium @sourcekey;&#xA;&#x9;&#x9;&#x9;EXEC AW_STG.dbo.usp_stage_map_clm_premium_level_1;&#xA;&#x9;&#x9;&#x9;EXEC AW_STG.dbo.usp_stage_map_clm_premium_level_2;&#xA;&#x9;&#x9;END&#xA;&#xA;&#x9;&#x9;IF @sourcekey IN ( 7 )&#xA;&#x9;&#x9;BEGIN&#xA;&#x9;&#x9;&#x9;EXEC EDW_PREPROD.dbo.usp_delete_claimundo_premium @sourcekey;&#xA;&#x9;&#x9;&#x9;EXEC AW_STG.dbo.usp_stage_map_clm_premium_hk_level_1;&#xA;&#x9;&#x9;&#x9;EXEC AW_STG.dbo.usp_stage_map_clm_premium_hk_level_2;&#xA;&#x9;&#x9;END&#xA;&#xA;&#x9;&#x9;IF @sourcekey IN ( 9, 10 )&#xA;&#x9;&#x9;BEGIN&#xA;&#x9;&#x9;&#x9;EXEC AW_STG.dbo.usp_stage_map_clm_fgen_level_1;&#xA;&#x9;&#x9;&#x9;EXEC AW_STG.dbo.usp_stage_map_clm_fgen_level_2;&#xA;&#x9;&#x9;END&#xA;&#xA;&#xA;&#x9;&#x9;IF @sourcekey IN ( 11 )&#xA;&#x9;&#x9;BEGIN&#xA;&#x9;&#x9;&#x9;EXEC AW_STG.dbo.usp_stage_map_clm_websure_level_1;&#xA;&#x9;&#x9;&#x9;EXEC AW_STG.dbo.usp_stage_map_clm_websure_level_2;&#xA;&#x9;&#x9;END&#xA;&#xA;&#x9;&#x9;IF @sourcekey IN ( 13 )&#xA;&#x9;&#x9;BEGIN&#xA;&#x9;&#x9;&#x9;EXEC AW_STG.dbo.usp_stage_map_clm_steadfast_level_1;&#xA;&#x9;&#x9;&#x9;EXEC AW_STG.dbo.usp_stage_map_clm_steadfast_level_2;&#xA;&#x9;&#x9;END&#xA;&#x9;&#x9;&#xA;&#x9;&#x9;IF @sourcekey IN ( 17 )&#xA;&#x9;&#x9;BEGIN&#xA;&#x9;&#x9;&#x9;EXEC EDW_PREPROD.[dbo].[usp_delete_claimundo_eBao] @sourcekey;&#xA;&#x9;&#x9;&#x9;EXEC AW_STG.dbo.usp_stage_map_clm_ebao_level_1;&#xA;&#x9;&#x9;&#x9;EXEC AW_STG.dbo.usp_stage_map_clm_ebao_level_2;&#xA;&#x9;&#x9;END&#xA;&#xA;&#xA;&#x9;&#x9;EXEC EDW_PREPROD.dbo.usp_load_map_claim_edw;&#xA;&#x9;&#x9;EXEC EDW_PREPROD.dbo.usp_load_map_clm_edw @sourcekey ;&#xA;&#xA;END" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\mpd_mpri"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{DB1E9B06-8510-421F-9019-2DAAC4E83C04}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="mpd_mpri"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>edw2_load_mpd_mpri.dtsx</PackageName>
+              <ParameterAssignment>
+                <ParameterName>source_key</ParameterName>
+                <BindedVariableOrParameterName>User::source_key</BindedVariableOrParameterName>
+              </ParameterAssignment>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\stage_map_policy"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{CE6281DE-34B6-419C-8AAB-FD7B26053E6B}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="stage_map_policy"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F8D6D545-6FC0-43A9-B938-6157332671B7}"
+              SQLTask:SqlStatementSource="DECLARE @p_source_key INT = ?&#xA;&#xA;IF (@p_source_key = 5)&#xA;BEGIN&#xA;&#x9;EXEC AW_STG.cognos.usp_stage_map_policy_premium_sg_policy ;&#xA;&#x9;EXEC EDW_PREPROD.cognos.usp_load_map_policy @p_source_key , 1;&#xA;END&#xA;&#xA;ELSE IF (@p_source_key = 6)&#xA;BEGIN&#xA;&#x9;EXEC AW_STG.cognos.usp_stage_map_policy_premium_lb_policy ;&#xA;&#x9;EXEC EDW_PREPROD.cognos.usp_load_map_policy @p_source_key , 1;&#xA;END&#xA;&#xA;ELSE IF (@p_source_key = 7)&#xA;BEGIN&#xA;&#x9;EXEC AW_STG.cognos.usp_stage_map_policy_premium_hk_policy ;&#xA;&#x9;EXEC EDW_PREPROD.cognos.usp_load_map_policy @p_source_key , 1;&#xA;END&#xA;ELSE IF (@p_source_key = 11)&#xA;BEGIN&#xA;&#x9;EXEC AW_STG.cognos.usp_stage_map_policy_websure_policy ;&#xA;&#x9;EXEC EDW_PREPROD.cognos.usp_load_map_policy @p_source_key , 1;&#xA;END&#xA;ELSE IF (@p_source_key = 12)&#xA;BEGIN&#xA;&#x9;EXEC AW_STG.cognos.usp_stage_map_policy_vault_policy ;&#xA;&#x9;EXEC EDW_PREPROD.cognos.usp_load_map_policy @p_source_key , 1;&#xA;END&#xA;ELSE IF (@p_source_key = 13)&#xA;BEGIN&#xA;&#x9;EXEC AW_STG.cognos.usp_stage_map_policy_steadfast_policy ;&#xA;&#x9;EXEC EDW_PREPROD.cognos.usp_load_map_policy @p_source_key , 1;&#xA;END&#xA;&#xA;IF (@p_source_key = 18)&#xA;BEGIN&#xA;&#x9;EXEC AW_STG.cognos.usp_stage_map_policy_premium_au_policy ;&#xA;&#x9;EXEC EDW_PREPROD.cognos.usp_load_map_policy @p_source_key , 1;&#xA;END&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\start_m1"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{f18e5aae-ce86-4df4-8724-e0b39115b699}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="start_m1"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 1,'cognos_map_policy'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\start_m2"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{ee8a5aac-884f-4e46-bb22-8530a018c449}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="start_m2"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 1,'mpd_mpri'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\start_m3"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{d09d8e12-8b46-4a00-a633-2867221832ae}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="start_m3"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 '0', 1,'map_clm_edw'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_map_tables\start_sml"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{76176df0-2804-4563-ae02-65c1cf80cd65}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="start_sml"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 ?, 1,'stage_map_load'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="NewParameterName"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_map_tables.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{65E4E25F-E539-424B-8D04-20D0756C4EDA}"
+          DTS:From="Package\load_map_tables\end_m1"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\load_map_tables\start_m2" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_map_tables.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{3BD415D0-5688-4240-ADCF-119C270D5B29}"
+          DTS:From="Package\load_map_tables\start_m1"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\load_map_tables\cognos_map_policy" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_map_tables.PrecedenceConstraints[Constraint 10]"
+          DTS:CreationName=""
+          DTS:DTSID="{1934DD25-DE3F-44FB-A690-269DE326FBBD}"
+          DTS:From="Package\load_map_tables\stage_map_policy"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 10"
+          DTS:To="Package\load_map_tables\end_sml" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_map_tables.PrecedenceConstraints[Constraint 11]"
+          DTS:CreationName=""
+          DTS:DTSID="{AE2BFB03-A4BD-4ADE-8BD6-6990D6F482B1}"
+          DTS:From="Package\load_map_tables\end_sml"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 11"
+          DTS:To="Package\load_map_tables\start_m1" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_map_tables.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{53BCCEE4-EC41-4957-97C5-1A7F649767AD}"
+          DTS:From="Package\load_map_tables\end_m2"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\load_map_tables\start_m3" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_map_tables.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{3362DBCA-EA81-4B55-81F2-8A9B82E3B6B6}"
+          DTS:From="Package\load_map_tables\cognos_map_policy"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\load_map_tables\end_m1" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_map_tables.PrecedenceConstraints[Constraint 4]"
+          DTS:CreationName=""
+          DTS:DTSID="{06E93A20-18EC-4170-A45C-962C8E0476B7}"
+          DTS:From="Package\load_map_tables\start_m2"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 4"
+          DTS:To="Package\load_map_tables\mpd_mpri" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_map_tables.PrecedenceConstraints[Constraint 5]"
+          DTS:CreationName=""
+          DTS:DTSID="{30F5FBF4-0504-446F-8E9E-6AF8454C103B}"
+          DTS:From="Package\load_map_tables\mpd_mpri"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 5"
+          DTS:To="Package\load_map_tables\end_m2" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_map_tables.PrecedenceConstraints[Constraint 6]"
+          DTS:CreationName=""
+          DTS:DTSID="{A5373E40-B564-4562-BE5D-B2B875BBDA2E}"
+          DTS:From="Package\load_map_tables\start_m3"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 6"
+          DTS:To="Package\load_map_tables\map_clm" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_map_tables.PrecedenceConstraints[Constraint 7]"
+          DTS:CreationName=""
+          DTS:DTSID="{ADB7B03E-FC64-4B42-915F-040A5957E372}"
+          DTS:From="Package\load_map_tables\map_clm"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 7"
+          DTS:To="Package\load_map_tables\end_m3" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_map_tables.PrecedenceConstraints[Constraint 8]"
+          DTS:CreationName=""
+          DTS:DTSID="{FC512FDA-A1C2-44E7-9836-6F8E574FF2C6}"
+          DTS:From="Package\load_map_tables\get group names"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 8"
+          DTS:To="Package\load_map_tables\start_sml" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_map_tables.PrecedenceConstraints[Constraint 9]"
+          DTS:CreationName=""
+          DTS:DTSID="{91BED111-5439-46F9-930F-FE4A9AFF0E9B}"
+          DTS:From="Package\load_map_tables\start_sml"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 9"
+          DTS:To="Package\load_map_tables\stage_map_policy" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\load_rs_tables"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{AECEFEEE-8295-48AF-8C08-91623E024BB1}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="load_rs_tables">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\load_rs_tables\end_r1"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{d308b4da-15af-4a6f-81ef-9c7378f7a3a7}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="end_r1"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 0,'rsdu'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_rs_tables\end_r2"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{0846be30-f2bd-4709-adb9-90b0e82d3316}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="end_r2"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 0,'rsdc'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_rs_tables\end_r3"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{85726e9d-0d0c-482c-8b0f-780e7c13660a}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="end_r3"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 0,'rsda'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_rs_tables\end_r4"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{d55932a8-eb92-425e-abb2-69b0da0fd847}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="end_r4"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 0,'post_rs_loads'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_rs_tables\post_rs_loads"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{805F0C5E-3F6D-4022-95D0-200C5AE2A264}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="post_rs_loads"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{29024D26-B7A9-4274-B931-399E35D14B9A}"
+              SQLTask:SqlStatementSource="EXEC EDW_PREPROD.dbo.usp_load_rs_direct_underwriting_premium_claim_transactions ?&#xA;&#xA;EXEC EDW_PREPROD.dbo.usp_load_rs_direct_underwriting_cash_writeoffs ?&#xA;&#xA;EXEC EDW_PREPROD.dbo.usp_populate_RS_Reversal_L_Codes ?&#xA;&#xA;EXEC EDW_PREPROD.dbo.usp_load_rs_post_build_edw_2  ?&#xA;&#xA;/* exec EDW_PREPROD.dbo.usp_load_rs_direct_account_with_rsdu_data_edw_2 11*/&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_rs_tables\rsda"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{21659D50-5708-4690-BE65-CC19D57A5804}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="rsda"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{29024D26-B7A9-4274-B931-399E35D14B9A}"
+              SQLTask:SqlStatementSource="EXEC EDW_PREPROD..usp_load_rs_direct_account_edw_2 @p_source_key = ? ; &#xA;&#xA;EXEC EDW_PREPROD..usp_populate_DIRECT_Account_L_Codes @source_key = ?,    @load_all_periods_override = NULL ;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_rs_tables\rsdc"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{CA35D0D1-D342-4FC5-AA08-9A064FCD28B3}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="rsdc"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{29024D26-B7A9-4274-B931-399E35D14B9A}"
+              SQLTask:SqlStatementSource="/*&#xA;UPDATE tds SET gd8 = ISNULL(p.distribution_channel  ,'Uncoded')&#xA;FROM EDW_PREPROD.edw2.tds_direct_claim tds &#xA;JOIN EDW_PREPROD..MAP_POLICY_DIRECT mpd ON tds.Direct_Master_Policy = mpd.BE_ID&#xA;JOIN EDW_Staging.FGEN.additional_policy_fields p ON mpd.MSTR_PLCY_CD = p.POLICY_CODE COLLATE DATABASE_DEFAULT&#xA;WHERE tds.source_key in (9,10) AND gd8 IS NULL&#xA;*/&#xA;&#xA;DECLARE @run_source_key INT = ?;&#xA;&#xA;IF (@run_source_key IN (5,6) )&#xA;BEGIN&#xA;&#xA;UPDATE  tds&#xA;SET     tds.CEDED_MASTER_POLICY = p.old_be_id&#xA;FROM    EDW_PREPROD.edw2.tds_direct_claim tds&#xA;        JOIN EDW_Staging..STG_CLM_TDS_Claims_premium s_tds ON s_tds.source_key = tds.source_key&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;  AND s_tds.edw_audit_number = tds.audit_number COLLATE DATABASE_DEFAULT&#xA;        JOIN EDW_PREPROD.cognos.att_mstr_plcy p ON p.source_key = tds.source_key AND p.mstr_plcy_cd = s_tds.RI_PLCY_CD&#xA;WHERE   tds.source_key = @run_source_key&#xA;&#x9;&#x9;AND p.source_key = @run_source_key&#xA;        AND tds.CEDED_MASTER_POLICY IS NULL ;&#xA;&#xA;UPDATE  tds&#xA;SET     tds.CEDED_MASTER_POLICY = p.old_be_id&#xA;FROM    EDW_PREPROD.edw2.tds_direct_claim tds&#xA;        JOIN EDW_Staging..STG_CLM_TDS_Claims_premium s_tds ON s_tds.edw_audit_number = tds.audit_number COLLATE DATABASE_DEFAULT&#xA;        JOIN EDW_PREPROD.cognos.att_mstr_plcy p ON p.source_key = tds.source_key&#xA;                                                   AND p.mstr_plcy_cd = s_tds.RI_SECT_CD&#xA;WHERE   tds.source_key = @run_source_key&#xA;&#x9;&#x9;AND p.source_key = @run_source_key&#xA;        AND tds.CEDED_MASTER_POLICY IS NULL ;&#xA;&#xA;UPDATE  tds&#xA;SET     tds.CEDED_MASTER_POLICY = p.old_be_id&#xA;FROM    EDW_PREPROD.edw2.tds_direct_claim tds&#xA;        JOIN EDW_Staging.premium_sg.tds_claims s_tds ON s_tds.source_key = tds.source_key&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;  AND s_tds.edw_audit_number = tds.audit_number COLLATE DATABASE_DEFAULT&#xA;        JOIN EDW_PREPROD.cognos.att_mstr_plcy p ON p.source_key = tds.source_key AND p.mstr_plcy_cd = s_tds.RI_PLCY_CD&#xA;WHERE   tds.source_key = @run_source_key&#xA;&#x9;&#x9;AND p.source_key = @run_source_key&#xA;        AND tds.CEDED_MASTER_POLICY IS NULL &#xA;&#x9;&#x9;AND s_tds.loaded_by_sub_query = 7;&#xA;&#xA;UPDATE  tds&#xA;SET     tds.CEDED_MASTER_POLICY = p.old_be_id&#xA;FROM    EDW_PREPROD.edw2.tds_direct_claim tds&#xA;        JOIN EDW_Staging.premium_sg.tds_claims s_tds ON s_tds.edw_audit_number = tds.audit_number COLLATE DATABASE_DEFAULT&#xA;        JOIN EDW_PREPROD.cognos.att_mstr_plcy p ON p.source_key = tds.source_key&#xA;                                                   AND p.mstr_plcy_cd = s_tds.RI_SECT_CD&#xA;WHERE   tds.source_key = @run_source_key&#xA;&#x9;&#x9;AND p.source_key = @run_source_key&#xA;        AND tds.CEDED_MASTER_POLICY IS NULL &#xA;&#x9;&#x9;AND s_tds.loaded_by_sub_query = 7;&#xA;&#xA;END&#xA;&#xA;IF (@run_source_key =7)&#xA;BEGIN&#xA;&#xA;UPDATE  tds&#xA;SET     tds.CEDED_MASTER_POLICY = p.old_be_id&#xA;FROM    EDW_PREPROD.edw2.tds_direct_claim tds&#xA;        JOIN EDW_Staging.premium_hk.tds_claims AS s_tds ON s_tds.source_key = tds.source_key AND s_tds.edw_audit_number = tds.audit_number COLLATE DATABASE_DEFAULT&#xA;        JOIN EDW_PREPROD.cognos.att_mstr_plcy p ON p.source_key = tds.source_key AND p.mstr_plcy_cd = s_tds.RI_PLCY_CD&#xA;WHERE   tds.source_key = @run_source_key&#xA;&#x9;&#x9;AND p.source_key = @run_source_key&#xA;        AND tds.CEDED_MASTER_POLICY IS NULL ;&#xA;&#xA;&#xA;UPDATE  tds&#xA;SET     tds.CEDED_MASTER_POLICY = p.old_be_id&#xA;FROM    EDW_PREPROD.edw2.tds_direct_claim tds&#xA;        JOIN EDW_Staging.premium_hk.tds_claims AS s_tds ON s_tds.source_key = tds.source_key AND s_tds.edw_audit_number = tds.audit_number COLLATE DATABASE_DEFAULT&#xA;        JOIN EDW_PREPROD.cognos.att_mstr_plcy p ON p.source_key = tds.source_key AND p.mstr_plcy_cd = s_tds.RI_SECT_CD&#xA;WHERE   tds.source_key = @run_source_key&#xA;&#x9;&#x9;AND p.source_key = @run_source_key&#xA;        AND tds.CEDED_MASTER_POLICY IS NULL ;&#xA;&#xA;END&#xA;&#xA;EXEC EDW_PREPROD.dbo.usp_load_rs_direct_claim_edw_2 @p_source_key = @run_source_key ;&#xA;&#xA;EXEC EDW_PREPROD.dbo.usp_load_rs_direct_claim_post_build_edw_2 @run_source_key;&#xA;&#xA;EXEC EDW_PREPROD.dbo.usp_populate_DIRECT_Claim_L_Codes @source_key = @run_source_key, @load_all_periods_override = NULL;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_rs_tables\rsdu"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{363DD4BC-7D45-4055-A8D1-54DC7611CEDF}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="rsdu"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{29024D26-B7A9-4274-B931-399E35D14B9A}"
+              SQLTask:SqlStatementSource="EXEC EDW_PREPROD.dbo.usp_load_rs_direct_underwriting_edw_2 @p_source_key = ?;&#xA;&#xA;EXEC EDW_PREPROD.dbo.usp_populate_DIRECT_UNDERWRITING_L_Codes @source_key = ?, @load_all_periods_override = NULL ;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_rs_tables\start_r1"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{0f383a5a-705d-46b2-9c63-b8efdcb76e2f}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="start_r1"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 1,'rsdu'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_rs_tables\start_r2"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{39f447af-ff21-4346-8810-817cadf312ac}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="start_r2"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 1,'rsdc'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_rs_tables\start_r3"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{4ebc953f-ac5e-4dfe-bca6-f4b4a9d1f9de}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="start_r3"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 1,'rsda'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_rs_tables\start_r4"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{8fe19b68-4f4d-4496-9a19-0b8d1431c5ae}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="start_r4"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 1,'post_rs_loads'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_rs_tables.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{8FB09B39-8015-4FEB-B1A2-DC8637B8B9DB}"
+          DTS:From="Package\load_rs_tables\rsdu"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\load_rs_tables\end_r1" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_rs_tables.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{C324AB1C-AB3F-4974-8F9D-CF816378EA94}"
+          DTS:From="Package\load_rs_tables\end_r1"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\load_rs_tables\start_r2" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_rs_tables.PrecedenceConstraints[Constraint 10]"
+          DTS:CreationName=""
+          DTS:DTSID="{1B065248-AE5A-4691-8AA6-504150D76918}"
+          DTS:From="Package\load_rs_tables\post_rs_loads"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 10"
+          DTS:To="Package\load_rs_tables\end_r4" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_rs_tables.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{88D1EA11-82F9-41FF-95F6-2A7E59E5EA1F}"
+          DTS:From="Package\load_rs_tables\rsdc"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\load_rs_tables\end_r2" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_rs_tables.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{DFE65073-7643-4CF1-8217-C07FCC2B1EDC}"
+          DTS:From="Package\load_rs_tables\start_r1"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\load_rs_tables\rsdu" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_rs_tables.PrecedenceConstraints[Constraint 4]"
+          DTS:CreationName=""
+          DTS:DTSID="{9AF2A126-E5D7-4727-A9CA-154FB68A560B}"
+          DTS:From="Package\load_rs_tables\start_r2"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 4"
+          DTS:To="Package\load_rs_tables\rsdc" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_rs_tables.PrecedenceConstraints[Constraint 5]"
+          DTS:CreationName=""
+          DTS:DTSID="{B336CE89-2168-414B-8B89-729CB1676615}"
+          DTS:From="Package\load_rs_tables\start_r3"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 5"
+          DTS:To="Package\load_rs_tables\rsda" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_rs_tables.PrecedenceConstraints[Constraint 6]"
+          DTS:CreationName=""
+          DTS:DTSID="{1D986B90-0EF6-41A5-94B1-21D7AE26B694}"
+          DTS:From="Package\load_rs_tables\start_r4"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 6"
+          DTS:To="Package\load_rs_tables\post_rs_loads" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_rs_tables.PrecedenceConstraints[Constraint 7]"
+          DTS:CreationName=""
+          DTS:DTSID="{2B471672-71B1-4B26-B48D-CE8ACCCFAE00}"
+          DTS:From="Package\load_rs_tables\end_r2"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 7"
+          DTS:To="Package\load_rs_tables\start_r3" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_rs_tables.PrecedenceConstraints[Constraint 8]"
+          DTS:CreationName=""
+          DTS:DTSID="{3DB3872E-F508-4249-A54A-25900552A053}"
+          DTS:From="Package\load_rs_tables\rsda"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 8"
+          DTS:To="Package\load_rs_tables\end_r3" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_rs_tables.PrecedenceConstraints[Constraint 9]"
+          DTS:CreationName=""
+          DTS:DTSID="{46CF372E-99B0-4EB4-948D-1D485D52744D}"
+          DTS:From="Package\load_rs_tables\end_r3"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 9"
+          DTS:To="Package\load_rs_tables\start_r4" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\load_tds_tables"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{32017473-ECAD-4301-87D2-180A23BE8771}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="load_tds_tables">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\load_tds_tables\end_t1"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{bfd87b30-e346-4979-b309-5d39ab5da348}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="end_t1"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 0,'tds_cash'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_tds_tables\end_t2"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{3c337ac2-14bc-4866-895a-eb8ba385c728}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="end_t2"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 0,'tds_clm'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_tds_tables\end_t3"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{efe621d9-e976-4137-bb6d-fe877e94a2d8}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="end_t3"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 0,'tds_uw'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_tds_tables\start_t1"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{e0627a57-971a-46bb-b70e-3cec1a8c22df}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="start_t1"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 1,'tds_cash'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_tds_tables\start_t2"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{9e530942-dfe8-4824-9148-c23794e7822d}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="start_t2"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 1,'tds_clm'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_tds_tables\start_t3"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{b1ebd0e5-9357-441b-bd04-d6a4a8c64157}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="start_t3"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7ABDE1A8-FA63-40BD-81FE-19F6954FAFF2}"
+              SQLTask:SqlStatementSource="EXEC etl.dbo.usp_update_etl_run_control_edw2 0, 1,'tds_uw'" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_tds_tables\tds_cash"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="tds_cash"
+          DTS:DTSID="{EBE3FF1C-C50E-4399-9CD7-EABDE1958A02}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="tds_cash"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>edw2_load_tds_account.dtsx</PackageName>
+              <ParameterAssignment>
+                <ParameterName>source_key</ParameterName>
+                <BindedVariableOrParameterName>User::source_key</BindedVariableOrParameterName>
+              </ParameterAssignment>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_tds_tables\tds_clm"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="tds_clm"
+          DTS:DTSID="{A37A18BA-E3A6-497D-91EB-1058DFE4CBC0}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="tds_clm"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>edw2_load_tds_claims.dtsx</PackageName>
+              <ParameterAssignment>
+                <ParameterName>source_key</ParameterName>
+                <BindedVariableOrParameterName>User::source_key</BindedVariableOrParameterName>
+              </ParameterAssignment>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\load_tds_tables\tds_uw"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="tds_uw"
+          DTS:DTSID="{895A7285-3971-4272-A067-1F280E98AF09}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="tds_uw"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>edw2_load_tds_underwriting.dtsx</PackageName>
+              <ParameterAssignment>
+                <ParameterName>source_key</ParameterName>
+                <BindedVariableOrParameterName>User::source_key</BindedVariableOrParameterName>
+              </ParameterAssignment>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_tds_tables.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{7F60C461-573A-4601-8C62-CF3A7F0DD4AC}"
+          DTS:From="Package\load_tds_tables\end_t1"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\load_tds_tables\start_t2" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_tds_tables.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{BA6B4238-C520-4F9F-AAA1-1374B6154F71}"
+          DTS:From="Package\load_tds_tables\tds_clm"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\load_tds_tables\end_t2" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_tds_tables.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{C846F6CC-7B8A-4D6F-A4AC-71C1F348AEAE}"
+          DTS:From="Package\load_tds_tables\start_t1"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\load_tds_tables\tds_cash" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_tds_tables.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{362F5EA3-4DC2-4E25-AB95-FFABB20D438B}"
+          DTS:From="Package\load_tds_tables\tds_cash"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\load_tds_tables\end_t1" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_tds_tables.PrecedenceConstraints[Constraint 4]"
+          DTS:CreationName=""
+          DTS:DTSID="{13CE4B90-8E88-4533-8950-888592FABF54}"
+          DTS:From="Package\load_tds_tables\start_t2"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 4"
+          DTS:To="Package\load_tds_tables\tds_clm" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_tds_tables.PrecedenceConstraints[Constraint 5]"
+          DTS:CreationName=""
+          DTS:DTSID="{71CB45D2-3965-400E-8252-178BA37BD249}"
+          DTS:From="Package\load_tds_tables\end_t2"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 5"
+          DTS:To="Package\load_tds_tables\start_t3" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_tds_tables.PrecedenceConstraints[Constraint 6]"
+          DTS:CreationName=""
+          DTS:DTSID="{A5B7B402-81BE-4C20-9991-639E3E7D6B2C}"
+          DTS:From="Package\load_tds_tables\start_t3"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 6"
+          DTS:To="Package\load_tds_tables\tds_uw" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\load_tds_tables.PrecedenceConstraints[Constraint 7]"
+          DTS:CreationName=""
+          DTS:DTSID="{258EFD0B-281D-4021-BF8F-62C441D56CA4}"
+          DTS:From="Package\load_tds_tables\tds_uw"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 7"
+          DTS:To="Package\load_tds_tables\end_t3" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{8F1F3ACA-BFDA-4F9A-9E4A-566813FC2E42}"
+      DTS:From="Package\load_map_tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\load_tds_tables" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{15817100-4BB4-4CD9-ADA8-C6DE3C6E0A46}"
+      DTS:From="Package\load_tds_tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\load_rs_tables" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{F817C625-1A62-442D-90A6-08C7010EF230}"
+      DTS:EvalOp="3"
+      DTS:Expression="@[User::source_key] ==10"
+      DTS:From="Package\load_tds_tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\additional_load" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="128" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="183,42"
+          Id="Package\additional_load"
+          TopLeft="934.285714285714,497.428571428571" />
+        <NodeLayout
+          Size="151,42"
+          Id="Package\load_map_tables\cognos_map_policy"
+          TopLeft="185.416666666667,195.25" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\load_map_tables\end_m1"
+          TopLeft="372.25,195.25" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\load_map_tables\end_m2"
+          TopLeft="372.25,284.25" />
+        <NodeLayout
+          Size="117,42"
+          Id="Package\load_map_tables\end_m3"
+          TopLeft="373.25,376.25" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\load_map_tables\end_sml"
+          TopLeft="379.75,92.75" />
+        <NodeLayout
+          Size="159,42"
+          Id="Package\load_map_tables\get group names"
+          TopLeft="344,17" />
+        <NodeLayout
+          Size="124,42"
+          Id="Package\load_map_tables\map_clm"
+          TopLeft="185.416666666667,383.75" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\load_map_tables\mpd_mpri"
+          TopLeft="185.416666666667,281.75" />
+        <NodeLayout
+          Size="163,42"
+          Id="Package\load_map_tables\stage_map_policy"
+          TopLeft="176,95" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\load_map_tables\start_m1"
+          TopLeft="11.25,195.25" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\load_map_tables\start_m2"
+          TopLeft="12.25,279.75" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\load_map_tables\start_m3"
+          TopLeft="12.25,382.75" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\load_map_tables\start_sml"
+          TopLeft="12.25,97.75" />
+        <EdgeLayout
+          Id="Package\load_map_tables.PrecedenceConstraints[Constraint]"
+          TopLeft="432.75,237.25">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-360,42.5"
+              Start="0,0"
+              End="-360,35">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.25"
+                    Point2="0,21.25"
+                    Point3="-4,21.25" />
+                  <mssgle:LineSegment
+                    End="-356,21.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-356,21.25"
+                    Point2="-360,21.25"
+                    Point3="-360,25.25" />
+                  <mssgle:LineSegment
+                    End="-360,35" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_map_tables.PrecedenceConstraints[Constraint 1]"
+          TopLeft="132.25,216.25">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="53.166666666667,0"
+              Start="0,0"
+              End="45.666666666667,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="45.666666666667,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_map_tables.PrecedenceConstraints[Constraint 10]"
+          TopLeft="339,114.875">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="40.75,0"
+              Start="0,0"
+              End="33.25,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="33.25,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_map_tables.PrecedenceConstraints[Constraint 11]"
+          TopLeft="440.25,134.75">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-368.5,60.5"
+              Start="0,0"
+              End="-368.5,53">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.25"
+                    Point2="0,30.25"
+                    Point3="-4,30.25" />
+                  <mssgle:LineSegment
+                    End="-364.5,30.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-364.5,30.25"
+                    Point2="-368.5,30.25"
+                    Point3="-368.5,34.25" />
+                  <mssgle:LineSegment
+                    End="-368.5,53" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_map_tables.PrecedenceConstraints[Constraint 2]"
+          TopLeft="432.75,326.25">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-360,56.5"
+              Start="0,0"
+              End="-360,49">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.25"
+                    Point2="0,28.25"
+                    Point3="-4,28.25" />
+                  <mssgle:LineSegment
+                    End="-356,28.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-356,28.25"
+                    Point2="-360,28.25"
+                    Point3="-360,32.25" />
+                  <mssgle:LineSegment
+                    End="-360,49" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_map_tables.PrecedenceConstraints[Constraint 3]"
+          TopLeft="336.416666666667,216.25">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="35.8333333333335,0"
+              Start="0,0"
+              End="28.3333333333335,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="28.3333333333335,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_map_tables.PrecedenceConstraints[Constraint 4]"
+          TopLeft="133.25,301.75">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="52.1666666666667,0"
+              Start="0,0"
+              End="44.6666666666667,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="44.6666666666667,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_map_tables.PrecedenceConstraints[Constraint 5]"
+          TopLeft="315.416666666667,304">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="56.8333333333335,0"
+              Start="0,0"
+              End="49.3333333333335,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="49.3333333333335,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_map_tables.PrecedenceConstraints[Constraint 6]"
+          TopLeft="133.25,404.25">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="52.166666666667,0"
+              Start="0,0"
+              End="44.666666666667,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="44.666666666667,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_map_tables.PrecedenceConstraints[Constraint 7]"
+          TopLeft="309.416666666667,401">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="63.833333333333,0"
+              Start="0,0"
+              End="56.333333333333,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="56.333333333333,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_map_tables.PrecedenceConstraints[Constraint 8]"
+          TopLeft="423.5,59">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-350.75,38.75"
+              Start="0,0"
+              End="-350.75,31.25">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.375" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.375"
+                    Point2="0,19.375"
+                    Point3="-4,19.375" />
+                  <mssgle:LineSegment
+                    End="-346.75,19.375" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-346.75,19.375"
+                    Point2="-350.75,19.375"
+                    Point3="-350.75,23.375" />
+                  <mssgle:LineSegment
+                    End="-350.75,31.25" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_map_tables.PrecedenceConstraints[Constraint 9]"
+          TopLeft="133.25,117.375">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="42.75,0"
+              Start="0,0"
+              End="35.25,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="35.25,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="517,481"
+          Size="517,524"
+          Id="Package\load_map_tables"
+          TopLeft="234,93.1428571428571" />
+        <NodeLayout
+          Size="117,42"
+          Id="Package\load_rs_tables\end_r1"
+          TopLeft="380.5,7.5" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\load_rs_tables\end_r2"
+          TopLeft="376.5,107.833333333333" />
+        <NodeLayout
+          Size="112,42"
+          Id="Package\load_rs_tables\end_r3"
+          TopLeft="385.5,208.166666666667" />
+        <NodeLayout
+          Size="112,42"
+          Id="Package\load_rs_tables\end_r4"
+          TopLeft="385.5,308.5" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\load_rs_tables\post_rs_loads"
+          TopLeft="202.5,312.5" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\load_rs_tables\rsda"
+          TopLeft="202.5,210.5" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\load_rs_tables\rsdc"
+          TopLeft="202.5,108.5" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\load_rs_tables\rsdu"
+          TopLeft="202.5,6.5" />
+        <NodeLayout
+          Size="116,42"
+          Id="Package\load_rs_tables\start_r1"
+          TopLeft="29.5,10.5" />
+        <NodeLayout
+          Size="116,42"
+          Id="Package\load_rs_tables\start_r2"
+          TopLeft="29.5,109.833333333333" />
+        <NodeLayout
+          Size="116,42"
+          Id="Package\load_rs_tables\start_r3"
+          TopLeft="29.5,209.166666666667" />
+        <NodeLayout
+          Size="116,42"
+          Id="Package\load_rs_tables\start_r4"
+          TopLeft="29.5,308.5" />
+        <EdgeLayout
+          Id="Package\load_rs_tables.PrecedenceConstraints[Constraint]"
+          TopLeft="332.5,28">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="48,0"
+              Start="0,0"
+              End="40.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="40.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_rs_tables.PrecedenceConstraints[Constraint 1]"
+          TopLeft="439,49.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-351.5,60.3333333333333"
+              Start="0,0"
+              End="-351.5,52.8333333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.1666666666667" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.1666666666667"
+                    Point2="0,30.1666666666667"
+                    Point3="-4,30.1666666666667" />
+                  <mssgle:LineSegment
+                    End="-347.5,30.1666666666667" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-347.5,30.1666666666667"
+                    Point2="-351.5,30.1666666666667"
+                    Point3="-351.5,34.1666666666667" />
+                  <mssgle:LineSegment
+                    End="-351.5,52.8333333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_rs_tables.PrecedenceConstraints[Constraint 10]"
+          TopLeft="332.5,331.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="53,0"
+              Start="0,0"
+              End="45.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="45.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_rs_tables.PrecedenceConstraints[Constraint 2]"
+          TopLeft="332.5,129.166666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="44,0"
+              Start="0,0"
+              End="36.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="36.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_rs_tables.PrecedenceConstraints[Constraint 3]"
+          TopLeft="145.5,29.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="57,0"
+              Start="0,0"
+              End="49.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="49.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_rs_tables.PrecedenceConstraints[Constraint 4]"
+          TopLeft="145.5,130.166666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="57,0"
+              Start="0,0"
+              End="49.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="49.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_rs_tables.PrecedenceConstraints[Constraint 5]"
+          TopLeft="145.5,230.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="57,0"
+              Start="0,0"
+              End="49.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="49.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_rs_tables.PrecedenceConstraints[Constraint 6]"
+          TopLeft="145.5,331.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="57,0"
+              Start="0,0"
+              End="49.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="49.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_rs_tables.PrecedenceConstraints[Constraint 7]"
+          TopLeft="437,149.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-349.5,59.3333333333333"
+              Start="0,0"
+              End="-349.5,51.8333333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.6666666666667" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.6666666666667"
+                    Point2="0,29.6666666666667"
+                    Point3="-4,29.6666666666667" />
+                  <mssgle:LineSegment
+                    End="-345.5,29.6666666666667" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-345.5,29.6666666666667"
+                    Point2="-349.5,29.6666666666667"
+                    Point3="-349.5,33.6666666666667" />
+                  <mssgle:LineSegment
+                    End="-349.5,51.8333333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_rs_tables.PrecedenceConstraints[Constraint 8]"
+          TopLeft="332.5,230.333333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="53,0"
+              Start="0,0"
+              End="45.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="45.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_rs_tables.PrecedenceConstraints[Constraint 9]"
+          TopLeft="441.5,250.166666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-354,58.3333333333333"
+              Start="0,0"
+              End="-354,50.8333333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.1666666666667" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.1666666666667"
+                    Point2="0,29.1666666666667"
+                    Point3="-4,29.1666666666667" />
+                  <mssgle:LineSegment
+                    End="-350,29.1666666666667" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-350,29.1666666666667"
+                    Point2="-354,29.1666666666667"
+                    Point3="-354,33.1666666666667" />
+                  <mssgle:LineSegment
+                    End="-354,50.8333333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="540,409"
+          Size="540,452"
+          Id="Package\load_rs_tables"
+          TopLeft="1301,38.1428571428571" />
+        <NodeLayout
+          Size="117,42"
+          Id="Package\load_tds_tables\end_t1"
+          TopLeft="328.5,28" />
+        <NodeLayout
+          Size="126,42"
+          Id="Package\load_tds_tables\end_t2"
+          TopLeft="319.5,131" />
+        <NodeLayout
+          Size="126,42"
+          Id="Package\load_tds_tables\end_t3"
+          TopLeft="319.5,236" />
+        <NodeLayout
+          Size="116,42"
+          Id="Package\load_tds_tables\start_t1"
+          TopLeft="1.5,28" />
+        <NodeLayout
+          Size="121,42"
+          Id="Package\load_tds_tables\start_t2"
+          TopLeft="1.5,128" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\load_tds_tables\start_t3"
+          TopLeft="1.5,239" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\load_tds_tables\tds_cash"
+          TopLeft="158.666666666667,28" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\load_tds_tables\tds_clm"
+          TopLeft="158.666666666667,133" />
+        <NodeLayout
+          Size="130,42"
+          Id="Package\load_tds_tables\tds_uw"
+          TopLeft="158.666666666667,235" />
+        <EdgeLayout
+          Id="Package\load_tds_tables.PrecedenceConstraints[Constraint]"
+          TopLeft="387,70">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-325,58"
+              Start="0,0"
+              End="-325,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25"
+                    Point2="0,29"
+                    Point3="-4,29" />
+                  <mssgle:LineSegment
+                    End="-321,29" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-321,29"
+                    Point2="-325,29"
+                    Point3="-325,33" />
+                  <mssgle:LineSegment
+                    End="-325,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_tds_tables.PrecedenceConstraints[Constraint 1]"
+          TopLeft="288.666666666667,153">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="30.8333333333334,0"
+              Start="0,0"
+              End="23.3333333333334,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="23.3333333333334,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_tds_tables.PrecedenceConstraints[Constraint 2]"
+          TopLeft="117.5,49">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="41.1666666666666,0"
+              Start="0,0"
+              End="33.6666666666666,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="33.6666666666666,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_tds_tables.PrecedenceConstraints[Constraint 3]"
+          TopLeft="288.666666666667,49">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="39.8333333333334,0"
+              Start="0,0"
+              End="32.3333333333334,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="32.3333333333334,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_tds_tables.PrecedenceConstraints[Constraint 4]"
+          TopLeft="122.5,151.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="36.1666666666666,0"
+              Start="0,0"
+              End="28.6666666666666,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="28.6666666666666,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_tds_tables.PrecedenceConstraints[Constraint 5]"
+          TopLeft="382.5,173">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-316,66"
+              Start="0,0"
+              End="-316,58.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29"
+                    Point2="0,33"
+                    Point3="-4,33" />
+                  <mssgle:LineSegment
+                    End="-312,33" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-312,33"
+                    Point2="-316,33"
+                    Point3="-316,37" />
+                  <mssgle:LineSegment
+                    End="-316,58.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_tds_tables.PrecedenceConstraints[Constraint 6]"
+          TopLeft="131.5,258">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="27.1666666666666,0"
+              Start="0,0"
+              End="19.6666666666666,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="19.6666666666666,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\load_tds_tables.PrecedenceConstraints[Constraint 7]"
+          TopLeft="288.666666666667,256.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="30.8333333333334,0"
+              Start="0,0"
+              End="23.3333333333334,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="23.3333333333334,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="457,314"
+          Size="457,357"
+          Id="Package\load_tds_tables"
+          TopLeft="798,92.1428571428571" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="751,355.142857142857">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="47,-84.5"
+              Start="0,0"
+              End="39.5,-84.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="19.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="19.5,0"
+                    Point2="23.5,0"
+                    Point3="23.5,-4" />
+                  <mssgle:LineSegment
+                    End="23.5,-80.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="23.5,-80.5"
+                    Point2="23.5,-84.5"
+                    Point3="27.5,-84.5" />
+                  <mssgle:LineSegment
+                    End="39.5,-84.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="1255,267.392857142857">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="46,0"
+              Start="0,0"
+              End="38.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="38.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="1026.14285714286,449.142857142857">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.2857142857143"
+              Start="0,0"
+              End="0,40.7857142857143">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.7857142857143" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8,12.3928571428571,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Additional load for firstgen data"
+          ParentId="Package"
+          FontInfo="{assembly:Null}"
+          Size="198,40"
+          Id="efd26df7-f16c-4062-a477-150bc7c88d95"
+          TopLeft="933.857142857143,547.428571428571" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

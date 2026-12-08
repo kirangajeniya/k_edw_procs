@@ -1,0 +1,658 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/2/2018 5:55:42 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWNJTKALI01"
+  DTS:CreatorName="AWACGBL\admin-SaNambikani"
+  DTS:DTSID="{FDD50AA6-F672-458A-B7D8-742969686059}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3002.113"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="edw2_etl_run_control_update_includeinbuild"
+  DTS:PackageType="5"
+  DTS:VersionBuild="40"
+  DTS:VersionGUID="{362CB5E2-B2FD-4A69-8D99-6D89E261E16B}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[cn_sql_etl]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{5F79D6EF-D1B7-4E3C-B399-6E799D7ADFCA}"
+      DTS:ObjectName="cn_sql_etl">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::EDW_PREPROD]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=dw;Initial Catalog=ETL;Provider=SQLOLEDB.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-ETL_Control_Mock-{F8D6D545-6FC0-43A9-B938-6157332671B7}dw-dev.EDW_Staging;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[cn_sql_etl dev]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{5948F110-2277-4601-ACF2-7A1C7278FDCF}"
+      DTS:ObjectName="cn_sql_etl dev">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=dw-dev;Initial Catalog=ETL;Provider=SQLOLEDB.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-ETL_Control_Mock-{F8D6D545-6FC0-43A9-B938-6157332671B7}dw-dev.EDW_Staging;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{2C254668-3135-4AE1-97F0-FE1556895735}"
+      DTS:ObjectName="Flat File Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\etl_run_control_edw2_includeinbuild.txt">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="2"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="source_key"
+              DTS:DTSID="{04FBD207-0272-4054-8379-5784A9973751}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ConfigurationType"
+              DTS:DTSID="{375C6A86-D03C-43FA-A25C-533A65D84ACB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ConfigurationPath"
+              DTS:DTSID="{21E5CEC4-9567-4C49-BECE-1921389CFEB7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="1"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="include_in_build"
+              DTS:DTSID="{CFE4B7A2-8555-4FB7-81A9-9CB0745CF495}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{303BA785-9062-4654-A0F4-D2AF4794DCF8}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="include_in_build_list">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\disable_build_task_set_as_N"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5BA91C44-E6CE-47F1-B5DC-04E3257EBEAD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="disable_build_task_set_as_N"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{5F79D6EF-D1B7-4E3C-B399-6E799D7ADFCA}"
+          SQLTask:SqlStatementSource="UPDATE&#x9;c&#xA;SET&#x9;&#x9;c.configuredvalue = CASE WHEN r.include_in_build = 0 THEN 'TRUE' ELSE 'FALSE' END &#xA;FROM&#x9;etl.dbo.etl_configuration_edw2 c&#xA;&#x9;&#x9;LEFT JOIN etl.dbo.etl_run_control_edw2 r ON r.ConfigurationPath = c.RunControlLink" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Foreach Loop Container"
+      DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:Description="Foreach Loop Container"
+      DTS:DTSID="{0E046327-C0A2-4DB0-B067-FA1E4C009350}"
+      DTS:ExecutableType="STOCK:FOREACHLOOP"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Foreach Loop Container">
+      <DTS:ForEachEnumerator
+        DTS:CreationName="Microsoft.ForEachADOEnumerator"
+        DTS:DTSID="{BB0D0C54-4B07-4774-AC9C-BE2B58400433}"
+        DTS:ObjectName="{BB0D0C54-4B07-4774-AC9C-BE2B58400433}">
+        <DTS:ObjectData>
+          <FEEADO
+            EnumType="EnumerateRowsInFirstTable"
+            VarName="User::include_in_build_list" />
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{F6D370BB-C0FD-4DF5-8C10-F16865A02BDB}"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="configurationpath">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{0C890D69-5CE9-4A9D-BE00-83E3E436BE4C}"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="configurationtype">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{7671F589-381D-46E5-A40D-25D0EBB1163C}"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="include_in_build">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{8D8F778C-EFEE-43BC-802A-1487CA996D47}"
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="source_key">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Foreach Loop Container\set values"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{A7A5D139-5DB2-4AEA-AAB5-C79B360E2988}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="set values"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{5F79D6EF-D1B7-4E3C-B399-6E799D7ADFCA}"
+              SQLTask:SqlStatementSource="UPDATE&#x9;etl.dbo.etl_run_control_edw2&#xA;SET&#x9;&#x9;include_in_build = (CASE WHEN ? = 'Y' THEN 1 ELSE 0 END)&#xA;WHERE&#xA;&#x9;&#x9;source_key = RTRIM(LTRIM(?))&#xA;&#x9;&#x9;AND ConfigurationType = RTRIM(LTRIM(?))&#xA;&#x9;&#x9;AND ConfigurationPath = RTRIM(LTRIM(?))" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::include_in_build"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::source_key"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::configurationtype"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::configurationpath"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{5D2A72B0-B083-441F-89F1-FDF6A311BDEE}"
+          DTS:ObjectName="{5D2A72B0-B083-441F-89F1-FDF6A311BDEE}"
+          DTS:ValueIndex="0"
+          DTS:VariableName="User::source_key" />
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{68A63FB6-1D28-47BB-BECD-973F26F7BC69}"
+          DTS:ObjectName="{68A63FB6-1D28-47BB-BECD-973F26F7BC69}"
+          DTS:ValueIndex="1"
+          DTS:VariableName="User::configurationtype" />
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{BA1BD629-C712-4094-8AE4-255B26D1C50E}"
+          DTS:ObjectName="{BA1BD629-C712-4094-8AE4-255B26D1C50E}"
+          DTS:ValueIndex="2"
+          DTS:VariableName="User::configurationpath" />
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{1FD44089-5FD8-4EE3-8EFE-079D6C677E76}"
+          DTS:ObjectName="{1FD44089-5FD8-4EE3-8EFE-079D6C677E76}"
+          DTS:ValueIndex="3"
+          DTS:VariableName="User::include_in_build" />
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\read_etl_run_control_edw2_includeinbuild"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{30251D61-8B83-41F2-A05A-44A75244DB2D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="read_etl_run_control_edw2_includeinbuild"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\read_etl_run_control_edw2_includeinbuild\metadata"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="metadata"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].Columns[source_key]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].ExternalColumns[source_key]"
+                      length="2"
+                      lineageId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].Columns[source_key]"
+                      name="source_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].Columns[ConfigurationType]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].ExternalColumns[ConfigurationType]"
+                      length="100"
+                      lineageId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].Columns[ConfigurationType]"
+                      name="ConfigurationType"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].Columns[ConfigurationPath]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].ExternalColumns[ConfigurationPath]"
+                      length="200"
+                      lineageId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].Columns[ConfigurationPath]"
+                      name="ConfigurationPath"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].Columns[include_in_build]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].ExternalColumns[include_in_build]"
+                      length="1"
+                      lineageId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].Columns[include_in_build]"
+                      name="include_in_build"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].ExternalColumns[source_key]"
+                      codePage="1252"
+                      dataType="str"
+                      length="2"
+                      name="source_key" />
+                    <externalMetadataColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].ExternalColumns[ConfigurationType]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="ConfigurationType" />
+                    <externalMetadataColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].ExternalColumns[ConfigurationPath]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="ConfigurationPath" />
+                    <externalMetadataColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].ExternalColumns[include_in_build]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="include_in_build" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\read_etl_run_control_edw2_includeinbuild\Recordset Destination"
+              componentClassID="Microsoft.RecordsetDestination"
+              contactInfo="Recordset Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates and populates an in-memory ADO recordset that is available outside of the data flow. Scripts and other package elements can use the recordset. For example, use a recordset to store the names of files that will be loaded into the data warehouse."
+              name="Recordset Destination">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the recordset."
+                  name="VariableName">User::include_in_build_list</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\read_etl_run_control_edw2_includeinbuild\Recordset Destination.Inputs[Recordset Destination Input]"
+                  hasSideEffects="true"
+                  name="Recordset Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\Recordset Destination.Inputs[Recordset Destination Input].Columns[source_key]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="2"
+                      cachedName="source_key"
+                      lineageId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].Columns[source_key]" />
+                    <inputColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\Recordset Destination.Inputs[Recordset Destination Input].Columns[ConfigurationType]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ConfigurationType"
+                      lineageId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].Columns[ConfigurationType]" />
+                    <inputColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\Recordset Destination.Inputs[Recordset Destination Input].Columns[ConfigurationPath]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="ConfigurationPath"
+                      lineageId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].Columns[ConfigurationPath]" />
+                    <inputColumn
+                      refId="Package\read_etl_run_control_edw2_includeinbuild\Recordset Destination.Inputs[Recordset Destination Input].Columns[include_in_build]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="1"
+                      cachedName="include_in_build"
+                      lineageId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output].Columns[include_in_build]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\read_etl_run_control_edw2_includeinbuild.Paths[Flat File Source Output]"
+              endId="Package\read_etl_run_control_edw2_includeinbuild\Recordset Destination.Inputs[Recordset Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\read_etl_run_control_edw2_includeinbuild\metadata.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{49918AAB-3F36-4059-A282-9FCEEC829DDC}"
+      DTS:From="Package\read_etl_run_control_edw2_includeinbuild"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Foreach Loop Container" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{7E106D59-4E21-4335-B925-A75FD71109D0}"
+      DTS:From="Package\Foreach Loop Container"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\disable_build_task_set_as_N" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="214,42"
+          Id="Package\disable_build_task_set_as_N"
+          TopLeft="37.5000000000001,313.5" />
+        <NodeLayout
+          Size="126,42"
+          Id="Package\Foreach Loop Container\set values"
+          TopLeft="5.5,5.5" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="150,103"
+          Size="137,146"
+          Id="Package\Foreach Loop Container"
+          TopLeft="76,107.5" />
+        <NodeLayout
+          Size="278,42"
+          Id="Package\read_etl_run_control_edw2_includeinbuild"
+          TopLeft="5.5,5.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="144.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="144.5,253.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\read_etl_run_control_edw2_includeinbuild">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="182,42"
+          Id="Package\read_etl_run_control_edw2_includeinbuild\Recordset Destination"
+          TopLeft="5.50000000000001,107.5" />
+        <NodeLayout
+          Size="123,42"
+          Id="Package\read_etl_run_control_edw2_includeinbuild\metadata"
+          TopLeft="35,5.5" />
+        <EdgeLayout
+          Id="Package\read_etl_run_control_edw2_includeinbuild.Paths[Flat File Source Output]"
+          TopLeft="96.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

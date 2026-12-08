@@ -1,0 +1,2704 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CheckpointFileName="c:\CHK_PKG_TPC_EIOPA_Master.xml"
+  DTS:CreationDate="12/14/2012"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWLNPWKS113"
+  DTS:CreatorName="AWACGBL\admin-mahill"
+  DTS:DelayValidation="True"
+  DTS:DTSID="{39B99E0A-25D8-4F67-9AD1-63B247FE9597}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.180"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="PKG_TPC_EIOPA_Master"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="1442"
+  DTS:VersionGUID="{1BB29DC3-A43A-4387-BA17-84D9826EB470}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AWAC_SMTP]"
+      DTS:CreationName="SMTP"
+      DTS:Description="SMTP Server"
+      DTS:DTSID="{8e4ae3ad-01c2-4364-8c0d-180b1a2f4e9a}"
+      DTS:ObjectName="AWAC_SMTP">
+      <DTS:ObjectData>
+        <SmtpConnectionManager
+          ConnectionString="SmtpServer=ussmtp.awacgbl.com;UseWindowsAuthentication=True;EnableSsl=False;"
+          ConnectByProxy="False" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[EIOPA]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+      DTS:ObjectName="EIOPA">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DW-UAT;Initial Catalog=EIOPA;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DW-UAT;Initial Catalog=ETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[MDS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{4f740a99-1ae1-4ea0-ab32-f9508b7abcfc}"
+      DTS:ObjectName="MDS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DW-UAT;Initial Catalog=MDS;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_TPC_EIOPA_Cube]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{E249A1A4-6BB0-4541-9814-D99AE7DDA209}"
+      DTS:ObjectName="PKG_TPC_EIOPA_Cube">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsTechnicalProvisionsPackageLocation] + "\\PKG_TPC_EIOPA_Cube.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\EIOPA\PKG_TPC_EIOPA_Cube.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PKG_TPC_EIOPA_Cube_Warm_Cache]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{3e50c4f5-8f92-4794-928c-608adc86a913}"
+      DTS:ObjectName="PKG_TPC_EIOPA_Cube_Warm_Cache">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsTechnicalProvisionsPackageLocation] + "\\PKG_TPC_EIOPA_Cube_Warm_Cache.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\EIOPA\PKG_TPC_EIOPA_Cube_Warm_Cache.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[sun_extract_EUC_LYC_Tables_Only]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{25381398-A787-499B-B3C2-3CF7E0768678}"
+      DTS:ObjectName="sun_extract_EUC_LYC_Tables_Only">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsTechnicalProvisionsPackageLocation] + "\\sun_extract_EUC_LYC_Tables_Only.dtsx"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="D:\ETL\Packages\EIOPA\sun_extract_EUC_LYC_Tables_Only.dtsx" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="vnLogID"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnParentLogID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{8DE6921F-7736-46C5-A820-AE1E1B0CBC5A}"
+      DTS:ObjectName="vnParentLogID" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vdtLogicalDate"
+      DTS:ConfigurationVariable="\Package.Variables[User::vdtLogicalDate].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{EF198741-7477-449B-8B1D-344F63F9D93C}"
+      DTS:ObjectName="vdtLogicalDate" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vnETLLoadID"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnETLLoadID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{C6F1AEE9-DB03-4519-A6AE-4AC0B159AF62}"
+      DTS:ObjectName="vnETLLoadID" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;AWAC_SMTP&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{E40AB15D-5546-45FB-A566-5283932F5DA8}"
+      DTS:ObjectName="AWAC_SMTP" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;PackageFileLocation&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{0CF8499C-9579-40AF-B852-5C441925BF2C}"
+      DTS:ObjectName="PackageFileLocation" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vsJurisdictionCode"
+      DTS:ConfigurationVariable="\Package.Variables[User::vsJurisdictionCode].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{5A525B8A-F489-4529-AFDF-E5F3BD48131C}"
+      DTS:ObjectName="vsJurisdictionCode" />
+    <DTS:Configuration
+      DTS:ConfigurationString="dw_server"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[EIOPA].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{F5288002-5D04-48BB-8594-0C623C8D8453}"
+      DTS:ObjectName="EiopaConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="dw_server"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[ETL].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{667F0449-08B5-4362-A262-3C47F8E7BAA7}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="dw_server"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[MDS].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{66C593D4-AB88-403E-81AA-67CA7A34D030}"
+      DTS:ObjectName="MDSConn" />
+  </DTS:Configurations>
+  <DTS:LogProviders>
+    <DTS:LogProvider
+      DTS:ConfigString="ETL"
+      DTS:CreationName="Microsoft.LogProviderSQLServer"
+      DTS:Description="Writes log entries for events to a SQL Server database"
+      DTS:DTSID="{D089F423-A9E7-4615-BEC9-67B37FFAD4B5}"
+      DTS:ObjectName="SSIS log provider for SQL Server">
+      <DTS:ObjectData>
+        <InnerObject />
+      </DTS:ObjectData>
+    </DTS:LogProvider>
+  </DTS:LogProviders>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FD8B3742-EA78-405D-BCAB-4944B8F01650}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="RIGHT(@[User::vsRefreshEDW],1)==&quot;V&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vbnCreateVersion">
+      <DTS:VariableValue
+        DTS:DataType="11">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5E7AC79D-232A-45A8-9611-22D7FAA32ABE}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="RIGHT( TRIM( @[User::vsRefreshEDW]) , 1) != &quot;X&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vbnMaintainHistory">
+      <DTS:VariableValue
+        DTS:DataType="11">-1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CA5CD270-5239-4B00-9EAE-CCA6B5BA8F34}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="(DT_DATE) (&#xA;SUBSTRING((DT_WSTR, 8) @[User::vnProcessPeriod], 1, 4) + &quot;-&quot; +&#xA;SUBSTRING((DT_WSTR, 8) @[User::vnProcessPeriod], 5, 2) + &quot;-&quot; +&#xA;SUBSTRING((DT_WSTR, 8) @[User::vnProcessPeriod], 7, 2) &#xA;)"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vdtLogicalDate">
+      <DTS:VariableValue
+        DTS:DataType="7">9/1/2024</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{583C369F-5797-4DB9-86E4-A12F41AE8306}"
+      DTS:EvaluateAsExpression="True"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vdtProcessPeriodFirstDay">
+      <DTS:VariableValue
+        DTS:DataType="7">12/18/2012 11:14:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DC8F7268-1C62-4ADC-9FB8-F066E7741064}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnETLLoadID">
+      <DTS:VariableValue
+        DTS:DataType="3">2013</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D2D39E45-B152-455A-90BA-B58FCA18F2F1}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnExecutionStatus">
+      <DTS:VariableValue
+        DTS:DataType="2">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{08CD3DE5-FE3F-427F-B508-D103880F6968}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnFLCCounter">
+      <DTS:VariableValue
+        DTS:DataType="3">1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{99B2E137-3FCE-4C6F-914A-55A62D2C19A9}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{339B0961-44CC-4A76-8EE4-D417B2CBAC50}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnPackageProcessID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A923860D-CF8D-41EE-ABC7-3A188F4A1372}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnParentLogID">
+      <DTS:VariableValue
+        DTS:DataType="21">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1E81DACD-9205-4BEA-AD75-632ED9187138}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnProcessErrorCode">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5A46DE33-EDDC-4273-AC3F-1626C6DC34B4}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnProcessingGroup">
+      <DTS:VariableValue
+        DTS:DataType="2">1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:Description="If vnProcessPeriodOverride is set then deafult to the last month of the previous quarter"
+      DTS:DTSID="{5161582E-1911-44D6-98B8-D53116C3910E}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&#xA;(@[User::vnProcessPeriodOverride]!=0 ?&#xA;@[User::vnProcessPeriodOverride] :&#xA;(DT_I4)(&#xA;&#x9;(DT_STR, 4, 1252) YEAR(DATEADD(&quot;Q&quot;,-1,@[System::StartTime])) &#xA;&#x9;+ RIGHT(&quot;0&quot; + (DT_STR, 2, 1252) ((DT_I4)CEILING(((DT_NUMERIC, 14, 12) MONTH(DATEADD(&quot;Q&quot;,-1,@[System::StartTime]))/3.0))*3),2)+&quot;01&quot;)&#xA;)"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnProcessPeriod">
+      <DTS:VariableValue
+        DTS:DataType="3">20240901</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B17B9510-6877-4065-B646-85AD282F2EDE}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnProcessPeriodKey">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B012A7E2-5F6A-418A-95C2-415A7454948B}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnProcessPeriodOverride">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7D630C4C-58DB-4A47-9158-FB0E1169DC4E}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;DM&quot; ? &#xA;450 :SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;TB&quot; ? &#xA;15 :&#xA;SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;AD&quot; ? &#xA;20 :&#xA;SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;FP&quot; ? &#xA;30 :&#xA;SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;BB&quot; ? &#xA;35 :&#xA;SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;FC&quot; ? &#xA;36 :&#xA;SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;LP&quot; ? &#xA;37 :&#xA;SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;TP&quot; ? &#xA;40 :&#xA;SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;PM&quot; ? &#xA;50:&#xA;SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;AA&quot; ? &#xA;55 :&#xA;SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;AF&quot; ? &#xA;60 :&#xA;SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;RM&quot; ? &#xA;70 :&#xA;SUBSTRING( @[User::vsRefreshEDW], 1, 2) == &quot;PO&quot; ? 500 :&#xA;999"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnStartPoint">
+      <DTS:VariableValue
+        DTS:DataType="3">36</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D2F4A6E2-DB83-4987-ACB7-9FF6079FBA56}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vobjProcess">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5C08B335-87C1-4F2E-89C8-C98AA9D354C7}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAlertEmailMessage">
+      <DTS:VariableValue
+        DTS:DataType="8">test</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{ED286076-3342-4F73-8CC2-4AADAE311E6E}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAlertEmailSubject">
+      <DTS:VariableValue
+        DTS:DataType="8">test</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{360EA8B2-7E2A-493D-BB1C-4929B1FD4BB8}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAlertMessageEmailFrom">
+      <DTS:VariableValue
+        DTS:DataType="8">AWACGBL_EDW@awac.com</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{68BDA780-1C2F-4897-9315-D70B8B49A663}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAlertMessageEmailTo">
+      <DTS:VariableValue
+        DTS:DataType="8">vikram.bade@awac.com,Carolyn.Donaldson@awacservices.com</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{53A10B73-B5D6-47D0-87C4-35C114307DEA}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsCheckpointFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">c:</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{45F05C7F-5CFD-477F-A939-FE7946BBE53D}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[System::PackageName] + &quot; &quot; +  (DT_STR, 8, 1252)  @[User::vnProcessPeriodOverride]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsExecutionDescription">
+      <DTS:VariableValue
+        DTS:DataType="8">PKG_TPC_EIOPA_Master 0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{270115BE-F5C0-482A-9347-62D6D8716112}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsJurisdictionCode">
+      <DTS:VariableValue
+        DTS:DataType="8">Lloyds</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{83DCF581-81BD-43A4-BDD8-64E94A34B8A4}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsPackageFileLocation">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\ETL\Packages</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D6C87F02-E60C-4E52-97B1-4ACDB10039A1}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsProcessArguments">
+      <DTS:VariableValue
+        DTS:DataType="8">/C c:\ETL\ETL_Data_Cleanup\__DeleteResultCheckerFiles.cmd</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A6B0E196-6812-41AB-BF26-F0B5F3EEE47A}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsProcessExecutable">
+      <DTS:VariableValue
+        DTS:DataType="8">c:\windows\system32\cmd.exe</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{244FCC27-DE06-46CD-AC74-DDF7EADF6E28}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsProcessWorkingDirectory">
+      <DTS:VariableValue
+        DTS:DataType="8">D:</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{51507365-F5BF-4606-995B-7379F2D27D22}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsRefreshEDW">
+      <DTS:VariableValue
+        DTS:DataType="8">FC</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{90391893-4786-4B9F-B017-419AE0F60733}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsRunDate">
+      <DTS:VariableValue
+        DTS:DataType="7">10/24/2024 12:42:23 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3ADE5153-88AC-4008-BF27-861C9BFF3E8C}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::vsPackageFileLocation]  + &quot;\\EIOPA&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsTechnicalProvisionsPackageLocation">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\ETL\Packages\EIOPA</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:LoggingOptions
+    DTS:FilterKind="0"
+    DTS:LoggingMode="1">
+    <DTS:Property
+      DTS:DataType="8"
+      DTS:Name="EventFilter">5,7,OnError,13,OnInformation,13,OnPostExecute,12,OnPreExecute,9,OnWarning</DTS:Property>
+    <DTS:Property
+      DTS:EventName="Diagnostic"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnError"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnExecStatusChanged"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnInformation"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePostEndOfRowset"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePostPrimeOutput"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePreEndOfRowset"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePrePrimeOutput"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelineRowsSent"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPostExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPostValidate"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPreExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPreValidate"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnProgress"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnQueryCancel"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnTaskFailed"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnVariableValueChanged"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnWarning"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:SelectedLogProviders>
+      <DTS:SelectedLogProvider
+        DTS:InstanceID="{D089F423-A9E7-4615-BEC9-67B37FFAD4B5}" />
+    </DTS:SelectedLogProviders>
+  </DTS:LoggingOptions>
+  <DTS:PropertyExpression
+    DTS:Name="CheckpointFileName">@[User::vsCheckpointFilePath] + "\\CHK_" +  @[System::PackageName] + ".xml"</DTS:PropertyExpression>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\EXEC PKG_TPC_EIOPA_Cube"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{3B38BA83-BDF6-495D-B245-BDFB319F34F3}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EXEC PKG_TPC_EIOPA_Cube"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <Connection>{E249A1A4-6BB0-4541-9814-D99AE7DDA209}</Connection>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EXEC PKG_TPC_EIOPA_Cube_Warm_Cache"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:Disabled="True"
+      DTS:DTSID="{722f5b4d-fdd3-4c3a-9a46-3be5d4174ea5}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:MaxErrorCount="10"
+      DTS:ObjectName="EXEC PKG_TPC_EIOPA_Cube_Warm_Cache"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <ExecuteOutOfProcess>True</ExecuteOutOfProcess>
+          <Connection>{3e50c4f5-8f92-4794-928c-608adc86a913}</Connection>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SEQ Post TP snapshot"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{FAA16AEF-E0B3-49F4-A112-E4362500733C}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ Post TP snapshot">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Post TP snapshot\SQL AF Snapshot Actuarial Factors"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:Disabled="True"
+          DTS:DTSID="{afd4270f-d7ff-42bc-8d3f-7fd9a4ae2ed8}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL AF Snapshot Actuarial Factors"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] &gt; 60 || @[User::vnStartPoint] &lt; 40</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intDateKey INT = ?,&#xA;  @vchJurisdictionCode VARCHAR(255) = ?&#xA; &#xA;--FutureInceptedPremium.xlsx, FutureInceptedReinsurancePremium.xlsx,PrudenceMarginInReserves.xlsx&#xA;EXECUTE [amlg].[spLoadAllFactsRatesSnapshot] @vchJurisdictionCode=@vchJurisdictionCode, @intDateKey=@intDateKey&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Post TP snapshot\SQL PM Snapshot Prudence Margin In Reserves"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:Disabled="True"
+          DTS:DTSID="{32cf198a-6772-46f4-891d-b941bc740502}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL PM Snapshot Prudence Margin In Reserves"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] &gt; 50 || @[User::vnStartPoint] &lt; 40</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intDateKey INT = ?,&#xA;  @vchJurisdictionCode VARCHAR(255) = ?&#xA; &#xA;--FutureInceptedPremium.xlsx, FutureInceptedReinsurancePremium.xlsx,PrudenceMarginInReserves.xlsx&#xA;EXECUTE [amlg].[spSnapshotPrudenceMarginInReserves]@vchJurisdictionCode=@vchJurisdictionCode, @intDateKey=@intDateKey&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Post TP snapshot\SQL RI Premium LOD Renewal"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:Disabled="True"
+          DTS:DTSID="{b3c511a5-699a-4a70-9c8e-632ad93d2010}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL RI Premium LOD Renewal"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] &gt; 55 || @[User::vnStartPoint] &lt; 40</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intDateKey INT = ?,&#xA;  @vchJurisdictionCode VARCHAR(255) = ?&#xA; &#xA;--RIPremiumLODRenewal.xlsx&#xA;EXECUTE [amlg].[spSnapshotRIPremiumLODRenewal]@vchJurisdictionCode=@vchJurisdictionCode, @intDateKey=@intDateKey&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Post TP snapshot\SQL RM Snapshot Risk Margin"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:Disabled="True"
+          DTS:DTSID="{43d5f714-3435-4021-afa8-e28b8b54858b}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL RM Snapshot Risk Margin"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] &gt; 70 || @[User::vnStartPoint] &lt; 40</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intDateKey INT = ?,&#xA;  @vchJurisdictionCode VARCHAR(255) = ?&#xA;&#xA;--Risk Margin.xlsx&#xA;EXECUTE [amlg].[spSnapshotRiskMargin]   @vchJurisdictionCode=@vchJurisdictionCode, @intDateKey=@intDateKey" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Post TP snapshot\SQL TP Snapshot Technical Provisions"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:Disabled="True"
+          DTS:DTSID="{493680b3-9cc0-4567-8d41-0a90635187c7}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL TP Snapshot Technical Provisions"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] != 40</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intDateKey INT = ?,&#xA;  @vchJurisdictionCode VARCHAR(255) = ?&#xA; &#xA;--FutureInceptedPremium.xlsx, FutureInceptedReinsurancePremium.xlsx,PrudenceMarginInReserves.xlsx&#xA;EXECUTE [amlg].[spSnapshotTechnicalProvisions]@vchJurisdictionCode=@vchJurisdictionCode, @intDateKey=@intDateKey&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Post TP snapshot.PrecedenceConstraints[Constraint 13]"
+          DTS:CreationName=""
+          DTS:DTSID="{73D94CCC-B8C8-46E0-912D-54AD66A2E6F2}"
+          DTS:From="Package\SEQ Post TP snapshot\SQL RI Premium LOD Renewal"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 13"
+          DTS:To="Package\SEQ Post TP snapshot\SQL AF Snapshot Actuarial Factors" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Post TP snapshot.PrecedenceConstraints[Constraint 6]"
+          DTS:CreationName=""
+          DTS:DTSID="{F93E4114-5FD5-459D-AB6A-C125EF543F30}"
+          DTS:From="Package\SEQ Post TP snapshot\SQL TP Snapshot Technical Provisions"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 6"
+          DTS:To="Package\SEQ Post TP snapshot\SQL PM Snapshot Prudence Margin In Reserves" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Post TP snapshot.PrecedenceConstraints[Constraint 7]"
+          DTS:CreationName=""
+          DTS:DTSID="{C3C6AF57-D0A3-44B6-8FD1-52AD3C290D2A}"
+          DTS:From="Package\SEQ Post TP snapshot\SQL PM Snapshot Prudence Margin In Reserves"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 7"
+          DTS:To="Package\SEQ Post TP snapshot\SQL RI Premium LOD Renewal" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Post TP snapshot.PrecedenceConstraints[Constraint 9]"
+          DTS:CreationName=""
+          DTS:DTSID="{46588BB3-4C2D-4C18-B4E8-0E65463F0EF4}"
+          DTS:From="Package\SEQ Post TP snapshot\SQL AF Snapshot Actuarial Factors"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 9"
+          DTS:To="Package\SEQ Post TP snapshot\SQL RM Snapshot Risk Margin" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SEQ Pre TP snapshot"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{80E939B3-52E2-4F37-8372-57C69C549DEE}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ Pre TP snapshot">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Pre TP snapshot\PKG Extract Sun Data"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Call package to copy SUN data over for EUC AND LYC"
+          DTS:Disabled="True"
+          DTS:DTSID="{D3726CDB-E3E2-4F29-B57C-EAD2AE40FF15}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="PKG Extract Sun Data"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] &gt; 15</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <Connection>{25381398-A787-499B-B3C2-3CF7E0768678}</Connection>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Pre TP snapshot\SQL AD Load Adjustments"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="SQL Load Datamart"
+          DTS:Disabled="True"
+          DTS:DTSID="{693f1eef-40cb-4a82-8f68-c52565a368f0}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL AD Load Adjustments"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] &gt; 20</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intAuditKey INT,&#xA;  @dtPeriodStart DATETIME = '1753-12-31',&#xA;  @dtPeriodEnd DATETIME,&#xA;  @vchJurisdictionCode VARCHAR(255) = ?,&#xA;  @bitMaintainHistory BIT = ?,&#xA;  @intDateKey INT = ?&#xA; &#xA;EXECUTE [amlg].[spGenerateAuditInfo] @vchAuditType = 'Regular Load', @intEtlLogId=?, @intAuditKey=@intAuditKey OUTPUT&#xA;&#xA;SELECT @dtPeriodEnd = [Date] FROM [amlg].[dimDate] WHERE [DateKey] = @intDateKey &#xA;&#xA;--Adjustment procs are independant of each other. Rerun spLoadAllFactsSnapshot after&#xA;--PolicySpecificAdjustments.xlsx&#xA;EXECUTE [amlg].[spLoadAllFactsPolicySpecificAdjustments]&#x9;&#x9;@vchJurisdictionCode=@vchJurisdictionCode, @intAuditKey=@intAuditKey, @dtPeriodStart=@dtPeriodStart, @dtPeriodEnd='2099-12-31', @bitMaintainHistory=@bitMaintainHistory &#xA;--BulkAdjustments.xlsx&#xA;EXECUTE [amlg].[spLoadAllFactsManualAdjustments]&#x9;&#x9;@vchJurisdictionCode=@vchJurisdictionCode, @intAuditKey=@intAuditKey, @dtPeriodStart=@dtPeriodStart, @dtPeriodEnd='2099-12-31', @bitMaintainHistory=@bitMaintainHistory &#xA;--BulkAdjustments.xlsx&#xA;EXECUTE [amlg].[spLoadAllFactsBulkAdjustments]&#x9;&#x9;@vchJurisdictionCode=@vchJurisdictionCode, @intAuditKey=@intAuditKey, @dtPeriodStart=@dtPeriodStart, @dtPeriodEnd='2099-12-31', @bitMaintainHistory=@bitMaintainHistory &#xA;&#xA;--TrialBalanceAdjustment.xlsx&#xA;EXECUTE [amlg].[spLoadTrialBalanceAdjustment] @vchJurisdictionCode=@vchJurisdictionCode,@intAuditKey=@intAuditKey,@intDateKey=@intDateKey&#xA;&#xA;--Automated Variance Adjustment&#xA;EXECUTE [amlg].[spLoadAutomatedAdjustments]&#x9;@vchJurisdictionCode=@vchJurisdictionCode, @intAuditKey=@intAuditKey, @dtPeriodStart=@dtPeriodStart, @dtPeriodEnd=@dtPeriodEnd, @bitMaintainHistory=@bitMaintainHistory " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vbnMaintainHistory"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="17"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::vnLogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Pre TP snapshot\SQL AD Snapshot Financials"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:Disabled="True"
+          DTS:DTSID="{3a651ebc-c15f-4e3e-ae63-e9f46b3b3dab}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL AD Snapshot Financials"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] &gt; 20</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intDateKey INT = ?,&#xA;  @vchJurisdictionCode VARCHAR(255) = ?,&#xA;  @bitAdjustments BIT = 1&#xA; &#xA;EXEC [amlg].[spSnapshotFinancials]  @vchJurisdictionCode=@vchJurisdictionCode, @intDateKey = @intDateKey,&#xA;@bitAdjustments = @bitAdjustments&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Pre TP snapshot\SQL DM Load TB"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="SQL Load Datamart"
+          DTS:Disabled="True"
+          DTS:DTSID="{8fc60488-25fc-4248-98c5-41a9066907cf}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL DM Load TB"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] &gt; 15</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intAuditKey INT,&#xA;  @dtPeriodStart DATETIME = '1753-01-01',&#xA;  @dtPeriodEnd DATETIME = '2099-12-31',&#xA;  @vchJurisdictionCode VARCHAR(255) = ?,&#xA;  @bitMaintainHistory BIT = ?&#xA; &#xA;EXEC [amlg].[spGenerateAuditInfo] @vchAuditType = 'Regular Load', @intEtlLogId=?, @intAuditKey=@intAuditKey OUTPUT&#xA;&#xA;EXEC [amlg].[spLoadLedgerCode]     @vchJurisdictionCode=@vchJurisdictionCode, @intAuditKey=@intAuditKey, @dtPeriodStart=@dtPeriodStart, @dtPeriodEnd=@dtPeriodEnd&#xA;&#xA;EXEC [amlg].[spLoadMeasureType]&#x9;@intAuditKey=@intAuditKey, @dtPeriodStart=@dtPeriodStart, @dtPeriodEnd=@dtPeriodEnd&#xA;EXEC [amlg].[spLoadLedgerAccount]&#x9;&#x9;@intAuditKey=@intAuditKey, @dtPeriodStart=@dtPeriodStart, @dtPeriodEnd=@dtPeriodEnd&#xA;EXEC [amlg].[spLoadAccountingTreatment]&#x9;@intAuditKey=@intAuditKey, @dtPeriodStart=@dtPeriodStart, @dtPeriodEnd=@dtPeriodEnd&#xA;&#xA;--EXEC [amlg].[spLoadSubLedgerTransaction]&#x9;@vchJurisdictionCode=@vchJurisdictionCode,&#x9;@intAuditKey=@intAuditKey, @dtPeriodStart=@dtPeriodStart, @dtPeriodEnd=@dtPeriodEnd, @bitMaintainHistory=@bitMaintainHistory&#xA;EXEC [amlg].[spLoadLedgerTransaction]&#x9;@vchJurisdictionCode=@vchJurisdictionCode,&#x9;@intAuditKey=@intAuditKey, @dtPeriodStart=@dtPeriodStart, @dtPeriodEnd=@dtPeriodEnd, @bitMaintainHistory=@bitMaintainHistory" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vbnMaintainHistory"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="17"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::vnLogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Pre TP snapshot\SQL FC Manual Adjustment Future Cashflows"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{f48a80b6-87e2-442c-914a-c11f490da960}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL FC Manual Adjustment Future Cashflows"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] &gt; 36</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intAuditKey INT,&#xA;  @intDateKey INT = ?,&#xA;  @vchJurisdictionCode VARCHAR(255) = ?,&#xA;  @intEtlLogId INT=?&#xA; &#xA;EXECUTE [amlg].[spGenerateAuditInfo] @vchAuditType = 'Regular Load', @intEtlLogId=@intEtlLogId, @intAuditKey=@intAuditKey OUTPUT&#xA;&#xA;EXECUTE [amlg].[spLoadManualAdjustmentFutureCashflowsDummyDimensions] &#x9;@vchJurisdictionCode=@vchJurisdictionCode, @intAuditKey = @intAuditKey &#xA;EXECUTE [amlg].[spLoadManualAdjustmentFutureCashflows]&#x9;&#x9;@vchJurisdictionCode=@vchJurisdictionCode, @intDateKey = @intDateKey " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::vnLogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Pre TP snapshot\SQL FP Snapshot Future Premium"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:Disabled="True"
+          DTS:DTSID="{BFBDF98E-CE38-4BB1-8458-ACC31A4DF455}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL FP Snapshot Future Premium"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] &gt; 30</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;&#x9;&#x9;@intDateKey INT = ?,&#xA;&#x9;&#x9;@vchJurisdictionCode VARCHAR(255) = ?&#xA;&#x9;&#xA;--FutureInceptedPremium.xlsx, FutureInceptedReinsurancePremium.xlsx&#xA;EXEC [amlg].[spSnapshotFutureInceptedPremium]&#x9;&#x9;@vchJurisdictionCode=@vchJurisdictionCode,&#x9;@intDateKey = @intDateKey&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Pre TP snapshot\SQL Persist Previous Version"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:Disabled="True"
+          DTS:DTSID="{d4728ab9-30bc-41ca-b26e-97d5fa16b45d}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Persist Previous Version"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vbnCreateVersion]==FALSE</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intDateKey INT = ?,&#xA;  @vchJurisdictionCode VARCHAR(255) = ?&#xA; &#xA;EXEC [amlg].[spPersistVersion]  @vchJurisdictionCode=@vchJurisdictionCode, @intDateKey = @intDateKey&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Pre TP snapshot\SQL TP Snapshot Bound But Not Incepted"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:Disabled="True"
+          DTS:DTSID="{0081e043-92f1-49fc-a00d-dfb9895da7a9}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL TP Snapshot Bound But Not Incepted"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] &gt; 35</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intDateKey INT = ?,&#xA;  @vchJurisdictionCode VARCHAR(255) = ?&#xA; &#xA;--FutureInceptedPremium.xlsx, FutureInceptedReinsurancePremium.xlsx,PrudenceMarginInReserves.xlsx&#xA;EXECUTE [amlg].[spSnapshotBoundButNotIncepted] @vchJurisdictionCode=@vchJurisdictionCode, @intDateKey=@intDateKey&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Pre TP snapshot\SQL TP Snapshot Loss Pick"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{96349920-a4ef-4615-bbb2-4172b30151d3}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL TP Snapshot Loss Pick"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] &gt; 37</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intDateKey INT = ?,&#xA;  @vchJurisdictionCode VARCHAR(255) = ?&#xA; &#xA;EXECUTE [amlg].[spSnapshotLossPick]@vchJurisdictionCode=@vchJurisdictionCode, @intDateKey=@intDateKey&#xA;&#xA;EXECUTE [amlg].[spSnapshotLossPickOverride]@vchJurisdictionCode=@vchJurisdictionCode, @intDateKey=@intDateKey, @bitApplyNow=0&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{CB50F09C-3AF7-45A3-8CF8-B1543A8B41F9}"
+          DTS:From="Package\SEQ Pre TP snapshot\PKG Extract Sun Data"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\SEQ Pre TP snapshot\SQL DM Load TB" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 10]"
+          DTS:CreationName=""
+          DTS:DTSID="{46E701F7-B673-4119-9E60-7D5EB4BE125A}"
+          DTS:From="Package\SEQ Pre TP snapshot\SQL TP Snapshot Bound But Not Incepted"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 10"
+          DTS:To="Package\SEQ Pre TP snapshot\SQL FC Manual Adjustment Future Cashflows" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 14]"
+          DTS:CreationName=""
+          DTS:DTSID="{B2BEB21E-ABFF-47BD-AABE-D5D8D9D16ECC}"
+          DTS:From="Package\SEQ Pre TP snapshot\SQL Persist Previous Version"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 14"
+          DTS:To="Package\SEQ Pre TP snapshot\SQL AD Snapshot Financials" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 15]"
+          DTS:CreationName=""
+          DTS:DTSID="{9B6078CC-CFE9-493E-97C8-7E8B0292654B}"
+          DTS:From="Package\SEQ Pre TP snapshot\SQL FC Manual Adjustment Future Cashflows"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 15"
+          DTS:To="Package\SEQ Pre TP snapshot\SQL TP Snapshot Loss Pick" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 16]"
+          DTS:CreationName=""
+          DTS:DTSID="{68DB2528-39BA-4E65-AC75-B194E7B718D7}"
+          DTS:From="Package\SEQ Pre TP snapshot\SQL DM Load TB"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 16"
+          DTS:To="Package\SEQ Pre TP snapshot\SQL AD Load Adjustments" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 17]"
+          DTS:CreationName=""
+          DTS:DTSID="{633AF195-DA5C-406A-83E7-023262E8A110}"
+          DTS:From="Package\SEQ Pre TP snapshot\SQL AD Snapshot Financials"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 17"
+          DTS:To="Package\SEQ Pre TP snapshot\SQL FP Snapshot Future Premium" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{ACF8E664-FE62-45D4-84C6-E92E21A87668}"
+          DTS:From="Package\SEQ Pre TP snapshot\SQL FP Snapshot Future Premium"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 3"
+          DTS:To="Package\SEQ Pre TP snapshot\SQL TP Snapshot Bound But Not Incepted" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 5]"
+          DTS:CreationName=""
+          DTS:DTSID="{3854BD8D-3C8E-45FE-AF39-9DE4B123B37A}"
+          DTS:From="Package\SEQ Pre TP snapshot\SQL AD Load Adjustments"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 5"
+          DTS:To="Package\SEQ Pre TP snapshot\SQL Persist Previous Version" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SEQ Standalone"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{2B8F62BB-0827-4383-8926-E504F33AA9A7}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ Standalone">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Standalone\SQL DM Load Datamart"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="SQL Load Datamart"
+          DTS:Disabled="True"
+          DTS:DTSID="{C38BF36C-1FA9-481E-A11D-20B28CA8286F}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL DM Load Datamart"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="3">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] != 450</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;&#x9;&#x9;@intAuditKey INT,&#xA;&#x9;&#x9;@dtPeriodStart DATETIME = '1753-01-01',&#xA;&#x9;&#x9;@dtPeriodEnd DATETIME = '2099-12-31',&#xA;&#x9;&#x9;@vchJurisdictionCode VARCHAR(255) = ?,&#xA;&#x9;&#x9;@bitMaintainHistory BIT = ?,&#xA;&#x9;&#x9;@bitAdjustments BIT = 0,&#xA;&#x9;&#x9;@intEtlLogId INT =?, &#xA;&#x9;&#x9;@intDateKey INT = ?&#xA;&#x9;&#xA;EXECUTE [amlg].[spGenerateAuditInfo] @vchAuditType = 'Regular Load', @intEtlLogId=@intEtlLogId, @intAuditKey=@intAuditKey OUTPUT&#xA;&#xA;--Dimensions and transactions are independant of all manual files and should not require rerunning unless there was an issue with the orignial load, in which case all of the below will need rerunning&#xA;EXECUTE [amlg].[spLoadAllDimensions]&#x9;&#x9;@vchJurisdictionCode=@vchJurisdictionCode, @intAuditKey=@intAuditKey, @dtPeriodStart=@dtPeriodStart, @dtPeriodEnd=@dtPeriodEnd&#xA;EXECUTE [amlg].[spLoadAllFactsTransactional]&#x9;@vchJurisdictionCode=@vchJurisdictionCode, @intAuditKey=@intAuditKey, @dtPeriodStart=@dtPeriodStart, @dtPeriodEnd=@dtPeriodEnd, @bitMaintainHistory=@bitMaintainHistory &#xA; &#xA;IF @vchJurisdictionCode = 'Lloyds'&#xA;BEGIN&#xA;&#x9;EXECUTE [amlg].[spLloydsPart7Transfer]&#x9;@vchJurisdictionCode=@vchJurisdictionCode, @intDateKey=@intDateKey&#xA;END&#xA; &#xA;EXECUTE [amlg].[spSnapshotFinancials]  &#x9;@vchJurisdictionCode=@vchJurisdictionCode, @intDateKey = @intDateKey, @bitAdjustments = @bitAdjustments&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vbnMaintainHistory"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="17"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::vnLogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Standalone\SQL TP Snapshot Loss Pick Override"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:Disabled="True"
+          DTS:DTSID="{877a103e-bb75-4475-9b8c-3f7b710b9482}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL TP Snapshot Loss Pick Override"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="4">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="Disable">@[User::vnStartPoint] != 500</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+              SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @intDateKey INT = ?,&#xA;  @vchJurisdictionCode VARCHAR(255) = ?&#xA; &#xA;EXECUTE [amlg].[spSnapshotLossPickOverride]@vchJurisdictionCode=@vchJurisdictionCode, @intDateKey=@intDateKey, @bitApplyNow=1&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::vnProcessPeriod"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::vsJurisdictionCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PostExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2d61b0a7-511d-47e1-a596-a68bd928f314}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PostExecute"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="5">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnEnd @logID = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="@LogID"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PreExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Creates the initial log entry in the primary execution log table"
+      DTS:DTSID="{8b627054-d7ed-40e7-a45f-ddec9215a6fb}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PreExecute"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnBegin ?, ?, ?, ?, ?, ?, ?, ?, ?, ? output" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vnParentLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::vsExecutionDescription"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="System::PackageID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="System::MachineName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="System::ExecutionInstanceGUID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="6"
+            SQLTask:DtsVariableName="User::vdtLogicalDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="7"
+            SQLTask:DtsVariableName="System::UserName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="8"
+            SQLTask:DtsVariableName="User::vnETLLoadID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="9"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Get Process Period and Start Point from MDS"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{0D74B743-B849-41FC-A177-BAC22F913260}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Get Process Period and Start Point from MDS"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="Disable">@[User::vnProcessPeriodOverride]!=0</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{4f740a99-1ae1-4ea0-ab32-f9508b7abcfc}"
+          SQLTask:SqlStatementSource="SELECT CONVERT(INT,[ProcessPeriod]) ProcessPeriod,&#xA;&#x9;ISNULL([Refresh EDW Extract],'N')  [Refresh EDW Extract]&#xA;  FROM [mdm].[Technical_Provisions_Global_Variable]&#xA;WHERE [Jurisdiction_Code] = ?"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::vnProcessPeriodOverride" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="1"
+            SQLTask:DtsVariableName="User::vsRefreshEDW" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vsJurisdictionCode"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Snapshot Version"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{1ce97981-96d2-47c3-aa2c-e7e1e3bc2afd}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Snapshot Version"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="2">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{186CCD78-8BC0-4644-9EBE-EDF88E5B5D41}"
+          SQLTask:SqlStatementSource="&#xA;SET NOCOUNT ON&#xA;&#xA;DECLARE&#xA;  @vchJurisdictionCode VARCHAR(255) = ?,&#xA;  @intDateKey INT = ?&#xA;&#xA;EXECUTE [amlg].[spSnapshotVersion]@vchJurisdictionCode=@vchJurisdictionCode, @intDateKey=@intDateKey" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vsJurisdictionCode"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::vnProcessPeriod"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{80EA817D-5317-4F39-B18A-65C789B3026C}"
+      DTS:From="Package\SQL Audit on PreExecute"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL Get Process Period and Start Point from MDS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{366345A9-3E5D-4288-A045-ADDE5FB63430}"
+      DTS:EvalOp="3"
+      DTS:Expression="@[User::vnStartPoint] &gt; 400"
+      DTS:From="Package\SQL Get Process Period and Start Point from MDS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SEQ Standalone" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 11]"
+      DTS:CreationName=""
+      DTS:DTSID="{0BE64A8F-3E74-4A8A-BF80-AE0D3E618616}"
+      DTS:From="Package\EXEC PKG_TPC_EIOPA_Cube"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 11"
+      DTS:To="Package\SQL Audit on PostExecute" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{C40B6BDB-7EAA-456D-BFB1-3162B35616AA}"
+      DTS:EvalOp="3"
+      DTS:Expression="@[User::vnStartPoint] &lt; 40"
+      DTS:From="Package\SQL Get Process Period and Start Point from MDS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\SEQ Pre TP snapshot" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{789CE2F7-88B5-4104-9C5A-5C1E947334CE}"
+      DTS:From="Package\SEQ Standalone"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\EXEC PKG_TPC_EIOPA_Cube" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{648E0653-F986-47A4-B69E-3A90D8A8C193}"
+      DTS:From="Package\EXEC PKG_TPC_EIOPA_Cube"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\EXEC PKG_TPC_EIOPA_Cube_Warm_Cache" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{3B967B22-5CE5-40D8-BA2C-5079ABA3487E}"
+      DTS:From="Package\SEQ Pre TP snapshot"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\SQL Snapshot Version" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{2FD5550F-92D5-49A0-A74E-8953C5CAC654}"
+      DTS:From="Package\SEQ Post TP snapshot"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\SQL Snapshot Version" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 7]"
+      DTS:CreationName=""
+      DTS:DTSID="{05D2CF69-782D-4B9A-BAD5-3D64C9884EF1}"
+      DTS:From="Package\SQL Snapshot Version"
+      DTS:ObjectName="Constraint 7"
+      DTS:To="Package\EXEC PKG_TPC_EIOPA_Cube" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 8]"
+      DTS:CreationName=""
+      DTS:DTSID="{BB25B79B-076E-49C5-A03D-03B365352564}"
+      DTS:EvalOp="3"
+      DTS:Expression="@[User::vnStartPoint] &gt;= 40  &amp;&amp; @[User::vnStartPoint] &lt; 400"
+      DTS:From="Package\SQL Get Process Period and Start Point from MDS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 8"
+      DTS:To="Package\SEQ Post TP snapshot" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{2115CF11-F8E4-4BBA-9D12-14EA1F73CA63}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{604DCB6E-F4F5-4B13-B19C-1BD6C5F704A0}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Audit on Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Logs the error that has occured"
+          DTS:DTSID="{60df4136-15d5-423f-b1cb-de14017881d6}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Audit on Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+              SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnError @logID = ?, @message = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@LogID"
+                SQLTask:DtsVariableName="User::vnLogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@message"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnPostExecute]"
+      DTS:CreationName="OnPostExecute"
+      DTS:DTSID="{366D87B2-EB69-4169-A04F-859FA0BE4791}"
+      DTS:EventID="0"
+      DTS:EventName="OnPostExecute"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{D266F992-4CF8-4688-BB4D-D7AF8AE38215}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables />
+    </DTS:EventHandler>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnPreExecute]"
+      DTS:CreationName="OnPreExecute"
+      DTS:DTSID="{BDF936B3-46C5-445B-9B15-BB25608448F3}"
+      DTS:EventID="0"
+      DTS:EventName="OnPreExecute"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{818E2BD7-470F-43D5-A5EF-A2C01C50B189}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables />
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="232,44"
+          Id="Package\EXEC PKG_TPC_EIOPA_Cube"
+          TopLeft="420.254716981131,1062.74528301887" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\EXEC PKG_TPC_EIOPA_Cube_Warm_Cache"
+          TopLeft="294.858490566037,1144.3679245283" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Post TP snapshot\SQL AF Snapshot Actuarial Factors"
+          TopLeft="50.9433962264156,277.264150943396" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Post TP snapshot\SQL PM Snapshot Prudence Margin In Reserves"
+          TopLeft="50.9433962264156,115.150943396226" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Post TP snapshot\SQL RI Premium LOD Renewal"
+          TopLeft="50.9433962264156,196.207547169811" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Post TP snapshot\SQL RM Snapshot Risk Margin"
+          TopLeft="50.9433962264156,358.320754716981" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Post TP snapshot\SQL TP Snapshot Technical Provisions"
+          TopLeft="50.9433962264156,34.0943396226415" />
+        <EdgeLayout
+          Id="Package\SEQ Post TP snapshot.PrecedenceConstraints[Constraint 13]"
+          TopLeft="166.867924528302,240.094339622642">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-41.5094339622647,37.1698113207547"
+              Start="0,0"
+              End="-41.5094339622647,29.6698113207547">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.6037735849057" />
+                  <mssgle:LineSegment
+                    End="-41.5094339622647,18.6037735849057" />
+                  <mssgle:LineSegment
+                    End="-41.5094339622647,29.6698113207547" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ Post TP snapshot.PrecedenceConstraints[Constraint 6]"
+          TopLeft="166.867924528302,77.9811320754717">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.1698113207547"
+              Start="0,0"
+              End="0,29.6698113207547">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.6698113207547" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ Post TP snapshot.PrecedenceConstraints[Constraint 7]"
+          TopLeft="166.867924528302,159.037735849057">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.1698113207547"
+              Start="0,0"
+              End="0,29.6698113207547">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.6698113207547" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ Post TP snapshot.PrecedenceConstraints[Constraint 9]"
+          TopLeft="166.867924528302,321.150943396226">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,37.1698113207547"
+              Start="0,0"
+              End="0,29.6698113207547">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.6698113207547" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43.283018867924525"
+          IsExpanded="True"
+          PanelSize="342,443"
+          Size="342,486"
+          Id="Package\SEQ Post TP snapshot"
+          TopLeft="885.122641509433,216.292452830189" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Pre TP snapshot\SQL AD Load Adjustments"
+          TopLeft="52.9811320754725,163.415094339623" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Pre TP snapshot\SQL AD Snapshot Financials"
+          TopLeft="52.9811320754725,301.679245283019" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Pre TP snapshot\SQL DM Load TB"
+          TopLeft="52.9811320754725,94.2830188679245" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Pre TP snapshot\SQL FC Manual Adjustment Future Cashflows"
+          TopLeft="52.9811320754725,509.075471698113" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Pre TP snapshot\SQL FP Snapshot Future Premium"
+          TopLeft="52.9811320754725,370.811320754717" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Pre TP snapshot\SQL Persist Previous Version"
+          TopLeft="52.9811320754725,232.547169811321" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Pre TP snapshot\SQL TP Snapshot Bound But Not Incepted"
+          TopLeft="52.9811320754725,439.943396226415" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Pre TP snapshot\SQL TP Snapshot Loss Pick"
+          TopLeft="52.9811320754725,578.283018867925" />
+        <EdgeLayout
+          Id="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 10]"
+          TopLeft="168.905660377359,483.830188679245">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-41.5094339622628,25.2452830188679"
+              Start="0,0"
+              End="-41.5094339622628,17.7452830188679">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.60377358490575" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.60377358490575"
+                    Point2="0,12.6037735849058"
+                    Point3="-4,12.6037735849058" />
+                  <mssgle:LineSegment
+                    End="-37.5094339622628,12.6037735849058" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-37.5094339622628,12.6037735849058"
+                    Point2="-41.5094339622628,12.6037735849058"
+                    Point3="-41.5094339622628,16.6037735849058" />
+                  <mssgle:LineSegment
+                    End="-41.5094339622628,17.7452830188679" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 14]"
+          TopLeft="168.905660377359,276.433962264151">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-41.5094339622628,25.2452830188679"
+              Start="0,0"
+              End="-41.5094339622628,17.7452830188679">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.64150943396237" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.64150943396237"
+                    Point2="0,12.6415094339624"
+                    Point3="-4,12.6415094339624" />
+                  <mssgle:LineSegment
+                    End="-37.5094339622628,12.6415094339624" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-37.5094339622628,12.6415094339624"
+                    Point2="-41.5094339622628,12.6415094339624"
+                    Point3="-41.5094339622628,16.6415094339624" />
+                  <mssgle:LineSegment
+                    End="-41.5094339622628,17.7452830188679" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 15]"
+          TopLeft="168.905660377359,552.962264150943">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,25.3207547169811"
+              Start="0,0"
+              End="0,17.8207547169811">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.8207547169811" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 16]"
+          TopLeft="168.981132075472,138.283018867925">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,25.1320754716981"
+              Start="0,0"
+              End="0,17.6320754716981">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.6320754716981" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 17]"
+          TopLeft="168.905660377359,345.566037735849">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,25.2452830188679"
+              Start="0,0"
+              End="0,17.7452830188679">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.7452830188679" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 3]"
+          TopLeft="168.905660377359,414.698113207547">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,25.2452830188679"
+              Start="0,0"
+              End="0,17.7452830188679">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.7452830188679" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint 5]"
+          TopLeft="168.905660377359,207.301886792453">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,25.2452830188679"
+              Start="0,0"
+              End="0,17.7452830188679">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.7452830188679" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="225,42"
+          Id="Package\SEQ Pre TP snapshot\PKG Extract Sun Data"
+          TopLeft="55,31" />
+        <EdgeLayout
+          Id="Package\SEQ Pre TP snapshot.PrecedenceConstraints[Constraint]"
+          TopLeft="55,52">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-2.01886792452751,64.2830188679245"
+              Start="0,0"
+              End="-9.51886792452751,64.2830188679245">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-20.5188679245275,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-20.5188679245275,0"
+                    Point2="-24.5188679245275,0"
+                    Point3="-24.5188679245275,4" />
+                  <mssgle:LineSegment
+                    End="-24.5188679245275,60.2830188679245" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-24.5188679245275,60.2830188679245"
+                    Point2="-24.5188679245275,64.2830188679245"
+                    Point3="-20.5188679245275,64.2830188679245" />
+                  <mssgle:LineSegment
+                    End="-9.51886792452751,64.2830188679245" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43.283018867924525"
+          IsExpanded="True"
+          PanelSize="327,677"
+          Size="327,720"
+          Id="Package\SEQ Pre TP snapshot"
+          TopLeft="495.915094339622,221.537735849057" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Standalone\SQL DM Load Datamart"
+          TopLeft="7.54716981131969,7.83018867924528" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SEQ Standalone\SQL TP Snapshot Loss Pick Override"
+          TopLeft="8.75471698113142,151.830188679245" />
+        <ContainerLayout
+          HeaderHeight="43.283018867924525"
+          IsExpanded="True"
+          PanelSize="255,210"
+          Size="255,253"
+          Id="Package\SEQ Standalone"
+          TopLeft="174.141509433963,214.405660377359" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SQL Audit on PostExecute"
+          TopLeft="545.613207547169,1144.33018867925" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SQL Audit on PreExecute"
+          TopLeft="295.575471698114,5.5" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SQL Get Process Period and Start Point from MDS"
+          TopLeft="248.367924528302,118.707547169811" />
+        <NodeLayout
+          Size="232,44"
+          Id="Package\SQL Snapshot Version"
+          TopLeft="713.179245283018,972.462264150943" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="363.235849056604,49.3867924528303">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="1.05660377358436,69.3207547169811"
+              Start="0,0"
+              End="1.05660377358436,61.8207547169811">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.6792452830188" />
+                  <mssgle:LineSegment
+                    End="1.05660377358436,34.6792452830188" />
+                  <mssgle:LineSegment
+                    End="1.05660377358436,61.8207547169811" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="302.028301886792,162.594339622642">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-0.339622641509777,51.811320754717"
+              Start="0,0"
+              End="-0.339622641509777,44.311320754717">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.9811320754717" />
+                  <mssgle:LineSegment
+                    End="-0.339622641509777,12.9811320754717" />
+                  <mssgle:LineSegment
+                    End="-0.339622641509777,44.311320754717" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8.16981132075489,17.9811320754717,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 11]"
+          TopLeft="577.688679245282,1106.6320754717">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="83.8490566037744,37.6981132075472"
+              Start="0,0"
+              End="83.8490566037744,30.1981132075472">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.8301886792453" />
+                  <mssgle:LineSegment
+                    End="83.8490566037744,18.8301886792453" />
+                  <mssgle:LineSegment
+                    End="83.8490566037744,30.1981132075472" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="364.367924528302,162.707547169811">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="295.04716981132,58.830188679246"
+              Start="0,0"
+              End="295.04716981132,51.330188679246">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.415094339623" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.415094339623"
+                    Point2="0,29.415094339623"
+                    Point3="4,29.415094339623" />
+                  <mssgle:LineSegment
+                    End="291.04716981132,29.415094339623" />
+                  <mssgle:CubicBezierSegment
+                    Point1="291.04716981132,29.415094339623"
+                    Point2="295.04716981132,29.415094339623"
+                    Point3="295.04716981132,33.415094339623" />
+                  <mssgle:LineSegment
+                    End="295.04716981132,51.330188679246" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="139.52358490566,34.415094339623,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="301.688679245282,467.349056603774">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="172.226415094339,595.396226415094"
+              Start="0,0"
+              End="172.226415094339,587.896226415094">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,297.698113207547" />
+                  <mssgle:LineSegment
+                    End="172.226415094339,297.698113207547" />
+                  <mssgle:LineSegment
+                    End="172.226415094339,587.896226415094" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="536.179245283018,1106.6320754717">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-125.396226415094,37.7358490566038"
+              Start="0,0"
+              End="-125.396226415094,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.8679245283018" />
+                  <mssgle:LineSegment
+                    End="-125.396226415094,18.8679245283018" />
+                  <mssgle:LineSegment
+                    End="-125.396226415094,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="659.415094339622,941.537735849057">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="132.430817610063,30.9245283018861"
+              Start="0,0"
+              End="132.430817610063,23.4245283018861">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.4276298785212" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.4276298785212"
+                    Point2="0,18.4276298785212"
+                    Point3="4,18.4276298785212" />
+                  <mssgle:LineSegment
+                    End="128.430817610063,18.4276298785212" />
+                  <mssgle:CubicBezierSegment
+                    Point1="128.430817610063,18.4276298785212"
+                    Point2="132.430817610063,18.4276298785212"
+                    Point3="132.430817610063,22.4276298785212" />
+                  <mssgle:LineSegment
+                    End="132.430817610063,23.4245283018861" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="1056.12264150943,702.292452830189">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-189.610062893082,270.169811320754"
+              Start="0,0"
+              End="-189.610062893082,262.669811320754">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,156.991599896614" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,156.991599896614"
+                    Point2="0,160.991599896614"
+                    Point3="-4,160.991599896614" />
+                  <mssgle:LineSegment
+                    End="-185.610062893082,160.991599896614" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-185.610062893082,160.991599896614"
+                    Point2="-189.610062893082,160.991599896614"
+                    Point3="-189.610062893082,164.991599896614" />
+                  <mssgle:LineSegment
+                    End="-189.610062893082,262.669811320754" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 7]"
+          TopLeft="829.179245283018,1016.46226415094">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-255.591194968554,46.2830188679269"
+              Start="0,0"
+              End="-255.591194968554,38.7830188679269">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5796071336277" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.5796071336277"
+                    Point2="0,27.5796071336277"
+                    Point3="-4,27.5796071336277" />
+                  <mssgle:LineSegment
+                    End="-251.591194968554,27.5796071336277" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-251.591194968554,27.5796071336277"
+                    Point2="-255.591194968554,27.5796071336277"
+                    Point3="-255.591194968554,31.5796071336277" />
+                  <mssgle:LineSegment
+                    End="-255.591194968554,38.7830188679269" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 8]"
+          TopLeft="426.556603773584,162.594339622642">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="629.396226415094,53.6981132075472"
+              Start="0,0"
+              End="629.396226415094,46.1981132075472">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.433962264151" />
+                  <mssgle:LineSegment
+                    End="629.396226415094,13.433962264151" />
+                  <mssgle:LineSegment
+                    End="629.396226415094,46.1981132075472" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="306.698113207547,18.433962264151,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="SQL Audit on PreExecute:&#xA;Inserts Audit row in PackageExecutionLog before&#xA;Execution"
+          ParentId="Package"
+          Size="335,65"
+          Id="80b1ad71-25d4-4812-8690-50f73ae1c24a"
+          TopLeft="5.5,14.2547169811321">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Running the TP snapshot now &#xA;requires specific action once financials&#xA;have been signed off"
+          ParentId="Package"
+          Size="226,65"
+          Id="4f6ba898-b7eb-4b83-afcd-bd3c23ee2213"
+          TopLeft="1221.34905660377,111.462264150943">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="SQL Audit on PostExecute:&#xA;Updates Audit row in PackageExecutionLog after&#xA;Successful Execution"
+          ParentId="Package"
+          Size="323,65"
+          Id="246f9926-7f39-47d8-8542-f161ccfdcf51"
+          TopLeft="802.405660377359,1131.31132075472">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="167.698113207548,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SQL Audit on Error"
+          TopLeft="5.5,7.5" />
+        <AnnotationLayout
+          Text="SQL Audit on Error:&#xA;Updates PackageExecutionLog on Error"
+          ParentId="Package.EventHandlers[OnError]"
+          Size="226.415094339623,NaN"
+          Id="b8199c36-b6e1-447d-bbcb-e1c816e18857"
+          TopLeft="189.688679245283,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

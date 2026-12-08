@@ -1,0 +1,830 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/20/2012 4:45:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SHAID"
+  DTS:CreatorName="STREEBO\shahid.khan"
+  DTS:DTSID="{3678BA57-DBC0-4882-B047-036124C6215C}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3257.3"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="StgNumInstallments"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="65"
+  DTS:VersionGUID="{B8799BF4-044D-4336-A7EC-7EA701575757}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{7FE3E79D-06CE-4B29-8F70-C8947270F3D6}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=ETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Genius]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{85042E21-F0EC-458A-A1A6-0A621B41D262}"
+      DTS:ObjectName="Genius">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-UAT;Initial Catalog=SRC_GENIUS_DB;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{EBB150F1-1600-44EC-A1E8-88117C7D53EF}"
+      DTS:ObjectName="Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=EDW_Staging;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsConfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{08952127-6F86-4724-BD6B-80E25A926CA3}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;GeniusConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{A3C3D2E6-9972-4C54-89AF-828FD8B5770E}"
+      DTS:ObjectName="GeniusConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;StagingConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{30D7F747-8AC5-4524-BDF9-C87A4EA15E79}"
+      DTS:ObjectName="StagingConn" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{ACBD46EE-B27C-4FE6-A89B-43B1D826FED0}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CURRENT_DATETIME">
+      <DTS:VariableValue
+        DTS:DataType="7">4/8/2020 1:33:54 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B9D580B6-05A4-422A-B440-F62E0B09E5A0}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RETURN_VALUE">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0EB6A93F-22CA-424E-AD65-C0B5566DF79F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ROW_COUNT">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SeqcStgNumInstallments"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{79A88AF9-69BC-49EF-80A4-B7A796F0E594}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SeqcStgNumInstallments">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SeqcStgNumInstallments\DftStgNumInstallments"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{AF93DCDB-A663-4CEB-9569-F9151328A0FC}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DftStgNumInstallments"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\CntSourceRowCount"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts the rows in a dataset."
+                  name="CntSourceRowCount">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::ROW_COUNT</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\CntSourceRowCount.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\CntSourceRowCount.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\SeqcStgNumInstallments\DftStgNumInstallments\CntSourceRowCount.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="DcnvSourceDataConversion"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[NumInstallmentsCode]"
+                          cachedDataType="i4"
+                          cachedName="NumInstallmentsCode"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output].Columns[NumInstallmentsCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Inputs[Data Conversion Input].Columns[NumInstallmentsName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="NumInstallmentsName"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output].Columns[NumInstallmentsName]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[ConvNumInstallmentsCode]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[ConvNumInstallmentsCode]"
+                          name="ConvNumInstallmentsCode"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output].Columns[NumInstallmentsCode]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[ConvNumInstallmentsName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[ConvNumInstallmentsName]"
+                          name="ConvNumInstallmentsName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output].Columns[NumInstallmentsName]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE_dstSTG_CBE_NUMINSTALLMENTS"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[genius].[NUMINSTALLMENTS]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Staging]"
+                      connectionManagerRefId="Package.ConnectionManagers[Staging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Inputs[OLE DB Destination Input].Columns[ConvNumInstallmentsCode]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="ConvNumInstallmentsCode"
+                          externalMetadataColumnId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Inputs[OLE DB Destination Input].ExternalColumns[NumInstallmentsCode]"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[ConvNumInstallmentsCode]" />
+                        <inputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Inputs[OLE DB Destination Input].Columns[ConvNumInstallmentsName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="ConvNumInstallmentsName"
+                          externalMetadataColumnId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Inputs[OLE DB Destination Input].ExternalColumns[NumInstallmentsName]"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Output].Columns[ConvNumInstallmentsName]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Inputs[OLE DB Destination Input].ExternalColumns[NumInstallmentsCode]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="NumInstallmentsCode" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Inputs[OLE DB Destination Input].ExternalColumns[NumInstallmentsName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="NumInstallmentsName" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE_srcZUTRDF00_Terms"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT CONVERT(int, RTRIM(LTRIM("ZUTRDF00_Terms".TRNOIN))) AS NumInstallmentsCode, EDW_Staging.dbo.udfReplaceNullsSpacesAndTrim((CONVERT(VARCHAR,  "ZUTRDF00_Terms".TRNOIN)) + ' Installments', 'Uncoded') NumInstallmentsName FROM "ZUTRDF00_Terms" order by 1;</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Genius]"
+                      connectionManagerRefId="Package.ConnectionManagers[Genius]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output].Columns[NumInstallmentsCode]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output].ExternalColumns[NumInstallmentsCode]"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output].Columns[NumInstallmentsCode]"
+                          name="NumInstallmentsCode"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output].Columns[NumInstallmentsName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output].ExternalColumns[NumInstallmentsName]"
+                          length="50"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output].Columns[NumInstallmentsName]"
+                          name="NumInstallmentsName"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output].ExternalColumns[NumInstallmentsCode]"
+                          dataType="i4"
+                          name="NumInstallmentsCode" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output].ExternalColumns[NumInstallmentsName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="NumInstallmentsName" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Error Output].Columns[NumInstallmentsCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Error Output].Columns[NumInstallmentsCode]"
+                          name="NumInstallmentsCode" />
+                        <outputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Error Output].Columns[NumInstallmentsName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Error Output].Columns[NumInstallmentsName]"
+                          name="NumInstallmentsName" />
+                        <outputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\SeqcStgNumInstallments\DftStgNumInstallments.Paths[Data Conversion Output]"
+                  endId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_dstSTG_CBE_NUMINSTALLMENTS.Inputs[OLE DB Destination Input]"
+                  name="Data Conversion Output"
+                  startId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\SeqcStgNumInstallments\DftStgNumInstallments.Paths[OLE DB Source Output]"
+                  endId="Package\SeqcStgNumInstallments\DftStgNumInstallments\CntSourceRowCount.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\SeqcStgNumInstallments\DftStgNumInstallments\OLE_srcZUTRDF00_Terms.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\SeqcStgNumInstallments\DftStgNumInstallments.Paths[Row Count Output 1]"
+                  endId="Package\SeqcStgNumInstallments\DftStgNumInstallments\DcnvSourceDataConversion.Inputs[Data Conversion Input]"
+                  name="Row Count Output 1"
+                  startId="Package\SeqcStgNumInstallments\DftStgNumInstallments\CntSourceRowCount.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SqlUpdateETLControllerLog"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{62AAB2A4-2AC0-47C9-8BF0-B8B68160BD05}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SqlUpdateETLControllerLog"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7FE3E79D-06CE-4B29-8F70-C8947270F3D6}"
+          SQLTask:SqlStatementSource="DECLARE&#x9;@return_value int&#xA;&#xA;EXEC&#x9;@return_value = [dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = ?,&#xA;&#x9;&#x9;@pn_error_number = NULL,&#xA;&#x9;&#x9;@ps_comment = NULL,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#x9;&#x9;&#xA;SELECT&#x9;? = @return_value&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::ROW_COUNT"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::RETURN_VALUE"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{6133E458-09CB-454F-890E-DE377C79CAE7}"
+      DTS:From="Package\SeqcStgNumInstallments"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SqlUpdateETLControllerLog" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{E9093C98-C710-42B6-9D48-F4816ACF220A}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{305E1F9F-56C7-479A-ACDF-2C5FB669A2C3}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="SUBSTRING( @[System::ErrorDescription], 1, 255 ) "
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="ERROR_DESCRIPTION">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{19F15482-1DDA-4150-A91F-8FD443A12162}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{42FBB812-1C55-422F-936B-D1EEAAA5B4C4}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SqlInsertErrorLog"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{7FE3E79D-06CE-4B29-8F70-C8947270F3D6}"
+              SQLTask:SqlStatementSource="EXEC&#x9;[dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = NULL,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = NULL,&#xA;&#x9;&#x9;@pn_error_number = ?,&#xA;&#x9;&#x9;@ps_comment = ?,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#xA;EXEC&#x9;[dbo].[insert_error_log]&#xA;&#x9;&#x9;@called_from_catch_block = 0,&#xA;&#x9;&#x9;@process_name = ?,&#xA;&#x9;&#x9;@object_name =  ?,&#xA;&#x9;&#x9;@user_message = ?,&#xA;&#x9;&#x9;@SQLErrorNumber = ?,&#xA;&#x9;&#x9;@SQLErrorProcedure = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::StartTime"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ERROR_DESCRIPTION"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="248,44"
+          Id="Package\SeqcStgNumInstallments\DftStgNumInstallments"
+          TopLeft="25.7735849056604,38.6603773584906" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="298,142"
+          Size="298,186"
+          Id="Package\SeqcStgNumInstallments"
+          TopLeft="314.783018867925,8.29245283018869" />
+        <NodeLayout
+          Size="236,44"
+          Id="Package\SqlUpdateETLControllerLog"
+          TopLeft="346.216981132075,259.349056603774" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="463.839622641509,194.518867924528">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.150943396226424,64.8301886792453"
+              Start="0,0"
+              End="0.150943396226424,57.3301886792453">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.4150943396226" />
+                  <mssgle:LineSegment
+                    End="0.150943396226424,32.4150943396226" />
+                  <mssgle:LineSegment
+                    End="0.150943396226424,57.3301886792453" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Job: Data Flow Package to load the &#xD;&#xA;STG_CBE_NUMINSTALLMENTS&#xD;&#xA;Created: 05/03/2012&#xD;&#xA;Created by: M. Shahid Khan /  Streebo Inc."
+          ParentId="Package"
+          Size="226,92"
+          Id="71cd7172-c285-47cf-9b58-dcf8db981c1a"
+          TopLeft="5.5,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Modification:&#xD;&#xA;&#x9;Description:&#x9;Configuration Standarization&#xD;&#xA;&#x9;Modified on:&#x9;10-31-2012&#xD;&#xA;&#x9;Modified By:&#x9;M. Shahid Khan / Streebo Inc."
+          ParentId="Package"
+          Size="290,105"
+          Id="208e67c2-75a3-4cfe-a510-abcd76832325"
+          TopLeft="9.68867924528303,75.4245283018868">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="228.603773584906,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

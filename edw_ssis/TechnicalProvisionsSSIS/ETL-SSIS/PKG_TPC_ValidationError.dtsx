@@ -1,0 +1,1842 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CheckpointFileName="c:\CHK_PKG_TPC_ValidationError.xml"
+  DTS:CreationDate="2/28/2013"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWLNPWKS113"
+  DTS:CreatorName="AWACGBL\admin-mahill"
+  DTS:DelayValidation="True"
+  DTS:DTSID="{E5F02894-ECBB-42B6-A722-E15BD18C7F34}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.68"
+  DTS:LocaleID="1033"
+  DTS:MaxErrorCount="2"
+  DTS:ObjectName="PKG_TPC_ValidationError"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="1373"
+  DTS:VersionGUID="{398D21AB-26DD-496B-9B5F-374AB0B8943C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AWAC_SMTP]"
+      DTS:CreationName="SMTP"
+      DTS:Description="SMTP Server"
+      DTS:DTSID="{8e4ae3ad-01c2-4364-8c0d-180b1a2f4e9a}"
+      DTS:ObjectName="AWAC_SMTP">
+      <DTS:ObjectData>
+        <SmtpConnectionManager
+          ConnectionString="SmtpServer=ussmtp.awacgbl.com;UseWindowsAuthentication=True;EnableSsl=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=ETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ValidationErrorOutput]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{2AFD2FAA-6AAB-4BF5-8581-2F2767388487}"
+      DTS:ObjectName="ValidationErrorOutput">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::vsValidationErrorOutputFilePath] </DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="2057"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="D:\ETL Files - UAT\Received\Technical Provisions\ValidationErrorOutput.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="package"
+              DTS:DTSID="{4626BC5B-DCCC-4CDC-87E7-B8F5C333FBBD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="source"
+              DTS:DTSID="{3B628FB3-CBAA-46FD-9260-DCADF4C200D9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="identifying_value"
+              DTS:DTSID="{1FDB2FF1-EF7F-4A28-ADBA-753AB60DC60E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="invalid_value"
+              DTS:DTSID="{0B131E7F-9704-4A4C-896A-8A4F5E4DFE4F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="log_id"
+              DTS:DTSID="{9DFD8E39-D441-406F-B844-3C829BEBB54A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="execution_time"
+              DTS:DTSID="{BDED33EF-F259-42F4-875A-BA1F058F1975}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="error_code"
+              DTS:DTSID="{2F0A7FDC-4BF7-4354-92AE-7E5151B43D2E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="error_column"
+              DTS:DTSID="{17CA01CF-9739-4283-A5E4-61BDC19AC8B9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="255"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="error_description"
+              DTS:DTSID="{1B75646A-F98C-40B0-9C42-F9184EE3E259}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="validation_error_id"
+              DTS:DTSID="{203ABF99-C658-4EAA-A5BB-D6CD7033D1BC}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsconfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{424FEDE8-69CC-4E1D-B78B-5A3C39477DFE}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vnLogID"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnParentLogID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{8DE6921F-7736-46C5-A820-AE1E1B0CBC5A}"
+      DTS:ObjectName="vnParentLogID" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vdtLogicalDate"
+      DTS:ConfigurationVariable="\Package.Variables[User::vdtLogicalDate].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{EF198741-7477-449B-8B1D-344F63F9D93C}"
+      DTS:ObjectName="vdtLogicalDate" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vnETLLoadID"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnETLLoadID].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{C6F1AEE9-DB03-4519-A6AE-4AC0B159AF62}"
+      DTS:ObjectName="vnETLLoadID" />
+    <DTS:Configuration
+      DTS:ConfigurationString="vnProcessPeriod"
+      DTS:ConfigurationVariable="\Package.Variables[User::vnProcessPeriod].Properties[Value]"
+      DTS:CreationName=""
+      DTS:DTSID="{3B17FA5F-7049-4863-8EEE-60EDAA29E346}"
+      DTS:ObjectName="vnProcessPeriod" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;AWAC_SMTP&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{E40AB15D-5546-45FB-A566-5283932F5DA8}"
+      DTS:ObjectName="AWAC_SMTP" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;DM_Datastan_EDWAlertEmails&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{3EBB7311-B14A-4416-BF41-4264C9887AD1}"
+      DTS:ObjectName="EDWAlertsTo" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;DM_Datastan_FromEmail&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{90C61D8E-0F83-4BA3-8D86-546FCDCE0002}"
+      DTS:ObjectName="AlertEmailsFrom" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;TechnicalProvisionsFileDrop&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{C4DCDF22-CC34-42EB-9E01-75681FB502F3}"
+      DTS:ObjectName="vsTechnicalProvisionsFileDrop" />
+  </DTS:Configurations>
+  <DTS:LogProviders>
+    <DTS:LogProvider
+      DTS:ConfigString="ETL"
+      DTS:CreationName="Microsoft.LogProviderSQLServer"
+      DTS:Description="Writes log entries for events to a SQL Server database"
+      DTS:DTSID="{D089F423-A9E7-4615-BEC9-67B37FFAD4B5}"
+      DTS:ObjectName="SSIS log provider for SQL Server">
+      <DTS:ObjectData>
+        <InnerObject />
+      </DTS:ObjectData>
+    </DTS:LogProvider>
+  </DTS:LogProviders>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2F23D551-DE64-4D48-95D3-83020B59C34E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vdtLogicalDate">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DC8F7268-1C62-4ADC-9FB8-F066E7741064}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnETLLoadID">
+      <DTS:VariableValue
+        DTS:DataType="3">2189</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D2D39E45-B152-455A-90BA-B58FCA18F2F1}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnExecutionStatus">
+      <DTS:VariableValue
+        DTS:DataType="2">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{08CD3DE5-FE3F-427F-B508-D103880F6968}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnFLCCounter">
+      <DTS:VariableValue
+        DTS:DataType="3">1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{99B2E137-3FCE-4C6F-914A-55A62D2C19A9}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{339B0961-44CC-4A76-8EE4-D417B2CBAC50}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnPackageProcessID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A923860D-CF8D-41EE-ABC7-3A188F4A1372}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnParentLogID">
+      <DTS:VariableValue
+        DTS:DataType="3">2186</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1E81DACD-9205-4BEA-AD75-632ED9187138}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnProcessErrorCode">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5A46DE33-EDDC-4273-AC3F-1626C6DC34B4}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnProcessingGroup">
+      <DTS:VariableValue
+        DTS:DataType="2">1</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{780881E3-FBC3-4477-AF81-5B23C00D9F17}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vnValidationErrorCount">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D2F4A6E2-DB83-4987-ACB7-9FF6079FBA56}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="vobjProcess">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5C08B335-87C1-4F2E-89C8-C98AA9D354C7}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAlertEmailMessage">
+      <DTS:VariableValue
+        DTS:DataType="8">test</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{ED286076-3342-4F73-8CC2-4AADAE311E6E}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAlertEmailSubject">
+      <DTS:VariableValue
+        DTS:DataType="8">test</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{360EA8B2-7E2A-493D-BB1C-4929B1FD4BB8}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAlertMessageEmailFrom">
+      <DTS:VariableValue
+        DTS:DataType="8">AWACGBL_EDW@awac.com</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{68BDA780-1C2F-4897-9315-D70B8B49A663}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsAlertMessageEmailTo">
+      <DTS:VariableValue
+        DTS:DataType="8">vikram.bade@awac.com</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{53A10B73-B5D6-47D0-87C4-35C114307DEA}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsCheckpointFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">c:</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{86B9120A-99B5-440D-92E3-AE3FA96E128A}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[System::PackageName] + &quot; &quot; +  (DT_STR, 6, 1252) @[User::vnParentLogID]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsExecutionDescription">
+      <DTS:VariableValue
+        DTS:DataType="8">PKG_TPC_ValidationError 2186</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D6C87F02-E60C-4E52-97B1-4ACDB10039A1}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsProcessArguments">
+      <DTS:VariableValue
+        DTS:DataType="8">/C c:\ETL\ETL_Data_Cleanup\__DeleteResultCheckerFiles.cmd</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A6B0E196-6812-41AB-BF26-F0B5F3EEE47A}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsProcessExecutable">
+      <DTS:VariableValue
+        DTS:DataType="8">c:\windows\system32\cmd.exe</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{90391893-4786-4B9F-B017-419AE0F60733}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsRunDate">
+      <DTS:VariableValue
+        DTS:DataType="7">3/13/2020 10:34:40 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{244FCC27-DE06-46CD-AC74-DDF7EADF6E28}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsTechnicalProvisionsFileDrop">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\ETL Files - UAT\Received\Technical Provisions</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BA022163-03D2-4254-B462-E76FB439B2E2}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::vsTechnicalProvisionsFileDrop] + &quot;\\ValidationErrorOutput.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="vsValidationErrorOutputFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\ETL Files - UAT\Received\Technical Provisions\ValidationErrorOutput.csv</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:LoggingOptions
+    DTS:FilterKind="0"
+    DTS:LoggingMode="1">
+    <DTS:Property
+      DTS:DataType="8"
+      DTS:Name="EventFilter">5,7,OnError,13,OnInformation,13,OnPostExecute,12,OnPreExecute,9,OnWarning</DTS:Property>
+    <DTS:Property
+      DTS:EventName="Diagnostic"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnError"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnExecStatusChanged"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnInformation"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePostEndOfRowset"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePostPrimeOutput"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePreEndOfRowset"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelinePrePrimeOutput"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPipelineRowsSent"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPostExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPostValidate"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPreExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPreValidate"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnProgress"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnQueryCancel"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnTaskFailed"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnVariableValueChanged"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnWarning"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:SelectedLogProviders>
+      <DTS:SelectedLogProvider
+        DTS:InstanceID="{D089F423-A9E7-4615-BEC9-67B37FFAD4B5}" />
+    </DTS:SelectedLogProviders>
+  </DTS:LoggingOptions>
+  <DTS:PropertyExpression
+    DTS:Name="CheckpointFileName">@[User::vsCheckpointFilePath] + "\\CHK_" +  @[System::PackageName] + ".xml"</DTS:PropertyExpression>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SEQ Report Validation Errors"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{D94CE407-9E7D-4ADA-8DA0-0CA877AABD08}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ Report Validation Errors">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{1727A950-7DE8-4510-95B0-D5A2E103F859}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT Create Validation Error report"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error"
+                  componentClassID="Microsoft.FlatFileDestination"
+                  contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Flat File Destination"
+                  localeId="2057"
+                  name="FF_DEST Validation Error"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Specifies whether the data will overwrite or append to the destination file."
+                      name="Overwrite">true</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the text to write to the destination file before any data is written."
+                      expressionType="Notify"
+                      name="Header" />
+                    <property
+                      dataType="System.Boolean"
+                      description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                      name="EscapeQualifier">false</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Connections[FlatFileConnection]"
+                      connectionManagerID="Package.ConnectionManagers[ValidationErrorOutput]"
+                      connectionManagerRefId="Package.ConnectionManagers[ValidationErrorOutput]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input]"
+                      hasSideEffects="true"
+                      name="Flat File Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].Columns[package]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="package"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[package]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[package]" />
+                        <inputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].Columns[source]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="source"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[source]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[source]" />
+                        <inputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].Columns[identifying_value]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="identifying_value"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[identifying_value]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[identifying_value]" />
+                        <inputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].Columns[invalid_value]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="invalid_value"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[invalid_value]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[invalid_value]" />
+                        <inputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].Columns[log_id]"
+                          cachedDataType="i4"
+                          cachedName="log_id"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[log_id]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[log_id]" />
+                        <inputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].Columns[execution_time]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="execution_time"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[execution_time]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[execution_time]" />
+                        <inputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].Columns[error_code]"
+                          cachedDataType="i4"
+                          cachedName="error_code"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[error_code]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[error_code]" />
+                        <inputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].Columns[error_column]"
+                          cachedDataType="i4"
+                          cachedName="error_column"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[error_column]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[error_column]" />
+                        <inputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].Columns[error_description]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="error_description"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[error_description]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[error_description]" />
+                        <inputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].Columns[validation_error_id]"
+                          cachedDataType="i4"
+                          cachedName="validation_error_id"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[validation_error_id]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[validation_error_id]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[package]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="package" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[source]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="source" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[identifying_value]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="identifying_value" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[invalid_value]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="invalid_value" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[log_id]"
+                          dataType="i4"
+                          name="log_id" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[execution_time]"
+                          dataType="dbTimeStamp"
+                          name="execution_time" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[error_code]"
+                          dataType="i4"
+                          name="error_code" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[error_column]"
+                          dataType="i4"
+                          name="error_column" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[error_description]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="error_description" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input].ExternalColumns[validation_error_id]"
+                          dataType="i4"
+                          name="validation_error_id" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                </component>
+                <component
+                  refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE_SRC Validation Error"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [package]
+      ,[source]
+      ,[identifying_value]
+      ,[invalid_value]
+      ,[log_id]
+      ,[execution_time]
+      ,[error_code]
+      ,[error_column]
+      ,[error_description]
+      ,[validation_error_id]
+  FROM [audit].[validation_error] ve
+ JOIN [audit].[PackageExecutionLog] pel ON ve.log_id = pel.LogID
+ WHERE ParentLogID = ?
+ORDER BY [log_id]</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping">"Parameter0",{A923860D-CF8D-41EE-ABC7-3A188F4A1372};</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[ETL]"
+                      connectionManagerRefId="Package.ConnectionManagers[ETL]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[package]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[package]"
+                          length="255"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[package]"
+                          name="package"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[source]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[source]"
+                          length="255"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[source]"
+                          name="source"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[identifying_value]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[identifying_value]"
+                          length="255"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[identifying_value]"
+                          name="identifying_value"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[invalid_value]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[invalid_value]"
+                          length="255"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[invalid_value]"
+                          name="invalid_value"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[log_id]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[log_id]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[log_id]"
+                          name="log_id"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[execution_time]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[execution_time]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[execution_time]"
+                          name="execution_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[error_code]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[error_code]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[error_code]"
+                          name="error_code"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[error_column]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[error_column]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[error_column]"
+                          name="error_column"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[error_description]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[error_description]"
+                          length="255"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[error_description]"
+                          name="error_description"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[validation_error_id]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[validation_error_id]"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].Columns[validation_error_id]"
+                          name="validation_error_id"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[package]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="package" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[source]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="source" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[identifying_value]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="identifying_value" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[invalid_value]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="invalid_value" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[log_id]"
+                          dataType="i4"
+                          name="log_id" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[execution_time]"
+                          dataType="dbTimeStamp"
+                          name="execution_time" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[error_code]"
+                          dataType="i4"
+                          name="error_code" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[error_column]"
+                          dataType="i4"
+                          name="error_column" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[error_description]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="error_description" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output].ExternalColumns[validation_error_id]"
+                          dataType="i4"
+                          name="validation_error_id" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[package]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[package]"
+                          name="package" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[source]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[source]"
+                          name="source" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[identifying_value]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[identifying_value]"
+                          name="identifying_value" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[invalid_value]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[invalid_value]"
+                          name="invalid_value" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[log_id]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[log_id]"
+                          name="log_id" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[execution_time]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[execution_time]"
+                          name="execution_time" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[error_code]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[error_code]"
+                          name="error_code" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[error_column]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[error_column]"
+                          name="error_column" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[error_description]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[error_description]"
+                          name="error_description" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[validation_error_id]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[validation_error_id]"
+                          name="validation_error_id" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\SEQ Report Validation Errors\DFT Create Validation Error report.Paths[OLE DB Source Output]"
+                  endId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\FF_DEST Validation Error.Inputs[Flat File Destination Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\SEQ Report Validation Errors\DFT Create Validation Error report\OLE_SRC Validation Error.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Report Validation Errors\FST Delete Previous Error Log"
+          DTS:CreationName="Microsoft.FileSystemTask"
+          DTS:Description="Since moving error log to UNC location SSIS is unhappy overwriting the file"
+          DTS:DTSID="{1CED2F1B-CC91-4926-B8BE-2097D1567FBC}"
+          DTS:ExecutableType="Microsoft.FileSystemTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="FST Delete Previous Error Log"
+          DTS:TaskContact="File System Task;Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <FileSystemData
+              TaskOperationType="DeleteFile"
+              TaskSourcePath="User::vsValidationErrorOutputFilePath"
+              TaskIsSourceVariable="True"
+              TaskDestinationPath="ValidationErrorOutput" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Report Validation Errors.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{55AFC179-A5A4-4260-B4C7-3D3E269F15DC}"
+          DTS:From="Package\SEQ Report Validation Errors\FST Delete Previous Error Log"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\SEQ Report Validation Errors\DFT Create Validation Error report" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PostExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2d61b0a7-511d-47e1-a596-a68bd928f314}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PostExecute"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnEnd @logID = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="@LogID"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit on PreExecute"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Creates the initial log entry in the primary execution log table"
+      DTS:DTSID="{9172363e-7b1a-43c0-8807-21549ab0f1b8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit on PreExecute"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+          SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnBegin ?, ?, ?, ?, ?, ?, ?, ?, ?, ? output" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vnParentLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::vsExecutionDescription"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="System::PackageID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="System::MachineName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="System::ExecutionInstanceGUID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="6"
+            SQLTask:DtsVariableName="User::vdtLogicalDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="7"
+            SQLTask:DtsVariableName="System::UserName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="8"
+            SQLTask:DtsVariableName="User::vnETLLoadID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="9"
+            SQLTask:DtsVariableName="User::vnLogID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Count validation errors"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="SQL Count validation errors"
+      DTS:DTSID="{8220D0F9-267E-4575-97D7-767F7E0976FD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Count validation errors"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+          SQLTask:SqlStatementSource="SELECT COUNT(1) validation_erorr_count&#xA;  FROM [audit].[validation_error] ve&#xA; JOIN [audit].[PackageExecutionLog] pel ON ve.log_id = pel.LogID&#xA; WHERE ParentLogID = ?"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="validation_erorr_count"
+            SQLTask:DtsVariableName="User::vnValidationErrorCount" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::vnParentLogID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{CBB44705-BE71-475D-9EB8-ABE4421F6ABC}"
+      DTS:From="Package\SQL Audit on PreExecute"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL Count validation errors" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{38A8D1C2-B119-4F9A-A2F5-2D3275CBFAA4}"
+      DTS:From="Package\SEQ Report Validation Errors"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL Audit on PostExecute"
+      DTS:Value="2" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{463D5A0E-C67F-405F-B6B0-9F8E8B777F0D}"
+      DTS:EvalOp="3"
+      DTS:Expression="@vnValidationErrorCount != 0"
+      DTS:From="Package\SQL Count validation errors"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\SEQ Report Validation Errors" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{420A2E14-78EC-4AF5-A328-F745A07FAC39}"
+      DTS:EvalOp="3"
+      DTS:Expression="@vnValidationErrorCount == 0"
+      DTS:From="Package\SQL Count validation errors"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\SQL Audit on PostExecute" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{2115CF11-F8E4-4BBA-9D12-14EA1F73CA63}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{604DCB6E-F4F5-4B13-B19C-1BD6C5F704A0}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Audit on Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Logs the error that has occured"
+          DTS:DTSID="{60df4136-15d5-423f-b1cb-de14017881d6}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:FailPackageOnFailure="True"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Audit on Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{9A8B56E0-6CCF-4760-BDB4-2CF91F2B1E8B}"
+              SQLTask:SqlStatementSource="dbo.usp_SSIS_Event_Package_OnError @logID = ?, @message = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@LogID"
+                SQLTask:DtsVariableName="User::vnLogID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="@message"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnPostExecute]"
+      DTS:CreationName="OnPostExecute"
+      DTS:DTSID="{366D87B2-EB69-4169-A04F-859FA0BE4791}"
+      DTS:EventID="0"
+      DTS:EventName="OnPostExecute"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{D266F992-4CF8-4688-BB4D-D7AF8AE38215}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables />
+    </DTS:EventHandler>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnPreExecute]"
+      DTS:CreationName="OnPreExecute"
+      DTS:DTSID="{BDF936B3-46C5-445B-9B15-BB25608448F3}"
+      DTS:EventID="0"
+      DTS:EventName="OnPreExecute"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{818E2BD7-470F-43D5-A5EF-A2C01C50B189}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables />
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SEQ Report Validation Errors\DFT Create Validation Error report"
+          TopLeft="78.6792452830186,94.5471698113208" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SEQ Report Validation Errors\FST Delete Previous Error Log"
+          TopLeft="78.8301886792451,20.3207547169811" />
+        <EdgeLayout
+          Id="Package\SEQ Report Validation Errors.PrecedenceConstraints[Constraint]"
+          TopLeft="146.490566037736,64.2075471698113">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-0.150943396226467,30.3396226415094"
+              Start="0,0"
+              End="-0.150943396226467,22.8396226415094">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.1698113207547" />
+                  <mssgle:LineSegment
+                    End="-0.150943396226467,15.1698113207547" />
+                  <mssgle:LineSegment
+                    End="-0.150943396226467,22.8396226415094" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43.283018867924525"
+          IsExpanded="True"
+          PanelSize="299,180"
+          Size="299,224"
+          Id="Package\SEQ Report Validation Errors"
+          TopLeft="23.7641509433961,176.254716981132" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\SQL Audit on PostExecute"
+          TopLeft="501.38679245283,163.198113207547" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SQL Audit on PreExecute"
+          TopLeft="105.537735849057,5.5" />
+        <NodeLayout
+          Size="135,44"
+          Id="Package\SQL Count validation errors"
+          TopLeft="105.537735849057,75.311320754717" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="322.518867924528,288.028301886792">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="178.867924528302,-102.867924528302"
+              Start="0,0"
+              End="171.367924528302,-102.867924528302">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="89.433962264151,0" />
+                  <mssgle:LineSegment
+                    End="89.433962264151,-102.867924528302" />
+                  <mssgle:LineSegment
+                    End="171.367924528302,-102.867924528302" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="64.129509139151,5,50.60890625,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="152.443396226415,119.198113207547">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="20.6792452830196,57.0566037735849"
+              Start="0,0"
+              End="20.6792452830196,49.5566037735849">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.7924528301887" />
+                  <mssgle:LineSegment
+                    End="20.6792452830196,42.7924528301887" />
+                  <mssgle:LineSegment
+                    End="20.6792452830196,49.5566037735849" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="2.33962264150978,47.7924528301887,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="193.952830188679,119.198113207547">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="375.320754716981,44"
+              Start="0,0"
+              End="375.320754716981,36.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22" />
+                  <mssgle:LineSegment
+                    End="375.320754716981,22" />
+                  <mssgle:LineSegment
+                    End="375.320754716981,36.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="179.660377358491,27,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="173.198113207547,49.3867924528302">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,25.9245283018868"
+              Start="0,0"
+              End="0,18.4245283018868">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.4245283018868" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="SQL Audit on PreExecute:&#xD;&#xA;Inserts Audit row in PackageExecutionLog before&#xD;&#xA;Execution"
+          ParentId="Package"
+          Size="335,65"
+          Id="f9ea7025-a339-4c75-81e7-a9c9d25ae161"
+          TopLeft="5.5,18.7452830188679">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="SQL Audit on PostExecute:&#xD;&#xA;Updates Audit row in PackageExecutionLog after&#xD;&#xA;Successful Execution"
+          ParentId="Package"
+          Size="323,65"
+          Id="4bfc2ec9-4946-4599-b29a-e5fddbaa8e05"
+          TopLeft="647.424528301887,164.330188679245">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="It is not a critical failure if the file cannot be written&#xD;&#xA;It may be that another user has it open"
+          ParentId="Package"
+          Size="303,51"
+          Id="31ddf101-87ef-41c7-8960-80008ce045f7"
+          TopLeft="477.349056603774,289.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="167.698113207548,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SQL Audit on Error"
+          TopLeft="5.5,7.5" />
+        <AnnotationLayout
+          Text="SQL Audit on Error:&#xD;&#xA;Updates PackageExecutionLog on Error"
+          ParentId="Package.EventHandlers[OnError]"
+          Size="226.415094339623,NaN"
+          Id="42eaa1eb-d673-4761-84be-56ac26ddc434"
+          TopLeft="189.688679245283,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

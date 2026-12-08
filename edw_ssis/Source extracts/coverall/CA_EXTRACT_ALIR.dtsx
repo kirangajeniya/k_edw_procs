@@ -1,0 +1,452 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/8/2014 5:40:15 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWNYDDWSIS01"
+  DTS:CreatorName="AWACGBL\admin-kebroderick"
+  DTS:DelayValidation="True"
+  DTS:DTSID="{93E8CC17-423B-4994-81A5-B1FA32EF671E}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3002.113"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="CA_EXTRACT_ALIR"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="285"
+  DTS:VersionGUID="{266DF7FA-8889-4A11-AF0A-8CACB2F073A0}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[AW_SRC]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{B91D6320-C806-4734-880D-B0335B026AED}"
+      DTS:ObjectName="AW_SRC">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-UAT;Initial Catalog=AW_SRC;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Conn_Config]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{27F15DBF-F6DB-449A-BBC6-96CC6B28C054}"
+      DTS:ObjectName="Conn_Config">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=dw-uat;Initial Catalog=ETL;Provider=SQLNCLI11;Integrated Security=SSPI;Application Name=SSIS-CoverALL_CV_ALIR_Load_and_Export-{27F15DBF-F6DB-449A-BBC6-96CC6B28C054}dw-dev.ETL;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Conn_CoverAll]"
+      DTS:CreationName="MSORA"
+      DTS:DTSID="{09C14765-95AB-424A-86FF-C661CA70784B}"
+      DTS:ObjectName="Conn_CoverAll">
+      <DTS:ObjectData>
+        <OracleXMLPackage>
+          <OraConnectionString>SERVER=CA_PRDHA;USERNAME=coverall_extract;ORACLEHOME=;ORACLEHOME64=;WINAUTH=0</OraConnectionString>
+          <OraRetain>False</OraRetain>
+          <OraInitialCatalog></OraInitialCatalog>
+          <OraServerName>CA_PRDHA</OraServerName>
+          <OraUserName>coverall_extract</OraUserName>
+          <OraOracleHome></OraOracleHome>
+          <OraOracleHome64></OraOracleHome64>
+          <OraWinAuthentication>False</OraWinAuthentication>
+          <OraEnableDetailedTracing>False</OraEnableDetailedTracing>
+          <OraPassword
+            Sensitive="1"></OraPassword>
+        </OracleXMLPackage>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CV_ALIR]"
+      DTS:CreationName="FLATFILE"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{F75E6F2F-8807-42AD-B7A4-6D67DEB1C609}"
+      DTS:ObjectName="CV_ALIR">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::varCoverallAlirDropDirectory] + "\\CVGVER." + (DT_STR,4,1252)DATEPART( "yyyy" , DATEADD("dd", -1, getdate()) ) +
+RIGHT("0" + (DT_STR,4,1252)DATEPART( "mm" , DATEADD("dd", -1, getdate())  ), 2) +
+RIGHT("0" + (DT_STR,4,1252)DATEPART( "dd" , DATEADD("dd", -1, getdate())  ), 2) + ".0101.txt"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="\\awacgbl\awac\NewJersey\CoverAll\UAT\ALIR\CVGVER.20250430.0101.txt">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="4000"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CV_ALIR"
+              DTS:DTSID="{63A97239-EF85-4E76-A507-9D90036CEE17}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="dw_server"
+      DTS:ConfigurationType="2"
+      DTS:ConfigurationVariable="\Package.Connections[Conn_Config].Properties[ServerName]"
+      DTS:CreationName=""
+      DTS:DTSID="{F83A665B-4AF5-442B-B602-49B3DDC304AD}"
+      DTS:ObjectName="Config_Conn_Config" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;Conn_Config&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;AwSrcConn_KAL&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{9A43FC1D-3741-46E4-BE4B-6BAECCD0B2CF}"
+      DTS:ObjectName="Config_Conn_Src" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;Conn_Config&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;Conn_CoverAll&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{93D2DCC2-0EA3-4BE2-B54E-6CEEE489CDEB}"
+      DTS:ObjectName="Config_Conn_CoverAll" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;Conn_Config&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;CoverallAlirDropDirectory&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{32EB7D8F-AAA7-48CA-97D7-7C8932D364CE}"
+      DTS:ObjectName="AlirOutputFileConfig" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{32492F9B-41E9-4E84-A9F8-BFCAD651E41F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="varBatchGroupId">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{94C83F99-32A4-48E0-A42A-974D3E887CC7}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="varBatchId">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7E63AA1B-F0AB-4DB4-A6E4-39883F786DDD}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="varCoverallAlirDropDirectory">
+      <DTS:VariableValue
+        DTS:DataType="8">\\awacgbl\awac\NewJersey\CoverAll\UAT\ALIR</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A43236E8-E17E-44D1-8FD7-985349E67C48}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="varRecordCount">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\ALIR"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{B097AC7C-8B91-46DD-9243-45C3CC2DC389}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ALIR">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\ALIR\Execute ca_usp_Load_ALIR_RECORDS"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{74025571-9AAB-4941-83D2-39D50D369D10}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute ca_usp_Load_ALIR_RECORDS"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{B91D6320-C806-4734-880D-B0335B026AED}"
+              SQLTask:SqlStatementSource="EXEC AW_SRC.ca.usp_load_CA_ALIR_RECORDS" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\ALIR\Output CV_ALIR File Data"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{790D2D44-4AE1-4E43-B8A1-C15B67641E3E}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Output CV_ALIR File Data"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\ALIR\Output CV_ALIR File Data\Flat File Destination"
+                  componentClassID="Microsoft.FlatFileDestination"
+                  contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Flat File Destination"
+                  localeId="1033"
+                  name="Flat File Destination">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Specifies whether the data will overwrite or append to the destination file."
+                      name="Overwrite">true</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the text to write to the destination file before any data is written."
+                      expressionType="Notify"
+                      name="Header" />
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\ALIR\Output CV_ALIR File Data\Flat File Destination.Connections[FlatFileConnection]"
+                      connectionManagerID="Package.ConnectionManagers[CV_ALIR]"
+                      connectionManagerRefId="Package.ConnectionManagers[CV_ALIR]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\ALIR\Output CV_ALIR File Data\Flat File Destination.Inputs[Flat File Destination Input]"
+                      hasSideEffects="true"
+                      name="Flat File Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\ALIR\Output CV_ALIR File Data\Flat File Destination.Inputs[Flat File Destination Input].Columns[RECORD_DATA]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="1145"
+                          cachedName="RECORD_DATA"
+                          externalMetadataColumnId="Package\ALIR\Output CV_ALIR File Data\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[CV_ALIR]"
+                          lineageId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[RECORD_DATA]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\ALIR\Output CV_ALIR File Data\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[CV_ALIR]"
+                          dataType="wstr"
+                          length="4000"
+                          name="CV_ALIR" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                </component>
+                <component
+                  refId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE DB Source"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT  RIGHT(REPLICATE('0',9) + CONVERT(VARCHAR(9), ROW_NUMBER() OVER (ORDER BY ENTITY_REFERENCE, VEHICLE_NO, VIN, RECORD_ORDER)), 9) + RECORD_DATA AS RECORD_DATA
+FROM    AW_SRC.ca.CA_ALIR_RECORDS
+WHERE   1 = 1
+        AND CONVERT(VARCHAR(8), INSERT_DATETIME, 112) = CONVERT(VARCHAR(8), GETDATE(), 112)
+        AND FILE_ID = ( SELECT MAX(FILE_ID)
+                         FROM   AW_SRC.ca.CA_ALIR_RECORDS
+                       )</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[AW_SRC]"
+                      connectionManagerRefId="Package.ConnectionManagers[AW_SRC]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[RECORD_DATA]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RECORD_DATA]"
+                          length="1145"
+                          lineageId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Output].Columns[RECORD_DATA]"
+                          name="RECORD_DATA"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RECORD_DATA]"
+                          codePage="1252"
+                          dataType="str"
+                          length="1154"
+                          name="RECORD_DATA" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RECORD_DATA]"
+                          codePage="1252"
+                          dataType="str"
+                          length="1154"
+                          lineageId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RECORD_DATA]"
+                          name="RECORD_DATA" />
+                        <outputColumn
+                          refId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\ALIR\Output CV_ALIR File Data.Paths[OLE DB Source Output]"
+                  endId="Package\ALIR\Output CV_ALIR File Data\Flat File Destination.Inputs[Flat File Destination Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\ALIR\Output CV_ALIR File Data\OLE DB Source.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\ALIR.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{EEF266A0-3A1A-49C0-9CDF-AF8B0D0569BB}"
+          DTS:From="Package\ALIR\Execute ca_usp_Load_ALIR_RECORDS"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\ALIR\Output CV_ALIR File Data" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ALIR\Execute ca_usp_Load_ALIR_RECORDS"
+          TopLeft="7.54716981132077,8.47169811320755" />
+        <NodeLayout
+          Size="136,44"
+          Id="Package\ALIR\Output CV_ALIR File Data"
+          TopLeft="7.54716981132077,90.1320754716981" />
+        <EdgeLayout
+          Id="Package\ALIR.PrecedenceConstraints[Constraint]"
+          TopLeft="75.4339622641509,52.3962264150943">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.7358490566038"
+              Start="0,0"
+              End="0,30.2358490566038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.2358490566038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="151,141"
+          Size="151,185"
+          Id="Package\ALIR"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

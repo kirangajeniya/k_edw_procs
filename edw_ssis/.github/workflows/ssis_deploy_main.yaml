@@ -1,0 +1,16 @@
+name: SSIS Deploy main to UAT
+on:
+  push:
+    branches:
+      - main
+jobs:
+  deploy:
+    name: Deploy main to UAT
+    runs-on: [self-hosted, Windows, X64, organization]
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run script
+        run: ./.ci/actions_scripts/ssis_deploy.ps1 D:\github\edw_ssis_2017\ssis_builds uat main

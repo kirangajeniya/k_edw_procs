@@ -1,0 +1,2379 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="8/29/2023 12:55:14 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWNYPLPTA0552"
+  DTS:CreatorName="AWACGBL\hanawaz"
+  DTS:DTSID="{2F882258-1438-4FA2-BBF0-48143E4AA860}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3002.113"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="01-07-cs-cmobjprops2-extract"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="124"
+  DTS:VersionGUID="{A19FC3EB-2401-4F14-8D0A-55818AA33E16}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="3"
+      DTS:DTSID="{B8FC280C-6161-4427-B5A2-2435133E889C}"
+      DTS:ObjectName="ParentAuditKey">
+      <DTS:Property
+        DTS:DataType="3"
+        DTS:Name="ParameterValue">0</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{86AE8448-B73C-4952-92C6-43665EA57252}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="AuditKey">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DB4D8EC8-EBA2-4CC9-9E1B-D525A8B4F17D}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Package::ParentAuditKey]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ParentAuditKey">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D2E31FDD-A91B-4EFA-971E-0CE56228379E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCount">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1111DF4A-CA63-43DE-9D91-A1C40C0E890E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountError">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{02E58646-F0D1-4D52-B228-7D35D487F9BB}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCountExtract">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{39D2FC41-B620-4FF7-A6EF-D9BFDE56BC3D}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TableIndex">
+      <DTS:VariableValue
+        DTS:DataType="8">PK_CMOBJPROPS2</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8FE00CE1-2DDB-4D28-AF07-6517C41B417C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TableName">
+      <DTS:VariableValue
+        DTS:DataType="8">StageCS.CMOBJPROPS2</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Disable Stage Indexes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{4538CA8C-6529-47F1-9BA1-8A6179C93984}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Disable Stage Indexes"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"alter index ALL on " + @[User::TableName]  + " disable;"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="alter index ALL on StageCS.CMOBJPROPS2 disable;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Rebuild ALL Stage Indexes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{FABC6B01-62D7-4999-9A12-F8D68A90BDEA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Rebuild ALL Stage Indexes"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"alter index ALL on " +  @[User::TableName]  + " rebuild;"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="alter index ALL on StageCS.CMOBJPROPS2 rebuild;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Rebuild Stage PKs"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{13917d17-2eb2-4294-a7b8-267a68cba377}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Rebuild Stage PKs"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"alter index " + @[User::TableIndex]  + " on " + @[User::TableName]  + " rebuild;"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="alter index PK_CMOBJPROPS2 on StageCS.CMOBJPROPS2 rebuild;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit Begin"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F812250C-B1BE-4D6C-B132-B27C3050412E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit Begin"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="INSERT INTO [etl].[DimAudit]&#xA;           (ParentAuditKey&#xA;           ,[TableName]&#xA;           ,[PkgName]&#xA;           ,[PkgGUID]&#xA;           ,[PkgVersionGUID]&#xA;           ,[PkgVersionMajor]&#xA;           ,[PkgVersionMinor]&#xA;           ,[ExecStartDT]&#xA;           ,[ExecStopDT]&#xA;           ,[ExecutionInstanceGUID]&#xA;           ,[ExtractRowCnt]&#xA;           ,[InsertRowCnt]&#xA;           ,[UpdateRowCnt]&#xA;           ,[ErrorRowCnt]&#xA;           ,[TableInitialRowCnt]&#xA;           ,[TableFinalRowCnt]&#xA;           ,[TableMaxDateTime]&#xA;           ,[SuccessfulProcessingInd])&#xA;     VALUES&#xA;           (?&#xA;           ,? &#xA;           ,? &#xA;           ,? &#xA;           ,? &#xA;           ,? &#xA;           ,? &#xA;           ,?&#xA;           ,NULL&#xA;           , ?&#xA;           ,NULL&#xA;           ,0&#xA;           ,0&#xA;           ,NULL&#xA;           ,? &#xA;           ,NULL&#xA;           ,NULL&#xA;           ,'N')&#xA;SELECT AuditKey from [etl].[DimAudit] where TableName = ? and ExecStartDT = ?"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::AuditKey" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::ParentAuditKey"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::TableName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="System::PackageID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="System::VersionGUID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="System::VersionMajor"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="2"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="6"
+            SQLTask:DtsVariableName="System::VersionMinor"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="2"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="7"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="8"
+            SQLTask:DtsVariableName="System::ExecutionInstanceGUID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="72"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="9"
+            SQLTask:DtsVariableName="User::RowCount"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="10"
+            SQLTask:DtsVariableName="User::TableName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="11"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit End"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B85D555C-E620-47E2-A1F8-B66B51E087A4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit End"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="UPDATE [etl].[DimAudit]&#xA;SET ExecStopDT = SYSDATETIME()&#xA;&#x9;, ExtractRowCnt = ?&#xA;&#x9;,TableFinalRowCnt = ?&#xA;&#x9;,ErrorRowCnt = ?&#xA;&#x9;,SuccessfulProcessingInd='Y'&#xA;WHERE AuditKey = ?&#xA;;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::RowCountExtract"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::RowCount"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::RowCountError"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::AuditKey"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Row Count"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{06F4DF24-6156-45FF-8270-92A9A6F1849C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Row Count"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"select count(*) from " +  @[User::TableName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="select count(*) from StageCS.CMOBJPROPS2"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::RowCount" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SRC to Stage"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{DEE87A2D-A5BD-4CB4-B11A-B25CF9FDD0EC}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SRC to Stage"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          autoAdjustBufferSize="true"
+          version="1">
+          <components>
+            <component
+              refId="Package\SRC to Stage\Error CMOBJPROP2"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Error CMOBJPROP2"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">"error"."CMOBJPROPS2"</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SRC to Stage\Error CMOBJPROP2.Connections[OleDbConnection]"
+                  connectionManagerID="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}:invalid"
+                  connectionManagerRefId="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}:invalid"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[CMID]"
+                      cachedDataType="i4"
+                      cachedName="CMID"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[CMID]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[CMID]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[TASKID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="32"
+                      cachedName="TASKID"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[TASKID]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[TASKID]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[STARTDATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="STARTDATE"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[STARTDATE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[STARTDATE]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[ENDDATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ENDDATE"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[ENDDATE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[ENDDATE]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[ENDTYPE]"
+                      cachedDataType="ui1"
+                      cachedName="ENDTYPE"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[ENDTYPE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[ENDTYPE]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[EVERYNPERIODS]"
+                      cachedDataType="i4"
+                      cachedName="EVERYNPERIODS"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[EVERYNPERIODS]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[EVERYNPERIODS]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[DAILYPERIOD]"
+                      cachedDataType="ui1"
+                      cachedName="DAILYPERIOD"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[DAILYPERIOD]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[DAILYPERIOD]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[MONTHLYABSDAY]"
+                      cachedDataType="ui1"
+                      cachedName="MONTHLYABSDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[MONTHLYABSDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[MONTHLYABSDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[MONTHLYRELDAY]"
+                      cachedDataType="ui1"
+                      cachedName="MONTHLYRELDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[MONTHLYRELDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[MONTHLYRELDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[MONTHLYRELWEEK]"
+                      cachedDataType="ui1"
+                      cachedName="MONTHLYRELWEEK"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[MONTHLYRELWEEK]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[MONTHLYRELWEEK]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[TYPE]"
+                      cachedDataType="ui1"
+                      cachedName="TYPE"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[TYPE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[TYPE]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[YEARLYABSDAY]"
+                      cachedDataType="ui1"
+                      cachedName="YEARLYABSDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYABSDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYABSDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[YEARLYABSMONTH]"
+                      cachedDataType="ui1"
+                      cachedName="YEARLYABSMONTH"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYABSMONTH]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYABSMONTH]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[YEARLYRELDAY]"
+                      cachedDataType="ui1"
+                      cachedName="YEARLYRELDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYRELDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYRELDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[YEARLYRELMONTH]"
+                      cachedDataType="ui1"
+                      cachedName="YEARLYRELMONTH"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYRELMONTH]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYRELMONTH]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[YEARLYRELWEEK]"
+                      cachedDataType="ui1"
+                      cachedName="YEARLYRELWEEK"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYRELWEEK]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYRELWEEK]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[ACTIVE]"
+                      cachedDataType="bool"
+                      cachedName="ACTIVE"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[ACTIVE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[ACTIVE]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[WEEKLYMONDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYMONDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYMONDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYMONDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[WEEKLYTUESDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYTUESDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYTUESDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYTUESDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[WEEKLYWEDNESDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYWEDNESDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYWEDNESDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYWEDNESDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[WEEKLYTHURSDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYTHURSDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYTHURSDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYTHURSDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[WEEKLYFRIDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYFRIDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYFRIDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYFRIDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[WEEKLYSATURDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYSATURDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYSATURDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYSATURDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[WEEKLYSUNDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYSUNDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYSUNDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYSUNDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[PRIORITY]"
+                      cachedDataType="i4"
+                      cachedName="PRIORITY"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[PRIORITY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[PRIORITY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[INTRARECURSTART]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="13"
+                      cachedName="INTRARECURSTART"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[INTRARECURSTART]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[INTRARECURSTART]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[INTRARECUREND]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="13"
+                      cachedName="INTRARECUREND"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[INTRARECUREND]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[INTRARECUREND]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[INTRARECURINTERVAL]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="INTRARECURINTERVAL"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[INTRARECURINTERVAL]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[INTRARECURINTERVAL]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[ErrorCode]"
+                      cachedDataType="i4"
+                      cachedName="ErrorCode"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
+                      lineageId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].Columns[ErrorColumn]"
+                      cachedDataType="i4"
+                      cachedName="ErrorColumn"
+                      externalMetadataColumnId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[ErrorColumn]"
+                      lineageId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[CMID]"
+                      dataType="i4"
+                      name="CMID" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[TASKID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="32"
+                      name="TASKID" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[STARTDATE]"
+                      dataType="dbTimeStamp"
+                      name="STARTDATE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[ENDDATE]"
+                      dataType="dbTimeStamp"
+                      name="ENDDATE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[ENDTYPE]"
+                      dataType="ui1"
+                      name="ENDTYPE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[EVERYNPERIODS]"
+                      dataType="i4"
+                      name="EVERYNPERIODS" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[DAILYPERIOD]"
+                      dataType="ui1"
+                      name="DAILYPERIOD" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[MONTHLYABSDAY]"
+                      dataType="ui1"
+                      name="MONTHLYABSDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[MONTHLYRELDAY]"
+                      dataType="ui1"
+                      name="MONTHLYRELDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[MONTHLYRELWEEK]"
+                      dataType="ui1"
+                      name="MONTHLYRELWEEK" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[TYPE]"
+                      dataType="ui1"
+                      name="TYPE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYABSDAY]"
+                      dataType="ui1"
+                      name="YEARLYABSDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYABSMONTH]"
+                      dataType="ui1"
+                      name="YEARLYABSMONTH" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYRELDAY]"
+                      dataType="ui1"
+                      name="YEARLYRELDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYRELMONTH]"
+                      dataType="ui1"
+                      name="YEARLYRELMONTH" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYRELWEEK]"
+                      dataType="ui1"
+                      name="YEARLYRELWEEK" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[ACTIVE]"
+                      dataType="bool"
+                      name="ACTIVE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYMONDAY]"
+                      dataType="bool"
+                      name="WEEKLYMONDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYTUESDAY]"
+                      dataType="bool"
+                      name="WEEKLYTUESDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYWEDNESDAY]"
+                      dataType="bool"
+                      name="WEEKLYWEDNESDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYTHURSDAY]"
+                      dataType="bool"
+                      name="WEEKLYTHURSDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYFRIDAY]"
+                      dataType="bool"
+                      name="WEEKLYFRIDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYSATURDAY]"
+                      dataType="bool"
+                      name="WEEKLYSATURDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYSUNDAY]"
+                      dataType="bool"
+                      name="WEEKLYSUNDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[PRIORITY]"
+                      dataType="i4"
+                      name="PRIORITY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[INTRARECURSTART]"
+                      codePage="1252"
+                      dataType="str"
+                      length="13"
+                      name="INTRARECURSTART" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[INTRARECUREND]"
+                      codePage="1252"
+                      dataType="str"
+                      length="13"
+                      name="INTRARECUREND" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[INTRARECURINTERVAL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="INTRARECURINTERVAL" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[ErrorCode]"
+                      dataType="i4"
+                      name="ErrorCode" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input].ExternalColumns[ErrorColumn]"
+                      dataType="i4"
+                      name="ErrorColumn" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SRC to Stage\Error CMOBJPROP2.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\Error CMOBJPROP2.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\Error CMOBJPROP2.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\Error CMOBJPROP2.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SRC to Stage\RC Error"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="RC Error">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountError</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\SRC to Stage\RC Error.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SRC to Stage\RC Error.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\SRC to Stage\RC Error.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SRC to Stage\RC Extract"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="RC Extract">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCountExtract</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\SRC to Stage\RC Extract.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SRC to Stage\RC Extract.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\SRC to Stage\RC Extract.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SRC to Stage\SRC CS CMOBJPROPS2"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC CS CMOBJPROPS2"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">"dbo"."CMOBJPROPS2"</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Connections[OleDbConnection]"
+                  connectionManagerID="{84F20567-233C-4E7B-9177-9B3BC6E03F33}:invalid"
+                  connectionManagerRefId="{84F20567-233C-4E7B-9177-9B3BC6E03F33}:invalid"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[CMID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[CMID]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[CMID]"
+                      name="CMID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[TASKID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[TASKID]"
+                      length="32"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[TASKID]"
+                      name="TASKID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[STARTDATE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[STARTDATE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[STARTDATE]"
+                      name="STARTDATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[ENDDATE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[ENDDATE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[ENDDATE]"
+                      name="ENDDATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[ENDTYPE]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[ENDTYPE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[ENDTYPE]"
+                      name="ENDTYPE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[EVERYNPERIODS]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[EVERYNPERIODS]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[EVERYNPERIODS]"
+                      name="EVERYNPERIODS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[DAILYPERIOD]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[DAILYPERIOD]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[DAILYPERIOD]"
+                      name="DAILYPERIOD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[MONTHLYABSDAY]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[MONTHLYABSDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[MONTHLYABSDAY]"
+                      name="MONTHLYABSDAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[MONTHLYRELDAY]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[MONTHLYRELDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[MONTHLYRELDAY]"
+                      name="MONTHLYRELDAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[MONTHLYRELWEEK]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[MONTHLYRELWEEK]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[MONTHLYRELWEEK]"
+                      name="MONTHLYRELWEEK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[TYPE]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[TYPE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[TYPE]"
+                      name="TYPE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYABSDAY]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[YEARLYABSDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYABSDAY]"
+                      name="YEARLYABSDAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYABSMONTH]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[YEARLYABSMONTH]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYABSMONTH]"
+                      name="YEARLYABSMONTH"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYRELDAY]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[YEARLYRELDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYRELDAY]"
+                      name="YEARLYRELDAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYRELMONTH]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[YEARLYRELMONTH]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYRELMONTH]"
+                      name="YEARLYRELMONTH"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYRELWEEK]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[YEARLYRELWEEK]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYRELWEEK]"
+                      name="YEARLYRELWEEK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[ACTIVE]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[ACTIVE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[ACTIVE]"
+                      name="ACTIVE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYMONDAY]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYMONDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYMONDAY]"
+                      name="WEEKLYMONDAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYTUESDAY]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYTUESDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYTUESDAY]"
+                      name="WEEKLYTUESDAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYWEDNESDAY]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYWEDNESDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYWEDNESDAY]"
+                      name="WEEKLYWEDNESDAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYTHURSDAY]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYTHURSDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYTHURSDAY]"
+                      name="WEEKLYTHURSDAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYFRIDAY]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYFRIDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYFRIDAY]"
+                      name="WEEKLYFRIDAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYSATURDAY]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYSATURDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYSATURDAY]"
+                      name="WEEKLYSATURDAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYSUNDAY]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYSUNDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYSUNDAY]"
+                      name="WEEKLYSUNDAY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[PRIORITY]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[PRIORITY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[PRIORITY]"
+                      name="PRIORITY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[INTRARECURSTART]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[INTRARECURSTART]"
+                      length="13"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[INTRARECURSTART]"
+                      name="INTRARECURSTART"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[INTRARECUREND]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[INTRARECUREND]"
+                      length="13"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[INTRARECUREND]"
+                      name="INTRARECUREND"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[INTRARECURINTERVAL]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[INTRARECURINTERVAL]"
+                      length="50"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[INTRARECURINTERVAL]"
+                      name="INTRARECURINTERVAL"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[CMID]"
+                      dataType="i4"
+                      name="CMID" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[TASKID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="32"
+                      name="TASKID" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[STARTDATE]"
+                      dataType="dbTimeStamp"
+                      name="STARTDATE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[ENDDATE]"
+                      dataType="dbTimeStamp"
+                      name="ENDDATE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[ENDTYPE]"
+                      dataType="ui1"
+                      name="ENDTYPE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[EVERYNPERIODS]"
+                      dataType="i4"
+                      name="EVERYNPERIODS" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[DAILYPERIOD]"
+                      dataType="ui1"
+                      name="DAILYPERIOD" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[MONTHLYABSDAY]"
+                      dataType="ui1"
+                      name="MONTHLYABSDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[MONTHLYRELDAY]"
+                      dataType="ui1"
+                      name="MONTHLYRELDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[MONTHLYRELWEEK]"
+                      dataType="ui1"
+                      name="MONTHLYRELWEEK" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[TYPE]"
+                      dataType="ui1"
+                      name="TYPE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[YEARLYABSDAY]"
+                      dataType="ui1"
+                      name="YEARLYABSDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[YEARLYABSMONTH]"
+                      dataType="ui1"
+                      name="YEARLYABSMONTH" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[YEARLYRELDAY]"
+                      dataType="ui1"
+                      name="YEARLYRELDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[YEARLYRELMONTH]"
+                      dataType="ui1"
+                      name="YEARLYRELMONTH" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[YEARLYRELWEEK]"
+                      dataType="ui1"
+                      name="YEARLYRELWEEK" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[ACTIVE]"
+                      dataType="bool"
+                      name="ACTIVE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYMONDAY]"
+                      dataType="bool"
+                      name="WEEKLYMONDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYTUESDAY]"
+                      dataType="bool"
+                      name="WEEKLYTUESDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYWEDNESDAY]"
+                      dataType="bool"
+                      name="WEEKLYWEDNESDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYTHURSDAY]"
+                      dataType="bool"
+                      name="WEEKLYTHURSDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYFRIDAY]"
+                      dataType="bool"
+                      name="WEEKLYFRIDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYSATURDAY]"
+                      dataType="bool"
+                      name="WEEKLYSATURDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[WEEKLYSUNDAY]"
+                      dataType="bool"
+                      name="WEEKLYSUNDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[PRIORITY]"
+                      dataType="i4"
+                      name="PRIORITY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[INTRARECURSTART]"
+                      codePage="1252"
+                      dataType="str"
+                      length="13"
+                      name="INTRARECURSTART" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[INTRARECUREND]"
+                      codePage="1252"
+                      dataType="str"
+                      length="13"
+                      name="INTRARECUREND" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].ExternalColumns[INTRARECURINTERVAL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="INTRARECURINTERVAL" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[CMID]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[CMID]"
+                      name="CMID" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[TASKID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="32"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[TASKID]"
+                      name="TASKID" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[STARTDATE]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[STARTDATE]"
+                      name="STARTDATE" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[ENDDATE]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[ENDDATE]"
+                      name="ENDDATE" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[ENDTYPE]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[ENDTYPE]"
+                      name="ENDTYPE" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[EVERYNPERIODS]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[EVERYNPERIODS]"
+                      name="EVERYNPERIODS" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[DAILYPERIOD]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[DAILYPERIOD]"
+                      name="DAILYPERIOD" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[MONTHLYABSDAY]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[MONTHLYABSDAY]"
+                      name="MONTHLYABSDAY" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[MONTHLYRELDAY]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[MONTHLYRELDAY]"
+                      name="MONTHLYRELDAY" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[MONTHLYRELWEEK]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[MONTHLYRELWEEK]"
+                      name="MONTHLYRELWEEK" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[TYPE]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[TYPE]"
+                      name="TYPE" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[YEARLYABSDAY]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[YEARLYABSDAY]"
+                      name="YEARLYABSDAY" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[YEARLYABSMONTH]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[YEARLYABSMONTH]"
+                      name="YEARLYABSMONTH" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[YEARLYRELDAY]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[YEARLYRELDAY]"
+                      name="YEARLYRELDAY" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[YEARLYRELMONTH]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[YEARLYRELMONTH]"
+                      name="YEARLYRELMONTH" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[YEARLYRELWEEK]"
+                      dataType="ui1"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[YEARLYRELWEEK]"
+                      name="YEARLYRELWEEK" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[ACTIVE]"
+                      dataType="bool"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[ACTIVE]"
+                      name="ACTIVE" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYMONDAY]"
+                      dataType="bool"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYMONDAY]"
+                      name="WEEKLYMONDAY" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYTUESDAY]"
+                      dataType="bool"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYTUESDAY]"
+                      name="WEEKLYTUESDAY" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYWEDNESDAY]"
+                      dataType="bool"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYWEDNESDAY]"
+                      name="WEEKLYWEDNESDAY" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYTHURSDAY]"
+                      dataType="bool"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYTHURSDAY]"
+                      name="WEEKLYTHURSDAY" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYFRIDAY]"
+                      dataType="bool"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYFRIDAY]"
+                      name="WEEKLYFRIDAY" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYSATURDAY]"
+                      dataType="bool"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYSATURDAY]"
+                      name="WEEKLYSATURDAY" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYSUNDAY]"
+                      dataType="bool"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[WEEKLYSUNDAY]"
+                      name="WEEKLYSUNDAY" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[PRIORITY]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[PRIORITY]"
+                      name="PRIORITY" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[INTRARECURSTART]"
+                      codePage="1252"
+                      dataType="str"
+                      length="13"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[INTRARECURSTART]"
+                      name="INTRARECURSTART" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[INTRARECUREND]"
+                      codePage="1252"
+                      dataType="str"
+                      length="13"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[INTRARECUREND]"
+                      name="INTRARECUREND" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[INTRARECURINTERVAL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[INTRARECURINTERVAL]"
+                      name="INTRARECURINTERVAL" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\SRC to Stage\Stage CS CMOBJPROPS2"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Stage CS CMOBJPROPS2"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">"StageCS"."CMOBJPROPS2"</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Connections[OleDbConnection]"
+                  connectionManagerID="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}:invalid"
+                  connectionManagerRefId="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}:invalid"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="RedirectRow"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[CMID]"
+                      cachedDataType="i4"
+                      cachedName="CMID"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[CMID]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[CMID]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[TASKID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="32"
+                      cachedName="TASKID"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[TASKID]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[TASKID]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[STARTDATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="STARTDATE"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[STARTDATE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[STARTDATE]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[ENDDATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ENDDATE"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[ENDDATE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[ENDDATE]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[ENDTYPE]"
+                      cachedDataType="ui1"
+                      cachedName="ENDTYPE"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[ENDTYPE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[ENDTYPE]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[EVERYNPERIODS]"
+                      cachedDataType="i4"
+                      cachedName="EVERYNPERIODS"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[EVERYNPERIODS]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[EVERYNPERIODS]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[DAILYPERIOD]"
+                      cachedDataType="ui1"
+                      cachedName="DAILYPERIOD"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[DAILYPERIOD]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[DAILYPERIOD]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[MONTHLYABSDAY]"
+                      cachedDataType="ui1"
+                      cachedName="MONTHLYABSDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[MONTHLYABSDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[MONTHLYABSDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[MONTHLYRELDAY]"
+                      cachedDataType="ui1"
+                      cachedName="MONTHLYRELDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[MONTHLYRELDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[MONTHLYRELDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[MONTHLYRELWEEK]"
+                      cachedDataType="ui1"
+                      cachedName="MONTHLYRELWEEK"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[MONTHLYRELWEEK]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[MONTHLYRELWEEK]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[TYPE]"
+                      cachedDataType="ui1"
+                      cachedName="TYPE"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[TYPE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[TYPE]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[YEARLYABSDAY]"
+                      cachedDataType="ui1"
+                      cachedName="YEARLYABSDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYABSDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYABSDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[YEARLYABSMONTH]"
+                      cachedDataType="ui1"
+                      cachedName="YEARLYABSMONTH"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYABSMONTH]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYABSMONTH]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[YEARLYRELDAY]"
+                      cachedDataType="ui1"
+                      cachedName="YEARLYRELDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYRELDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYRELDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[YEARLYRELMONTH]"
+                      cachedDataType="ui1"
+                      cachedName="YEARLYRELMONTH"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYRELMONTH]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYRELMONTH]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[YEARLYRELWEEK]"
+                      cachedDataType="ui1"
+                      cachedName="YEARLYRELWEEK"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYRELWEEK]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[YEARLYRELWEEK]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[ACTIVE]"
+                      cachedDataType="bool"
+                      cachedName="ACTIVE"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[ACTIVE]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[ACTIVE]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[WEEKLYMONDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYMONDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYMONDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYMONDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[WEEKLYTUESDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYTUESDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYTUESDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYTUESDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[WEEKLYWEDNESDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYWEDNESDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYWEDNESDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYWEDNESDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[WEEKLYTHURSDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYTHURSDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYTHURSDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYTHURSDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[WEEKLYFRIDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYFRIDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYFRIDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYFRIDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[WEEKLYSATURDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYSATURDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYSATURDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYSATURDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[WEEKLYSUNDAY]"
+                      cachedDataType="bool"
+                      cachedName="WEEKLYSUNDAY"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYSUNDAY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[WEEKLYSUNDAY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[PRIORITY]"
+                      cachedDataType="i4"
+                      cachedName="PRIORITY"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[PRIORITY]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[PRIORITY]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[INTRARECURSTART]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="13"
+                      cachedName="INTRARECURSTART"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[INTRARECURSTART]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[INTRARECURSTART]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[INTRARECUREND]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="13"
+                      cachedName="INTRARECUREND"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[INTRARECUREND]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[INTRARECUREND]" />
+                    <inputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].Columns[INTRARECURINTERVAL]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="INTRARECURINTERVAL"
+                      externalMetadataColumnId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[INTRARECURINTERVAL]"
+                      lineageId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output].Columns[INTRARECURINTERVAL]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[CMID]"
+                      dataType="i4"
+                      name="CMID" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[TASKID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="32"
+                      name="TASKID" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[STARTDATE]"
+                      dataType="dbTimeStamp"
+                      name="STARTDATE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[ENDDATE]"
+                      dataType="dbTimeStamp"
+                      name="ENDDATE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[ENDTYPE]"
+                      dataType="ui1"
+                      name="ENDTYPE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[EVERYNPERIODS]"
+                      dataType="i4"
+                      name="EVERYNPERIODS" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[DAILYPERIOD]"
+                      dataType="ui1"
+                      name="DAILYPERIOD" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[MONTHLYABSDAY]"
+                      dataType="ui1"
+                      name="MONTHLYABSDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[MONTHLYRELDAY]"
+                      dataType="ui1"
+                      name="MONTHLYRELDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[MONTHLYRELWEEK]"
+                      dataType="ui1"
+                      name="MONTHLYRELWEEK" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[TYPE]"
+                      dataType="ui1"
+                      name="TYPE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYABSDAY]"
+                      dataType="ui1"
+                      name="YEARLYABSDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYABSMONTH]"
+                      dataType="ui1"
+                      name="YEARLYABSMONTH" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYRELDAY]"
+                      dataType="ui1"
+                      name="YEARLYRELDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYRELMONTH]"
+                      dataType="ui1"
+                      name="YEARLYRELMONTH" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[YEARLYRELWEEK]"
+                      dataType="ui1"
+                      name="YEARLYRELWEEK" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[ACTIVE]"
+                      dataType="bool"
+                      name="ACTIVE" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYMONDAY]"
+                      dataType="bool"
+                      name="WEEKLYMONDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYTUESDAY]"
+                      dataType="bool"
+                      name="WEEKLYTUESDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYWEDNESDAY]"
+                      dataType="bool"
+                      name="WEEKLYWEDNESDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYTHURSDAY]"
+                      dataType="bool"
+                      name="WEEKLYTHURSDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYFRIDAY]"
+                      dataType="bool"
+                      name="WEEKLYFRIDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYSATURDAY]"
+                      dataType="bool"
+                      name="WEEKLYSATURDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[WEEKLYSUNDAY]"
+                      dataType="bool"
+                      name="WEEKLYSUNDAY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[PRIORITY]"
+                      dataType="i4"
+                      name="PRIORITY" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[INTRARECURSTART]"
+                      codePage="1252"
+                      dataType="str"
+                      length="13"
+                      name="INTRARECURSTART" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[INTRARECUREND]"
+                      codePage="1252"
+                      dataType="str"
+                      length="13"
+                      name="INTRARECUREND" />
+                    <externalMetadataColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input].ExternalColumns[INTRARECURINTERVAL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="INTRARECURINTERVAL" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\SRC to Stage.Paths[OLE DB Destination Error Output]"
+              endId="Package\SRC to Stage\RC Error.Inputs[Row Count Input 1]"
+              name="OLE DB Destination Error Output"
+              startId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Outputs[OLE DB Destination Error Output]" />
+            <path
+              refId="Package\SRC to Stage.Paths[OLE DB Source Output]"
+              endId="Package\SRC to Stage\RC Extract.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\SRC to Stage\SRC CS CMOBJPROPS2.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\SRC to Stage.Paths[Row Count Output 1]"
+              endId="Package\SRC to Stage\Stage CS CMOBJPROPS2.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\SRC to Stage\RC Extract.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\SRC to Stage.Paths[Row Count Output 11]"
+              endId="Package\SRC to Stage\Error CMOBJPROP2.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\SRC to Stage\RC Error.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Base Tables"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{738A3B8A-1444-47DE-815C-7525A0F988DD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Base Tables"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"truncate table " +  @[User::TableName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+          SQLTask:SqlStatementSource="truncate table StageCS.CMOBJPROPS2" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{409C92E0-2860-4C78-8A55-9E5BD7C340DC}"
+      DTS:From="Package\Truncate Base Tables"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL Audit Begin" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{95D05321-35FE-4DF3-AEF0-A04E8B8DB3B9}"
+      DTS:From="Package\SQL Audit Begin"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Rebuild Stage PKs" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{4BF6B0B6-7C18-4A2C-8C97-F546B5DA9ED1}"
+      DTS:From="Package\SRC to Stage"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Rebuild ALL Stage Indexes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{B33A897E-97E2-4F8F-A108-FD0ED5201228}"
+      DTS:From="Package\Rebuild ALL Stage Indexes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\SQL Row Count" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{F0CF658D-6543-44D7-8FBC-80F8CDDDF83D}"
+      DTS:From="Package\Disable Stage Indexes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Truncate Base Tables" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{C0ACF278-9F83-434C-AC39-34611BF3A0F7}"
+      DTS:From="Package\SQL Row Count"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\SQL Audit End" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{35821109-A287-4464-A706-67B244498687}"
+      DTS:From="Package\Rebuild Stage PKs"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\SRC to Stage" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{95BB54ED-A298-4235-B165-F412FDD5B374}"
+      DTS:EventID="726222096"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{110CDC79-E4A0-45F6-96AA-B1846B5C0C16}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Audit On Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{a5cc9f18-ebe5-4b0d-b97d-259586d9aec2}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Audit On Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017 RC1; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{EC6CD7BA-F82F-4A12-9D3E-CD35AD111485}"
+              SQLTask:SqlStatementSource="UPDATE [etl].[DimAudit]&#xA;SET &#xA;                ExecStopDT = SYSDATETIME()&#xA;                ,SuccessfulProcessingInd='N'&#xA;                ,message =?&#xA;                ,FailureTask = ?&#xA;WHERE AuditKey = ?&#xA;;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::AuditKey"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="sql12">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="220,42"
+          Id="Package\Disable Stage Indexes"
+          TopLeft="395,78" />
+        <NodeLayout
+          Size="246,42"
+          Id="Package\Rebuild ALL Stage Indexes"
+          TopLeft="393,444" />
+        <NodeLayout
+          Size="180,42"
+          Id="Package\Rebuild Stage PKs"
+          TopLeft="415,301" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\SQL Audit Begin"
+          TopLeft="422,230" />
+        <NodeLayout
+          Size="152,42"
+          Id="Package\SQL Audit End"
+          TopLeft="441.5,605" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\SQL Row Count"
+          TopLeft="440,525" />
+        <NodeLayout
+          Size="146,42"
+          Id="Package\SRC to Stage"
+          TopLeft="436.5,373.642857142857" />
+        <NodeLayout
+          Size="198,42"
+          Id="Package\Truncate Base Tables"
+          TopLeft="408.928571428571,154.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="507.464285714286,196.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,33.5"
+              Start="0,0"
+              End="0,26">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="506,272">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,29"
+              Start="0,0"
+              End="0,21.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="512.75,415.642857142857">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,28.357142857143"
+              Start="0,0"
+              End="0,20.857142857143">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.857142857143" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="517.5,486">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,39"
+              Start="0,0"
+              End="0,31.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="506.464285714286,120">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,34.5"
+              Start="0,0"
+              End="0,27">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="518.25,567">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="507.25,343">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,30.642857142857"
+              Start="0,0"
+              End="0,23.142857142857">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.142857142857" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package.EventHandlers[OnError]\SQL Audit On Error"
+          TopLeft="88.0000029802323,65.8245591540526" />
+        <AnnotationLayout
+          Text="SQL Audit on Error:&#xA;Updates PackageExecutionLog on Error"
+          ParentId="Package.EventHandlers[OnError]"
+          Size="226.666666666667,65.3333333333334"
+          Id="1485a54a-7cab-4645-bb19-53663cc5b83c"
+          TopLeft="288,60">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Verdana"
+              Size="11.25"
+              Color="#FF000000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\SRC to Stage">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="212,42"
+          Id="Package\SRC to Stage\Stage CS CMOBJPROPS2"
+          TopLeft="466.333333272624,312.045449655349" />
+        <NodeLayout
+          Size="173,42"
+          Id="Package\SRC to Stage\RC Extract"
+          TopLeft="481,209" />
+        <NodeLayout
+          Size="122,42"
+          Id="Package\SRC to Stage\RC Error"
+          TopLeft="507,405" />
+        <NodeLayout
+          Size="206,42"
+          Id="Package\SRC to Stage\SRC CS CMOBJPROPS2"
+          TopLeft="466,115" />
+        <NodeLayout
+          Size="182,42"
+          Id="Package\SRC to Stage\Error CMOBJPROP2"
+          TopLeft="482,492" />
+        <EdgeLayout
+          Id="Package\SRC to Stage.Paths[Row Count Output 11]"
+          TopLeft="570.5,447">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,45"
+              Start="0,0"
+              End="0,37.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SRC to Stage.Paths[Row Count Output 1]"
+          TopLeft="569.916666636312,251">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,61.045449655349"
+              Start="0,0"
+              End="0,53.545449655349">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.545449655349" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SRC to Stage.Paths[OLE DB Source Output]"
+          TopLeft="568.25,157">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,52"
+              Start="0,0"
+              End="0,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SRC to Stage.Paths[OLE DB Destination Error Output]"
+          TopLeft="570.166666636312,354.045449655349">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,50.954550344651"
+              Start="0,0"
+              End="0,43.454550344651">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.454550344651" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-73.20890625,16.0104782973255,146.4178125,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SRC to Stage\Stage CS CMOBJPROPS2">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\SRC to Stage\SRC CS CMOBJPROPS2">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\SRC to Stage\Error CMOBJPROP2">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

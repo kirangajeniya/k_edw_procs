@@ -1,0 +1,1958 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/3/2013 2:05:16 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWNYPWKS7573"
+  DTS:CreatorName="AWACGBL\trgallant"
+  DTS:DTSID="{79736FFA-41C0-4A97-AF8E-014B1B7FA279}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.68"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Xfer_objects_to_DW-DR"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="27"
+  DTS:VersionGUID="{3C39B5BF-7B95-4E23-8631-959476C1CD18}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DR-OLEDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{CF7322BD-1443-4BE0-8495-6D9462056E6D}"
+      DTS:ObjectName="DR-OLEDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DR;Initial Catalog=master;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Xfer_jobs_logins_masterprocs-{CF7322BD-1443-4BE0-8495-6D9462056E6D}DW.master;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DR-OLEDB-dbmonitor]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{028EF388-EEDB-4681-8B02-318AC20E4C4C}"
+      DTS:ObjectName="DR-OLEDB-dbmonitor">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-DR;Initial Catalog=DBMonitor;Provider=SQLNCLI11;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Xfer_jobs_logins_masterprocs-{028EF388-EEDB-4681-8B02-318AC20E4C4C}DW-DR.msdb;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DR-SMO]"
+      DTS:CreationName="SMOServer"
+      DTS:DTSID="{35AA6230-18DA-461A-B321-B82C2E1EBCF2}"
+      DTS:ObjectName="DR-SMO">
+      <DTS:ObjectData>
+        <SMOServerConnectionManager
+          ConnectionString="SqlServerName=AWNJRDWSQL01\NJCDW01;UseWindowsAuthentication=True;UserName=;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DW-OLEDB-msdb]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{84D817FD-EE40-4543-BED4-A04234A7EAB2}"
+      DTS:ObjectName="DW-OLEDB-msdb">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW;Initial Catalog=msdb;Provider=SQLNCLI11;Integrated Security=SSPI;Application Name=SSIS-Xfer_jobs_logins_masterprocs-{84D817FD-EE40-4543-BED4-A04234A7EAB2}DW.msdb;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DW-SMO]"
+      DTS:CreationName="SMOServer"
+      DTS:DTSID="{91D07F4E-85D8-4491-9B25-0C2CEBADDBE9}"
+      DTS:ObjectName="DW-SMO">
+      <DTS:ObjectData>
+        <SMOServerConnectionManager
+          ConnectionString="SqlServerName=AWNJCDW01\NJCDW01;UseWindowsAuthentication=True;UserName=;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Disable trigger"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{1C7B6E0F-2AED-449F-9486-F8C4975FE575}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Disable trigger"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CF7322BD-1443-4BE0-8495-6D9462056E6D}"
+          SQLTask:SqlStatementSource="DISABLE TRIGGER StopUserObjectCreation ON DATABASE" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Re-enable trigger"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F81C0308-2CD0-48E9-89C9-FC2685B6505D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Re-enable trigger"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CF7322BD-1443-4BE0-8495-6D9462056E6D}"
+          SQLTask:SqlStatementSource="ENABLE TRIGGER StopUserObjectCreation ON DATABASE" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transfer Jobs"
+      DTS:CreationName="Microsoft.TransferJobsTask"
+      DTS:Description="Transfer Jobs Task"
+      DTS:DTSID="{9E32F091-7205-425F-88EF-13A442D10430}"
+      DTS:ExecutableType="Microsoft.TransferJobsTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transfer Jobs"
+      DTS:TaskContact="Transfer Jobs Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; (c) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <TransferJobsTaskData
+          JobsList="26,21,actuarial.transposing,22,AD.refresh user tables,22,auditing.change_report,33,database_maintenance.dbcc_checkdb,37,database_maintenance.earnings_indexes,33,database_maintenance.update_stats,29,databases.create_backups_FULL,28,databases.fix_orphaned_users,22,databases.update_stats,12,etl.alerting,13,etl.archiving,15,etl.clear_spids,23,etl.master_package_prep,18,etl.rt_genius_load,16,etl.rt_tirs_load,58,Reinitialize subscriptions having data validation failures,31,security.grant_month_end_access,28,security.grant_oncall_access,36,server maintenance.checkpoint tempdb,29,server_maintenance.data_purge,55,server_maintenance.recycle_log_and_flush_backup_history,23,syspolicy_purge_history,25,temp rebuild kalido index,14,tmp.DR catcher,37,Update ClaimSection_Mapping from prod,21,update day attributes,"
+          IfObjectExists="Overwrite"
+          SourceConnection="DW-SMO"
+          DestinationConnection="DR-SMO" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transfer Linked Servers"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{d2c41459-8510-4f4b-9416-aec3658d20d9}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transfer Linked Servers">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Transfer Linked Servers\Transfer Linked Server data"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Transfer operators"
+          DTS:DTSID="{92f5f143-56c3-437d-a1c2-0daea1aae2c4}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Transfer Linked Server data"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="DW msdb linked server data"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ss.server_id 
+	,ss.name 
+	,'Server ' = Case ss.Server_id 
+					when 0 then 'Current Server' 
+					else 'Remote Server' 
+					end 
+	,ss.product 
+	,ss.provider 
+	,ss.catalog 
+	,'Local Login ' = case sl.uses_self_credential 
+					when 1 then 'Uses Self Credentials' 
+					else ssp.name 
+					end 
+	,'Remote Login Name' = sl.remote_name 
+	,'RPC Out Enabled'    = case ss.is_rpc_out_enabled 
+						   when 1 then 'True' 
+						   else 'False' 
+						   end 
+	,'Data Access Enabled' = case ss.is_data_access_enabled 
+							when 1 then 'True' 
+							else 'False' 
+							end 
+           ,ss.modify_date 
+FROM sys.Servers ss 
+	LEFT JOIN sys.linked_logins sl ON ss.server_id = sl.server_id 
+	LEFT JOIN sys.server_principals ssp ON ssp.principal_id = sl.local_principal_id</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[DW-OLEDB-msdb]"
+                      connectionManagerRefId="Package.ConnectionManagers[DW-OLEDB-msdb]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[name]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          length="128"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[name]"
+                          name="name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[server_id]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[server_id]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[server_id]"
+                          name="server_id"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[Server ]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[Server ]"
+                          length="14"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[Server ]"
+                          name="Server "
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[product]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[product]"
+                          length="128"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[product]"
+                          name="product"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[provider]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[provider]"
+                          length="128"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[provider]"
+                          name="provider"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[catalog]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[catalog]"
+                          length="128"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[catalog]"
+                          name="catalog"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[Local Login ]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[Local Login ]"
+                          length="128"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[Local Login ]"
+                          name="Local Login "
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[Remote Login Name]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[Remote Login Name]"
+                          length="128"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[Remote Login Name]"
+                          name="Remote Login Name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[RPC Out Enabled]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[RPC Out Enabled]"
+                          length="5"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[RPC Out Enabled]"
+                          name="RPC Out Enabled"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[Data Access Enabled]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[Data Access Enabled]"
+                          length="5"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[Data Access Enabled]"
+                          name="Data Access Enabled"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[modify_date]"
+                          dataType="dbTimeStamp"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[modify_date]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[modify_date]"
+                          name="modify_date"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          dataType="wstr"
+                          length="128"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[server_id]"
+                          dataType="i4"
+                          name="server_id" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[Server ]"
+                          codePage="1252"
+                          dataType="str"
+                          length="14"
+                          name="Server " />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[product]"
+                          dataType="wstr"
+                          length="128"
+                          name="product" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[provider]"
+                          dataType="wstr"
+                          length="128"
+                          name="provider" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[catalog]"
+                          dataType="wstr"
+                          length="128"
+                          name="catalog" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[Local Login ]"
+                          dataType="wstr"
+                          length="128"
+                          name="Local Login " />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[Remote Login Name]"
+                          dataType="wstr"
+                          length="128"
+                          name="Remote Login Name" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[RPC Out Enabled]"
+                          codePage="1252"
+                          dataType="str"
+                          length="5"
+                          name="RPC Out Enabled" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[Data Access Enabled]"
+                          codePage="1252"
+                          dataType="str"
+                          length="5"
+                          name="Data Access Enabled" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].ExternalColumns[modify_date]"
+                          dataType="dbTimeStamp"
+                          name="modify_date" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[server_id]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[server_id]"
+                          name="server_id" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[name]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[name]"
+                          name="name" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[Server ]"
+                          codePage="1252"
+                          dataType="str"
+                          length="14"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[Server ]"
+                          name="Server " />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[product]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[product]"
+                          name="product" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[provider]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[provider]"
+                          name="provider" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[catalog]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[catalog]"
+                          name="catalog" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[Local Login ]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[Local Login ]"
+                          name="Local Login " />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[Remote Login Name]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[Remote Login Name]"
+                          name="Remote Login Name" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[RPC Out Enabled]"
+                          codePage="1252"
+                          dataType="str"
+                          length="5"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[RPC Out Enabled]"
+                          name="RPC Out Enabled" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[Data Access Enabled]"
+                          codePage="1252"
+                          dataType="str"
+                          length="5"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[Data Access Enabled]"
+                          name="Data Access Enabled" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[modify_date]"
+                          dataType="dbTimeStamp"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[modify_date]"
+                          name="modify_date" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="DW-DR dbMonitor LinkedServers_FromDW table"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[LinkedServers_FromDW]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[DR-OLEDB-dbmonitor]"
+                      connectionManagerRefId="Package.ConnectionManagers[DR-OLEDB-dbmonitor]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].Columns[name]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="name"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[name]" />
+                        <inputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].Columns[server_id]"
+                          cachedDataType="i4"
+                          cachedName="server_id"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[server_id]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[server_id]" />
+                        <inputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].Columns[Server ]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="14"
+                          cachedName="Server "
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[Server ]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[Server ]" />
+                        <inputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].Columns[product]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="product"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[product]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[product]" />
+                        <inputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].Columns[provider]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="provider"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[provider]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[provider]" />
+                        <inputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].Columns[catalog]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="catalog"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[catalog]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[catalog]" />
+                        <inputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].Columns[Local Login ]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="Local Login "
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[Local Login ]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[Local Login ]" />
+                        <inputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].Columns[Remote Login Name]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="Remote Login Name"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[Remote Login Name]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[Remote Login Name]" />
+                        <inputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].Columns[RPC Out Enabled]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="5"
+                          cachedName="RPC Out Enabled"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[RPC Out Enabled]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[RPC Out Enabled]" />
+                        <inputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].Columns[Data Access Enabled]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="5"
+                          cachedName="Data Access Enabled"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[Data Access Enabled]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[Data Access Enabled]" />
+                        <inputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].Columns[modify_date]"
+                          cachedDataType="dbTimeStamp"
+                          cachedName="modify_date"
+                          externalMetadataColumnId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[modify_date]"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output].Columns[modify_date]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                          dataType="wstr"
+                          length="128"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[server_id]"
+                          dataType="i4"
+                          name="server_id" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[Server ]"
+                          codePage="1252"
+                          dataType="str"
+                          length="14"
+                          name="Server " />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[product]"
+                          dataType="wstr"
+                          length="128"
+                          name="product" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[provider]"
+                          dataType="wstr"
+                          length="128"
+                          name="provider" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[catalog]"
+                          dataType="wstr"
+                          length="128"
+                          name="catalog" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[Local Login ]"
+                          dataType="wstr"
+                          length="128"
+                          name="Local Login " />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[Remote Login Name]"
+                          dataType="wstr"
+                          length="128"
+                          name="Remote Login Name" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[RPC Out Enabled]"
+                          codePage="1252"
+                          dataType="str"
+                          length="5"
+                          name="RPC Out Enabled" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[Data Access Enabled]"
+                          codePage="1252"
+                          dataType="str"
+                          length="5"
+                          name="Data Access Enabled" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[modify_date]"
+                          dataType="dbTimeStamp"
+                          name="modify_date" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Transfer Linked Servers\Transfer Linked Server data.Paths[OLE DB Source Output]"
+                  endId="Package\Transfer Linked Servers\Transfer Linked Server data\DW-DR dbMonitor LinkedServers_FromDW table.Inputs[OLE DB Destination Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Transfer Linked Servers\Transfer Linked Server data\DW msdb linked server data.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Transfer Linked Servers\Truncate DW-DR LinkedServers table"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{cd2113f3-4081-4175-a235-d2e6e100ebed}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Truncate DW-DR LinkedServers table"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{028EF388-EEDB-4681-8B02-318AC20E4C4C}"
+              SQLTask:SqlStatementSource="truncate table dbmonitor.dbo.LinkedServers_FromDW" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Transfer Linked Servers.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{83ddf7b4-db07-4fc1-97f9-4478c49e1e0c}"
+          DTS:From="Package\Transfer Linked Servers\Truncate DW-DR LinkedServers table"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Transfer Linked Servers\Transfer Linked Server data" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transfer Logins"
+      DTS:CreationName="Microsoft.TransferLoginsTask"
+      DTS:Description="Transfer Logins Task"
+      DTS:DTSID="{23D325D1-CA35-4D60-B9FD-3404B4A29D5B}"
+      DTS:ExecutableType="Microsoft.TransferLoginsTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transfer Logins"
+      DTS:TaskContact="Transfer Error Messages Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; (c) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <TransferLoginsTaskData
+          CopySids="True"
+          LoginList="51,10,aorta_user,26,AWACGBL\AW Actuarial Group,30,AWACGBL\AW Global Architecture,26,AWACGBL\AWAC-Group-Adm-DBA,21,AWACGBL\Domain Admins,32,AWACGBL\Group-AWAC-Adm-Dashboard,26,AWACGBL\Group-AWAC-Adm-EDW,41,AWACGBL\Group-AWAC-Adm-GlobalArchitecture,26,AWACGBL\Group-AWAC-Adm-SQL,32,AWACGBL\Group-AWAC-App-Actuarial,32,AWACGBL\Group-AWAC-App-Dashboard,26,AWACGBL\Group-AWAC-App-EDW,42,AWACGBL\Group-AWAC-App-Pricing-Reinsurance,36,AWACGBL\Group-AWAC-App-SAS-Insurance,38,AWACGBL\Group-AWAC-App-SAS-Reinsurance,26,AWACGBL\Group-AWAC-Dev-EDW,36,AWACGBL\Group-Awac-EDW-Dev-Reporting,26,AWACGBL\Group-AWAC-Sup-EDW,26,AWACGBL\Group-AWAC-Sup-Sun,19,AWACGBL\srv-accurev,15,AWACGBL\srv-edw,19,AWACGBL\srv-edw-rpt,22,AWACGBL\srv-edw-sqlmon,20,AWACGBL\srv-qlikview,15,AWACGBL\srv-sas,14,AWACGBL\srv-sp,21,AWACGBL\srv-sp2010app,21,AWACGBL\srv-spapppool,22,AWACGBL\srv-spservices,15,AWACGBL\srv-sql,6,cognos,19,cognosplanning_user,10,CognosUser,16,Dashboard_Reader,16,dashboard_webapp,17,distributor_admin,15,edw_resultcheck,10,GATEKEEPER,9,ibnrl0g1n,11,kalido_user,8,NDA_user,12,netrate_user,12,procede_user,12,ReadOnlyUser,13,reinaggs_user,15,ReinsuranceUser,11,RenewalUser,12,reportrunner,15,sharepoint_user,4,test,6,whsusr,"
+          IfObjectExists="Skip"
+          SourceConnection="DW-SMO"
+          DestinationConnection="DR-SMO" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transfer Master Stored Procedures"
+      DTS:CreationName="Microsoft.TransferStoredProceduresTask"
+      DTS:Description="Transfer Master Stored Procedures Task"
+      DTS:DTSID="{7B148053-2BC9-46F6-83E3-1395C6F06378}"
+      DTS:ExecutableType="Microsoft.TransferStoredProceduresTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transfer Master Stored Procedures"
+      DTS:TaskContact="Transfer Stored Procedures Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <TransferStoredProceduresTaskData
+          StoredProceduresList="10,23,proc_StartBlackBoxTrace,30,proc_trace_errors_and_warnings,24,proc_turn_trace_flags_on,8,sp_Blitz,10,sp_blocked,16,sp_help_revlogin,14,sp_hexadecimal,12,sp_SQLNotify,7,sp_who3,14,sp_WhoIsActive,"
+          IfObjectExists="Overwrite"
+          SourceConnection="DW-SMO"
+          m_DestinationConnectionID="DR-SMO" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transfer Operators"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{55ACBC61-3237-4AD1-8E0F-BE5F7C172132}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transfer Operators">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Transfer Operators\Transfer Operators"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Transfer operators"
+          DTS:DTSID="{0E6E98BB-B2D2-46D2-8C7B-64D05B4B949C}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Transfer Operators"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="DW msdb sysoperator table"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from msdb.dbo.sysoperators</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[DW-OLEDB-msdb]"
+                      connectionManagerRefId="Package.ConnectionManagers[DW-OLEDB-msdb]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[id]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[id]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[id]"
+                          name="id"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[name]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          length="128"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[name]"
+                          name="name"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[enabled]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[enabled]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[enabled]"
+                          name="enabled"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[email_address]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[email_address]"
+                          length="100"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[email_address]"
+                          name="email_address"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_email_date]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[last_email_date]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_email_date]"
+                          name="last_email_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_email_time]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[last_email_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_email_time]"
+                          name="last_email_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[pager_address]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[pager_address]"
+                          length="100"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[pager_address]"
+                          name="pager_address"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_pager_date]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[last_pager_date]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_pager_date]"
+                          name="last_pager_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_pager_time]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[last_pager_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_pager_time]"
+                          name="last_pager_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[weekday_pager_start_time]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[weekday_pager_start_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[weekday_pager_start_time]"
+                          name="weekday_pager_start_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[weekday_pager_end_time]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[weekday_pager_end_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[weekday_pager_end_time]"
+                          name="weekday_pager_end_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[saturday_pager_start_time]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[saturday_pager_start_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[saturday_pager_start_time]"
+                          name="saturday_pager_start_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[saturday_pager_end_time]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[saturday_pager_end_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[saturday_pager_end_time]"
+                          name="saturday_pager_end_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[sunday_pager_start_time]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[sunday_pager_start_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[sunday_pager_start_time]"
+                          name="sunday_pager_start_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[sunday_pager_end_time]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[sunday_pager_end_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[sunday_pager_end_time]"
+                          name="sunday_pager_end_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[pager_days]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[pager_days]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[pager_days]"
+                          name="pager_days"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[netsend_address]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[netsend_address]"
+                          length="100"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[netsend_address]"
+                          name="netsend_address"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_netsend_date]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[last_netsend_date]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_netsend_date]"
+                          name="last_netsend_date"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_netsend_time]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[last_netsend_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_netsend_time]"
+                          name="last_netsend_time"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[category_id]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[category_id]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[category_id]"
+                          name="category_id"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[id]"
+                          dataType="i4"
+                          name="id" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                          dataType="wstr"
+                          length="128"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[enabled]"
+                          dataType="ui1"
+                          name="enabled" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[email_address]"
+                          dataType="wstr"
+                          length="100"
+                          name="email_address" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[last_email_date]"
+                          dataType="i4"
+                          name="last_email_date" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[last_email_time]"
+                          dataType="i4"
+                          name="last_email_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[pager_address]"
+                          dataType="wstr"
+                          length="100"
+                          name="pager_address" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[last_pager_date]"
+                          dataType="i4"
+                          name="last_pager_date" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[last_pager_time]"
+                          dataType="i4"
+                          name="last_pager_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[weekday_pager_start_time]"
+                          dataType="i4"
+                          name="weekday_pager_start_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[weekday_pager_end_time]"
+                          dataType="i4"
+                          name="weekday_pager_end_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[saturday_pager_start_time]"
+                          dataType="i4"
+                          name="saturday_pager_start_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[saturday_pager_end_time]"
+                          dataType="i4"
+                          name="saturday_pager_end_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[sunday_pager_start_time]"
+                          dataType="i4"
+                          name="sunday_pager_start_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[sunday_pager_end_time]"
+                          dataType="i4"
+                          name="sunday_pager_end_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[pager_days]"
+                          dataType="ui1"
+                          name="pager_days" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[netsend_address]"
+                          dataType="wstr"
+                          length="100"
+                          name="netsend_address" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[last_netsend_date]"
+                          dataType="i4"
+                          name="last_netsend_date" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[last_netsend_time]"
+                          dataType="i4"
+                          name="last_netsend_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].ExternalColumns[category_id]"
+                          dataType="i4"
+                          name="category_id" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[id]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[id]"
+                          name="id" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[name]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[name]"
+                          name="name" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[enabled]"
+                          dataType="ui1"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[enabled]"
+                          name="enabled" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[email_address]"
+                          dataType="wstr"
+                          length="100"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[email_address]"
+                          name="email_address" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[last_email_date]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[last_email_date]"
+                          name="last_email_date" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[last_email_time]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[last_email_time]"
+                          name="last_email_time" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[pager_address]"
+                          dataType="wstr"
+                          length="100"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[pager_address]"
+                          name="pager_address" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[last_pager_date]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[last_pager_date]"
+                          name="last_pager_date" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[last_pager_time]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[last_pager_time]"
+                          name="last_pager_time" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[weekday_pager_start_time]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[weekday_pager_start_time]"
+                          name="weekday_pager_start_time" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[weekday_pager_end_time]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[weekday_pager_end_time]"
+                          name="weekday_pager_end_time" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[saturday_pager_start_time]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[saturday_pager_start_time]"
+                          name="saturday_pager_start_time" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[saturday_pager_end_time]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[saturday_pager_end_time]"
+                          name="saturday_pager_end_time" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[sunday_pager_start_time]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[sunday_pager_start_time]"
+                          name="sunday_pager_start_time" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[sunday_pager_end_time]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[sunday_pager_end_time]"
+                          name="sunday_pager_end_time" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[pager_days]"
+                          dataType="ui1"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[pager_days]"
+                          name="pager_days" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[netsend_address]"
+                          dataType="wstr"
+                          length="100"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[netsend_address]"
+                          name="netsend_address" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[last_netsend_date]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[last_netsend_date]"
+                          name="last_netsend_date" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[last_netsend_time]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[last_netsend_time]"
+                          name="last_netsend_time" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[category_id]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[category_id]"
+                          name="category_id" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="DW-DR dbMonitor sysoperator_FromDW table"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[sysOperators_FromDW]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[DR-OLEDB-dbmonitor]"
+                      connectionManagerRefId="Package.ConnectionManagers[DR-OLEDB-dbmonitor]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[id]"
+                          cachedDataType="i4"
+                          cachedName="id"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[id]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[id]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[name]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="name"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[name]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[enabled]"
+                          cachedDataType="ui1"
+                          cachedName="enabled"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[enabled]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[enabled]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[email_address]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="email_address"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[email_address]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[email_address]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[last_email_date]"
+                          cachedDataType="i4"
+                          cachedName="last_email_date"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[last_email_date]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_email_date]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[last_email_time]"
+                          cachedDataType="i4"
+                          cachedName="last_email_time"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[last_email_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_email_time]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[pager_address]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="pager_address"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[pager_address]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[pager_address]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[last_pager_date]"
+                          cachedDataType="i4"
+                          cachedName="last_pager_date"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[last_pager_date]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_pager_date]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[last_pager_time]"
+                          cachedDataType="i4"
+                          cachedName="last_pager_time"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[last_pager_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_pager_time]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[weekday_pager_start_time]"
+                          cachedDataType="i4"
+                          cachedName="weekday_pager_start_time"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[weekday_pager_start_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[weekday_pager_start_time]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[weekday_pager_end_time]"
+                          cachedDataType="i4"
+                          cachedName="weekday_pager_end_time"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[weekday_pager_end_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[weekday_pager_end_time]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[saturday_pager_start_time]"
+                          cachedDataType="i4"
+                          cachedName="saturday_pager_start_time"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[saturday_pager_start_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[saturday_pager_start_time]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[saturday_pager_end_time]"
+                          cachedDataType="i4"
+                          cachedName="saturday_pager_end_time"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[saturday_pager_end_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[saturday_pager_end_time]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[sunday_pager_start_time]"
+                          cachedDataType="i4"
+                          cachedName="sunday_pager_start_time"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[sunday_pager_start_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[sunday_pager_start_time]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[sunday_pager_end_time]"
+                          cachedDataType="i4"
+                          cachedName="sunday_pager_end_time"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[sunday_pager_end_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[sunday_pager_end_time]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[pager_days]"
+                          cachedDataType="ui1"
+                          cachedName="pager_days"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[pager_days]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[pager_days]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[netsend_address]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="netsend_address"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[netsend_address]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[netsend_address]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[last_netsend_date]"
+                          cachedDataType="i4"
+                          cachedName="last_netsend_date"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[last_netsend_date]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_netsend_date]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[last_netsend_time]"
+                          cachedDataType="i4"
+                          cachedName="last_netsend_time"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[last_netsend_time]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[last_netsend_time]" />
+                        <inputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].Columns[category_id]"
+                          cachedDataType="i4"
+                          cachedName="category_id"
+                          externalMetadataColumnId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[category_id]"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output].Columns[category_id]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[id]"
+                          dataType="i4"
+                          name="id" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                          dataType="wstr"
+                          length="128"
+                          name="name" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[enabled]"
+                          dataType="ui1"
+                          name="enabled" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[email_address]"
+                          dataType="wstr"
+                          length="100"
+                          name="email_address" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[last_email_date]"
+                          dataType="i4"
+                          name="last_email_date" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[last_email_time]"
+                          dataType="i4"
+                          name="last_email_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[pager_address]"
+                          dataType="wstr"
+                          length="100"
+                          name="pager_address" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[last_pager_date]"
+                          dataType="i4"
+                          name="last_pager_date" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[last_pager_time]"
+                          dataType="i4"
+                          name="last_pager_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[weekday_pager_start_time]"
+                          dataType="i4"
+                          name="weekday_pager_start_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[weekday_pager_end_time]"
+                          dataType="i4"
+                          name="weekday_pager_end_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[saturday_pager_start_time]"
+                          dataType="i4"
+                          name="saturday_pager_start_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[saturday_pager_end_time]"
+                          dataType="i4"
+                          name="saturday_pager_end_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[sunday_pager_start_time]"
+                          dataType="i4"
+                          name="sunday_pager_start_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[sunday_pager_end_time]"
+                          dataType="i4"
+                          name="sunday_pager_end_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[pager_days]"
+                          dataType="ui1"
+                          name="pager_days" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[netsend_address]"
+                          dataType="wstr"
+                          length="100"
+                          name="netsend_address" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[last_netsend_date]"
+                          dataType="i4"
+                          name="last_netsend_date" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[last_netsend_time]"
+                          dataType="i4"
+                          name="last_netsend_time" />
+                        <externalMetadataColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input].ExternalColumns[category_id]"
+                          dataType="i4"
+                          name="category_id" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Transfer Operators\Transfer Operators.Paths[OLE DB Source Output]"
+                  endId="Package\Transfer Operators\Transfer Operators\DW-DR dbMonitor sysoperator_FromDW table.Inputs[OLE DB Destination Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Transfer Operators\Transfer Operators\DW msdb sysoperator table.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Transfer Operators\Truncate DW-DR sysOperator table"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{5B2D1258-2F37-4C3A-B589-7897B8176FC2}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Truncate DW-DR sysOperator table"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{028EF388-EEDB-4681-8B02-318AC20E4C4C}"
+              SQLTask:SqlStatementSource="truncate table dbmonitor.dbo.sysOperators_FromDW" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Transfer Operators.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{07ABD815-C679-4364-BCDC-2D56B3A9AD2E}"
+          DTS:From="Package\Transfer Operators\Truncate DW-DR sysOperator table"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Transfer Operators\Transfer Operators" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{500741D4-41D7-41B4-893D-044D32A6B9C8}"
+      DTS:From="Package\Transfer Jobs"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Transfer Logins" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{7FE265D8-20C4-4A62-8D93-48A895291227}"
+      DTS:From="Package\Transfer Logins"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Disable trigger" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{47C9C6BE-12D6-430B-81BE-53FD77FB6BB0}"
+      DTS:From="Package\Disable trigger"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Transfer Master Stored Procedures" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{BA9EA717-4D84-48D4-9DAB-13E924B6E3DB}"
+      DTS:From="Package\Transfer Master Stored Procedures"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Re-enable trigger" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{7F8E9D5F-5178-475C-9450-FF79FA2BA75C}"
+      DTS:From="Package\Re-enable trigger"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Transfer Operators" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{2B83127D-F3D3-4A00-A83D-F7209EF3E854}"
+      DTS:From="Package\Transfer Operators"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Transfer Linked Servers" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="172,44"
+          Id="Package\Disable trigger"
+          TopLeft="5.5,185.650943396226" />
+        <NodeLayout
+          Size="172,44"
+          Id="Package\Re-enable trigger"
+          TopLeft="5.5,365.801886792453" />
+        <NodeLayout
+          Size="172,44"
+          Id="Package\Transfer Jobs"
+          TopLeft="5.5,5.5" />
+        <NodeLayout
+          Size="155,49"
+          Id="Package\Transfer Linked Servers\Transfer Linked Server data"
+          TopLeft="214.679245283019,23.8679245283019" />
+        <NodeLayout
+          Size="155,49"
+          Id="Package\Transfer Linked Servers\Truncate DW-DR LinkedServers table"
+          TopLeft="27.0188679245283,23.8679245283019" />
+        <EdgeLayout
+          Id="Package\Transfer Linked Servers.PrecedenceConstraints[Constraint]"
+          TopLeft="181.77358490566,48.3207547169811">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="32.9056603773585,0"
+              Start="0,0"
+              End="25.4056603773585,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="25.4056603773585,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="390,107"
+          Size="390,151"
+          Id="Package\Transfer Linked Servers"
+          TopLeft="250.141509433962,115.990566037736" />
+        <NodeLayout
+          Size="172,44"
+          Id="Package\Transfer Logins"
+          TopLeft="5.5,95.5754716981132" />
+        <NodeLayout
+          Size="172,44"
+          Id="Package\Transfer Master Stored Procedures"
+          TopLeft="5.5,275.72641509434" />
+        <NodeLayout
+          Size="155,49"
+          Id="Package\Transfer Operators\Transfer Operators"
+          TopLeft="214.490566037736,34.0188679245283" />
+        <NodeLayout
+          Size="155,49"
+          Id="Package\Transfer Operators\Truncate DW-DR sysOperator table"
+          TopLeft="26.8301886792453,34.0188679245283" />
+        <EdgeLayout
+          Id="Package\Transfer Operators.PrecedenceConstraints[Constraint]"
+          TopLeft="181.584905660377,58.4716981132075">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="32.9056603773585,0"
+              Start="0,0"
+              End="25.4056603773585,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="25.4056603773585,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="390,107"
+          Size="390,151"
+          Id="Package\Transfer Operators"
+          TopLeft="250.141509433962,312.594339622641" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="91.3490566037736,49.4245283018868">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,46.1509433962264"
+              Start="0,0"
+              End="0,38.6509433962264">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.6509433962264" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="70.5943396226415,139.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="20.7547169811321,46.1509433962264"
+              Start="0,0"
+              End="20.7547169811321,38.6509433962264">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.6037735849057" />
+                  <mssgle:LineSegment
+                    End="20.7547169811321,34.6037735849057" />
+                  <mssgle:LineSegment
+                    End="20.7547169811321,38.6509433962264" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="70.5943396226415,229.575471698113">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="20.7547169811321,46.1509433962264"
+              Start="0,0"
+              End="20.7547169811321,38.6509433962264">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.6037735849057" />
+                  <mssgle:LineSegment
+                    End="20.7547169811321,34.6037735849057" />
+                  <mssgle:LineSegment
+                    End="20.7547169811321,38.6509433962264" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="91.3490566037736,319.650943396226">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,46.1509433962264"
+              Start="0,0"
+              End="0,38.6509433962264">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.6509433962264" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="177.235849056604,387.764150943396">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="72.9056603773585,0.226415094339643"
+              Start="0,0"
+              End="65.4056603773585,0.226415094339643">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="36.4528301886793,0" />
+                  <mssgle:LineSegment
+                    End="36.4528301886793,0.226415094339643" />
+                  <mssgle:LineSegment
+                    End="65.4056603773585,0.226415094339643" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="445.311320754717,312.594339622641">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0,-45.811320754717"
+              Start="0,0"
+              End="0,-38.311320754717">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-38.311320754717" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

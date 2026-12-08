@@ -1,0 +1,2853 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="3/26/2024 12:42:29 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="CPC-dayan-AB3VM"
+  DTS:CreatorName="AWACGBL\dasingh"
+  DTS:DTSID="{A0F1FC12-9005-4EB9-BE93-8FE417EAA039}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5397.1"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Prework_MPLandEP_Data"
+  DTS:PackageType="5"
+  DTS:VersionBuild="81"
+  DTS:VersionGUID="{844BAF60-AA29-4028-967C-9EEBEF3D5FB8}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Actuarial]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+      DTS:ObjectName="Actuarial">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::Actuarial_ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=sharedservices-db-uat;Initial Catalog=Actuarial;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package2-{0309EDB7-DF9A-4202-992A-667E928A5683}sharedservices-db-uat.Actuarial;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[PL Treaty Data Vx]"
+      DTS:CreationName="EXCEL"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{16B0B3A0-0BC3-4DDE-B2A1-B8571B52B6C4}"
+      DTS:ObjectName="PL Treaty Data Vx">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[$Project::RRProcessFolder] +"\\" + LEFT((DT_WSTR,20)YEAR(GETDATE()),4) +"\\Professional and Medical\\(2) Data\\" + @[User::FIPoliciesFilePath]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\dasingh\Allied World\Thakore, Jaimik - 00 - Team Share Folder\11 - SIM2\2024\Professional and Medical\(2) Data\2023 Professional Lines Treaty Data (2023-01-04 V2).xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ReserveGroups]"
+      DTS:CreationName="EXCEL"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{EDCD0B9E-A4BB-4D7D-A058-223CDC0E1389}"
+      DTS:ObjectName="ReserveGroups">
+      <DTS:PropertyExpression
+        DTS:Name="ExcelFilePath">@[User::ReserveGroupFilePath]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\dasingh\Allied World\Thakore, Jaimik - 00 - Team Share Folder\11 - SIM2\2024\Professional and Medical\(2) Data\Access\Reserve_Groups.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7F360092-C1F2-4A63-BDA2-72E33974960D}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FIPoliciesFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">2023 Professional Lines Treaty Data (2023-01-04 V2).xlsx</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{374DA2B7-D722-48AD-A9C9-BBECCFBB73D4}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::RRProcessFolder] + &quot;\\&quot; +LEFT((DT_WSTR,20)YEAR(GETDATE()),4) + &quot;\\Professional and Medical\\(2) Data\\Access\\Reserve_Groups.xlsx&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ReserveGroupFilePath">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\dasingh\Allied World\Thakore, Jaimik - 00 - Team Share Folder\11 - SIM2\2024\Professional and Medical\(2) Data\Access\Reserve_Groups.xlsx</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9C8F0781-B29B-4FB9-B286-BB690DE504ED}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="RunId">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Fetching Execution RunID"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{ea2f2a80-c0f5-4a41-80d3-5549bb795945}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Fetching Execution RunID"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+          SQLTask:SqlStatementSource="Select MAX(RunID) ExecutionRun from RR_ProcessRunStats WHERE ProcessDescription = 'Initiate Reinsurance Renewal Process' and RunStatus = 1"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::RunId" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Medical Policy and Earned Premium PreWork"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{8C54A50F-1B06-4E8B-97E4-32EF9440B129}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Medical Policy and Earned Premium PreWork">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Medical Policy and Earned Premium PreWork\Fetching FileName for FI Policies"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{16E73079-D7B8-4290-A9E3-5FB512872A11}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Fetching FileName for FI Policies"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+              SQLTask:SqlStatementSource="SELECT [FileName]  FROM [dbo].[RR_TriggerFile_Details] WHERE [RunComplete?] = 'Y'"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="0"
+                SQLTask:DtsVariableName="User::FIPoliciesFilePath" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Policy_Mapping_Table"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{CB3B04B9-B419-423D-A2BF-FEFF9F9E74A7}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Populate RR_Policy_Mapping_Table"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">" EXEC dbo.usp_qry02_Make_Policy_Mapping_Table  '" + @[System::PackageName] + "' , " + (DT_WSTR,10)@[User::RunId]</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+              SQLTask:BypassPrepare="False"
+              SQLTask:SqlStatementSource=" EXEC dbo.usp_qry02_Make_Policy_Mapping_Table  'Prework_MPLandEP_Data' , 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{C9761EBE-5F50-493E-9BBF-E7D9A9870337}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Populate RR_Reserve_Groups"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="Data Conversion"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Inputs[Data Conversion Input].Columns[Reserve_Group]"
+                          cachedDataType="wstr"
+                          cachedLength="255"
+                          cachedName="Reserve_Group"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Output].Columns[Reserve_Group]" />
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Inputs[Data Conversion Input].Columns[ProcessName]"
+                          cachedDataType="wstr"
+                          cachedLength="21"
+                          cachedName="ProcessName"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Output].Columns[ProcessName]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Reserve_Group]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Reserve_Group]"
+                          name="Copy of Reserve_Group"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Output].Columns[Reserve_Group]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ProcessName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="21"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ProcessName]"
+                          name="Copy of ProcessName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Output].Columns[ProcessName]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Output].Columns[RunID]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Output].Columns[RunID]"
+                          name="RunID"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">@[User::RunId]</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">@[User::RunId]</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Output].Columns[ProcessName]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="21"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Output].Columns[ProcessName]"
+                          name="ProcessName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">@[System::PackageName]</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">@[System::PackageName]</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[RR_Reserve_Groups]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Actuarial]"
+                      connectionManagerRefId="Package.ConnectionManagers[Actuarial]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of Reserve_Group]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="Copy of Reserve_Group"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Reserve_Group]"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Reserve_Group]" />
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of ProcessName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="21"
+                          cachedName="Copy of ProcessName"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProcessName]"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ProcessName]" />
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RunID]"
+                          cachedDataType="i4"
+                          cachedName="RunID"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RunID]"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Output].Columns[RunID]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Reserve_Group]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="Reserve_Group" />
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProcessName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="ProcessName" />
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RunID]"
+                          dataType="i4"
+                          name="RunID" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups"
+                  componentClassID="Microsoft.ExcelSource"
+                  contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Excel Source"
+                  name="Reserve Groups"
+                  usesDispositions="true"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">Reserve_Groups$</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.String"
+                      description="The mapping from parameters in the SQL command to variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[ReserveGroups]"
+                      connectionManagerRefId="Package.ConnectionManagers[ReserveGroups]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Output]"
+                      name="Excel Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Output].Columns[Reserve_Group]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Output].ExternalColumns[Reserve_Group]"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Output].Columns[Reserve_Group]"
+                          name="Reserve_Group"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Output].ExternalColumns[Reserve_Group]"
+                          dataType="wstr"
+                          length="255"
+                          name="Reserve_Group" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Error Output]"
+                      isErrorOut="true"
+                      name="Excel Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Error Output].Columns[Reserve_Group]"
+                          dataType="wstr"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Error Output].Columns[Reserve_Group]"
+                          name="Reserve_Group" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups.Paths[Data Conversion Output]"
+                  endId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Data Conversion Output"
+                  startId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups.Paths[Derived Column Output]"
+                  endId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Derived Column Output"
+                  startId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups.Paths[Excel Source Output]"
+                  endId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column.Inputs[Derived Column Input]"
+                  name="Excel Source Output"
+                  startId="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups.Outputs[Excel Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{C8D2424D-68D7-4945-AC74-D440C8320B99}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Populate RR_tbl_Lookup_FI_Policies"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="Data Conversion"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Inputs[Data Conversion Input].Columns[Policy No]"
+                          cachedDataType="wstr"
+                          cachedLength="255"
+                          cachedName="Policy No"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Output].Columns[Policy No]" />
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Inputs[Data Conversion Input].Columns[ProcessName]"
+                          cachedDataType="wstr"
+                          cachedLength="21"
+                          cachedName="ProcessName"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Output].Columns[ProcessName]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Policy No]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Policy No]"
+                          name="Copy of Policy No"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Output].Columns[Policy No]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ProcessName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="21"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ProcessName]"
+                          name="Copy of ProcessName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Output].Columns[ProcessName]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Output].Columns[ProcessName]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="21"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Output].Columns[ProcessName]"
+                          name="ProcessName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">@[System::PackageName]</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">@[System::PackageName]</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Output].Columns[RunID]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Output].Columns[RunID]"
+                          name="RunID"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">@[User::RunId]</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">@[User::RunId]</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Populate RR_tbl_Lookup_FI_Policies"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[RR_tbl_Lookup_FI_Policies]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Actuarial]"
+                      connectionManagerRefId="Package.ConnectionManagers[Actuarial]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Inputs[OLE DB Destination Input].Columns[Copy of Policy No]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="Copy of Policy No"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Inputs[OLE DB Destination Input].ExternalColumns[Policy_Number]"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of Policy No]" />
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Inputs[OLE DB Destination Input].Columns[Copy of ProcessName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="21"
+                          cachedName="Copy of ProcessName"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Inputs[OLE DB Destination Input].ExternalColumns[ProcessName]"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ProcessName]" />
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Inputs[OLE DB Destination Input].Columns[RunID]"
+                          cachedDataType="i4"
+                          cachedName="RunID"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Inputs[OLE DB Destination Input].ExternalColumns[RunID]"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Output].Columns[RunID]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Inputs[OLE DB Destination Input].ExternalColumns[Policy_Number]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="Policy_Number" />
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Inputs[OLE DB Destination Input].ExternalColumns[ProcessName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="ProcessName" />
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Inputs[OLE DB Destination Input].ExternalColumns[RunID]"
+                          dataType="i4"
+                          name="RunID" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File"
+                  componentClassID="Microsoft.ExcelSource"
+                  contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Excel Source"
+                  name="Professional Lines Treaty Data Version File"
+                  usesDispositions="true"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">Policy_Data</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT        [Policy No]
+FROM            Policy_Data
+WHERE        ([Reinsurance Subgroup 3] = 'FI')</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mapping from parameters in the SQL command to variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[PL Treaty Data Vx]"
+                      connectionManagerRefId="Package.ConnectionManagers[PL Treaty Data Vx]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Output]"
+                      name="Excel Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Output].Columns[Policy No]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Output].ExternalColumns[Policy No]"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Output].Columns[Policy No]"
+                          name="Policy No"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Output].ExternalColumns[Policy No]"
+                          dataType="wstr"
+                          length="255"
+                          name="Policy No" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Error Output]"
+                      isErrorOut="true"
+                      name="Excel Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Error Output].Columns[Policy No]"
+                          dataType="wstr"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Error Output].Columns[Policy No]"
+                          name="Policy No" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies.Paths[Data Conversion Output]"
+                  endId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies.Inputs[OLE DB Destination Input]"
+                  name="Data Conversion Output"
+                  startId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies.Paths[Derived Column Output]"
+                  endId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Derived Column Output"
+                  startId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies.Paths[Excel Source Output]"
+                  endId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column.Inputs[Derived Column Input]"
+                  name="Excel Source Output"
+                  startId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File.Outputs[Excel Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{35E72E4B-AE3C-4D7B-9EAC-98FE8BFBF293}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="Data Conversion"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Inputs[Data Conversion Input].Columns[ProcessName]"
+                          cachedDataType="wstr"
+                          cachedLength="21"
+                          cachedName="ProcessName"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Output].Columns[ProcessName]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ProcessName]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="21"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ProcessName]"
+                          name="Copy of ProcessName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Output].Columns[ProcessName]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Output].Columns[RunID]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Output].Columns[RunID]"
+                          name="RunID"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">@[User::RunId]</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">@[User::RunId]</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Output].Columns[ProcessName]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          length="21"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Output].Columns[ProcessName]"
+                          name="ProcessName"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">@[System::PackageName]</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">@[System::PackageName]</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="RR_tbl_Input_Policy_List_History"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[RR_tbl_Input_Policy_List_History]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT PolicyNumber, [Reinsurance LOB], [Reinsurance Group], [Prior Reinsurance Group]
+FROM dbo.RR_tbl_Input_Policy_List_History
+	INNER JOIN (SELECT MAX(RunID) AS RunID FROM dbo.RR_ProcessRunStats
+					WHERE YEAR(StartDate) = YEAR(GETDATE()) - 1 AND RunStatus = 1) R
+		ON dbo.RR_tbl_Input_Policy_List_History.RunID = R.RunID</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Actuarial]"
+                      connectionManagerRefId="Package.ConnectionManagers[Actuarial]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].Columns[PolicyNumber]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].ExternalColumns[PolicyNumber]"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].Columns[PolicyNumber]"
+                          name="PolicyNumber"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].Columns[Reinsurance LOB]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].ExternalColumns[Reinsurance LOB]"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].Columns[Reinsurance LOB]"
+                          name="Reinsurance LOB"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].Columns[Reinsurance Group]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].ExternalColumns[Reinsurance Group]"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].Columns[Reinsurance Group]"
+                          name="Reinsurance Group"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].Columns[Prior Reinsurance Group]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].ExternalColumns[Prior Reinsurance Group]"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].Columns[Prior Reinsurance Group]"
+                          name="Prior Reinsurance Group"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].ExternalColumns[PolicyNumber]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="PolicyNumber" />
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].ExternalColumns[Reinsurance LOB]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="Reinsurance LOB" />
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].ExternalColumns[Reinsurance Group]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="Reinsurance Group" />
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].ExternalColumns[Prior Reinsurance Group]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="Prior Reinsurance Group" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output].Columns[PolicyNumber]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output].Columns[PolicyNumber]"
+                          name="PolicyNumber" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output].Columns[Reinsurance LOB]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output].Columns[Reinsurance LOB]"
+                          name="Reinsurance LOB" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output].Columns[Reinsurance Group]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output].Columns[Reinsurance Group]"
+                          name="Reinsurance Group" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output].Columns[Prior Reinsurance Group]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output].Columns[Prior Reinsurance Group]"
+                          name="Prior Reinsurance Group" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Actuarial]"
+                      connectionManagerRefId="Package.ConnectionManagers[Actuarial]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].Columns[PolicyNumber]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="PolicyNumber"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].ExternalColumns[Policy_Number]"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].Columns[PolicyNumber]" />
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].Columns[Reinsurance LOB]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="Reinsurance LOB"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].ExternalColumns[Reinsurance_LOB]"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].Columns[Reinsurance LOB]" />
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].Columns[Reinsurance Group]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="Reinsurance Group"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].ExternalColumns[Reinsurance_Group]"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].Columns[Reinsurance Group]" />
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].Columns[Prior Reinsurance Group]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="255"
+                          cachedName="Prior Reinsurance Group"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].ExternalColumns[Prior_Reinsurance_Group]"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output].Columns[Prior Reinsurance Group]" />
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].Columns[Copy of ProcessName]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="21"
+                          cachedName="Copy of ProcessName"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].ExternalColumns[ProcessName]"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of ProcessName]" />
+                        <inputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].Columns[RunID]"
+                          cachedDataType="i4"
+                          cachedName="RunID"
+                          externalMetadataColumnId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].ExternalColumns[RunID]"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Output].Columns[RunID]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].ExternalColumns[Policy_Number]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="Policy_Number" />
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].ExternalColumns[Reinsurance_LOB]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="Reinsurance_LOB" />
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].ExternalColumns[Reinsurance_Group]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="Reinsurance_Group" />
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].ExternalColumns[Prior_Reinsurance_Group]"
+                          codePage="1252"
+                          dataType="str"
+                          length="255"
+                          name="Prior_Reinsurance_Group" />
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].ExternalColumns[ProcessName]"
+                          codePage="1252"
+                          dataType="str"
+                          length="100"
+                          name="ProcessName" />
+                        <externalMetadataColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input].ExternalColumns[RunID]"
+                          dataType="i4"
+                          name="RunID" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Paths[Data Conversion Output]"
+                  endId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Inputs[OLE DB Destination Input]"
+                  name="Data Conversion Output"
+                  startId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Paths[Derived Column Output]"
+                  endId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Derived Column Output"
+                  startId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Paths[OLE DB Source Output]"
+                  endId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column.Inputs[Derived Column Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Medical Policy and Earned Premium PreWork\Truncate Reserve Groups"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{F805B19E-8A28-4F91-BE13-DBC2924FD3F3}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Truncate Reserve Groups"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+              SQLTask:BypassPrepare="False"
+              SQLTask:SqlStatementSource="TRUNCATE TABLE [dbo].[RR_Reserve_Groups]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Medical Policy and Earned Premium PreWork.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{583B2E26-EB3B-4DFB-A75F-0429A6457F32}"
+          DTS:From="Package\Medical Policy and Earned Premium PreWork\Fetching FileName for FI Policies"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Medical Policy and Earned Premium PreWork.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{2700F4F2-AE5E-48AC-8305-F1FB5C38740F}"
+          DTS:From="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\Medical Policy and Earned Premium PreWork\Populate RR_Policy_Mapping_Table" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Medical Policy and Earned Premium PreWork.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{CAC5FE75-322D-4A9B-AB91-BFF23163CD76}"
+          DTS:From="Package\Medical Policy and Earned Premium PreWork\Truncate Reserve Groups"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups" />
+      </DTS:PrecedenceConstraints>
+      <DTS:EventHandlers>
+        <DTS:EventHandler
+          DTS:refId="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnError]"
+          DTS:CreationName="OnError"
+          DTS:DTSID="{088BA71F-17C3-42F3-A1ED-B3F6977AA5BA}"
+          DTS:EventID="0"
+          DTS:EventName="OnError"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{AB758019-F01D-422A-BB5A-4A9B2B60273B}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{7dffdf08-9326-4b1e-91e3-3855f8c1852b}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Error"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ",'" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Error', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Failure', '" + REPLACE( (DT_WSTR,20)@[System::ErrorCode] + " :: " + @[System::ErrorDescription], "'", "''" ) + "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0,'2024-04-23 13:19:36', 'Error', 'Prework_MPLandEP_Data', '', 'Failure', '0 :: ')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnError]\Update ProcessRun Status"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{f937e416-661a-416c-adcc-4731def9018f}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Update ProcessRun Status"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"UPDATE RR_ProcessRunStats
+SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution'
+WHERE RunID = " +  (DT_WSTR,20) @[User::RunId]</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+                  SQLTask:SqlStatementSource="UPDATE RR_ProcessRunStats&#xA;SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution'&#xA;WHERE RunID = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:PrecedenceConstraints>
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+              DTS:CreationName=""
+              DTS:DTSID="{b067e027-1211-4194-a52e-faaf074ed76c}"
+              DTS:From="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint"
+              DTS:To="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnError]\Update ProcessRun Status" />
+          </DTS:PrecedenceConstraints>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnPostExecute]"
+          DTS:CreationName="OnPostExecute"
+          DTS:DTSID="{E067DA1D-15B2-4841-A8B3-81808A4DD52D}"
+          DTS:EventID="0"
+          DTS:EventName="OnPostExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{56BEC098-5584-4A49-89A5-22E38CF0EB52}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{343fbd8c-12e9-42b4-81b3-a9ff315c4e40}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Completed"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ",'" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Success', '" + @[System::SourceName] + " - TaskExecution Completed."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0,'2024-04-23 13:19:36', 'Information', 'Prework_MPLandEP_Data', '', 'Success', ' - TaskExecution Completed.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnPreExecute]"
+          DTS:CreationName="OnPreExecute"
+          DTS:DTSID="{B28BA70F-FC17-4373-8669-190387549B29}"
+          DTS:EventID="0"
+          DTS:EventName="OnPreExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{BEE2574B-7163-4AAF-88C7-A5BFB6B51BDD}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{2de01505-5cac-4695-a908-ce8d2787f701}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Initiation"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ",'" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Initiation', '" + @[System::SourceName] + " - TaskExecution Started."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0,'2024-04-23 13:19:36', 'Information', 'Prework_MPLandEP_Data', '', 'Initiation', ' - TaskExecution Started.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+      </DTS:EventHandlers>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Process Medical Policy and Earned Premium"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{AEB09342-7962-4C6B-A3A6-3D6CFB8C0E25}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Process Medical Policy and Earned Premium"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:EventHandlers>
+        <DTS:EventHandler
+          DTS:refId="Package\Process Medical Policy and Earned Premium.EventHandlers[OnError]"
+          DTS:CreationName="OnError"
+          DTS:DTSID="{C61DE297-8AA2-44B6-8D9B-2F022E7D2450}"
+          DTS:EventID="0"
+          DTS:EventName="OnError"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{2B95585D-3FCE-434F-8558-AEAD8DD129F3}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Process Medical Policy and Earned Premium.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{57dec28d-e08b-4f48-a6f3-b00da3a555a5}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Error"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ",'" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Error', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Failure', '" + REPLACE( (DT_WSTR,20)@[System::ErrorCode] + " :: " + @[System::ErrorDescription], "'", "''" ) + "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0,'2024-04-23 13:19:36', 'Error', 'Prework_MPLandEP_Data', '', 'Failure', '0 :: ')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\Process Medical Policy and Earned Premium.EventHandlers[OnError]\Update ProcessRun Status"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{fe28dbd9-7d03-465d-ae37-1a8a1fcbe540}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Update ProcessRun Status"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"UPDATE RR_ProcessRunStats
+SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution'
+WHERE RunID = " +  (DT_WSTR,20) @[User::RunId]</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+                  SQLTask:SqlStatementSource="UPDATE RR_ProcessRunStats&#xA;SET EndDate = GETDATE(), RunStatus = 0, ResultMessage = 'An error occurred during processing. Please reach out to Support team for the resolution'&#xA;WHERE RunID = 0" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:PrecedenceConstraints>
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\Process Medical Policy and Earned Premium.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+              DTS:CreationName=""
+              DTS:DTSID="{888a952f-697b-4861-95a6-5f5570a5282c}"
+              DTS:From="Package\Process Medical Policy and Earned Premium.EventHandlers[OnError]\Populate Audit Log - Error"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint"
+              DTS:To="Package\Process Medical Policy and Earned Premium.EventHandlers[OnError]\Update ProcessRun Status" />
+          </DTS:PrecedenceConstraints>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\Process Medical Policy and Earned Premium.EventHandlers[OnPostExecute]"
+          DTS:CreationName="OnPostExecute"
+          DTS:DTSID="{1A2D40B5-D7C3-434E-A329-4F301068DDD1}"
+          DTS:EventID="0"
+          DTS:EventName="OnPostExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{3A9DC88F-68E3-457E-998E-7500D9FE7FDA}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Process Medical Policy and Earned Premium.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{8eb68fd5-0fef-4b28-b7e3-b9fe150f1a0e}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Completed"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ",'" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Success', '" + @[System::SourceName] + " - TaskExecution Completed."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0,'2024-04-23 13:19:36', 'Information', 'Prework_MPLandEP_Data', '', 'Success', ' - TaskExecution Completed.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+        <DTS:EventHandler
+          DTS:refId="Package\Process Medical Policy and Earned Premium.EventHandlers[OnPreExecute]"
+          DTS:CreationName="OnPreExecute"
+          DTS:DTSID="{651B6BC7-EA7B-4805-A5F1-15E84B0622EF}"
+          DTS:EventID="0"
+          DTS:EventName="OnPreExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{36D765F0-FA57-48D7-9A67-CA94A28B795F}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Process Medical Policy and Earned Premium.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{1e5f56cc-ea22-4864-ab0b-779e31f6056a}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Populate Audit Log - Task Initiation"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) 
+VALUES (" + (DT_WSTR,20) @[User::RunId] + ",'" + LEFT((DT_WSTR,50)GETDATE(),19) + "', 'Information', '" + @[System::PackageName] + "', '" + @[System::SourceName] + "', 'Initiation', '" + @[System::SourceName] + " - TaskExecution Started."+ "')"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{0309EDB7-DF9A-4202-992A-667E928A5683}"
+                  SQLTask:SqlStatementSource="INSERT INTO RR_AuditLog (RunId, EventDate, EventType, ProcessName, TaskName, [Status], EventMessage) &#xA;VALUES (0,'2024-04-23 13:19:36', 'Information', 'Prework_MPLandEP_Data', '', 'Initiation', ' - TaskExecution Started.')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+      </DTS:EventHandlers>
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>MPLandED_Queries.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{27C452AE-0707-461B-80D4-8278C95A9676}"
+      DTS:From="Package\Medical Policy and Earned Premium PreWork"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Process Medical Policy and Earned Premium" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{1B8DF4E3-FB03-45C3-874A-0568284057FE}"
+      DTS:From="Package\Fetching Execution RunID"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Medical Policy and Earned Premium PreWork" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="207,42"
+          Id="Package\Fetching Execution RunID"
+          TopLeft="419,5.5" />
+        <NodeLayout
+          Size="241,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Fetching FileName for FI Policies"
+          TopLeft="15.5,107.5" />
+        <NodeLayout
+          Size="259,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_Policy_Mapping_Table"
+          TopLeft="769.5,209.5" />
+        <NodeLayout
+          Size="230,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups"
+          TopLeft="784,107.5" />
+        <NodeLayout
+          Size="261,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies"
+          TopLeft="5.5,209.5" />
+        <NodeLayout
+          Size="382,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping"
+          TopLeft="327,209.5" />
+        <NodeLayout
+          Size="205,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Truncate Reserve Groups"
+          TopLeft="796.5,5.49999999999989" />
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork.PrecedenceConstraints[Constraint]"
+          TopLeft="136,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork.PrecedenceConstraints[Constraint 1]"
+          TopLeft="899,149.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork.PrecedenceConstraints[Constraint 2]"
+          TopLeft="899,47.4999999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="1034,306"
+          Size="1034,350"
+          Id="Package\Medical Policy and Earned Premium PreWork"
+          TopLeft="5.5,107.5" />
+        <NodeLayout
+          Size="299,42"
+          Id="Package\Process Medical Policy and Earned Premium"
+          TopLeft="373,517.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="522.5,457.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="522.5,47.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnPreExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="249,42"
+          Id="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnPostExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="261,42"
+          Id="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="206,42"
+          Id="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnError]\Populate Audit Log - Error"
+          TopLeft="60,60" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnError]\Update ProcessRun Status"
+          TopLeft="350,62" />
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+          TopLeft="266,82">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84,0"
+              Start="0,0"
+              End="76.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="76.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="159,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups"
+          TopLeft="102,33" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination"
+          TopLeft="86,223" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Derived Column"
+          TopLeft="384,111" />
+        <NodeLayout
+          Size="161,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Data Conversion"
+          TopLeft="97,131" />
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups.Paths[Excel Source Output]"
+          TopLeft="181.5,75">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="281.5,36"
+              Start="0,0"
+              End="281.5,28.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14"
+                    Point2="0,18"
+                    Point3="4,18" />
+                  <mssgle:LineSegment
+                    End="277.5,18" />
+                  <mssgle:CubicBezierSegment
+                    Point1="277.5,18"
+                    Point2="281.5,18"
+                    Point3="281.5,22" />
+                  <mssgle:LineSegment
+                    End="281.5,28.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups.Paths[Derived Column Output]"
+          TopLeft="384,132">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-126,20"
+              Start="0,0"
+              End="-118.5,20">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-59,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-59,0"
+                    Point2="-63,0"
+                    Point3="-63,4" />
+                  <mssgle:LineSegment
+                    End="-63,16" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-63,16"
+                    Point2="-63,20"
+                    Point3="-67,20" />
+                  <mssgle:LineSegment
+                    End="-118.5,20" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups.Paths[Data Conversion Output]"
+          TopLeft="176,173">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50"
+              Start="0,0"
+              End="0,42.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\Reserve Groups">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Medical Policy and Earned Premium PreWork\Populate RR_Reserve_Groups\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="290,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File"
+          TopLeft="75,39" />
+        <NodeLayout
+          Size="261,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies"
+          TopLeft="84,273" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Derived Column"
+          TopLeft="395,138" />
+        <NodeLayout
+          Size="161,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Data Conversion"
+          TopLeft="120,173" />
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies.Paths[Excel Source Output]"
+          TopLeft="220,81">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="254,57"
+              Start="0,0"
+              End="254,49.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.5"
+                    Point2="0,28.5"
+                    Point3="4,28.5" />
+                  <mssgle:LineSegment
+                    End="250,28.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="250,28.5"
+                    Point2="254,28.5"
+                    Point3="254,32.5" />
+                  <mssgle:LineSegment
+                    End="254,49.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies.Paths[Derived Column Output]"
+          TopLeft="395,159">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-114,35"
+              Start="0,0"
+              End="-106.5,35">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-53,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-53,0"
+                    Point2="-57,0"
+                    Point3="-57,4" />
+                  <mssgle:LineSegment
+                    End="-57,31" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-57,31"
+                    Point2="-57,35"
+                    Point3="-61,35" />
+                  <mssgle:LineSegment
+                    End="-106.5,35" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies.Paths[Data Conversion Output]"
+          TopLeft="200.5,215">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="14,58"
+              Start="0,0"
+              End="14,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25"
+                    Point2="0,29"
+                    Point3="4,29" />
+                  <mssgle:LineSegment
+                    End="10,29" />
+                  <mssgle:CubicBezierSegment
+                    Point1="10,29"
+                    Point2="14,29"
+                    Point3="14,33" />
+                  <mssgle:LineSegment
+                    End="14,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Professional Lines Treaty Data Version File">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_FI_Policies\Populate RR_tbl_Lookup_FI_Policies">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="336,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping"
+          TopLeft="130,171" />
+        <NodeLayout
+          Size="158,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Derived Column"
+          TopLeft="530,114" />
+        <NodeLayout
+          Size="242,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History"
+          TopLeft="177,66" />
+        <NodeLayout
+          Size="161,42"
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\Data Conversion"
+          TopLeft="597,196" />
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Paths[OLE DB Source Output]"
+          TopLeft="419,87">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="111,48"
+              Start="0,0"
+              End="103.5,48">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="51.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="51.5,0"
+                    Point2="55.5,0"
+                    Point3="55.5,4" />
+                  <mssgle:LineSegment
+                    End="55.5,44" />
+                  <mssgle:CubicBezierSegment
+                    Point1="55.5,44"
+                    Point2="55.5,48"
+                    Point3="59.5,48" />
+                  <mssgle:LineSegment
+                    End="103.5,48" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Paths[Derived Column Output]"
+          TopLeft="609,156">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="68.5,40"
+              Start="0,0"
+              End="68.5,32.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16"
+                    Point2="0,20"
+                    Point3="4,20" />
+                  <mssgle:LineSegment
+                    End="64.5,20" />
+                  <mssgle:CubicBezierSegment
+                    Point1="64.5,20"
+                    Point2="68.5,20"
+                    Point3="68.5,24" />
+                  <mssgle:LineSegment
+                    End="68.5,32.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping.Paths[Data Conversion Output]"
+          TopLeft="597,217">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-131,-25"
+              Start="0,0"
+              End="-123.5,-25">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-61.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-61.5,0"
+                    Point2="-65.5,0"
+                    Point3="-65.5,-4" />
+                  <mssgle:LineSegment
+                    End="-65.5,-21" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-65.5,-21"
+                    Point2="-65.5,-25"
+                    Point3="-69.5,-25" />
+                  <mssgle:LineSegment
+                    End="-123.5,-25" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Medical Policy and Earned Premium PreWork\Populate RR_tbl_Lookup_Prior_Policy_Reinsurance_Mapping\RR_tbl_Input_Policy_List_History">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <DtsEventHandler
+    design-time-name="Package\Process Medical Policy and Earned Premium.EventHandlers[OnPreExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="249,42"
+          Id="Package\Process Medical Policy and Earned Premium.EventHandlers[OnPreExecute]\Populate Audit Log - Task Initiation"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\Process Medical Policy and Earned Premium.EventHandlers[OnPostExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="261,42"
+          Id="Package\Process Medical Policy and Earned Premium.EventHandlers[OnPostExecute]\Populate Audit Log - Task Completed"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <DtsEventHandler
+    design-time-name="Package\Process Medical Policy and Earned Premium.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="206,42"
+          Id="Package\Process Medical Policy and Earned Premium.EventHandlers[OnError]\Populate Audit Log - Error"
+          TopLeft="60,60" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Process Medical Policy and Earned Premium.EventHandlers[OnError]\Update ProcessRun Status"
+          TopLeft="350,62" />
+        <EdgeLayout
+          Id="Package\Process Medical Policy and Earned Premium.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+          TopLeft="266,82">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84,0"
+              Start="0,0"
+              End="76.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="76.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

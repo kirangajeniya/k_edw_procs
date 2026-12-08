@@ -1,0 +1,932 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/20/2012 4:45:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SHAID"
+  DTS:CreatorName="STREEBO\shahid.khan"
+  DTS:DTSID="{3BCCDA06-ADD9-411C-B66A-F62D4ED4084D}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.68"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Hash_ClaimMaster"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="82"
+  DTS:VersionGUID="{8381A045-DD9B-4A45-8D3E-A46CFA15EB33}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{383F12FC-6D1F-41AE-B124-700FC87C91D0}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=ETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Genius]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{EBF0122A-A3E1-4E3B-9E62-7F03DADFA01D}"
+      DTS:ObjectName="Genius">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=SRC_GENIUS_DB;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{30BB23E5-08BD-4D28-A453-7945A6A342B6}"
+      DTS:ObjectName="Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=EDW_Staging;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsConfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{FA5D0FDD-5ABB-4415-A426-367D3F61C40B}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;GeniusConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{B55AF4B3-D2AD-41DE-AAC5-E972D6277188}"
+      DTS:ObjectName="GeniusConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;StagingConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{ED28A5A3-FD6D-482C-A846-18F432811EE0}"
+      DTS:ObjectName="StagingConn" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{275F2F76-F1A7-475B-BEE5-B2862EE89E09}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CURRENT_DATETIME">
+      <DTS:VariableValue
+        DTS:DataType="7">4/8/2020 11:19:37 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3D666F65-54F0-4A65-BACD-BBAF7D585F67}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RETURN_VALUE">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B132A9E3-5EC3-40F5-9BCA-9D35394C34A2}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ROW_COUNT">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SeqcHash_ClaimMaster"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{30359EBE-4FD4-4F1A-BE7C-5DEE24838B82}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SeqcHash_ClaimMaster">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{5DFC33CE-158E-47FA-BC99-56316C64F23E}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DftHash_ClaimMaster"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE_dstHASH_ClaimAuthEntries"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[HASH_ClaimAuthEntries]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Staging]"
+                      connectionManagerRefId="Package.ConnectionManagers[Staging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Inputs[OLE DB Destination Input].Columns[T7FBCD]"
+                          cachedDataType="numeric"
+                          cachedName="T7FBCD"
+                          cachedPrecision="3"
+                          cachedSortKeyPosition="2"
+                          externalMetadataColumnId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Inputs[OLE DB Destination Input].ExternalColumns[T7FBCD]"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Outputs[Sort Output].Columns[T7FBCD]" />
+                        <inputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Inputs[OLE DB Destination Input].Columns[T7T8ID]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="T7T8ID"
+                          externalMetadataColumnId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Inputs[OLE DB Destination Input].ExternalColumns[T7T8ID]"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Outputs[Sort Output].Columns[T7T8ID]" />
+                        <inputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Inputs[OLE DB Destination Input].Columns[T7FANO]"
+                          cachedDataType="numeric"
+                          cachedName="T7FANO"
+                          cachedPrecision="9"
+                          cachedSortKeyPosition="1"
+                          externalMetadataColumnId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Inputs[OLE DB Destination Input].ExternalColumns[T7FANO]"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Outputs[Sort Output].Columns[T7FANO]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Inputs[OLE DB Destination Input].ExternalColumns[T7FANO]"
+                          dataType="numeric"
+                          name="T7FANO"
+                          precision="9" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Inputs[OLE DB Destination Input].ExternalColumns[T7FBCD]"
+                          dataType="numeric"
+                          name="T7FBCD"
+                          precision="3" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Inputs[OLE DB Destination Input].ExternalColumns[T7T8ID]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="T7T8ID" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE_srcZKT7DF00_ClaimAuthEntries"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[ZKT7DF00_ClaimAuthEntries]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select 
+distinct s2.T7FANO,s2.T7FBCD,s2.T7T8ID
+from 
+(
+Select distinct
+	FBFANO, 
+	FBFBTL, 
+	FBFB1M, 
+	FBFB2M, 
+    FBFB3M, 
+	FBFBLT, 
+	FBFBPG, 
+	FBFBPT, 
+	FBFBCD, 
+	FBFBMN, 
+	FBFBMS, 
+	FBFBSS, 
+    FBFBSD, 
+	FBFBCV
+from
+(
+SELECT DISTINCT 	
+	ZKFB.FBFANO, 
+	ZKFB.FBFBTL, 
+	ZKFB.FBFB1M, 
+	ZKFB.FBFB2M, 
+    ZKFB.FBFB3M, 
+	ZKFB.FBFBLT, 
+	ZKFB.FBFBPG, 
+	ZKFB.FBFBPT, 
+	ZKFB.FBFBCD, 
+	ZKFB.FBFBMN, 
+	ZKFB.FBFBMS, 
+	ZKFB.FBFBSS, 
+    ZKFB.FBFBSD, 
+	ZKFB.FBFBCV
+FROM         ZKFBDF00_ClaimSection ZKFB
+INNER JOIN
+                      ZKFADF00_ClaimMaster ZKFA ON ZKFB.FBFANO = ZKFA.FAFANO
+where ZKFB.FBFANO in (select FAFANO from EDW_Staging.dbo.MAP_Claims_CDC)
+
+UNION ALL
+
+SELECT DISTINCT 	
+	ZKFB.FBFANO, 
+	ZKFB.FBFBTL, 
+	ZKFB.FBFB1M, 
+	ZKFB.FBFB2M, 
+        ZKFB.FBFB3M, 
+	ZKFB.FBFBLT, 
+	ZKFB.FBFBPG, 
+	ZKFB.FBFBPT, 
+	ZKFB.FBFBCD, 
+	ZKFB.FBFBMN, 
+	ZKFB.FBFBMS, 
+	ZKFB.FBFBSS, 
+        ZKFB.FBFBSD, 
+	ZKFB.FBFBCV
+FROM         ZKFBDF00_ClaimSection ZKFB
+INNER JOIN
+                      ZKFADF00_ClaimMaster ZKFA ON ZKFB.FBFANO = ZKFA.FAFANO
+where 
+rtrim(convert(varchar(9),ZKFB.FBFANO)+convert(varchar(3),ZKFB.FBFBCD))
+COLLATE SQL_Latin1_General_CP1_CI_AS not in (
+select distinct clm_sect_cd from edw_preprod.dbo.att_clm_sect
+)) T1)s1
+
+inner  join (
+
+SELECT "ZKT7DF00_ClaimAuthEntries".T7FANO, "ZKT7DF00_ClaimAuthEntries".T7FBCD, "ZKT7DF00_ClaimAuthEntries".T7T8ID FROM "ZKT7DF00_ClaimAuthEntries"
+)s2
+on s1.FBFANO=s2.T7FANO and s1.FBFBCD=s2.T7FBCD</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Genius]"
+                      connectionManagerRefId="Package.ConnectionManagers[Genius]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].Columns[T7FANO]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].ExternalColumns[T7FANO]"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].Columns[T7FANO]"
+                          name="T7FANO"
+                          precision="9"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].Columns[T7FBCD]"
+                          dataType="numeric"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].ExternalColumns[T7FBCD]"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].Columns[T7FBCD]"
+                          name="T7FBCD"
+                          precision="3"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].Columns[T7T8ID]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].ExternalColumns[T7T8ID]"
+                          length="10"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].Columns[T7T8ID]"
+                          name="T7T8ID"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].ExternalColumns[T7FANO]"
+                          dataType="numeric"
+                          name="T7FANO"
+                          precision="9" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].ExternalColumns[T7FBCD]"
+                          dataType="numeric"
+                          name="T7FBCD"
+                          precision="3" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].ExternalColumns[T7T8ID]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          name="T7T8ID" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Error Output].Columns[T7FANO]"
+                          dataType="numeric"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Error Output].Columns[T7FANO]"
+                          name="T7FANO"
+                          precision="9" />
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Error Output].Columns[T7FBCD]"
+                          dataType="numeric"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Error Output].Columns[T7FBCD]"
+                          name="T7FBCD"
+                          precision="3" />
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Error Output].Columns[T7T8ID]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Error Output].Columns[T7T8ID]"
+                          name="T7T8ID" />
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries"
+                  componentClassID="Microsoft.Sort"
+                  contactInfo="Sort;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Sorts data."
+                  name="SrtOLE_srcZKT7DF00_ClaimAuthEntries"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                      name="EliminateDuplicates">true</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the maximum number of threads to use for sorting."
+                      expressionType="Notify"
+                      name="MaximumThreads">-1</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Inputs[Sort Input]"
+                      name="Sort Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Inputs[Sort Input].Columns[T7FANO]"
+                          cachedDataType="numeric"
+                          cachedName="T7FANO"
+                          cachedPrecision="9"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].Columns[T7FANO]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the comparison options for character data."
+                              name="NewComparisonFlags">0</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the sort order of the column."
+                              name="NewSortKeyPosition">1</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Inputs[Sort Input].Columns[T7FBCD]"
+                          cachedDataType="numeric"
+                          cachedName="T7FBCD"
+                          cachedPrecision="3"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].Columns[T7FBCD]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the comparison options for character data."
+                              name="NewComparisonFlags">0</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the sort order of the column."
+                              name="NewSortKeyPosition">2</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Inputs[Sort Input].Columns[T7T8ID]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="10"
+                          cachedName="T7T8ID"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].Columns[T7T8ID]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the comparison options for character data."
+                              name="NewComparisonFlags">0</property>
+                            <property
+                              dataType="System.Int32"
+                              description="Specifies the sort order of the column."
+                              name="NewSortKeyPosition">0</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Outputs[Sort Output]"
+                      isSorted="true"
+                      name="Sort Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Outputs[Sort Output].Columns[T7FANO]"
+                          dataType="numeric"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Outputs[Sort Output].Columns[T7FANO]"
+                          name="T7FANO"
+                          precision="9"
+                          sortKeyPosition="1">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the lineage identifier of the input column that is associated with this output column."
+                              name="SortColumnId">#{Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].Columns[T7FANO]}</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Outputs[Sort Output].Columns[T7FBCD]"
+                          dataType="numeric"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Outputs[Sort Output].Columns[T7FBCD]"
+                          name="T7FBCD"
+                          precision="3"
+                          sortKeyPosition="2">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the lineage identifier of the input column that is associated with this output column."
+                              name="SortColumnId">#{Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].Columns[T7FBCD]}</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Outputs[Sort Output].Columns[T7T8ID]"
+                          codePage="1252"
+                          dataType="str"
+                          length="10"
+                          lineageId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Outputs[Sort Output].Columns[T7T8ID]"
+                          name="T7T8ID">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the lineage identifier of the input column that is associated with this output column."
+                              name="SortColumnId">#{Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output].Columns[T7T8ID]}</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster.Paths[OLE DB Source Output]"
+                  endId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Inputs[Sort Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_srcZKT7DF00_ClaimAuthEntries.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster.Paths[Sort Output]"
+                  endId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\OLE_dstHASH_ClaimAuthEntries.Inputs[OLE DB Destination Input]"
+                  name="Sort Output"
+                  startId="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster\SrtOLE_srcZKT7DF00_ClaimAuthEntries.Outputs[Sort Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SqlUpdateETLControllerLog"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B6000940-C4E4-4A2E-99FA-6ECF9F690E37}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SqlUpdateETLControllerLog"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{383F12FC-6D1F-41AE-B124-700FC87C91D0}"
+          SQLTask:SqlStatementSource="DECLARE&#x9;@return_value int&#xA;&#xA;EXEC&#x9;@return_value = [dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = ?,&#xA;&#x9;&#x9;@pn_error_number = NULL,&#xA;&#x9;&#x9;@ps_comment = NULL,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#x9;&#x9;&#xA;SELECT&#x9;? = @return_value&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::ROW_COUNT"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::RETURN_VALUE"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{54EA4AE8-9D4B-44FC-9483-6C27263F5E60}"
+      DTS:From="Package\SeqcHash_ClaimMaster"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SqlUpdateETLControllerLog" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{3F310176-A554-4B84-AB92-0DE9DBDC1F5B}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{2B9472C7-D72D-4508-A943-4E71D6388A63}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="SUBSTRING( @[System::ErrorDescription], 1, 255 ) "
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="ERROR_DESCRIPTION">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{40B2B530-5FDC-4D36-A3CC-87133E500579}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{7A32AE3A-211C-4E7E-A1CD-BDC5A0A63DC6}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SqlInsertErrorLog"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{383F12FC-6D1F-41AE-B124-700FC87C91D0}"
+              SQLTask:SqlStatementSource="EXEC&#x9;[dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = NULL,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = 0,&#xA;&#x9;&#x9;@pn_error_number = ?,&#xA;&#x9;&#x9;@ps_comment = ?,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#xA;EXEC&#x9;[dbo].[insert_error_log]&#xA;&#x9;&#x9;@called_from_catch_block = 0,&#xA;&#x9;&#x9;@process_name = ?,&#xA;&#x9;&#x9;@object_name =  ?,&#xA;&#x9;&#x9;@user_message = ?,&#xA;&#x9;&#x9;@SQLErrorNumber = ?,&#xA;&#x9;&#x9;@SQLErrorProcedure = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::StartTime"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ERROR_DESCRIPTION"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="205,44"
+          Id="Package\SeqcHash_ClaimMaster\DftHash_ClaimMaster"
+          TopLeft="45.7358490566038,36.5094339622642" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="298,142"
+          Size="298,186"
+          Id="Package\SeqcHash_ClaimMaster"
+          TopLeft="363.5,61.1603773584906" />
+        <NodeLayout
+          Size="236,44"
+          Id="Package\SqlUpdateETLControllerLog"
+          TopLeft="395.009433962264,319.084905660377" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="512.556603773585,247.38679245283">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="0.226415094339615,71.6981132075472"
+              Start="0,0"
+              End="0.226415094339615,64.1981132075472">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.8490566037736" />
+                  <mssgle:LineSegment
+                    End="0.226415094339615,35.8490566037736" />
+                  <mssgle:LineSegment
+                    End="0.226415094339615,64.1981132075472" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Job: CBE Load for ClaimSection&#xA;Created:05/10/2012&#xA;Created by: Muhammad Shoaib / Streebo Inc."
+          ParentId="Package"
+          Size="226,78"
+          Id="a2729d03-d857-4eef-8cef-3159f40a850f"
+          TopLeft="8.33018867924528,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Modification:&#xA; Description: Configuration Standarization&#xA; Modified on: 11-06-2012&#xA; Modified By: Muhammad Shoaib / Streebo Inc.&#xA;"
+          ParentId="Package"
+          Size="303,92"
+          Id="540fe806-1daf-43a5-9da6-03919e101113"
+          TopLeft="5.5,56.7075471698113">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="228.603773584906,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

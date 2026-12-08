@@ -1,0 +1,841 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/20/2012 4:45:21 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SHAID"
+  DTS:CreatorName="STREEBO\shahid.khan"
+  DTS:DTSID="{60A4D081-D67C-4286-BFC2-B3DF7FCF602A}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3257.3"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="StgLossAnalysis2"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="66"
+  DTS:VersionGUID="{19C9074D-A9BF-4369-861A-311BBE4F5BF6}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ETL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F5BE3C2D-F5DB-4B75-BB3A-1D7AA85C782D}"
+      DTS:ObjectName="ETL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=ETL;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Genius]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{5D10053A-C716-4F70-BB4E-DA7A45FDCB04}"
+      DTS:ObjectName="Genius">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DW-UAT;Initial Catalog=SRC_GENIUS_DB;Provider=SQLNCLI10.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{CF770855-31B3-4AB2-A9D9-5A5171B35BFE}"
+      DTS:ObjectName="Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=AWNJTEDWETL01;Initial Catalog=EDW_Staging;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="D:\ETL\Configuration\EDW.dtsConfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{A6A268FF-83E3-4A4A-BF3C-7AAE8D314916}"
+      DTS:ObjectName="ETLConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;GeniusConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{6B4DCFE4-A35F-497F-8F84-AD56A5A20F2D}"
+      DTS:ObjectName="GeniusConn" />
+    <DTS:Configuration
+      DTS:ConfigurationString="&quot;ETL&quot;;&quot;[admin].[EtlSsisConfiguration]&quot;;&quot;StagingConn&quot;;"
+      DTS:ConfigurationType="7"
+      DTS:CreationName=""
+      DTS:DTSID="{959C6A54-ACF7-4DAA-86C6-9DED79391823}"
+      DTS:ObjectName="StagingConn" />
+  </DTS:Configurations>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{87FC61A3-E627-48D6-B6F5-2E6FAAEEA638}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="GETDATE()"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CURRENT_DATETIME">
+      <DTS:VariableValue
+        DTS:DataType="7">4/8/2020 1:33:52 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F3A9096A-E8B1-44AE-B4C4-B8184CAECB06}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RETURN_VALUE">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9E456CDD-3F28-4ECA-84F3-BCEE95ED676A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ROW_COUNT">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SeqcStgLossAnalysis2"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{D0A3C171-D6B7-4641-96D9-18CF0ED4B165}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SeqcStgLossAnalysis2">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{FB8E3F00-3544-4AA1-ABAE-8A8238643350}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DftStgLossAnalysis2"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server v10; (C) 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              BLOBTempStoragePath=""
+              bufferTempStoragePath=""
+              version="1">
+              <components>
+                <component
+                  refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\CntZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts the rows in a dataset."
+                  name="CntZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::ROW_COUNT</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\CntZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\CntZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\CntZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="DcnvXfm"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Inputs[Data Conversion Input].Columns[LOSS_ANLYS2_CD]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="LOSS_ANLYS2_CD"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output].Columns[LOSS_ANLYS2_CD]" />
+                        <inputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Inputs[Data Conversion Input].Columns[LOSS_ANLYS2_NAME]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="LOSS_ANLYS2_NAME"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output].Columns[LOSS_ANLYS2_NAME]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Output].Columns[LOSS_ANLYS2_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Output].Columns[LOSS_ANLYS2_CD]"
+                          name="LOSS_ANLYS2_CD"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output].Columns[LOSS_ANLYS2_CD]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Output].Columns[LOSS_ANLYS2_NAME]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="200"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Output].Columns[LOSS_ANLYS2_NAME]"
+                          name="LOSS_ANLYS2_NAME"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output].Columns[LOSS_ANLYS2_NAME]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE_dstSTG_CLM_CBE_LossAnalysis2"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[genius].[ClaimLossAnalysis2]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Staging]"
+                      connectionManagerRefId="Package.ConnectionManagers[Staging]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Inputs[OLE DB Destination Input].Columns[LOSS_ANLYS2_CD]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="LOSS_ANLYS2_CD"
+                          externalMetadataColumnId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Inputs[OLE DB Destination Input].ExternalColumns[LOSS_ANLYS2_CD]"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Output].Columns[LOSS_ANLYS2_CD]" />
+                        <inputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Inputs[OLE DB Destination Input].Columns[LOSS_ANLYS2_NAME]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="200"
+                          cachedName="LOSS_ANLYS2_NAME"
+                          externalMetadataColumnId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Inputs[OLE DB Destination Input].ExternalColumns[LOSS_ANLYS2_NAME]"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Output].Columns[LOSS_ANLYS2_NAME]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Inputs[OLE DB Destination Input].ExternalColumns[LOSS_ANLYS2_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="LOSS_ANLYS2_CD" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Inputs[OLE DB Destination Input].ExternalColumns[LOSS_ANLYS2_NAME]"
+                          codePage="1252"
+                          dataType="str"
+                          length="200"
+                          name="LOSS_ANLYS2_NAME" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SqlServer v10; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DISTINCT RTRIM(LTRIM(s1.FAFA2L)) as LOSS_ANLYS2_CD , (EDW_Staging.dbo.udfReplaceNullsSpacesAndTrim(s2.FSFSDS,'Uncoded')) as LOSS_ANLYS2_NAME  FROM  ZKFADF00_ClaimMaster s1 
+left outer join ZKFSDF00_LossAnalysis2 s2 
+on  s1.FAFA2L = s2.FSFSCD
+where FAFA2L &lt;&gt; ' ' ;</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Connections[OleDbConnection]"
+                      connectionManagerID="Package.ConnectionManagers[Genius]"
+                      connectionManagerRefId="Package.ConnectionManagers[Genius]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output].Columns[LOSS_ANLYS2_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output].ExternalColumns[LOSS_ANLYS2_CD]"
+                          length="200"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output].Columns[LOSS_ANLYS2_CD]"
+                          name="LOSS_ANLYS2_CD"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output].Columns[LOSS_ANLYS2_NAME]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output].ExternalColumns[LOSS_ANLYS2_NAME]"
+                          length="200"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output].Columns[LOSS_ANLYS2_NAME]"
+                          name="LOSS_ANLYS2_NAME"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output].ExternalColumns[LOSS_ANLYS2_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          name="LOSS_ANLYS2_CD" />
+                        <externalMetadataColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output].ExternalColumns[LOSS_ANLYS2_NAME]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="LOSS_ANLYS2_NAME" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Error Output].Columns[LOSS_ANLYS2_CD]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Error Output].Columns[LOSS_ANLYS2_CD]"
+                          name="LOSS_ANLYS2_CD" />
+                        <outputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Error Output].Columns[LOSS_ANLYS2_NAME]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Error Output].Columns[LOSS_ANLYS2_NAME]"
+                          name="LOSS_ANLYS2_NAME" />
+                        <outputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2.Paths[Data Conversion Output]"
+                  endId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_dstSTG_CLM_CBE_LossAnalysis2.Inputs[OLE DB Destination Input]"
+                  name="Data Conversion Output"
+                  startId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2.Paths[OLE DB Source Output]"
+                  endId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\CntZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\OLE_srcZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2.Paths[Row Count Output 1]"
+                  endId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\DcnvXfm.Inputs[Data Conversion Input]"
+                  name="Row Count Output 1"
+                  startId="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2\CntZKFADF00_ClaimMasterAndZKFSDF00_LossAnalysis2.Outputs[Row Count Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SqlUpdateETLControllerLog"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B06DC424-EFA1-4417-9C24-2055793C00F5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SqlUpdateETLControllerLog"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F5BE3C2D-F5DB-4B75-BB3A-1D7AA85C782D}"
+          SQLTask:SqlStatementSource="DECLARE&#x9;@return_value int&#xA;&#xA;EXEC&#x9;@return_value = [dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = ?,&#xA;&#x9;&#x9;@pn_error_number = NULL,&#xA;&#x9;&#x9;@ps_comment = NULL,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#x9;&#x9;&#xA;SELECT&#x9;? = @return_value&#xA;&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::StartTime"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::ROW_COUNT"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="User::RETURN_VALUE"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{97A50525-4FA8-4F66-B110-2F25A4B56BBC}"
+      DTS:From="Package\SeqcStgLossAnalysis2"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SqlUpdateETLControllerLog" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{B05E1B58-820D-4723-895F-58BDA57C94D0}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:DTSID="{EB38D907-8936-4EB6-A797-DDC36E3E8EF6}"
+          DTS:EvaluateAsExpression="True"
+          DTS:Expression="SUBSTRING( @[System::ErrorDescription], 1, 255 ) "
+          DTS:IncludeInDebugDump="2345"
+          DTS:Namespace="User"
+          DTS:ObjectName="ERROR_DESCRIPTION">
+          <DTS:VariableValue
+            DTS:DataType="8"
+            xml:space="preserve"></DTS:VariableValue>
+        </DTS:Variable>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{E2E09856-B708-45A5-95C6-19A917CFABAF}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{0A218202-99FC-41EE-B9A8-92CAFBCA6A7B}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SqlInsertErrorLog"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; Microsoft SQL Server 2008 R2; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{F5BE3C2D-F5DB-4B75-BB3A-1D7AA85C782D}"
+              SQLTask:SqlStatementSource="EXEC&#x9;[dbo].[update_etl_controller]&#xA;&#x9;&#x9;@ps_process_name = ?,&#xA;&#x9;&#x9;@pdt_data_datetime = NULL,&#xA;&#x9;&#x9;@pdt_process_start_datetime = ?,&#xA;&#x9;&#x9;@pdt_process_end_datetime = ?,&#xA;&#x9;&#x9;@pn_rows_processed = 0,&#xA;&#x9;&#x9;@pn_error_number = ?,&#xA;&#x9;&#x9;@ps_comment = ?,&#xA;&#x9;&#x9;@pn_max_processed_event_id = NULL&#xA;&#xA;EXEC&#x9;[dbo].[insert_error_log]&#xA;&#x9;&#x9;@called_from_catch_block = 0,&#xA;&#x9;&#x9;@process_name = ?,&#xA;&#x9;&#x9;@object_name =  ?,&#xA;&#x9;&#x9;@user_message = ?,&#xA;&#x9;&#x9;@SQLErrorNumber = ?,&#xA;&#x9;&#x9;@SQLErrorProcedure = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::StartTime"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="User::CURRENT_DATETIME"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="7"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="User::ERROR_DESCRIPTION"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="5"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="6"
+                SQLTask:DtsVariableName="System::TaskName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="7"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="8"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="9"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssge="clr-namespace:Microsoft.SqlServer.Graph.Extended;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:av="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+        <NodeLayout
+          Size="179,44"
+          Id="Package\SeqcStgLossAnalysis2\DftStgLossAnalysis2"
+          TopLeft="63.6981132075472,35.9811320754717" />
+        <ContainerLayout
+          HeaderHeight="43.924528301886795"
+          IsExpanded="True"
+          PanelSize="298,142"
+          Size="298,186"
+          Id="Package\SeqcStgLossAnalysis2"
+          TopLeft="369.688679245283,23.2735849056604" />
+        <NodeLayout
+          Size="236,44"
+          Id="Package\SqlUpdateETLControllerLog"
+          TopLeft="400.103773584906,264.707547169811" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="518.745283018868,209.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{x:Null}"
+              EndConnector="-0.867924528301891,55.2075471698113"
+              Start="0,0"
+              End="-0.867924528301891,47.7075471698113">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.5849056603774" />
+                  <mssgle:LineSegment
+                    End="-0.867924528301891,27.5849056603774" />
+                  <mssgle:LineSegment
+                    End="-0.867924528301891,47.7075471698113" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="Job: CBE Load for LossAnalysis2&#xD;&#xA;Created:05/11/2012&#xD;&#xA;Created by: Muhammad Shoaib / Streebo Inc."
+          ParentId="Package"
+          Size="226,78"
+          Id="2c56a4bd-2d89-4ae0-a928-adf1522afcae"
+          TopLeft="5.5,5.5">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+        <AnnotationLayout
+          Text="Modification:&#xD;&#xA;&#x9;Description:&#x9;Configuration Standarization&#xD;&#xA;&#x9;Modified on:&#x9;11-06-2012&#xD;&#xA;&#x9;Modified By:&#x9;Muhammad Shoaib / Streebo Inc.&#xD;&#xA;"
+          ParentId="Package"
+          Size="307,105"
+          Id="3db48e19-c86d-46d8-9b35-c3db21cedf54"
+          TopLeft="7.12264150943395,61.4245283018868">
+          <AnnotationLayout.FontInfo>
+            <mssge:FontInfo
+              Family="Tahoma"
+              Size="11.25"
+              Color="#FF080000">
+              <mssge:FontInfo.TextDecorations>
+                <av:TextDecorationCollection />
+              </mssge:FontInfo.TextDecorations>
+            </mssge:FontInfo>
+          </AnnotationLayout.FontInfo>
+        </AnnotationLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="228.603773584906,43.9245283018868"
+          Id="Package.EventHandlers[OnError]\SqlInsertErrorLog"
+          TopLeft="5.5,5.5" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

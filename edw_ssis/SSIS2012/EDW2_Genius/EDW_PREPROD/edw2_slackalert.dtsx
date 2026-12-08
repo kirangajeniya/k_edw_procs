@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/2/2018 11:00:42 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AWNJTKALI01"
+  DTS:CreatorName="AWACGBL\admin-SaNambikani"
+  DTS:DTSID="{761CB344-7790-4D1E-A615-EE6FC2BBF179}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="14.0.3002.113"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="edw2_slackalert"
+  DTS:PackageType="5"
+  DTS:VersionBuild="28"
+  DTS:VersionGUID="{8F1B711B-26CC-4FCB-89EB-45333A8F11E2}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{B662EB34-1BB5-440F-8BBD-D57FF75C2B26}"
+      DTS:ObjectName="jobname">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">Premium Hongkong delta feed load</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{FB0832E4-3C50-4CC4-8773-D383E2C14E50}"
+      DTS:ObjectName="jobstatus">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">Succeeded</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{AA790186-649B-4D24-A802-5C3DF61851A8}"
+      DTS:ObjectName="server">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">AWNJPKALI01</DTS:Property>
+    </DTS:PackageParameter>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{7EF2126E-DC71-4507-9CBC-C12EA25F6D58}"
+      DTS:ObjectName="slackchannel">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">edw-sg</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E5DB946A-DC75-4EC3-839B-478267F36311}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;-file \&quot;D:\\MSTeams_alert.ps1\&quot; &quot; + &quot;\&quot;&quot; + @[$Package::server]  + &quot;: &quot; + @[$Package::jobname] +&quot; - &quot; +  @[$Package::jobstatus] + &quot;\&quot; \&quot;#&quot; +  @[$Package::slackchannel]+&quot;\&quot;&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="argument">
+      <DTS:VariableValue
+        DTS:DataType="8">-file "D:\MSTeams_alert.ps1" "AWNJPKALI01: Premium Hongkong delta feed load - Succeeded" "#edw-sg"</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Send Slack"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:Description="Execute Process Task"
+      DTS:DTSID="{971D1DC1-2DF8-4AF1-8648-1AB6133D7CF6}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Send Slack"
+      DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2012; © 2007 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="Arguments">@[User::argument]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe"
+          Arguments="-file &quot;D:\MSTeams_alert.ps1&quot; &quot;AWNJPKALI01: Premium Hongkong delta feed load - Succeeded&quot; &quot;#edw-sg&quot;"
+          WorkingDirectory="C:\"
+          WindowStyle="Hidden" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="130,42"
+          Id="Package\Send Slack"
+          TopLeft="530,343" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
